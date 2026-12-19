@@ -431,21 +431,6 @@ button.button:hover {
   translate: 0 calc((1 - var(--open-x)) * 100%);
 }
 
-.roll {
-  position: relative;
-  display: block;
-  overflow: clip;
-}
-
-.roll > span {
-  display: block;
-}
-
-.roll > span + span {
-  position: absolute;
-  inset: 100% 0 auto;
-}
-
 /* The two pills share their states: one takes over from the other under the
    pointer without a flash, and the focus, which stays on the capsule when the
    panel covers it, still shows. */
@@ -461,23 +446,6 @@ button.button:hover {
 @media (hover: hover) {
   .header-menu:has(button:hover) .menu-pill {
     background: var(--tone-subtle);
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .roll > span {
-    transition: translate var(--duration-fast) var(--easing-base);
-  }
-
-  [href]:hover > .roll > span,
-  .header-menu:has(button:hover) .menu-pill .roll > span {
-    translate: 0 -100%;
-  }
-
-  /* Pressed, this pill slides away from the pointer: its text goes back at once
-     (the copy is the same), or it would roll down against the change of word. */
-  .header-menu:not(:has(button:hover)) .menu-close .roll > span {
-    transition: none;
   }
 }
 
@@ -561,7 +529,8 @@ button.button:hover {
   }
 }
 
-.menu-panel li .roll > span {
+.menu-panel li span {
+  display: block;
   padding-block: var(--spacing-4);
 }
 
@@ -619,7 +588,7 @@ button.button:hover {
     transition: opacity var(--duration-base) var(--easing-in);
   }
 
-  .menu-panel li .roll {
+  .menu-panel li span {
     translate: 0 -100%;
     transition: translate 0s var(--fold);
   }
@@ -638,7 +607,7 @@ button.button:hover {
     opacity: 1;
   }
 
-  .menu-panel:popover-open li .roll {
+  .menu-panel:popover-open li span {
     translate: none;
     transition: translate var(--duration-fast) var(--easing-base) calc(250ms + var(--line) * 50ms);
   }

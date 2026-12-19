@@ -97,3 +97,8 @@ Choix que le brief ne tranchait pas :
 - LinkedIn et Instagram en petit, sous le filet. **Adresses à fournir** : ajouter `href` dans `SOCIAL` (`app/content.ts`). D'ici là, ils sont atténués et inertes, comme « À propos ».
 - Le bouton du menu apparaît en simple fondu : 300 ms, après 350 ms.
 - Planche ajoutée : `captures/menu-roll.png` (survol, clic, liens).
+
+## 2026-12-19, suite : survols simplifiés
+
+- Retiré : le texte qui roule au survol, sur le bouton comme sur les liens, et sa planche `captures/menu-roll.png`.
+- Au survol, il reste l'estompage des autres liens et le gris de la pastille. Le passage « Menu » / « Fermer », vers le haut, ne se joue plus qu'au clic.

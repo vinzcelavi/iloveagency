@@ -1,29 +1,16 @@
 "use client";
 
-import { useRef, type CSSProperties, type ReactNode } from "react";
+import { useRef, type CSSProperties } from "react";
 import { CTA, CTA_NOTE, NAV, SOCIAL, UI, type Link } from "./content";
-
-/** A text above its own copy, in a mask: on hover it leaves by the top while
- *  the copy comes from below. */
-function Roll({ children }: { children: ReactNode }) {
-  return (
-    <span className="roll">
-      <span>{children}</span>
-      <span aria-hidden="true">{children}</span>
-    </span>
-  );
-}
 
 /** Both words in one masked cell: the pill is as wide as the longer one, and
  *  --open-x slides them. The buttons carry the accessible name. */
 function PillLabel() {
   return (
-    <Roll>
-      <span className="menu-label">
-        <span>{UI.menu}</span>
-        <span>{UI.close}</span>
-      </span>
-    </Roll>
+    <span className="menu-label">
+      <span>{UI.menu}</span>
+      <span>{UI.close}</span>
+    </span>
   );
 }
 
@@ -41,7 +28,7 @@ export function MenuToggle() {
     links.map(({ label, href }, index) => (
       <li key={label} style={{ "--line": first + index } as CSSProperties}>
         <a href={href} onClick={href ? close : undefined}>
-          <Roll>{label}</Roll>
+          <span>{label}</span>
         </a>
       </li>
     ));
