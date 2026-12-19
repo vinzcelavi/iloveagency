@@ -161,7 +161,6 @@ export default function Home() {
             <div className="hero-side">
               <p>{HERO.subtitle}</p>
               <CtaButton />
-              <p className="hero-note">{HERO.note}</p>
             </div>
           </div>
           <HeroCards />

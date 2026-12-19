@@ -47,8 +47,6 @@ export const HERO = {
   title: "L’agence web qui relie votre site, vos clients et vos outils.",
   subtitle:
     "On refait votre site et on le rend visible sur Google et dans les IA. On automatise ce qui vous prend du temps et on crée les applications qui vous manquent.",
-  /** The line under the pill. */
-  note: "1 h en visio, gratuit et sans engagement.",
   /** Gaël's four sample cards of the first screen: illustrations, never proof. */
   examples: {
     redesign: {

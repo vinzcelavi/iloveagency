@@ -529,11 +529,6 @@ button.button:hover {
   gap: var(--spacing-24);
 }
 
-.hero-note {
-  margin-top: calc(-1 * var(--spacing-12));
-  font-size: var(--fontSize-button-small);
-}
-
 .hero-cards {
   grid-area: cards;
   display: grid;
