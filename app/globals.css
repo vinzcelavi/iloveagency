@@ -471,8 +471,12 @@ button.button:hover {
   }
 }
 
+/* Closed, the panel is hidden rather than `display: none`: Safari would not wait
+   for it to fold. */
 .menu-panel {
   --open-x: 1;
+  display: block;
+  visibility: hidden;
   position: fixed;
   inset: var(--bar-top) 0 auto;
   width: var(--panel-width);
@@ -486,18 +490,12 @@ button.button:hover {
   opacity: 0;
   transition:
     opacity var(--duration-base) var(--easing-in),
-    overlay var(--duration-base) allow-discrete,
-    display var(--duration-base) allow-discrete;
+    visibility var(--duration-base);
 }
 
 .menu-panel:popover-open {
+  visibility: visible;
   opacity: 1;
-}
-
-@starting-style {
-  .menu-panel:popover-open {
-    opacity: 0;
-  }
 }
 
 .menu-close {
@@ -585,61 +583,60 @@ button.button:hover {
     transition:
       --open-x var(--fold) var(--easing-in),
       --open-y var(--fold) cubic-bezier(0.65, 0, 0.2, 1),
-      overlay var(--fold) allow-discrete,
-      display var(--fold) allow-discrete;
+      visibility var(--fold);
   }
 
   .menu-panel:popover-open {
     --open-x: 1;
     --open-y: 1;
+    /* The height lags by its curve, not by a delay: closed during a delay,
+       Chrome would flash the whole panel. */
     transition:
       --open-x var(--duration-fast) var(--easing-base),
-      --open-y var(--duration-fast) var(--easing-base) 60ms;
+      --open-y 560ms cubic-bezier(0.3, 0.1, 0.05, 1);
   }
 
-  /* The content holds on to the panel's left edge. Closing fades it without
-     going back through the masks: only the first frame of an opening puts the
-     lines behind them. */
+  /* The content holds on to the panel's left edge. Closing fades it where it
+     stands: the lines only go back behind their masks once the panel is
+     hidden. */
   .menu-body {
     translate: calc((1 - var(--open-x)) * var(--closed-left)) 0;
     opacity: 0;
     transition: opacity var(--duration-base) var(--easing-in);
   }
 
+  .menu-panel li span {
+    translate: 0 -100%;
+    transition: translate 0s var(--fold);
+  }
+
+  .menu-panel ul::after {
+    scale: 0 1;
+    transition: scale 0s var(--fold);
+  }
+
+  .menu-end .button {
+    translate: 0 calc(-100% - 6px);
+    transition: translate 0s var(--fold);
+  }
+
   .menu-panel:popover-open .menu-body {
     opacity: 1;
   }
 
-  .menu-panel li span {
+  .menu-panel:popover-open li span {
+    translate: none;
     transition: translate var(--duration-fast) var(--easing-base) calc(250ms + var(--line) * 50ms);
   }
 
-  .menu-panel ul::after {
+  .menu-panel:popover-open ul::after {
+    scale: none;
     transition: scale var(--duration-fast) var(--easing-base) 350ms;
   }
 
-  .menu-end .button {
+  .menu-panel:popover-open .menu-end .button {
+    translate: none;
     transition: translate var(--duration-fast) var(--easing-base) 350ms;
-  }
-
-  @starting-style {
-    .menu-panel:popover-open {
-      --open-x: 0;
-      --open-y: 0;
-      opacity: 1;
-    }
-
-    .menu-panel:popover-open li span {
-      translate: 0 -100%;
-    }
-
-    .menu-panel:popover-open ul::after {
-      scale: 0 1;
-    }
-
-    .menu-panel:popover-open .menu-end .button {
-      translate: 0 calc(-100% - 6px);
-    }
   }
 }
 

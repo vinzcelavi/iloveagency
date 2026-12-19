@@ -33,7 +33,7 @@
 | Mouvement | Durée | Courbe |
 |---|---|---|
 | Ouverture, largeur | 500 ms (`--duration-fast`) | `--easing-base` |
-| Ouverture, hauteur | 500 ms, après 60 ms | `--easing-base` |
+| Ouverture, hauteur | 560 ms | `cubic-bezier(0.3, 0.1, 0.05, 1)`, un peu en retard sur la largeur |
 | Libellé, pastille | avec la largeur | avec la largeur |
 | Lignes | 500 ms, à partir de 250 ms, 50 ms d'écart | `--easing-base` |
 | Filet et bouton | 500 ms, à partir de 350 ms | `--easing-base` |
@@ -68,16 +68,24 @@ Réglages faits à l'œil :
 - **Gris de la pastille survolée** : 64 % de blanc (`--tone-subtle`), proche de la vidéo. Les autres boutons du site ne descendent qu'à 88 %.
 - **Largeur du panneau** : 420 px, celle du brief.
 - **Taille des liens** : `--fontSize-h4`, soit 32 px, et 24 px sur téléphone.
-- **Avance de la largeur** : 60 ms. À 100 ms, la hauteur colle mieux à la vidéo au début, mais le geste se coupe en deux temps.
+- **Avance de la largeur** : environ 60 ms, portée par la courbe de la hauteur.
 - **Place sur téléphone** : à droite, à 8 px du bord.
 
 Choix que le brief ne tranchait pas :
 
 - **Style du libellé** : « Menu » en gras, 14 px, minuscules, comme les petits boutons du site. Écarté : les capitales de l'ancien déclencheur.
 - **Contenu à la fermeture** : il suit le bord gauche du panneau, comme dans la vidéo. Écarté : le laisser fixe, les textes étaient rognés. Sur téléphone, il glisse donc nettement vers la droite en s'effaçant.
-- **Fermeture dans Safari** : immédiate, sans repli animé, faute de prise en charge. Alternative : cacher le panneau avec `visibility` plutôt que `display`, ce que le brief excluait.
+- **Fermeture dans Safari** : réglée après la session, voir plus bas.
 
 ### Fin de session
 
 - Fin : 18:32. Trois points faits, aucun bloqué.
 - Suite possible : regarder le menu sur un vrai iPhone, trancher la fermeture dans Safari, puis fusionner la branche dans `main`.
+
+## 2026-12-19, suite : la sortie animée partout
+
+- Demande : le menu se fermait d'un coup, par « Fermer » comme par un clic à côté. C'était le cas dans Safari seulement.
+- Le panneau fermé est maintenant caché par `visibility`, et non plus par `display: none` : Safari attend la fin du repli. Cela remplace la consigne du brief (`display` et `overlay` en `allow-discrete`, `@starting-style`).
+- Corrigé au passage : refermer dans les 60 premières millisecondes faisait apparaître le panneau entier dans Chrome. Le retard de la hauteur est passé dans sa courbe, sans attente.
+- Mesuré dans Chromium et WebKit : repli de 450 ms par la pastille, le clic à côté, Échap et un lien. Vingt-quatre interruptions sans à-coup.
+- Planches ajoutées : `captures/menu-close-webkit.png` et `captures/menu-close-webkit-390.png`, au ralenti.
