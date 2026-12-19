@@ -21,3 +21,63 @@
 - Ajout par rapport au brief : le contenu suit le bord gauche du panneau. Sans cela, les textes étaient rognés par la gauche à la fermeture, alors que la vidéo les garde accrochés à ce bord.
 - Mouvement réduit : seule l'opacité du panneau change, dans les deux sens.
 - WebKit ne tient pas compte de `allow-discrete` sur `display` pour un popover : le menu s'ouvre avec toute l'animation, mais se ferme d'un coup. C'est le repli prévu par le brief.
+
+### Point 3, le survol des liens et les contrôles : fait
+
+- Fichier : `app/globals.css`.
+- Corrigé pendant les contrôles : sur téléphone couché, le contour de focus du bouton était rogné en bas au clavier (`scroll-padding-block`).
+- « À propos » s'estompe avec les autres quand un vrai lien est survolé. Sans cela, le lien inactif devenait le plus clair de la liste.
+
+### Durées et courbes retenues
+
+| Mouvement | Durée | Courbe |
+|---|---|---|
+| Ouverture, largeur | 500 ms (`--duration-fast`) | `--easing-base` |
+| Ouverture, hauteur | 500 ms, après 60 ms | `--easing-base` |
+| Libellé, pastille | avec la largeur | avec la largeur |
+| Lignes | 500 ms, à partir de 250 ms, 50 ms d'écart | `--easing-base` |
+| Filet et bouton | 500 ms, à partir de 350 ms | `--easing-base` |
+| Fermeture, largeur | 450 ms | `--easing-in` |
+| Fermeture, hauteur | 450 ms | `cubic-bezier(0.65, 0, 0.2, 1)`, départ lent lu sur la vidéo |
+| Effacement du contenu, estompage, gris de la pastille | 300 ms (`--duration-base`) | `--easing-in` |
+| Élargissement au survol | 500 ms | `--easing-base` |
+
+### Vérifications, sur la version finale
+
+Aux cinq tailles du brief, dans Chromium 159 et WebKit 27.2 sauf mention contraire. `tsc` et `pnpm build` passent, `/` reste statique.
+
+- Capsule centrée, alignée sur le logo, à 73 px de lui au plus serré (320 px).
+- Bord haut du panneau immobile, et pastille à 8 px (6 sur téléphone) des bords à 1 px près, mesurés sur les pixels peints : 56 images par taille dans Chromium, WebKit filmé au ralenti à l'ouverture, à 800 et 390 px.
+- Raccords entre capsule et panneau, à la souris et au clavier (Chromium) : seul le lissage du contour varie, rien de visible.
+- Clics rapides, ouvertures et fermetures interrompues, Échap en cours de route : aucun à-coup dans Chromium, état final juste partout. Aucun éclair blanc sous le pointeur.
+- Survol : textes immobiles, aucun trait. Clavier : ordre, retour du focus, contours entiers.
+- Échap, clic à côté, les quatre liens et le bouton ferment. Les ancres arrivent aux mêmes hauteurs qu'avant.
+- Sans JavaScript, mouvement réduit, écran tactile : bons.
+- Logo identique au pixel près sur violet, blanc et noir (Chromium, à 88 px de haut).
+- Aucune erreur en console, aucun avertissement d'hydratation (serveur de dev), aucun défilement horizontal.
+
+Non testé : Firefox, et un vrai Safari ou un vrai téléphone.
+
+Planches, dans `captures/` (hors git) : `menu-open.png` et `menu-close.png` à 1440 px, `menu-open-390.png` et `menu-close-390.png` à 390 px. Ouverture à 20 images par seconde, fermeture à 30, comme les références.
+
+### À valider
+
+Réglages faits à l'œil :
+
+- **Élargissement au survol** : 4 px de chaque côté. La vidéo montre quelques pixels à peine.
+- **Gris de la pastille survolée** : 64 % de blanc (`--tone-subtle`), proche de la vidéo. Les autres boutons du site ne descendent qu'à 88 %.
+- **Largeur du panneau** : 420 px, celle du brief.
+- **Taille des liens** : `--fontSize-h4`, soit 32 px, et 24 px sur téléphone.
+- **Avance de la largeur** : 60 ms. À 100 ms, la hauteur colle mieux à la vidéo au début, mais le geste se coupe en deux temps.
+- **Place sur téléphone** : à droite, à 8 px du bord.
+
+Choix que le brief ne tranchait pas :
+
+- **Style du libellé** : « Menu » en gras, 14 px, minuscules, comme les petits boutons du site. Écarté : les capitales de l'ancien déclencheur.
+- **Contenu à la fermeture** : il suit le bord gauche du panneau, comme dans la vidéo. Écarté : le laisser fixe, les textes étaient rognés. Sur téléphone, il glisse donc nettement vers la droite en s'effaçant.
+- **Fermeture dans Safari** : immédiate, sans repli animé, faute de prise en charge. Alternative : cacher le panneau avec `visibility` plutôt que `display`, ce que le brief excluait.
+
+### Fin de session
+
+- Fin : 18:32. Trois points faits, aucun bloqué.
+- Suite possible : regarder le menu sur un vrai iPhone, trancher la fermeture dans Safari, puis fusionner la branche dans `main`.

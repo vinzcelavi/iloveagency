@@ -507,10 +507,12 @@ button.button:hover {
   translate: calc((var(--open-x) - 1) * var(--closed-right)) 0;
 }
 
-/* Scrolls by itself on a screen too short for it; the pill stays in place. */
+/* Scrolls by itself on a screen too short for it; the pill stays in place. The
+   scroll padding keeps a focused button's outline in view. */
 .menu-body {
   max-height: calc(100dvh - 2 * var(--bar-top) - var(--bar-height));
   padding: var(--spacing-8) var(--spacing-24) var(--spacing-24);
+  scroll-padding-block: var(--spacing-8);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -532,10 +534,23 @@ button.button:hover {
   font-size: var(--fontSize-h4);
   line-height: var(--lineHeight-h4);
   letter-spacing: var(--letterSpacing-h4);
+  transition: color var(--duration-base) var(--easing-in);
 }
 
 .menu-panel li a:not([href]) {
   color: var(--tone-subtle);
+}
+
+/* The link under the pointer, or with the focus, keeps its white: the others
+   step back. */
+.menu-panel ul:has(a:focus-visible) a:not([href]:hover, :focus-visible) {
+  color: var(--tone-faint);
+}
+
+@media (hover: hover) {
+  .menu-panel ul:has([href]:hover) a:not([href]:hover, :focus-visible) {
+    color: var(--tone-faint);
+  }
 }
 
 .menu-panel li span {
@@ -579,9 +594,7 @@ button.button:hover {
     --open-y: 1;
     transition:
       --open-x var(--duration-fast) var(--easing-base),
-      --open-y var(--duration-fast) var(--easing-base) 60ms,
-      overlay var(--fold) allow-discrete,
-      display var(--fold) allow-discrete;
+      --open-y var(--duration-fast) var(--easing-base) 60ms;
   }
 
   /* The content holds on to the panel's left edge. Closing fades it without
