@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import { Inter_Tight } from "next/font/google";
+import { META } from "./content";
+import { LogoSwitcher } from "./logo-switcher";
+import { ModeShift } from "./mode-shift";
+import "./globals.css";
+
+// Altum's only family, in the three weights it uses: text, labels, buttons.
+const interTight = Inter_Tight({
+  weight: ["400", "500", "700"],
+  subsets: ["latin"],
+  variable: "--font-inter-tight",
+});
+
+export const metadata: Metadata = {
+  ...META,
+  robots: { index: false, follow: false },
+  // The icons and the manifest are files of this folder, from
+  // RealFaviconGenerator: Next adds their tags by itself.
+  other: { "apple-mobile-web-app-title": "iloveagency" },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fr" className={interTight.variable}>
+      <body>
+        {children}
+        <ModeShift />
+        {process.env.NODE_ENV === "development" && <LogoSwitcher />}
+      </body>
+    </html>
+  );
+}

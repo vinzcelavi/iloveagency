@@ -1,0 +1,497 @@
+/**
+ * Home page copy, copied from the root site's app/content.ts and
+ * app/fabrik-copy.ts (docs/TEXTES-ACCUEIL.md is generated from them), so that
+ * every string matches word for word. Only the interface words at the end of
+ * this file were written for this version.
+ *
+ * A link without `href` points to a page that does not exist yet: render it as
+ * an <a> without href.
+ */
+
+export type Link = { label: string; href?: string };
+
+/** Section ids every version must expose: the links below point at them. */
+export const ANCHORS = {
+  top: "accueil",
+  services: "services",
+  redesign: "refonte",
+  method: "methode",
+  form: "formulaire",
+  journal: "carnet",
+} as const;
+
+/** Gaël's V2 (docs/ACCUEIL-V2.md, block 0), word for word. */
+export const META = {
+  title: "L’agence web qui relie votre site, vos clients et vos outils",
+  description:
+    "On refait votre site et on le rend visible sur Google et dans les IA. On automatise vos tâches et on crée vos applications. Premier échange d’1 h gratuit.",
+};
+
+export const CTA: Link = {
+  label: "Parlons de votre site",
+  href: `#${ANCHORS.form}`,
+};
+
+/** Second line of the CTA pill. */
+export const CTA_NOTE = "1 h en visio, gratuit";
+
+export const NAV: Link[] = [
+  { label: "Nos métiers", href: `#${ANCHORS.services}` },
+  { label: "Refonte de site", href: `#${ANCHORS.redesign}` },
+  { label: "Méthode", href: `#${ANCHORS.method}` },
+  { label: "Le carnet", href: `#${ANCHORS.journal}` },
+  { label: "À propos" },
+];
+
+export const HERO = {
+  title: "L’agence web qui relie votre site, vos clients et vos outils.",
+  subtitle:
+    "On refait votre site et on le rend visible sur Google et dans les IA. On automatise ce qui vous prend du temps et on crée les applications qui vous manquent.",
+  /** The line under the pill. */
+  note: "1 h en visio, gratuit et sans engagement.",
+  /** Gaël's four sample cards of the first screen: illustrations, never proof. */
+  examples: {
+    redesign: {
+      title: "Refonte de site",
+      client: "Cabinet de conseil",
+      before: { label: "Avant", text: "« Des solutions innovantes pour vos enjeux »" },
+      after: { label: "Après", text: "« On réduit la facture d’énergie des usines »" },
+    },
+    search: {
+      title: "Google et les IA",
+      query: "« logiciel de gestion de flotte »",
+      answer: "Votre entreprise, dans les réponses",
+    },
+    automation: {
+      title: "Automatisation",
+      steps: ["Demande reçue", "Fiche client créée", "Relance programmée"],
+    },
+    app: {
+      title: "Application sur mesure",
+      screen: "Espace client",
+      text: "Vos clients suivent leur projet en ligne",
+    },
+  },
+};
+
+/** The six métiers of Gaël's V2 (docs/ACCUEIL-V2.md, block 3). `ia`, `outils`
+ *  and `equipe` keep the ids of the four-métier page, so their anchors and the
+ *  debug menu's drawings do not change. */
+export type ServiceId = "web" | "seo" | "growth" | "ia" | "outils" | "equipe";
+
+type Service = { id: ServiceId; title: string; before: string; after: string };
+
+export const SERVICES: {
+  title: string;
+  linkLabel: string;
+  labels: { before: string; after: string };
+  /** The métiers in Gaël's order: also the order of the hero tags and the footer. */
+  items: Service[];
+  /** Gaël's intertitles, each over its métiers. */
+  groups: { title: string; ids: ServiceId[] }[];
+} = {
+  title: "Six métiers, un seul interlocuteur.",
+  linkLabel: "Voir le détail",
+  labels: { before: "Avant", after: "Avec nous" },
+  items: [
+    {
+      id: "web",
+      title: "Sites web",
+      before: "le site existe, mais il amène peu de demandes.",
+      after: "un design à votre image, une offre claire et un parcours qui mène à la prise de contact.",
+    },
+    {
+      id: "seo",
+      title: "SEO / GEO",
+      before: "vous êtes absent de Google et des réponses des IA.",
+      after: "des pages qui répondent aux vraies recherches de vos clients.",
+    },
+    {
+      id: "growth",
+      title: "Growth",
+      before: "vos clients viennent surtout du bouche-à-oreille.",
+      after: "des lead magnets, de l’e-mailing et de la prospection LinkedIn.",
+    },
+    {
+      id: "ia",
+      title: "IA et automatisation",
+      before: "on recopie les demandes et on oublie des relances.",
+      after: "des outils reliés, des relances automatiques et des équipes formées.",
+    },
+    {
+      id: "outils",
+      title: "Produits et applications",
+      before: "des fichiers partout, et aucun logiciel qui colle à votre métier.",
+      after: "votre outil interne, votre espace client, votre SaaS ou votre app iOS.",
+    },
+    {
+      id: "equipe",
+      title: "Renforcer votre équipe tech",
+      before: "l’équipe est sous l’eau et le projet n’attend pas.",
+      after: "des PM, des PO et des développeurs freelances de notre réseau.",
+    },
+  ],
+  groups: [
+    { title: "Votre site", ids: ["web"] },
+    { title: "Vos clients", ids: ["seo", "growth"] },
+    { title: "Vos outils", ids: ["ia", "outils"] },
+    { title: "À part : votre équipe", ids: ["equipe"] },
+  ],
+};
+
+/** "Refonte de site", Gaël's new block after the métiers (block 4): the way
+ *  in. Each point is a bold lead, then its sentence. */
+export const REDESIGN = {
+  title: "Un nouveau site, sans repartir de zéro sur Google.",
+  text: "C’est souvent par là qu’on commence. On reprend tout en une fois, SEO et GEO compris.",
+  points: [
+    { lead: "Le message.", text: "On comprend en quelques secondes ce que vous vendez, et à qui." },
+    { lead: "Le design.", text: "Dessiné pour vous, sur téléphone comme sur ordinateur." },
+    { lead: "La technique.", text: "Des pages rapides, que Google et les IA peuvent lire." },
+    {
+      lead: "Le référencement.",
+      text: "On garde les pages qui marchent et on redirige les anciennes adresses.",
+    },
+  ],
+  aside: "Votre site vous convient déjà ? On peut travailler uniquement le SEO et le GEO.",
+  /** Down to the form, which asks for the site's address. */
+  action: { label: "Montrez-nous votre site", href: `#${ANCHORS.form}` } satisfies Link,
+};
+
+/** "Qui fait le travail", Gaël's new block (block 5): no names, no photos.
+ *  Its pledges replace the method's reassurance list on the home. */
+export const TEAM = {
+  label: "Qui fait le travail",
+  title: "Vous parlez à ceux qui font votre site.",
+  text: "On a monté des SaaS de A à Z, et on applique les mêmes méthodes à votre entreprise. Pas de commercial entre vous et nous. Ceux qui vous écoutent au premier rendez-vous sont ceux qui font le projet.",
+  points: [
+    { lead: "Design et développement.", text: "La même personne dessine votre site et le construit." },
+    {
+      lead: "SEO, GEO et produit.",
+      text: "La même personne travaille votre message, vos pages et votre visibilité.",
+    },
+    { lead: "Notre réseau.", text: "Il nous rejoint quand le projet demande d’autres compétences." },
+  ],
+  pledges: [
+    { text: "Code et données à votre nom", icon: 0 },
+    { text: "SEO prévu dès le départ", icon: 4 },
+    { text: "Zéro dépendance à la pub", icon: 2 },
+    { text: "1 h en visio, gratuit", icon: 3 },
+  ],
+};
+
+/** Gaël's V2 method (block 6): three steps, each a bold lead and its text. */
+export const METHOD = {
+  title: "Chaque projet est unique. On commence par en parler.",
+  steps: [
+    {
+      lead: "On fait le point.",
+      text: "1 h en visio, gratuite. On regarde votre site et vos outils, et on vous dit par où commencer.",
+    },
+    { lead: "On chiffre.", text: "Vous recevez un devis avec ce qui est compris et le calendrier." },
+    {
+      lead: "On construit et on suit.",
+      text: "Vous validez les textes et le design avant le développement. Après la mise en ligne, on regarde ce qui fonctionne et on corrige.",
+    },
+  ],
+};
+
+/** Gaël's V2 form (block 7). The titles, options and "Réserver" are his;
+ *  the help lines, the step 4 title, the field labels and the note for "no
+ *  site yet" are interface words written around them. */
+export const FORM = {
+  title: "Parlons de votre site. 1 h en visio, gratuit.",
+  duration: "1 min",
+  back: "Retour",
+  next: "Continuer",
+  needs: {
+    title: "Je veux…",
+    help: "Plusieurs choix possibles.",
+    options: [
+      "Refaire mon site",
+      "Être mieux référencé sur Google et dans les IA",
+      "Trouver plus de clients",
+      "Automatiser et utiliser l’IA",
+      "Créer une application",
+      "Trouver un freelance tech",
+      "Je ne sais pas encore",
+    ],
+  },
+  site: {
+    title: "Mon site actuel",
+    help: "Son adresse suffit.",
+    placeholder: "monsite.fr",
+    none: "Je n’en ai pas encore",
+    /** Written in the booking notes for "Je n’en ai pas encore". */
+    noneNote: "Pas encore de site",
+  },
+  profile: {
+    title: "Je suis…",
+    help: "Un clic suffit, on passe à la suite.",
+    options: [
+      "Une PME",
+      "Une start-up ou un éditeur SaaS",
+      "Un cabinet ou une société de services",
+      "Autre",
+    ],
+  },
+  contact: {
+    title: "Pour vous envoyer le rendez-vous",
+    help: "Le créneau se choisit à l’étape suivante.",
+    firstName: "Prénom",
+    email: "E-mail",
+    confirm: "Réserver",
+  },
+};
+
+export const JOURNAL: {
+  title: string;
+  text: string;
+  all: Link;
+  /** The pill of each card; no href until the articles have pages. */
+  read: Link;
+  /** `date` is shown in The Patience: the mockup's for the PM article, "À
+   *  paraître" for the ones not written yet, which have no reading time
+   *  either. `excerpt` is a one-sentence lede. */
+  articles: { title: string; category: string; duration?: string; date: string; excerpt: string }[];
+} = {
+  title: "Le carnet",
+  text: "Des réponses simples pour refaire votre site, être trouvé et choisir les bons outils.",
+  all: { label: "Tous les articles" },
+  read: { label: "Lire l’article" },
+  // Gaël's three articles first (V2, block 8), each lede taken word for word
+  // from his FAQ answer on the same subject; the PM article after them.
+  articles: [
+    {
+      title: "Refaire son site sans perdre son référencement",
+      category: "SEO / GEO",
+      date: "À paraître",
+      excerpt:
+        "On repère vos pages importantes avant de commencer, on conserve leurs contenus utiles et on redirige chaque ancienne adresse vers la nouvelle.",
+    },
+    {
+      title: "Combien coûte la refonte d’un site internet ?",
+      category: "Tech",
+      date: "À paraître",
+      excerpt:
+        "Le prix d’une refonte dépend du nombre de pages, du design, des textes à réécrire et des fonctions à développer.",
+    },
+    {
+      title: "Comment apparaître dans les réponses de ChatGPT ?",
+      category: "SEO / GEO",
+      date: "À paraître",
+      excerpt:
+        "Il faut que ChatGPT puisse lire votre site, y trouver des réponses précises, et voir votre entreprise citée ailleurs sur le web.",
+    },
+    {
+      title: "Recruter un PM freelance",
+      category: "Product",
+      duration: "6 min",
+      date: "10 décembre 2026",
+      excerpt:
+        "Un PM freelance se recrute quand le produit avance sans cap clair : il fixe les priorités, fait le lien entre le métier et les développeurs, et repart quand l’équipe est autonome.",
+    },
+  ],
+};
+
+/**
+ * Gaël's V2 FAQ (docs/ACCUEIL-V2.md, block 9): 19 questions in four groups,
+ * word for word, all folded so that the page stays short.
+ */
+export const FAQ: {
+  label: string;
+  /** The headline in two parts: ink, then grey. */
+  title: [string, string];
+  more: string;
+  groups: { title: string; items: { question: string; answer: string }[] }[];
+} = {
+  label: "FAQ",
+  title: ["Refonte, SEO, GEO :", "vos questions."],
+  more: "Une autre question ?",
+  groups: [
+    {
+      title: "Refaire son site",
+      items: [
+        {
+          question: "Qu’est-ce que la refonte d’un site internet ?",
+          answer:
+            "La refonte d’un site internet consiste à reprendre un site existant en profondeur : son message, ses pages, son design et sa technique. Une refonte peut être partielle ou complète. On vous dit laquelle est utile après avoir regardé votre site.",
+        },
+        {
+          question: "Combien coûte la refonte d’un site internet ?",
+          answer:
+            "Le prix d’une refonte dépend du nombre de pages, du design, des textes à réécrire et des fonctions à développer. On le chiffre après un premier échange d’1 h, gratuit. Vous recevez un devis détaillé avant de vous engager.",
+        },
+        {
+          question: "Combien de temps prend une refonte ?",
+          answer:
+            "La durée d’une refonte dépend surtout du nombre de pages et de la vitesse de validation. Le calendrier est écrit dans le devis. Votre site actuel reste en ligne jusqu’à la bascule.",
+        },
+        {
+          question: "Va-t-on perdre notre référencement avec la refonte ?",
+          answer:
+            "C’est le principal risque d’une refonte, et il se prépare. On repère vos pages importantes avant de commencer, on conserve leurs contenus utiles et on redirige chaque ancienne adresse vers la nouvelle. On surveille ensuite l’indexation et les positions.",
+        },
+        {
+          question: "Faut-il tout refaire, ou peut-on garder une partie du site ?",
+          answer:
+            "On garde ce qui marche : une page bien placée sur Google, un texte clair, un outil utile. Si la base technique n’est pas bonne, on repart d’une feuille blanche et on récupère les contenus.",
+        },
+        {
+          question: "Pourra-t-on modifier le site nous-mêmes ?",
+          answer:
+            "Oui. On forme vos équipes pour changer un texte ou une image sans passer par nous.",
+        },
+        {
+          question: "Vous créez aussi des sites à partir de zéro ?",
+          answer:
+            "Oui. Si vous n’avez pas encore de site, on part de votre offre et des recherches de vos futurs clients pour construire les premières pages.",
+        },
+      ],
+    },
+    {
+      title: "SEO et GEO",
+      items: [
+        {
+          question: "Quelle est la différence entre le SEO et le GEO ?",
+          answer:
+            "Le SEO (référencement naturel) travaille la place de votre site dans les résultats de Google. Le GEO (Generative Engine Optimization) travaille la présence de votre entreprise dans les réponses des IA comme ChatGPT, Gemini ou Perplexity.",
+        },
+        {
+          question: "Le GEO va-t-il remplacer le SEO ?",
+          answer:
+            "Non, les deux se complètent. Les IA s’appuient souvent sur des pages trouvées sur le web : un site clair, rapide et bien référencé aide donc aussi votre GEO.",
+        },
+        {
+          question: "Comment apparaître dans les réponses de ChatGPT ?",
+          answer:
+            "Il faut que ChatGPT puisse lire votre site, y trouver des réponses précises, et voir votre entreprise citée ailleurs sur le web. On travaille ces trois points. Personne ne peut garantir une citation, parce que les réponses changent d’une question à l’autre.",
+        },
+        {
+          question: "Peut-on faire seulement du SEO / GEO, sans refaire le site ?",
+          answer:
+            "Oui. On commence par regarder ce qui bloque : la technique, les contenus ou la réputation. Si le site lui-même est le problème, on vous le dit et on vous propose de le reprendre.",
+        },
+        {
+          question: "Faut-il faire de la publicité en plus ?",
+          answer:
+            "Ce n’est pas obligatoire. On travaille votre visibilité naturelle, celle qui ne s’arrête pas quand on coupe un budget pub.",
+        },
+      ],
+    },
+    {
+      title: "Après le site",
+      items: [
+        {
+          question: "Que peut-on automatiser une fois le site en ligne ?",
+          answer:
+            "Tout ce qui suit une demande : créer la fiche client, prévenir la bonne personne, préparer un devis, relancer. On part de vos outils actuels et on automatise d’abord ce qui vous prend le plus de temps.",
+        },
+        {
+          question: "Vous formez aussi les équipes à l’IA ?",
+          answer:
+            "Oui, sur vos propres outils et vos propres tâches.",
+        },
+        {
+          question: "Vous développez aussi des applications ?",
+          answer:
+            "Oui : espaces clients, outils internes, SaaS et applications iOS. On cadre d’abord le besoin, puis on construit par étapes.",
+        },
+      ],
+    },
+    {
+      title: "Travailler avec nous",
+      items: [
+        {
+          question: "Avec quelles entreprises travaillez-vous ?",
+          answer:
+            "Avec des PME, des start-up et des sociétés de services qui comptent sur leur site pour trouver des clients.",
+        },
+        {
+          question: "Où est basée l’agence ?",
+          answer:
+            "iloveagency est une agence web, SEO et GEO basée à Montpellier. On se déplace à Nîmes et dans tout l’Hérault et le Gard. On travaille à distance partout en France, en Belgique et en Suisse.",
+        },
+        {
+          question: "Avec qui signe-t-on le contrat ?",
+          answer:
+            "Avec iloveagency, pour tous les projets qu’on réalise.",
+        },
+        {
+          question: "Comment se passe le premier rendez-vous ?",
+          answer:
+            "C’est une visio d’1 h, gratuite et sans engagement. On ouvre votre site ensemble, vous nous parlez de vos clients et de vos objectifs, et on vous dit par où on commencerait.",
+        },
+      ],
+    },
+  ],
+};
+
+/** Gaël's V2 (block 10): the headline, then the booking pill. */
+export const CLOSING = {
+  title: "Votre site peut faire mieux. On vous montre comment.",
+};
+
+export const FOOTER: {
+  tagline: string;
+  columns: { title: string; links: Link[] }[];
+  copyright: string;
+  legal: Link[];
+} = {
+  tagline: "L’agence web qui relie votre site, vos clients et vos outils. À Montpellier et partout en France.",
+  columns: [
+    // Gaël's V2 (block 11): Services, Agence and Zones as he gives them.
+    { title: "Services", links: SERVICES.items.map(({ title }) => ({ label: title })) },
+    {
+      title: "Agence",
+      links: [
+        { label: "À propos" },
+        { label: "Méthode", href: `#${ANCHORS.method}` },
+        { label: "Le carnet", href: `#${ANCHORS.journal}` },
+      ],
+    },
+    {
+      title: "Zones",
+      links: [
+        { label: "Montpellier et Hérault" },
+        { label: "Nîmes et Gard" },
+        { label: "France, Belgique et Suisse à distance" },
+      ],
+    },
+    { title: "Contact", links: [{ label: "LinkedIn" }, { label: "Visio sur rendez-vous" }] },
+  ],
+  copyright: "© 2026",
+  legal: [
+    { label: "Mentions légales" },
+    { label: "Confidentialité" },
+    { label: "Cookies" },
+    { label: "Plan du site" },
+    { label: "llms.txt" },
+  ],
+};
+
+/** Interface words of the root site (app/fabrik-copy.ts), plus the two
+ *  accessible names this version needs (closeMenu, pausePledges). */
+export const UI = {
+  navLabel: "Navigation principale",
+  footerNavLabel: "Plan du site",
+  menu: "Menu",
+  logoLabel: "iloveagency, retour en haut",
+  closeMenu: "Fermer le menu",
+  pausePledges: "Arrêter le défilement des engagements",
+};
+
+/** Marks every sample card as an illustration. */
+export const EXAMPLE = "Exemple";
+
+/** Interface words written for this version (docs/TEXTES-ACCUEIL.md marks
+ *  them "(interface)"): section labels, the form's confirmation. */
+export const LABELS = {
+  services: "Nos métiers",
+  redesign: "Refonte de site",
+  method: "Méthode",
+  form: "Formulaire",
+};
+
+/** Shown in place of the form once "Réserver" is pressed: no booking here. */
+export const FORM_DONE = "Merci, c’est noté : on vous écrit très vite pour fixer le créneau de votre visio.";
