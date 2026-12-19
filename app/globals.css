@@ -28,6 +28,13 @@
   initial-value: #000000;
 }
 
+/* How far the menu is open, from the capsule (0) to the panel (1). */
+@property --open-x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 body {
   transition:
     --bg var(--duration-fast) var(--easing-base),
@@ -359,37 +366,111 @@ button.button:hover {
   display: none;
 }
 
-.menu-button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-8);
-  min-height: 44px;
-  padding: 0;
+/* The capsule, then the panel that opens over it at the same place. The pill's
+   width is the longer word (46px) and its paddings: a number, because the
+   panel has to know the capsule's width. */
+.header-menu {
+  --bar-height: var(--spacing-64);
+  --bar-inset: var(--spacing-8);
+  --bar-top: var(--spacing-12);
+  --pill-width: calc(2.875rem + 2 * var(--spacing-24));
+  --bar-width: calc(var(--pill-width) + 2 * var(--bar-inset));
+  --panel-width: 420px;
+  justify-content: center;
+}
+
+.menu-bar {
+  position: relative;
+  isolation: isolate;
+  padding: var(--bar-inset);
   border: 0;
+  border-radius: calc(var(--bar-height) / 2);
   background: none;
-  color: inherit;
   font: inherit;
-  font-size: var(--fontSize-nav-label);
-  font-weight: var(--fontWeight-nav-label);
-  line-height: var(--lineHeight-nav-label);
-  text-transform: uppercase;
   cursor: pointer;
 }
 
-.menu-dots {
-  width: var(--spacing-12);
-  height: var(--spacing-12);
-  fill: currentColor;
+/* The black ground, apart so that it can widen without moving the pill. */
+.menu-bar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-fill-faint-inverse);
+}
+
+.menu-pill {
+  display: grid;
+  place-items: center;
+  width: var(--pill-width);
+  height: calc(var(--bar-height) - 2 * var(--bar-inset));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--fg);
+  color: var(--bg);
+  font: inherit;
+  font-size: var(--fontSize-button-small);
+  font-weight: var(--fontWeight-button-small);
+  line-height: var(--lineHeight-button-small);
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--easing-in);
+}
+
+.menu-label {
+  display: grid;
+  justify-items: center;
+  overflow: clip;
+}
+
+.menu-label span {
+  grid-area: 1 / 1;
+  translate: 0 calc(var(--open-x) * 100%);
+}
+
+.menu-label span + span {
+  translate: 0 calc((var(--open-x) - 1) * 100%);
+}
+
+/* The two pills share their states: one takes over from the other under the
+   pointer without a flash, and the focus, which stays on the capsule when the
+   panel covers it, still shows. */
+.header-menu:has(button:focus-visible) .menu-pill {
+  outline: var(--borderWidth-thick) solid var(--fg);
+  outline-offset: 3px;
+}
+
+.menu-bar:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .header-menu:has(button:hover) .menu-pill {
+    background: var(--tone-subtle);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .menu-bar::before {
+    transition: inset var(--duration-fast) var(--easing-base);
+  }
+
+  .menu-bar:hover::before {
+    inset-inline: calc(-1 * var(--spacing-4));
+  }
 }
 
 .menu-panel {
+  --open-x: 1;
   position: fixed;
-  inset: 22px calc(var(--margin) - var(--spacing-16)) auto auto;
-  width: 280px;
-  margin: 0;
-  padding: 0 var(--spacing-16) var(--spacing-16);
+  inset: var(--bar-top) 0 auto;
+  width: var(--panel-width);
+  margin: 0 auto;
+  padding: var(--bar-height) 0 0;
   border: 0;
-  border-radius: var(--radius-panel);
+  border-radius: calc(var(--bar-height) / 2);
+  overflow: clip;
   background: var(--color-fill-faint-inverse);
   color: var(--fg);
   opacity: 0;
@@ -410,29 +491,31 @@ button.button:hover {
 }
 
 .menu-close {
-  display: flex;
-  margin-left: auto;
+  position: absolute;
+  top: var(--bar-inset);
+  right: var(--bar-inset);
 }
 
-.menu-close .menu-dots {
-  rotate: 45deg;
+/* Scrolls by itself on a screen too short for it; the pill stays in place. */
+.menu-body {
+  max-height: calc(100dvh - 2 * var(--bar-top) - var(--bar-height));
+  padding: var(--spacing-8) var(--spacing-24) var(--spacing-24);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .menu-panel ul {
-  margin-bottom: var(--spacing-16);
-  padding-block: var(--spacing-8) var(--spacing-16);
+  margin-bottom: var(--spacing-24);
+  padding-bottom: var(--spacing-24);
   border-bottom: var(--borderWidth-default) solid var(--fill-faint);
 }
 
 .menu-panel li a {
   display: block;
   padding-block: var(--spacing-4);
-  font-size: var(--fontSize-h6);
-  line-height: var(--lineHeight-h6);
-}
-
-.menu-panel li a[href]:hover {
-  color: var(--tone-subtle);
+  font-size: var(--fontSize-h4);
+  line-height: var(--lineHeight-h4);
+  letter-spacing: var(--letterSpacing-h4);
 }
 
 .menu-panel li a:not([href]) {
@@ -1390,10 +1473,18 @@ button.button:hover {
     height: 15.5px;
   }
 
-  .menu-panel {
-    inset: 14px var(--spacing-8) auto;
-    width: auto;
+  /* On the right: centred, the capsule would touch the logo at 320px. */
+  .header-menu {
+    --bar-height: 56px;
+    --bar-inset: 6px;
+    --bar-top: var(--spacing-8);
+    --panel-width: auto;
+    justify-content: flex-end;
     padding-inline: var(--spacing-8);
+  }
+
+  .menu-panel {
+    margin-inline: var(--spacing-8);
   }
 
   .split,

@@ -132,17 +132,22 @@ function Service({ id }: { id: ServiceId }) {
 export default function Home() {
   return (
     <>
-      {/* 1. The header floats over everything. Its ink is blended, so it
-          inverts by itself; the heart sits apart and keeps its violets. */}
-      <header className="header header-ink">
-        <a className="header-logo" href={`#${ANCHORS.top}`} aria-label={UI.logoLabel}>
-          <AgencyLogo className="logo logo-letters" letterColor="currentColor" capitals />
-        </a>
-        <MenuToggle />
+      {/* 1. The header floats over everything, in three layers. The letters'
+          ink is blended, so it inverts by itself; the heart sits apart and
+          keeps its violets, the menu keeps its black capsule. */}
+      <header>
+        <div className="header header-ink">
+          <a className="header-logo" href={`#${ANCHORS.top}`} aria-label={UI.logoLabel}>
+            <AgencyLogo className="logo logo-letters" letterColor="currentColor" capitals />
+          </a>
+        </div>
+        <div className="header header-heart" aria-hidden="true">
+          <AgencyLogo className="logo logo-heart" capitals />
+        </div>
+        <div className="header header-menu on-dark">
+          <MenuToggle />
+        </div>
       </header>
-      <div className="header header-heart" aria-hidden="true">
-        <AgencyLogo className="logo logo-heart" capitals />
-      </div>
 
       <main id={ANCHORS.top}>
         {/* 2. First screen: everything at the bottom, the samples in the light. */}

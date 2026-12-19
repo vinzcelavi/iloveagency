@@ -3,23 +3,22 @@
 import { useRef } from "react";
 import { CTA, CTA_NOTE, NAV, UI } from "./content";
 
-/** Altum's plus sign, made of five dots. */
-function Dots() {
+/** Both words in one masked cell: the pill is as wide as the longer one, and
+ *  --open-x slides them. The buttons carry the accessible name. */
+function PillLabel() {
   return (
-    <svg className="menu-dots" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-      <circle cx="6" cy="1.5" r="1.3" />
-      <circle cx="1.5" cy="6" r="1.3" />
-      <circle cx="6" cy="6" r="1.3" />
-      <circle cx="10.5" cy="6" r="1.3" />
-      <circle cx="6" cy="10.5" r="1.3" />
-    </svg>
+    <span className="menu-label">
+      <span>{UI.menu}</span>
+      <span>{UI.close}</span>
+    </span>
   );
 }
 
 /**
- * The MENU trigger and the dark panel it unfolds over the corner. The panel is
- * a native popover: Escape, a click outside and the trigger all close it, and
- * it opens without JavaScript. Only closing it from a link needs a script.
+ * The capsule and the dark panel that opens right over it, with a pill of its
+ * own. The panel is a native popover: Escape, a click outside and its pill all
+ * close it, and it opens without JavaScript. Only closing it from a link needs
+ * a script.
  */
 export function MenuToggle() {
   const panel = useRef<HTMLElement>(null);
@@ -27,34 +26,35 @@ export function MenuToggle() {
 
   return (
     <>
-      <button type="button" className="menu-button" popoverTarget="menu-panel">
-        {UI.menu}
-        <Dots />
+      <button type="button" className="menu-bar" popoverTarget="menu-panel" aria-label={UI.menu}>
+        <span className="menu-pill">
+          <PillLabel />
+        </span>
       </button>
       <nav className="menu-panel on-dark" id="menu-panel" popover="auto" aria-label={UI.navLabel} ref={panel}>
         <button
           type="button"
-          className="menu-button menu-close"
+          className="menu-pill menu-close"
           popoverTarget="menu-panel"
-          popoverTargetAction="hide"
           aria-label={UI.closeMenu}
         >
-          {UI.menu}
-          <Dots />
+          <PillLabel />
         </button>
-        <ul>
-          {NAV.map(({ label, href }) => (
-            <li key={label}>
-              <a href={href} onClick={href ? close : undefined}>
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a className="button" href={CTA.href} onClick={close}>
-          {CTA.label}
-          <span className="button-note">{CTA_NOTE}</span>
-        </a>
+        <div className="menu-body">
+          <ul>
+            {NAV.map(({ label, href }) => (
+              <li key={label}>
+                <a href={href} onClick={href ? close : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a className="button" href={CTA.href} onClick={close}>
+            {CTA.label}
+            <span className="button-note">{CTA_NOTE}</span>
+          </a>
+        </div>
       </nav>
     </>
   );

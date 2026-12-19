@@ -474,6 +474,7 @@ export const UI = {
   navLabel: "Navigation principale",
   footerNavLabel: "Plan du site",
   menu: "Menu",
+  close: "Fermer",
   logoLabel: "iloveagency, retour en haut",
   closeMenu: "Fermer le menu",
   pausePledges: "Arrêter le défilement des engagements",
