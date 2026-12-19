@@ -109,3 +109,8 @@ Choix que le brief ne tranchait pas :
 - Barre de 400 px à partir de 768 px, toute la largeur moins 8 px de chaque côté en dessous. Le panneau ouvert reste à 420 px : il ne s'élargit donc plus que de 10 px par côté.
 - Deux barres à gauche de « Menu », qui se croisent à l'ouverture. Elles suivent `--open-x`, comme le libellé.
 - Retiré, devenu inutile : l'inversion du logo selon le fond (`mix-blend-mode`), ses deux calques, et la classe `header-plain` de `app/mode-shift.tsx`.
+
+## 2026-12-19, suite : icône affinée, panneau élargi
+
+- Barres de l'icône : 20 px de large et 1,5 px d'épaisseur, au lieu de 16 et 2.
+- Panneau ouvert : 520 px au lieu de 420, soit 60 px de plus que la barre de chaque côté (`--panel-width` dans `app/globals.css`). Rien ne change sous 768 px, où la barre a déjà la largeur du panneau.

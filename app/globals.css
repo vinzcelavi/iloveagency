@@ -334,7 +334,7 @@ button.button:hover {
   --bar-inset: var(--spacing-8);
   --bar-top: var(--spacing-12);
   --bar-width: 400px;
-  --panel-width: 420px;
+  --panel-width: 520px;
   --closed-side: calc((var(--panel-width) - var(--bar-width)) / 2);
   position: fixed;
   z-index: 999;
