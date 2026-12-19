@@ -25,18 +25,8 @@ function watchLine(selector: string, line: number, className: string) {
  * the middle of the screen, then white again. Only the body class changes
  * here; the colours move in globals.css. Without JavaScript the page stays
  * white.
- *
- * The header inverts itself against black and white (blend mode), but white
- * on violet would turn olive: it stops blending over the violet grounds.
  */
 export function ModeShift() {
-  useEffect(() => {
-    const stopMode = watchLine(".dark-stretch", 50, "mode-dark");
-    const stopHeader = watchLine(".violet", 5, "header-plain");
-    return () => {
-      stopMode();
-      stopHeader();
-    };
-  }, []);
+  useEffect(() => watchLine(".dark-stretch", 50, "mode-dark"), []);
   return null;
 }

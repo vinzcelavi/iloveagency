@@ -327,34 +327,26 @@ button.button:hover {
 
 /* ---------- 1. Header ---------- */
 
+/* The bar, then the panel that opens over it at the same place: both are
+   centred, so one number tells how far apart their sides are. */
 .header {
+  --bar-height: var(--spacing-64);
+  --bar-inset: var(--spacing-8);
+  --bar-top: var(--spacing-12);
+  --bar-width: 400px;
+  --panel-width: 420px;
+  --closed-side: calc((var(--panel-width) - var(--bar-width)) / 2);
   position: fixed;
   z-index: 999;
-  inset: 0 0 auto;
+  inset: var(--bar-top) 0 auto;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 88px;
-  padding-inline: var(--margin);
+  justify-content: center;
+  color: var(--fg);
   pointer-events: none;
 }
 
 .header > * {
   pointer-events: auto;
-}
-
-.header-ink {
-  --fg: var(--color-canvas);
-  color: var(--color-canvas);
-  mix-blend-mode: difference;
-}
-
-.header-plain .header-ink {
-  mix-blend-mode: normal;
-}
-
-.header-heart > * {
-  pointer-events: none;
 }
 
 .logo {
@@ -366,44 +358,23 @@ button.button:hover {
   overflow: visible;
 }
 
-/* Same drawing twice, split between the two layers: paths 2 and 3 of
-   agency-logo.tsx are the heart. */
-.logo-letters path:is(:nth-of-type(2), :nth-of-type(3)),
-.logo-heart path:not(:nth-of-type(2), :nth-of-type(3)) {
-  display: none;
-}
-
-/* The capsule, then the panel that opens over it at the same place. The pill's
-   width is the longer word (46px) and its paddings: a number, because the
-   panel has to know the capsule's width. */
-.header-menu {
-  --bar-height: var(--spacing-64);
-  --bar-inset: var(--spacing-8);
-  --bar-top: var(--spacing-12);
-  --pill-width: calc(2.875rem + 2 * var(--spacing-24));
-  --bar-width: calc(var(--pill-width) + 2 * var(--bar-inset));
-  --panel-width: 420px;
-  /* From the capsule's edges to the panel's; 100% is the panel's width. */
-  --closed-right: calc((var(--panel-width) - var(--bar-width)) / 2);
-  --closed-left: calc(100% - var(--bar-width) - var(--closed-right));
-  justify-content: center;
-}
-
 .menu-bar {
-  padding: var(--bar-inset);
-  border: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: var(--bar-width);
+  height: var(--bar-height);
+  padding: var(--bar-inset) var(--bar-inset) var(--bar-inset) var(--spacing-24);
   border-radius: calc(var(--bar-height) / 2);
   background: var(--color-fill-faint-inverse);
-  font: inherit;
-  cursor: pointer;
 }
 
 .menu-pill {
-  display: grid;
-  place-items: center;
-  width: var(--pill-width);
-  height: calc(var(--bar-height) - 2 * var(--bar-inset));
-  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  height: 100%;
+  padding: 0 var(--spacing-24) 0 var(--spacing-16);
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--fg);
@@ -416,9 +387,32 @@ button.button:hover {
   transition: background-color var(--duration-base) var(--easing-in);
 }
 
+/* Two bars, 6px apart, that meet and cross. */
+.menu-icon {
+  position: relative;
+  width: var(--spacing-16);
+  height: var(--spacing-16);
+}
+
+.menu-icon::before,
+.menu-icon::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0 auto;
+  height: 2px;
+  background: currentColor;
+  translate: 0 calc((var(--open-x) - 1) * 3px);
+  rotate: calc(var(--open-x) * 45deg);
+}
+
+.menu-icon::after {
+  translate: 0 calc((1 - var(--open-x)) * 3px);
+  rotate: calc(var(--open-x) * -45deg);
+}
+
+/* Both words in one masked cell: the pill is as wide as the longer one. */
 .menu-label {
   display: grid;
-  justify-items: center;
   overflow: clip;
 }
 
@@ -431,20 +425,17 @@ button.button:hover {
   translate: 0 calc((1 - var(--open-x)) * 100%);
 }
 
-/* The two pills share their states: one takes over from the other under the
-   pointer without a flash, and the focus, which stays on the capsule when the
+/* The bar and its copy share their states: one takes over from the other under
+   the pointer without a flash, and the focus, which stays in the bar when the
    panel covers it, still shows. */
-.header-menu:has(button:focus-visible) .menu-pill {
+.header:has(.header-logo:focus-visible) .header-logo,
+.header:has(.menu-pill:focus-visible) .menu-pill {
   outline: var(--borderWidth-thick) solid var(--fg);
   outline-offset: 3px;
 }
 
-.menu-bar:focus-visible {
-  outline: none;
-}
-
 @media (hover: hover) {
-  .header-menu:has(button:hover) .menu-pill {
+  .header:has(.menu-pill:hover) .menu-pill {
     background: var(--tone-subtle);
   }
 }
@@ -459,7 +450,7 @@ button.button:hover {
   inset: var(--bar-top) 0 auto;
   width: var(--panel-width);
   margin: 0 auto;
-  padding: var(--bar-height) 0 0;
+  padding: 0;
   border: 0;
   border-radius: calc(var(--bar-height) / 2);
   overflow: clip;
@@ -476,11 +467,17 @@ button.button:hover {
   opacity: 1;
 }
 
-.menu-close {
-  position: absolute;
-  top: var(--bar-inset);
-  right: var(--bar-inset);
-  translate: calc((var(--open-x) - 1) * var(--closed-right)) 0;
+.menu-panel .menu-bar {
+  width: auto;
+}
+
+/* The logo and the pill hold on to the panel's sides while it grows. */
+.menu-panel .header-logo {
+  translate: calc((1 - var(--open-x)) * var(--closed-side)) 0;
+}
+
+.menu-panel .menu-pill {
+  translate: calc((var(--open-x) - 1) * var(--closed-side)) 0;
 }
 
 /* Scrolls by itself on a screen too short for it; the pill stays in place. The
@@ -549,8 +546,7 @@ button.button:hover {
 }
 
 /* With reduced motion the panel only fades (above). Otherwise it grows out of
-   the capsule: laid out at its final size, it is uncovered by its clip-path,
-   and its pill follows the right edge, being written from the same number.
+   the bar: laid out at its final size, it is uncovered by its clip-path.
    Timings read on the reference video, frame by frame. */
 @media (prefers-reduced-motion: no-preference) {
   .menu-panel {
@@ -559,8 +555,8 @@ button.button:hover {
     --fold: 450ms;
     opacity: 1;
     clip-path: inset(
-      0 calc((1 - var(--open-x)) * var(--closed-right)) calc((1 - var(--open-y)) * (100% - var(--bar-height)))
-        calc((1 - var(--open-x)) * var(--closed-left)) round calc(var(--bar-height) / 2)
+      0 calc((1 - var(--open-x)) * var(--closed-side)) calc((1 - var(--open-y)) * (100% - var(--bar-height))) round
+        calc(var(--bar-height) / 2)
     );
     /* Closing: the height waits for the content to fade. */
     transition:
@@ -583,7 +579,7 @@ button.button:hover {
      stands: the lines only go back behind their masks once the panel is
      hidden. */
   .menu-body {
-    translate: calc((1 - var(--open-x)) * var(--closed-left)) 0;
+    translate: calc((1 - var(--open-x)) * var(--closed-side)) 0;
     opacity: 0;
     transition: opacity var(--duration-base) var(--easing-in);
   }
@@ -626,8 +622,8 @@ button.button:hover {
 /* ---------- The violet grounds ---------- */
 
 /* A fold of light, where Altum has its amber photos: the violet rises slowly,
-   then falls at a sharp edge. Both sides stay near black, so that the logo and
-   the menu pass over it in white; the veil keeps the text side dark. */
+   then falls at a sharp edge. Both sides stay near black; the veil keeps the
+   text side dark. */
 .violet {
   --fold: from 298deg at 60% 94%;
   --turn: -14deg;
@@ -1562,22 +1558,18 @@ button.button:hover {
     --letterSpacing-h4: 0;
   }
 
-  .header {
-    height: 72px;
-  }
-
   .logo {
     height: 15.5px;
   }
 
-  /* On the right: centred, the capsule would touch the logo at 320px. */
-  .header-menu {
+  /* The bar already has the panel's width. */
+  .header {
     --bar-height: 56px;
     --bar-inset: 6px;
     --bar-top: var(--spacing-8);
+    --bar-width: 100%;
     --panel-width: auto;
-    --closed-right: 0px;
-    justify-content: flex-end;
+    --closed-side: 0px;
     padding-inline: var(--spacing-8);
   }
 

@@ -102,3 +102,10 @@ Choix que le brief ne tranchait pas :
 
 - Retiré : le texte qui roule au survol, sur le bouton comme sur les liens, et sa planche `captures/menu-roll.png`.
 - Au survol, il reste l'estompage des autres liens et le gris de la pastille. Le passage « Menu » / « Fermer », vers le haut, ne se joue plus qu'au clic.
+
+## 2026-12-19, suite : le logo dans la barre, l'icône du menu
+
+- Le logo quitte le coin en haut à gauche et entre dans la barre noire, à gauche. Il mène toujours en haut de page, et ferme le menu s'il est ouvert. Cela remplace la décision du brief (« pas de deuxième cœur dans la capsule »).
+- Barre de 400 px à partir de 768 px, toute la largeur moins 8 px de chaque côté en dessous. Le panneau ouvert reste à 420 px : il ne s'élargit donc plus que de 10 px par côté.
+- Deux barres à gauche de « Menu », qui se croisent à l'ouverture. Elles suivent `--open-x`, comme le libellé.
+- Retiré, devenu inutile : l'inversion du logo selon le fond (`mix-blend-mode`), ses deux calques, et la classe `header-plain` de `app/mode-shift.tsx`.
