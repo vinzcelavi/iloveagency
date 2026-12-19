@@ -43,6 +43,9 @@ export const NAV: Link[] = [
   { label: "À propos" },
 ];
 
+/** Small links of the menu. Their addresses are still missing. */
+export const SOCIAL: Link[] = [{ label: "LinkedIn" }, { label: "Instagram" }];
+
 export const HERO = {
   title: "L’agence web qui relie votre site, vos clients et vos outils.",
   subtitle:

@@ -89,3 +89,11 @@ Choix que le brief ne tranchait pas :
 - Corrigé au passage : refermer dans les 60 premières millisecondes faisait apparaître le panneau entier dans Chrome. Le retard de la hauteur est passé dans sa courbe, sans attente.
 - Mesuré dans Chromium et WebKit : repli de 450 ms par la pastille, le clic à côté, Échap et un lien. Vingt-quatre interruptions sans à-coup.
 - Planches ajoutées : `captures/menu-close-webkit.png` et `captures/menu-close-webkit-390.png`, au ralenti.
+
+## 2026-12-19, suite : cinq ajustements
+
+- La capsule ne s'élargit plus au survol. La pastille devient toujours grise.
+- Un seul geste pour les textes : le mot sort par le haut, l'autre arrive par le bas. Il sert à « Menu » / « Fermer » (sens inversé par rapport au brief), au survol du bouton et au survol des liens. 500 ms, `--easing-base`.
+- LinkedIn et Instagram en petit, sous le filet. **Adresses à fournir** : ajouter `href` dans `SOCIAL` (`app/content.ts`). D'ici là, ils sont atténués et inertes, comme « À propos ».
+- Le bouton du menu apparaît en simple fondu : 300 ms, après 350 ms.
+- Planche ajoutée : `captures/menu-roll.png` (survol, clic, liens).

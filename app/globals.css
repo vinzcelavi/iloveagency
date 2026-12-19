@@ -390,24 +390,12 @@ button.button:hover {
 }
 
 .menu-bar {
-  position: relative;
-  isolation: isolate;
   padding: var(--bar-inset);
   border: 0;
   border-radius: calc(var(--bar-height) / 2);
-  background: none;
+  background: var(--color-fill-faint-inverse);
   font: inherit;
   cursor: pointer;
-}
-
-/* The black ground, apart so that it can widen without moving the pill. */
-.menu-bar::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--color-fill-faint-inverse);
 }
 
 .menu-pill {
@@ -436,11 +424,26 @@ button.button:hover {
 
 .menu-label span {
   grid-area: 1 / 1;
-  translate: 0 calc(var(--open-x) * 100%);
+  translate: 0 calc(var(--open-x) * -100%);
 }
 
 .menu-label span + span {
-  translate: 0 calc((var(--open-x) - 1) * 100%);
+  translate: 0 calc((1 - var(--open-x)) * 100%);
+}
+
+.roll {
+  position: relative;
+  display: block;
+  overflow: clip;
+}
+
+.roll > span {
+  display: block;
+}
+
+.roll > span + span {
+  position: absolute;
+  inset: 100% 0 auto;
 }
 
 /* The two pills share their states: one takes over from the other under the
@@ -462,12 +465,19 @@ button.button:hover {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .menu-bar::before {
-    transition: inset var(--duration-fast) var(--easing-base);
+  .roll > span {
+    transition: translate var(--duration-fast) var(--easing-base);
   }
 
-  .menu-bar:hover::before {
-    inset-inline: calc(-1 * var(--spacing-4));
+  [href]:hover > .roll > span,
+  .header-menu:has(button:hover) .menu-pill .roll > span {
+    translate: 0 -100%;
+  }
+
+  /* Pressed, this pill slides away from the pointer: its text goes back at once
+     (the copy is the same), or it would roll down against the change of word. */
+  .header-menu:not(:has(button:hover)) .menu-close .roll > span {
+    transition: none;
   }
 }
 
@@ -516,7 +526,7 @@ button.button:hover {
 }
 
 /* The rule under the links. */
-.menu-panel ul::after {
+.menu-links::after {
   content: "";
   display: block;
   height: var(--borderWidth-default);
@@ -551,14 +561,18 @@ button.button:hover {
   }
 }
 
-.menu-panel li span {
-  display: block;
+.menu-panel li .roll > span {
   padding-block: var(--spacing-4);
 }
 
-/* The button's mask, with room for its outline. */
-.menu-end {
-  clip-path: inset(-6px);
+.menu-social {
+  margin-bottom: var(--spacing-24);
+}
+
+.menu-panel .menu-social a {
+  font-size: var(--fontSize-button-small);
+  line-height: var(--lineHeight-label);
+  letter-spacing: normal;
 }
 
 .menu-panel .button {
@@ -605,38 +619,38 @@ button.button:hover {
     transition: opacity var(--duration-base) var(--easing-in);
   }
 
-  .menu-panel li span {
+  .menu-panel li .roll {
     translate: 0 -100%;
     transition: translate 0s var(--fold);
   }
 
-  .menu-panel ul::after {
+  .menu-links::after {
     scale: 0 1;
     transition: scale 0s var(--fold);
   }
 
-  .menu-end .button {
-    translate: 0 calc(-100% - 6px);
-    transition: translate 0s var(--fold);
+  .menu-panel .button {
+    opacity: 0;
+    transition: opacity 0s var(--fold);
   }
 
   .menu-panel:popover-open .menu-body {
     opacity: 1;
   }
 
-  .menu-panel:popover-open li span {
+  .menu-panel:popover-open li .roll {
     translate: none;
     transition: translate var(--duration-fast) var(--easing-base) calc(250ms + var(--line) * 50ms);
   }
 
-  .menu-panel:popover-open ul::after {
+  .menu-panel:popover-open .menu-links::after {
     scale: none;
     transition: scale var(--duration-fast) var(--easing-base) 350ms;
   }
 
-  .menu-panel:popover-open .menu-end .button {
-    translate: none;
-    transition: translate var(--duration-fast) var(--easing-base) 350ms;
+  .menu-panel:popover-open .button {
+    opacity: 1;
+    transition: opacity var(--duration-base) var(--easing-in) 350ms;
   }
 }
 
