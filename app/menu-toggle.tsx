@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { CTA, CTA_NOTE, NAV, UI } from "./content";
 
 /** Both words in one masked cell: the pill is as wide as the longer one, and
@@ -42,18 +42,20 @@ export function MenuToggle() {
         </button>
         <div className="menu-body">
           <ul>
-            {NAV.map(({ label, href }) => (
-              <li key={label}>
+            {NAV.map(({ label, href }, index) => (
+              <li key={label} style={{ "--line": index } as CSSProperties}>
                 <a href={href} onClick={href ? close : undefined}>
-                  {label}
+                  <span>{label}</span>
                 </a>
               </li>
             ))}
           </ul>
-          <a className="button" href={CTA.href} onClick={close}>
-            {CTA.label}
-            <span className="button-note">{CTA_NOTE}</span>
-          </a>
+          <div className="menu-end">
+            <a className="button" href={CTA.href} onClick={close}>
+              {CTA.label}
+              <span className="button-note">{CTA_NOTE}</span>
+            </a>
+          </div>
         </div>
       </nav>
     </>

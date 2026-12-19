@@ -28,8 +28,15 @@
   initial-value: #000000;
 }
 
-/* How far the menu is open, from the capsule (0) to the panel (1). */
+/* How far the menu is open, from the capsule (0) to the panel (1): two numbers,
+   so that the width can run ahead of the height. */
 @property --open-x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --open-y {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
@@ -376,6 +383,9 @@ button.button:hover {
   --pill-width: calc(2.875rem + 2 * var(--spacing-24));
   --bar-width: calc(var(--pill-width) + 2 * var(--bar-inset));
   --panel-width: 420px;
+  /* From the capsule's edges to the panel's; 100% is the panel's width. */
+  --closed-right: calc((var(--panel-width) - var(--bar-width)) / 2);
+  --closed-left: calc(100% - var(--bar-width) - var(--closed-right));
   justify-content: center;
 }
 
@@ -494,6 +504,7 @@ button.button:hover {
   position: absolute;
   top: var(--bar-inset);
   right: var(--bar-inset);
+  translate: calc((var(--open-x) - 1) * var(--closed-right)) 0;
 }
 
 /* Scrolls by itself on a screen too short for it; the pill stays in place. */
@@ -504,15 +515,20 @@ button.button:hover {
   overscroll-behavior: contain;
 }
 
-.menu-panel ul {
-  margin-bottom: var(--spacing-24);
-  padding-bottom: var(--spacing-24);
-  border-bottom: var(--borderWidth-default) solid var(--fill-faint);
+/* The rule under the links. */
+.menu-panel ul::after {
+  content: "";
+  display: block;
+  height: var(--borderWidth-default);
+  margin-block: var(--spacing-24);
+  background: var(--fill-faint);
+  transform-origin: left;
 }
 
+/* Each link is the mask its own text comes out of: the outline stays outside. */
 .menu-panel li a {
   display: block;
-  padding-block: var(--spacing-4);
+  overflow: clip;
   font-size: var(--fontSize-h4);
   line-height: var(--lineHeight-h4);
   letter-spacing: var(--letterSpacing-h4);
@@ -522,8 +538,96 @@ button.button:hover {
   color: var(--tone-subtle);
 }
 
+.menu-panel li span {
+  display: block;
+  padding-block: var(--spacing-4);
+}
+
+/* The button's mask, with room for its outline. */
+.menu-end {
+  clip-path: inset(-6px);
+}
+
 .menu-panel .button {
   width: 100%;
+}
+
+/* With reduced motion the panel only fades (above). Otherwise it grows out of
+   the capsule: laid out at its final size, it is uncovered by its clip-path,
+   and its pill follows the right edge, being written from the same number.
+   Timings read on the reference video, frame by frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-panel {
+    --open-x: 0;
+    --open-y: 0;
+    --fold: 450ms;
+    opacity: 1;
+    clip-path: inset(
+      0 calc((1 - var(--open-x)) * var(--closed-right)) calc((1 - var(--open-y)) * (100% - var(--bar-height)))
+        calc((1 - var(--open-x)) * var(--closed-left)) round calc(var(--bar-height) / 2)
+    );
+    /* Closing: the height waits for the content to fade. */
+    transition:
+      --open-x var(--fold) var(--easing-in),
+      --open-y var(--fold) cubic-bezier(0.65, 0, 0.2, 1),
+      overlay var(--fold) allow-discrete,
+      display var(--fold) allow-discrete;
+  }
+
+  .menu-panel:popover-open {
+    --open-x: 1;
+    --open-y: 1;
+    transition:
+      --open-x var(--duration-fast) var(--easing-base),
+      --open-y var(--duration-fast) var(--easing-base) 60ms,
+      overlay var(--fold) allow-discrete,
+      display var(--fold) allow-discrete;
+  }
+
+  /* The content holds on to the panel's left edge. Closing fades it without
+     going back through the masks: only the first frame of an opening puts the
+     lines behind them. */
+  .menu-body {
+    translate: calc((1 - var(--open-x)) * var(--closed-left)) 0;
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--easing-in);
+  }
+
+  .menu-panel:popover-open .menu-body {
+    opacity: 1;
+  }
+
+  .menu-panel li span {
+    transition: translate var(--duration-fast) var(--easing-base) calc(250ms + var(--line) * 50ms);
+  }
+
+  .menu-panel ul::after {
+    transition: scale var(--duration-fast) var(--easing-base) 350ms;
+  }
+
+  .menu-end .button {
+    transition: translate var(--duration-fast) var(--easing-base) 350ms;
+  }
+
+  @starting-style {
+    .menu-panel:popover-open {
+      --open-x: 0;
+      --open-y: 0;
+      opacity: 1;
+    }
+
+    .menu-panel:popover-open li span {
+      translate: 0 -100%;
+    }
+
+    .menu-panel:popover-open ul::after {
+      scale: 0 1;
+    }
+
+    .menu-panel:popover-open .menu-end .button {
+      translate: 0 calc(-100% - 6px);
+    }
+  }
 }
 
 /* ---------- The violet grounds ---------- */
@@ -1479,6 +1583,7 @@ button.button:hover {
     --bar-inset: 6px;
     --bar-top: var(--spacing-8);
     --panel-width: auto;
+    --closed-right: 0px;
     justify-content: flex-end;
     padding-inline: var(--spacing-8);
   }
