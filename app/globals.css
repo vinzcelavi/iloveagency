@@ -10,7 +10,7 @@
  * the métier blocks, 5rem.
  * Colour is ours too. Violet (the logo's heart) stands for Altum's amber
  * photos, in the two `.violet` grounds, pale in the hero and deep in the
- * closing section. Between them, each métier has its gradient ("The six
+ * closing section. Between them, each métier block has its gradient ("The five
  * gradients"). Nothing else is coloured.
  */
 
@@ -332,13 +332,15 @@ button.button:hover {
   background: var(--fill-faint);
 }
 
-.bullets li {
+.bullets li,
+.sheet-lines dt {
   display: flex;
   align-items: center;
   gap: var(--spacing-8);
 }
 
-.bullets li::before {
+.bullets li::before,
+.sheet-lines dt::before {
   content: "";
   flex: none;
   width: var(--spacing-8);
@@ -823,7 +825,7 @@ button.button:hover {
   background: var(--veil);
 }
 
-/* ---------- The six gradients ---------- */
+/* ---------- The five gradients ---------- */
 
 /* Two neighbouring hues each, over the whole height of the block. The hint is
    where they are half mixed: below the middle, so that white text keeps 4.5:1
@@ -858,14 +860,7 @@ button.button:hover {
   --to: #b26bff;
 }
 
-.ground-equipe {
-  --from: #046048;
-  --hint: 78%;
-  --to: #b4dc32;
-}
-
-.sheet,
-.apart {
+.sheet {
   background: linear-gradient(var(--from), var(--hint), var(--to));
   color: var(--fg);
 }
@@ -930,9 +925,10 @@ button.button:hover {
   padding-block: var(--spacing-100) 160px;
 }
 
-/* A métier fills the screen, in Altum's thirds: the number and the labels in the
-   first one, the texts, then the picture, in the other two. */
-.sheet {
+/* A métier fills the screen, in Altum's thirds: the number in the first one, the
+   texts, then the picture, in the other two. */
+.sheet,
+.apart {
   position: relative;
   display: grid;
   grid-template-rows: 1fr auto;
@@ -941,16 +937,14 @@ button.button:hover {
 
 .sheet-text,
 .sheet-visual,
-.sheet-lines > div {
+.apart-title {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   column-gap: var(--gutter);
 }
 
-/* The title under the fixed header, the lines down on the picture. */
 .sheet-text {
-  grid-template-rows: auto 1fr;
-  row-gap: var(--spacing-64);
+  grid-template-rows: auto 1fr auto;
   padding: var(--spacing-100) var(--margin) var(--spacing-44);
 }
 
@@ -966,14 +960,7 @@ button.button:hover {
   letter-spacing: var(--letterSpacing-h1);
 }
 
-.sheet-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: var(--spacing-16);
-}
-
-.sheet-head .h6 {
+.sheet-text h3 .h6 {
   display: block;
   margin-top: var(--spacing-12);
 }
@@ -987,20 +974,27 @@ button.button:hover {
   height: 0.727em;
 }
 
+/* Open at the foot, down to the button: the middle rule ends on it. */
 .sheet-lines {
-  grid-column: 1 / -1;
-  align-self: end;
+  grid-column: 2;
   display: grid;
-  gap: var(--spacing-16);
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--spacing-44);
+  border: var(--borderWidth-default) solid var(--tone-faint);
+  border-bottom: 0;
 }
 
 .sheet-lines > div {
-  align-items: baseline;
+  min-height: 144px;
+  padding: var(--spacing-24);
 }
 
-/* Full white: the greys are too pale on the gradients. */
+.sheet-lines > div + div {
+  border-left: var(--borderWidth-default) solid var(--tone-faint);
+}
+
 .sheet-lines dt {
-  color: var(--fg);
+  margin-bottom: var(--spacing-12);
 }
 
 .sheet-lines dd {
@@ -1010,30 +1004,9 @@ button.button:hover {
   text-wrap: balance;
 }
 
-.service {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  gap: var(--spacing-32);
-  min-width: 0;
-}
-
-.service-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: var(--spacing-16);
-}
-
-.service-lines {
-  display: grid;
-  align-content: start;
-  gap: var(--spacing-16);
-  max-width: 26rem;
-}
-
-.service-lines dt {
-  margin-bottom: var(--spacing-4);
-  color: var(--fg);
+.sheet-text .button {
+  grid-column: 2;
+  justify-self: center;
 }
 
 /* A card of light glass, white enough for black text on all the gradients. No
@@ -1172,12 +1145,6 @@ button.button:hover {
   background: linear-gradient(90deg, var(--from) 64%, var(--fill-faint) 64%);
 }
 
-/* The black before the team belongs to the blocks: the header's logo stays white
-   over it. */
-.sheets {
-  padding-bottom: 200px;
-}
-
 /* A sheet stays where its last line was read and tilts back while the next one
    slides over it. Scroll-driven rather than `position: sticky`, which would
    hide the foot of a sheet taller than the screen. Without support, or with
@@ -1224,46 +1191,34 @@ button.button:hover {
 }
 
 .apart {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  min-height: 100svh;
+  margin-top: var(--spacing-100);
 }
 
-.apart-columns {
-  grid-template: none / repeat(3, minmax(0, 1fr));
-  align-items: center;
-  align-content: center;
-  gap: var(--gutter);
-  padding-bottom: 0;
+.apart-title {
+  grid-column: 1 / -1;
 }
 
-/* Empty: the bright part, under the three columns. */
-.apart-foot {
-  height: 24svh;
-  padding: 0;
-}
-
-/* The glass of the mock-ups. */
+/* Two roles side by side, the third under them: as wide and as tall as the
+   blocks' cards. */
 .team-pills {
+  grid-column: 2;
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--spacing-12);
-  color: var(--fg);
-  font-size: clamp(1.25rem, 2.2vw, 2rem);
-  line-height: var(--lineHeight-h4);
-  letter-spacing: var(--letterSpacing-h4);
-  white-space: nowrap;
+  min-height: 40svh;
 }
 
 .team-pills li {
-  justify-self: start;
-  padding: var(--spacing-24) var(--spacing-32);
-  border: var(--borderWidth-default) solid color-mix(in srgb, var(--bg) 40%, transparent);
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  padding: var(--spacing-12) var(--spacing-24);
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  background: var(--fill-faint);
 }
 
-.team-pills li:nth-child(2) {
-  justify-self: center;
+.team-pills li:last-child {
+  grid-column: 1 / -1;
 }
 
 /* ---------- 4. Redesign ---------- */
@@ -1962,27 +1917,36 @@ button.button:hover {
     min-height: 0;
   }
 
-  .example {
+  .sheet-lines {
+    grid-template-columns: 1fr;
+  }
+
+  .sheet-lines > div {
+    min-height: 0;
+  }
+
+  .sheet-lines > div + div {
+    border-top: var(--borderWidth-default) solid var(--tone-faint);
+    border-left: 0;
+  }
+
+  .sheet-text .button {
+    margin-top: var(--spacing-24);
+  }
+
+  .example,
+  .team-pills {
     grid-column: 1 / -1;
     min-height: 0;
   }
 
+  /* The height left over goes to the pills rather than to the frame. */
+  .apart {
+    grid-template-rows: auto 1fr;
+  }
+
   .steps {
     grid-template: none / 1fr;
-  }
-
-  .apart-columns {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  /* The texts stay clear of it on a low screen. */
-  .apart-foot {
-    height: max(24svh, 300px);
-  }
-
-  .apart-columns > .h2 {
-    grid-column: 1 / -1;
-    margin-bottom: var(--spacing-32);
   }
 
   .steps li {
@@ -2092,29 +2056,27 @@ button.button:hover {
     min-height: 36px;
   }
 
-  /* The number and the button on one line, the title under them. */
+  .sheet-text,
+  .apart-title {
+    grid-template: none / 1fr;
+  }
+
   .sheet-text {
-    grid-template: auto auto 1fr / 1fr auto;
-    align-items: center;
-    row-gap: var(--spacing-32);
+    align-content: start;
     padding-top: var(--spacing-80);
   }
 
   .sheet-number {
-    margin-top: 0;
+    margin: 0 0 var(--spacing-24);
   }
 
-  .sheet-head {
-    display: contents;
+  .sheet-lines,
+  .sheet-text .button {
+    grid-column: 1;
   }
 
-  .sheet-head h3 {
-    grid-area: 2 / 1 / auto / -1;
-  }
-
-  .sheet-lines > div {
-    grid-template-columns: 1fr;
-    row-gap: var(--spacing-8);
+  .sheet-lines {
+    margin-top: var(--spacing-32);
   }
 
   .example {
@@ -2136,39 +2098,15 @@ button.button:hover {
     display: none;
   }
 
-  .service {
-    gap: var(--spacing-24);
-  }
-
   .rows li,
   .qf-fields {
     grid-template-columns: 1fr;
   }
 
-  .sheets {
-    padding-bottom: 148px;
-  }
-
-  .apart-columns {
-    grid-template: none / 1fr;
-    gap: var(--spacing-32);
-  }
-
-  .apart-foot {
-    height: 24svh;
-  }
-
-  /* Under the texts, like the mock-ups: the ground is light there. */
-  .team-pills {
-    order: 1;
-  }
-
   .team-pills li {
-    padding: var(--spacing-16) var(--spacing-24);
-  }
-
-  .apart-columns > .h2 {
-    margin-bottom: 0;
+    min-height: 80px;
+    padding-inline: var(--spacing-16);
+    font-size: var(--fontSize-h4);
   }
 
   .redesign,

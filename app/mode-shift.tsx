@@ -29,9 +29,9 @@ function watchLine(selector: string, line: number, className: string, among = se
 }
 
 /* What is too light for a white logo: the blocks' feet, except the violet one,
-   their cards and the team's pills. They may all lie over a block's text part. */
-const LIGHT = ".sheet-visual:not(.ground-outils > *), .example, .team-pills";
-const PARTS = ".sheet-text, .sheet-visual, .example, .team-pills";
+   and their cards. */
+const LIGHT = ".sheet > .sheet-visual:not(.ground-outils > *), .example";
+const PARTS = ".sheet > *, .example";
 
 /**
  * Altum's signature: the whole page goes black while the dark stretch fills
@@ -52,7 +52,7 @@ export function ModeShift() {
     const stops = [
       watchLine(".dark-stretch", 50, "mode-dark"),
       watchLine(".hero", line, "header-hero"),
-      watchLine(".sheets, .apart", line, "header-metiers"),
+      watchLine(".sheets", line, "header-metiers"),
       watchLine(LIGHT, line, "header-bright", PARTS),
       watchLine(".closing", line, "header-closing"),
     ];

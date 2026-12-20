@@ -44,19 +44,22 @@ const team = SERVICES.items.find(({ id }) => id === "equipe")!;
 const [apartLead, apartName] = SERVICES.apart.split(" : ");
 const [servicesLead, servicesEnd] = SERVICES.title.split(", ");
 
-/** "Avant" and "Avec nous". */
-function Lines({ service, className }: { service: Service; className: string }) {
+/** "Avant" and "Avec nous" in their frame, the link hanging from it. */
+function Lines({ service }: { service: Service }) {
   return (
-    <dl className={className}>
-      <div>
-        <dt className="label">{SERVICES.labels.before}</dt>
-        <dd>{service.before}</dd>
-      </div>
-      <div>
-        <dt className="label">{SERVICES.labels.after}</dt>
-        <dd>{service.after}</dd>
-      </div>
-    </dl>
+    <>
+      <dl className="sheet-lines">
+        <div>
+          <dt>{SERVICES.labels.before}</dt>
+          <dd>{service.before}</dd>
+        </div>
+        <div>
+          <dt>{SERVICES.labels.after}</dt>
+          <dd>{service.after}</dd>
+        </div>
+      </dl>
+      <a className="button button-small">{SERVICES.linkLabel}</a>
+    </>
   );
 }
 
@@ -116,20 +119,17 @@ export default function Home() {
                     <p className="sheet-number" aria-hidden="true">
                       0{index + 1}
                     </p>
-                    <div className="sheet-head">
-                      <h3>
-                        <span className="h1 sheet-brand">
-                          I{" "}
-                          <svg viewBox="0 0 200 200" role="img" aria-label="love">
-                            <path d={HEART} fill="currentColor" />
-                          </svg>{" "}
-                          {service.brand}
-                        </span>{" "}
-                        {service.title !== service.brand && <span className="h6">{service.title}</span>}
-                      </h3>
-                      <a className="button button-small">{SERVICES.linkLabel}</a>
-                    </div>
-                    <Lines service={service} className="sheet-lines" />
+                    <h3>
+                      <span className="h1 sheet-brand">
+                        I{" "}
+                        <svg viewBox="0 0 200 200" role="img" aria-label="love">
+                          <path d={HEART} fill="currentColor" />
+                        </svg>{" "}
+                        {service.brand}
+                      </span>{" "}
+                      {service.title !== service.brand && <span className="h6">{service.title}</span>}
+                    </h3>
+                    <Lines service={service} />
                   </div>
                   <div className="sheet-visual">
                     <Example id={service.id} />
@@ -139,25 +139,27 @@ export default function Home() {
             ))}
           </div>
 
-          <div className={`apart on-dark ground-${team.id}`} id={team.id}>
-            <div className="sheet-text apart-columns">
-              <h3 className="h2">
-                <span className="unit">{apartLead} :</span> {apartName}
+          {/* The team, in the same thirds on the page's black: its title takes
+              the number's place too. */}
+          <div className="apart" id={team.id}>
+            <div className="sheet-text">
+              <h3 className="apart-title">
+                <span className="h1">{apartLead} :</span>{" "}
+                <span>
+                  <span className="h1">{apartName}</span> <span className="h6">{team.title}</span>
+                </span>
               </h3>
-              <ul className="team-pills on-light" aria-hidden="true">
+              <Lines service={team} />
+            </div>
+            <div className="sheet-visual">
+              <ul className="team-pills" aria-hidden="true">
                 {EXAMPLES.team.map((role) => (
-                  <li key={role}>{role}</li>
+                  <li className="h2" key={role}>
+                    {role}
+                  </li>
                 ))}
               </ul>
-              <div className="service">
-                <div className="service-head">
-                  <h4 className="h4">{team.title}</h4>
-                  <a className="button button-small">{SERVICES.linkLabel}</a>
-                </div>
-                <Lines service={team} className="service-lines" />
-              </div>
             </div>
-            <div className="sheet-visual apart-foot" />
           </div>
 
           {/* 4. Refonte: rows between rules, the aside and its button beside. */}

@@ -332,3 +332,13 @@ Remplace, dans la section précédente, le tableau des dégradés, la mise en pa
 - **Logo** : sa couleur change maintenant à sa hauteur réelle, et non à 5 % de l'écran. Il reste un seul relevé de transition peu lisible (390 px, mouvement réduit), contre vingt avant.
 - **Contrôles** : 846 verts dans Chromium et WebKit aux huit tailles, sections non touchées identiques au pixel à `main`, 60 images par seconde tenues.
 - Captures : `captures/blocs-metiers-2/` (hors git).
+
+## 2026-12-20, suite : cadre, bouton et bloc de l'équipe
+
+- **Blocs 01 à 05** : le cadre en filets revient, dans la colonne de droite. « Avant » et « Avec nous » portent une puce carrée, en minuscules, comme sur la capture fournie. « Voir le détail » est de nouveau centré sous le cadre, au bout du filet du milieu.
+- **« À part : votre équipe »** : de nouveau sur le noir de la page, sans dégradé. Même grille que les blocs : « À part : » à la place du numéro, « votre équipe » à la place du titre, « Renforcer votre équipe tech » dessous, le même cadre, puis les trois pastilles en grand à la place de la carte. Textes inchangés, toujours au moins `100svh`.
+- Pastilles essayées et écartées : blanches (trop lourdes) et en simple contour (trop effacées).
+- Le logo retrouve son cœur violet dès la fin des cinq blocs.
+- **Contrôles** : textes à 4,76:1 au moins, sections non touchées identiques au pixel à `main`, 60 images par seconde tenues. Deux relevés de mouvement dépassaient de peu le seuil du script à 844 × 390 (60,6 px pour 60) : refaits avec un pas quatre fois plus fin, ils sont quatre fois plus petits, donc sans saut.
+- **Logo** : cinq relevés de transition peu lisibles sur environ 3 400, à 320 et 390 px.
+- Captures : `captures/blocs-metiers-3/` (hors git).
