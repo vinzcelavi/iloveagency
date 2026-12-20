@@ -9,7 +9,7 @@ import { CTA, CTA_NOTE } from "./content";
  * cal.com drawer; without JavaScript, or in a new tab, its link leads to the
  * form.
  */
-export function BookingButton({ className = "" }: { className?: string }) {
+export function BookingButton() {
   const { open, warm } = useBookingDrawer();
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -23,7 +23,7 @@ export function BookingButton({ className = "" }: { className?: string }) {
 
   return (
     <a
-      className={`button booking-button ${className}`}
+      className="button booking-button"
       href={CTA.href}
       onClick={handleClick}
       onPointerEnter={warm}

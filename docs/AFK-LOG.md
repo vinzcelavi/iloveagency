@@ -358,3 +358,15 @@ Remplace, dans la section précédente, le tableau des dégradés, la mise en pa
 - La page redevient blanche après « Votre équipe », sur « Refonte de site », puis noire sur « Qui fait le travail », et blanche de nouveau à partir de « Méthode ». La partie noire est simplement coupée en deux : c'est la même bascule qu'ailleurs, au milieu de l'écran.
 - Les écarts entre sections restent ceux du site (320 px, 148 px sur téléphone), et l'ancre « Refonte de site » du menu arrive à la bonne hauteur.
 - Contrôles : couleur de chaque section, ancres, en-tête et console, dans Chromium et WebKit aux huit tailles.
+
+## 2026-12-20, suite : menu dans le coin et hero réordonné (sur `main`)
+
+- **En-tête** : il ne reste que le logo et « ≡ Menu », sans cartouche ni fond, aligné sur la marge de droite. « Décrire mon projet » et le bouton de réservation en sont retirés.
+- **Ouverture** : le panneau part du bouton et se déplie vers la gauche et vers le bas, puis se replie dans le coin. Sa forme fermée apparaît et disparaît en 100 ms, puisqu'il n'y a plus de cartouche dessous. Même geste à toutes les tailles.
+- **Icône devant le mot**, ouvert comme fermé. « Menu » est plus court que « Fermer » de 9 px : l'icône se décale d'autant pour rester collée au mot.
+- **Couleur du bouton** : elle suit le fond comme le logo, mais chacun pour soi : le script regarde ce qui passe sous le milieu de l'un et de l'autre.
+- **Hero** : la liste des métiers au-dessus du titre, le bouton de réservation sous le texte à toutes les tailles, 80 px de marge en bas au lieu de 32.
+- **Contrôles**, dans Chromium et WebKit aux huit tailles : en-tête, menu (souris, clavier, tactile, sans JavaScript, mouvement réduit), tiroir et retour du focus, contrastes du hero, ancres. Les neuf autres sections sont identiques au pixel à la version en ligne.
+- **Réserve** : sur téléphone couché (844 × 390), « Menu » se lit mal par moments pendant la bascule d'un bloc, quand son bord incliné passe dessous (4 relevés sur une centaine).
+- Piège pour les tests : cliquer la croix du tiroir pendant qu'il glisse le bloque, sur la version en ligne aussi. C'est Playwright qui fait défiler l'élément ; attendre qu'il soit immobile.
+- Captures : `captures/menu-coin/` (hors git).

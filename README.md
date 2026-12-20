@@ -31,7 +31,7 @@ met le site en ligne, un push sur une autre branche crée un aperçu.
 - `app/booking-drawer.tsx` : le tiroir de réservation cal.com (Silk). L'événement est `CAL_LINK`, dans `app/content.ts`.
 - `app/booking-button.tsx` : le bouton « Parlons de votre site », avec la photo de Gaël (`public/gael.jpg`). Il ouvre le tiroir ; sans JavaScript, il mène au formulaire.
 - `app/qualification-form.tsx` : le formulaire, quatre écrans ; « Réserver » ouvre le tiroir avec le prénom, l'e-mail et les réponses déjà remplis.
-- `app/menu-toggle.tsx` : la barre du menu et son panneau.
+- `app/menu-toggle.tsx` : le bouton du menu et son panneau.
 - `app/logos.ts` : les six logos candidats. `app/logo-switcher.tsx` : le menu qui les compare, en bas à droite, en développement seulement. En production, le logo est `DEFAULT_LOGO` dans `app/agency-logo.tsx`.
 - `app/favicon.ico`, `icon0.svg`, `icon1.png`, `apple-icon.png`, `manifest.json` et `public/` : l'icône, par RealFaviconGenerator.
 

@@ -76,21 +76,20 @@ export default function Home() {
           <AgencyLogo className="logo logo-heart" capitals />
         </div>
         <MenuToggle />
-        <BookingButton className="header-booking" />
       </header>
 
       <main id={ANCHORS.top}>
         {/* 2. First screen: everything at the bottom, under the light. */}
         <section className="hero violet on-light" aria-labelledby="hero-title">
           <div className="hero-words">
-            <h1 className="h1" id="hero-title">
-              {HERO.title}
-            </h1>
             <ul className="bullets hero-tags">
               {SERVICES.items.map(({ title }) => (
                 <li key={title}>{title}</li>
               ))}
             </ul>
+            <h1 className="h1" id="hero-title">
+              {HERO.title}
+            </h1>
           </div>
           <div className="hero-side">
             <p>{HERO.subtitle}</p>

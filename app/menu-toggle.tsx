@@ -2,30 +2,24 @@
 
 import { useRef, type CSSProperties } from "react";
 import { BookingButton } from "./booking-button";
-import { ANCHORS, NAV, SOCIAL, UI, type Link } from "./content";
+import { NAV, SOCIAL, UI, type Link } from "./content";
 
-/** The pill, with two bars that cross and a word that changes, then the way to
- *  the form; --open-x moves them all. Drawn twice, in the bar and in the panel
- *  that covers it. */
-function Bar({ label, onLeave }: { label: string; onLeave: () => void }) {
+/** Two bars that cross and a word that changes; --open-x moves them. Drawn
+ *  twice, on the page and in the panel that covers it. */
+function Pill({ label }: { label: string }) {
   return (
-    <div className="menu-bar on-light">
-      <button type="button" className="menu-pill" popoverTarget="menu-panel" aria-label={label}>
-        <span className="menu-icon" />
-        <span className="menu-label">
-          <span>{UI.menu}</span>
-          <span>{UI.close}</span>
-        </span>
-      </button>
-      <a className="menu-action" href={`#${ANCHORS.form}`} onClick={onLeave}>
-        {UI.project}
-      </a>
-    </div>
+    <button type="button" className="menu-pill" popoverTarget="menu-panel" aria-label={label}>
+      <span className="menu-icon" />
+      <span className="menu-label">
+        <span>{UI.menu}</span>
+        <span>{UI.close}</span>
+      </span>
+    </button>
   );
 }
 
 /**
- * The bar and the panel that opens right over it, with a bar of its own.
+ * The button and the panel that opens right over it, with a button of its own.
  * The panel is a native popover: Escape, a click outside and its pill all close
  * it, and it opens without JavaScript. Only closing it from a link needs a
  * script.
@@ -45,10 +39,10 @@ export function MenuToggle() {
 
   return (
     <>
-      <Bar label={UI.menu} onLeave={close} />
+      <Pill label={UI.menu} />
       <nav className="menu-panel on-light" id="menu-panel" popover="auto" aria-label={UI.navLabel} ref={panel}>
         <div className="menu-sheet">
-          <Bar label={UI.closeMenu} onLeave={close} />
+          <Pill label={UI.closeMenu} />
           <div className="menu-body">
             <ul className="menu-links">{lines(NAV, 0)}</ul>
             <ul className="menu-social">{lines(SOCIAL, 2)}</ul>

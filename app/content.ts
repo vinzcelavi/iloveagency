@@ -500,7 +500,7 @@ export const FOOTER: {
 };
 
 /** Interface words of the root site (app/fabrik-copy.ts), plus those
- *  this version needs (closeMenu, project, pausePledges). */
+ *  this version needs (closeMenu, pausePledges). */
 export const UI = {
   navLabel: "Navigation principale",
   footerNavLabel: "Plan du site",
@@ -508,7 +508,6 @@ export const UI = {
   close: "Fermer",
   logoLabel: "iloveagency, retour en haut",
   closeMenu: "Fermer le menu",
-  project: "Décrire mon projet",
   pausePledges: "Arrêter le défilement des engagements",
 };
 
