@@ -84,11 +84,21 @@ export default function Home() {
         <section className="hero on-light" aria-labelledby="hero-title">
           <HeroFabric />
           <div className="hero-words">
-            {/* The métiers take turns, each one in its own slot (--i). */}
+            {/* The métiers take turns, each one in its own slot (--i), letter by
+                letter (--c); the whole word is what is read out. */}
             <ul className="bullets hero-tags">
               {SERVICES.items.map(({ title }, index) => (
                 <li key={title} style={{ "--i": index } as React.CSSProperties}>
-                  {title}
+                  <span className="visually-hidden">{title}</span>
+                  <span aria-hidden="true">
+                    {[...title].map((char, c) =>
+                      char === " " ? " " : (
+                        <span key={c} style={{ "--c": c } as React.CSSProperties}>
+                          {char}
+                        </span>
+                      ),
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>

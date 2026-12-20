@@ -867,9 +867,20 @@ button.button:hover {
   gap: var(--spacing-12) var(--spacing-32);
 }
 
-/* One métier at a time, by its fixed bullet: the old one tips back over a drum
-   as it leaves, blurred, then the next comes up from below; about 2 s each.
-   With reduced motion, the list above stays as it is. */
+/* Read out, never seen. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* One métier at a time, by its fixed bullet, letter after letter: each one
+   leaves upwards, tipping back, blurred and smaller, and the next one pops up
+   from below with a little bounce ("Number pop-in" of transitions.dev); about
+   2 s each. With reduced motion, the list above stays as it is. */
 @media (prefers-reduced-motion: no-preference) {
   .hero .hero-tags {
     display: grid;
@@ -891,8 +902,12 @@ button.button:hover {
   .hero .hero-tags li {
     grid-area: 1 / 2;
     justify-self: start;
-    transform-origin: 50% 50% -0.6em;
-    animation: hero-swap 15.6s ease-in-out calc(var(--i) * 2.6s) infinite backwards;
+  }
+
+  .hero .hero-tags [aria-hidden] > span {
+    display: inline-block;
+    transform-origin: 50% 50% -0.5em;
+    animation: hero-letter 15.6s ease-in-out calc(var(--i) * 2.6s + var(--c) * 10ms) infinite backwards;
   }
 
   .hero .hero-tags li::before {
@@ -901,24 +916,35 @@ button.button:hover {
 }
 
 /* shortcut: a slot of 2.6 s for each of the six métiers (one sixth of the loop);
-   change the loop's length if a métier is added. In 0.3 s, out 0.3 s. */
-@keyframes hero-swap {
-  0% {
+   change the loop's length if a métier is added. Each letter comes in over
+   0.6 s, 50 ms after the old one starts to leave, and leaves in 0.155 s. */
+@keyframes hero-letter {
+  0%,
+  0.32% {
     opacity: 0;
-    filter: blur(2px);
-    transform: perspective(20em) rotateX(-40deg);
+    filter: blur(0.07em);
+    transform: perspective(10em) translateY(0.52em) rotateX(-40deg) scale(0.7);
   }
-  1.92%,
-  14.74% {
+  1.47% {
+    opacity: 1;
+    filter: blur(0.03em);
+    transform: perspective(10em) translateY(0) rotateX(0) scale(0.95);
+  }
+  2.24% {
+    filter: blur(0);
+    transform: perspective(10em) translateY(-0.06em) rotateX(0) scale(1.03);
+  }
+  4.17%,
+  16.67% {
     opacity: 1;
     filter: blur(0);
-    transform: perspective(20em) rotateX(0);
+    transform: perspective(10em) translateY(0) rotateX(0) scale(1);
   }
-  16.67%,
+  17.66%,
   100% {
     opacity: 0;
-    filter: blur(2px);
-    transform: perspective(20em) rotateX(40deg);
+    filter: blur(0.07em);
+    transform: perspective(10em) translateY(-0.52em) rotateX(40deg) scale(0.7);
   }
 }
 
