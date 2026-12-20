@@ -528,3 +528,11 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - Cadre : fond blanc, filet `--fill-faint`, et les deux ombres les plus proches des jetons (`media-1`, `media-2`) ; les deux autres tombaient à 42 et 75 px, plus loin que la moitié d'une carte. Leur décalage est tourné en sens inverse du cadre (`sin()` et `cos()` en CSS) : la lumière reste en haut quand le cadre tourne.
 - Tailles, d'après la place mesurée aux dix tailles : le côté d'une carte vaut 26,5 % de l'anneau, 160 px au plus. Titre à 10 % du côté, ligne à 8,8 %. Sous 120 px de côté, la carte ne garde que son titre, à 13 % ; sous 80 px (titre sous 10,4 px), l'anneau disparaît.
 - Décoratives : `aria-hidden` sur l'anneau, `pointer-events: none`.
+
+### Point 3, l'anneau : fait
+
+- Fichiers : `app/hero-ring.tsx`, `app/hero-ring.css`.
+- Un canvas 2D sous les cartes, à la densité de l'écran. Un fil droit du centre vers chaque carte et vers chaque point, 1 px, violet du logo à 28 % (soit environ `#d6cdff` sur blanc). Points de 3 px de diamètre et point central de 6 px, violet du logo plein.
+- **Rayon** : un premier essai à 1,3 côté serrait les cartes ; il ne restait entre elles que 10° de cercle et les cinq points s'y tassaient en un trait. À 1,5 côté, le cercle se lit entre les cartes. Le rayon ne descend vers 1,3 côté que sur un petit anneau, pour que les cartes y gardent leur ligne plus longtemps ; le passage est continu, sans saut au redimensionnement.
+- **Points** : cinq par intervalle au plus, soit 30, répartis sur l'arc que les cadres laissent libre (calculé une fois par taille, à 8 px des cadres : l'anneau est rigide, l'arc ne bouge pas), à 6 px l'un de l'autre au moins. Sur un petit anneau (1280 × 715, 1024 × 768), il n'en reste qu'un par intervalle.
+- Tailles obtenues, en header 03 : anneau de 972 px à 2560 × 1360, 692 à 1920 × 1080, 629 à 820 × 1180, 509 à 1440 × 900, 324 à 1280 × 715, 316 à 1024 et 992 × 768 (titres seuls) ; caché à 390 × 844 (177 px), 320 × 640 et 844 × 390 (aucune place).

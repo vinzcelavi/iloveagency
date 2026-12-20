@@ -13,6 +13,14 @@
   transition: opacity var(--duration-fast) var(--easing-in);
 }
 
+/* The wires, the dots and the centre, under the cards. */
+.hero-ring canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 /* A card per métier, its text upright in a frame that turns (--turn). Sizes
    follow the card's side (--side), set by the script. */
 .ring-card {
