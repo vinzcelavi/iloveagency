@@ -120,6 +120,9 @@ Choix que le brief ne tranchait pas :
 - Branche : `afk/2026-12-20-hero-clair`, partie de `main`
 - Début : 10:19
 - Périmètre : les cinq points de `docs/TODO.md`, d'après `docs/AFK-HERO-LIGHT.md`
+- Fin : 11:07. Cinq points faits, aucun bloqué. Rien n'est poussé.
+
+> **Avant de pousser sur `main`** : remplacer `celavi/15min` par l'événement d'une heure (`CAL_LINK`, dans `app/content.ts`). Un push met le site en ligne, et de vrais visiteurs réserveraient 15 minutes.
 
 ### Point 1, cal.com et le bouton avec photo : fait
 
@@ -152,4 +155,58 @@ Choix que le brief ne tranchait pas :
 - Écart avec le brief : l'ombre vient bien d'un élément non découpé, mais par `box-shadow` sur une boîte qui suit l'ouverture, pas par `filter: drop-shadow`. Les jetons d'ombre ne s'écrivent pas dans `drop-shadow`, et la barre et le panneau devaient avoir exactement la même ombre pour se relayer.
 - La barre perd son ombre tant que le panneau est là, sinon les deux s'additionneraient. Mesuré sur fond blanc, au moment du relais : 10/255 d'écart au plus, uniquement sur les bords.
 - Le panneau ne capte pas les clics autour de sa partie visible.
-- Vu dans WebKit, et déjà présent avant cette session : en rouvrant le menu à mi-fermeture, une ligne de texte saute parfois (1 essai sur 28 sur l'ancienne version, 2 mesures sur 5 passages du script complet sur la nouvelle, 0 sur 28 en essai ciblé). Laissé tel quel.
+- Vu dans WebKit, et déjà présent avant cette session : en rouvrant le menu à mi-fermeture, une ligne de texte saute parfois (essai ciblé : 1 fois sur 28 sur l'ancienne version, 0 sur 28 sur la nouvelle ; script complet : 2 passages sur 6). Laissé tel quel.
+
+### Point 5, le hero clair : fait
+
+- Fichiers : `app/globals.css`, `app/page.tsx`, `app/layout.tsx`, `app/mode-shift.tsx`, `README.md`.
+- Le pli de lumière est le même dégradé, sur blanc : un lilas (`#cdc3ff`) qui monte doucement jusqu'à une arête plus soutenue (`#9b86ff`), dans le vide entre la barre et le bouton. Sur téléphone, il se décale à droite pour dégager le cœur du logo.
+- Le fondu est calé sur la hauteur des textes, qui sont ancrés en bas. Tout est blanc avant le titre, sauf à 320 × 640, où le texte remplit l'écran.
+- Les lettres du logo sont noires sur le hero, blanches sur la section de fin, inversées ailleurs. Sans JavaScript, elles s'inversent partout.
+
+### Vérifications, sur la version finale
+
+758 contrôles verts sur ce passage, dans Chromium et WebKit, aux huit tailles du brief sauf mention contraire. `tsc` et `pnpm build` passent, `/` reste statique.
+
+- **Contraste le moins favorable du hero** : titre 12,5:1 (320 px), 19,5:1 au moins ailleurs. Métiers et description 21:1. Logo 11,2:1.
+- **Raccord** : le bas du hero est blanc pur, sans un pixel d'écart avec la section suivante.
+- **Section de fin et pied de page** : identiques au pixel, hors boutons et en-tête.
+- **Ancres** : les titres arrivent à la même hauteur qu'avant.
+- **Menu** : bord haut immobile, marges constantes sur les images figées, fermeture animée en 480 ms au plus dans les deux moteurs.
+- **Tiroir** (cinq tailles) : tous les boutons, les trois façons de fermer, le retour du focus, le formulaire rempli jusqu'au bout. Aucune réservation n'a été confirmée.
+- **Mouvement réduit** : de simples fondus pour le menu. Le tiroir apparaît directement en place.
+- **Sans JavaScript** : le menu s'ouvre, les boutons mènent au formulaire.
+- **Console** : propre, hydratation comprise, hors message de Silk (point 1).
+
+| Premier chargement (compressé) | Avant | Après |
+|---|---|---|
+| JavaScript | 148 Ko | 188 Ko |
+| CSS | 7,8 Ko | 11,9 Ko |
+| Photo | 0 | 6 Ko |
+| cal.com, après l'événement `load` | 0 | 1,9 Mo |
+
+Non testé : Firefox, un vrai Safari, un vrai téléphone. Une fois, pendant un essai très chargé, le tiroir est resté bloqué ouvert (Chromium, 1440 px). Jamais revu en 56 reprises de la même séquence ni dans les passages complets suivants.
+
+Captures, dans `captures/hero-clair/` (hors git) :
+
+- hero : `hero-avant-1440.png`, `hero-apres-1440.png`, `hero-avant-390.png`, `hero-apres-390.png` ;
+- menu : `menu-ouvert-*.png`, et les planches `menu-open*.png` et `menu-close*.png` ;
+- en-tête sur les six fonds : `en-tete-fonds-*.png` ; tiroir : `tiroir-*.png`.
+
+Les scripts de contrôle sont dans `captures/outils-hero-clair/` (hors git).
+
+### À valider
+
+- **Fond du hero** : le violet pâle et la place du pli. Essayés et écartés : un violet plus soutenu (il noyait le cœur du logo sur téléphone) et un pli centré (caché par la barre).
+- **Blanc et ombre de la barre** : contour à 8 % de noir et les quatre ombres des jetons, très douces.
+- **« Décrire mon projet »** : les mots, et le style discret en gris clair, 14 px gras.
+- **Place de l'action sur téléphone** : à gauche de « Fermer », visible seulement menu ouvert.
+- **Bouton en haut à droite** : 218 × 64 px, la hauteur de la barre, texte de 14 px.
+- **Croix du tiroir sur téléphone** : ajoutée en plus de la poignée. Le site principal n'a que la poignée.
+- **Panneau ouvert entre 768 et 847 px** : il recouvre la fin du logo. Le brief n'acceptait ce recouvrement que pour le bouton, entre 992 et 1034 px. Écarté : réduire le panneau sur cette seule plage.
+- **Préchargement de cal.com** : 1,9 Mo pour chaque visiteur, même sans clic, comme sur le site principal. L'autre choix : ne charger qu'au survol ou au clic, avec un calendrier plus lent à s'afficher.
+
+### Suite possible
+
+- Ouvrir le tiroir dans un vrai Safari et sur un iPhone : c'est le seul endroit où le calendrier n'a pas pu être vérifié.
+- Mettre l'événement d'une heure, puis fusionner la branche dans `main`.

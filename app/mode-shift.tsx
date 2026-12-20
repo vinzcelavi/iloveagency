@@ -26,17 +26,18 @@ function watchLine(selector: string, line: number, className: string) {
  * here; the colours move in globals.css. Without JavaScript the page stays
  * white.
  *
- * The logo inverts itself against black and white (blend mode), but white on
- * violet would turn olive: it stops blending over the violet grounds.
+ * The logo inverts itself against black and white (blend mode), but over the
+ * violet it would turn olive: there it stops blending, black on the light hero
+ * and white on the closing section. The body starts with the hero's class.
  */
 export function ModeShift() {
   useEffect(() => {
-    const stopMode = watchLine(".dark-stretch", 50, "mode-dark");
-    const stopHeader = watchLine(".violet", 5, "header-plain");
-    return () => {
-      stopMode();
-      stopHeader();
-    };
+    const stops = [
+      watchLine(".dark-stretch", 50, "mode-dark"),
+      watchLine(".hero", 5, "header-hero"),
+      watchLine(".closing", 5, "header-closing"),
+    ];
+    return () => stops.forEach((stop) => stop());
   }, []);
   return null;
 }

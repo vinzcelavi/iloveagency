@@ -8,7 +8,8 @@
  * sizes and paddings, the 0.0625em label tracking, the button heights (67px,
  * 48px, 36px), the 320px cards and the 400px pictures.
  * Violet is ours (the logo's heart): it stands for Altum's amber photos, in
- * the two `.violet` grounds and nowhere else.
+ * the two `.violet` grounds, pale in the hero and deep in the closing section,
+ * and nowhere else.
  */
 
 /* ---------- The shift: two colours for the whole page ---------- */
@@ -377,9 +378,17 @@ button.button:hover {
   mix-blend-mode: difference;
 }
 
-.header-plain .header-logo,
+.header-closing .header-logo,
 .header-heart {
   mix-blend-mode: normal;
+}
+
+/* Without JavaScript the body would keep this class down the whole page. */
+@media (scripting: enabled) {
+  .header-hero .header-logo {
+    --fg: var(--color-ink);
+    mix-blend-mode: normal;
+  }
 }
 
 .header-heart {
@@ -764,13 +773,9 @@ button.button:hover {
 /* ---------- The violet grounds ---------- */
 
 /* A fold of light, where Altum has its amber photos: the violet rises slowly,
-   then falls at a sharp edge. Both sides stay near black; the veil keeps the
-   text side dark. */
+   then falls at a sharp edge. Each section sets its place (--fold, --turn),
+   what it rises from (--ground) and the veil that clears the text side. */
 .violet {
-  --fold: from 298deg at 60% 94%;
-  --turn: -14deg;
-  --ground: var(--color-ink);
-  --veil: linear-gradient(transparent 36%, rgba(0, 0, 0, 0.72) 66%, var(--color-ink) 92%);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -808,7 +813,17 @@ button.button:hover {
 
 /* ---------- 2. Hero ---------- */
 
+/* On white the fold is drawn the other way round: pale, with its deepest violet
+   at the edge. The text stands on the bottom: --clear is its height at most, and
+   all of it is white. */
 .hero {
+  --violet: #cdc3ff;
+  --violet-light: #9b86ff;
+  --fold: from 298deg at 68% 94%;
+  --turn: -14deg;
+  --ground: var(--color-canvas);
+  --clear: 304px;
+  --veil: linear-gradient(transparent 8%, var(--color-canvas) calc(100% - var(--clear)));
   display: grid;
   grid-template-columns: 2fr 1fr;
   align-items: end;
@@ -1651,11 +1666,7 @@ button.button:hover {
   }
 
   .hero {
-    --violet: #6252b4;
-    --violet-light: #7566c4;
-  }
-
-  .hero {
+    --clear: 391px;
     grid-template-columns: 1fr;
     align-content: end;
   }
@@ -1765,6 +1776,12 @@ button.button:hover {
 
   .split {
     gap: var(--spacing-24);
+  }
+
+  /* The fold moves to the right, clear of the logo's heart. */
+  .hero {
+    --fold: from 298deg at 84% 94%;
+    --clear: 543px;
   }
 
   .hero-tags {

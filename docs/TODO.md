@@ -12,4 +12,4 @@
 - [x] **En-tête** : logo à gauche, bouton à droite, Menu et « Décrire mon projet » dans la barre, version téléphone. (fait en AFK : trois éléments alignés, à 45 px au moins l'un de l'autre, capsule compacte sous 768 px)
 - [x] **Hero allégé** : cartes supprimées, métiers sous le h1, bouton sous la description à 991 px et moins seulement. (fait en AFK : cartes retirées du code, des textes et des styles)
 - [x] **Barre et panneau clairs**. (fait en AFK : blanc plein, contour fin, ombres des jetons, animation inchangée)
-- [ ] **Hero clair**, puis toutes les vérifications du brief et le `README.md`.
+- [x] **Hero clair**, puis toutes les vérifications du brief et le `README.md`. (fait en AFK : pli de lumière violet pâle sur blanc, contrôles verts dans Chromium et WebKit, détail dans [AFK-LOG.md](AFK-LOG.md))

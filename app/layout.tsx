@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={interTight.variable}>
-      <body>
+      <body className="header-hero">
         <BookingDrawerProvider>{children}</BookingDrawerProvider>
         <ModeShift />
         {process.env.NODE_ENV === "development" && <LogoSwitcher />}
