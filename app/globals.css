@@ -925,6 +925,11 @@ button.button:hover {
   padding-block: var(--spacing-100) 160px;
 }
 
+/* Its title keeps its distance: the stretch has already opened on 100px. */
+.dark-stretch > .section {
+  padding-top: calc(var(--section-space) - var(--spacing-100));
+}
+
 /* A métier fills the screen, in Altum's thirds: the number in the first one, the
    texts, then the picture, in the other two. */
 .sheet,

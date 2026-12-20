@@ -159,37 +159,41 @@ export default function Home() {
               </ul>
             </div>
           </div>
+        </div>
 
-          {/* 4. Refonte: rows between rules, the aside and its button beside. */}
-          <section className="section" id={ANCHORS.redesign} aria-labelledby="redesign-title">
-            <div className="split">
-              <p className="label">{LABELS.redesign}</p>
-              <div className="heading">
-                <h2 className="h2" id="redesign-title">
-                  {REDESIGN.title}
-                </h2>
-                <p className="subtle">{REDESIGN.text}</p>
-              </div>
+        {/* 4. Refonte: back to white, rows between rules, the aside and its button
+            beside. */}
+        <section className="section section-after-dark" id={ANCHORS.redesign} aria-labelledby="redesign-title">
+          <div className="split">
+            <p className="label">{LABELS.redesign}</p>
+            <div className="heading">
+              <h2 className="h2" id="redesign-title">
+                {REDESIGN.title}
+              </h2>
+              <p className="subtle">{REDESIGN.text}</p>
             </div>
-            <div className="split redesign">
-              <ul className="rows">
-                {REDESIGN.points.map(({ lead, text }) => (
-                  <li key={lead}>
-                    <strong className="h4">{lead}</strong> <span className="subtle">{text}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="redesign-side">
-                <Placeholder ratio="4 / 3" />
-                <p>{REDESIGN.aside}</p>
-                <a className="button" href={REDESIGN.action.href}>
-                  {REDESIGN.action.label}
-                </a>
-              </div>
+          </div>
+          <div className="split redesign">
+            <ul className="rows">
+              {REDESIGN.points.map(({ lead, text }) => (
+                <li key={lead}>
+                  <strong className="h4">{lead}</strong> <span className="subtle">{text}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="redesign-side">
+              <Placeholder ratio="4 / 3" />
+              <p>{REDESIGN.aside}</p>
+              <a className="button" href={REDESIGN.action.href}>
+                {REDESIGN.action.label}
+              </a>
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* 5. Qui fait le travail: the pledges are Altum's marquee block. */}
+        {/* 5. Qui fait le travail: black again, the pledges are Altum's marquee
+            block. */}
+        <div className="dark-stretch">
           <section className="section" aria-labelledby="team-title">
             <div className="split">
               <p className="label">{TEAM.label}</p>

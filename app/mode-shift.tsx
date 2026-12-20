@@ -34,8 +34,8 @@ const LIGHT = ".sheet > .sheet-visual:not(.ground-outils > *), .example";
 const PARTS = ".sheet > *, .example";
 
 /**
- * Altum's signature: the whole page goes black while the dark stretch fills
- * the middle of the screen, then white again. Only the body class changes
+ * Altum's signature: the whole page goes black while a dark stretch fills the
+ * middle of the screen, then white again. Only the body class changes
  * here; the colours move in globals.css. Without JavaScript the page stays
  * white.
  *

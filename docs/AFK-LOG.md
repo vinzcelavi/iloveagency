@@ -352,3 +352,9 @@ Remplace, dans la section précédente, le tableau des dégradés, la mise en pa
 - **Majuscules** aux douze phrases « Avant » et « Avec nous ».
 - Contrôles rejoués : textes, mise en page, ancres et console, dans Chromium et WebKit aux huit tailles (336 verts, 4,76:1 au moins). Le défilement, l'en-tête et les autres sections n'ont pas été revérifiés : rien de ce qui a changé ne les touche.
 - Captures : `captures/blocs-metiers-4/` (hors git).
+
+## 2026-12-20, suite : Refonte de site en blanc
+
+- La page redevient blanche après « Votre équipe », sur « Refonte de site », puis noire sur « Qui fait le travail », et blanche de nouveau à partir de « Méthode ». La partie noire est simplement coupée en deux : c'est la même bascule qu'ailleurs, au milieu de l'écran.
+- Les écarts entre sections restent ceux du site (320 px, 148 px sur téléphone), et l'ancre « Refonte de site » du menu arrive à la bonne hauteur.
+- Contrôles : couleur de chaque section, ancres, en-tête et console, dans Chromium et WebKit aux huit tailles.
