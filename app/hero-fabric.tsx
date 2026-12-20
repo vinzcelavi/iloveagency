@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { HEART, HEART_FOLD } from "./logos";
 
 /** `true`: the fabric only fills the diagonal band of the beam it covers, the
  *  rest is white. `false`: it fills the top of the hero, edge to edge. */
@@ -30,6 +31,8 @@ uniform vec2 size;
 uniform float density;
 uniform float rib;
 uniform float logo;
+uniform vec3 heart;
+uniform sampler2D dye;
 uniform vec3 beam;
 uniform float folds[${FOLDS.length}];
 uniform float bends[${BENDS.length}];
@@ -76,8 +79,13 @@ ${FOLDS.map(
   vec3 color = mix(DEEP, PALE, smoothstep(-.1, .5, light));
   color = mix(color, vec3(1.), .92 * smoothstep(.36, 1.12, light));
 
+  // The heart is dyed into the cloth: it follows the folds, and the ribs
+  // cross it, lighter on their crests.
+  vec2 print = texture2D(dye, (q - heart.xy) / heart.z).rg;
+  color *= mix(vec3(1.), vec3(.76, .68, 1.), (print.r - .45 * print.g) * (1. - .45 * r));
+
   // White before the list, and almost white under the logo, whose heart is violet too.
-  float white = smoothstep(.5, .98, p.y / size.y);
+  float white = smoothstep(.66, .98, p.y / size.y);
   white = max(white, .9 - .9 * smoothstep(logo * .25, logo, length(p * vec2(1., 1.7))));
 ${
   BEAM_ONLY
@@ -91,6 +99,20 @@ ${
   color = mix(color, vec3(1.), white);
   gl_FragColor = vec4(color, 1.);
 }`;
+
+/** The logo's heart on a square of 256 units, 28 of them empty all around: its
+ *  shape in red, its fold in green. */
+function drawHeart() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1024;
+  const context = canvas.getContext("2d")!;
+  context.setTransform(4, 0, 0, 4, 112, 112);
+  context.fillStyle = "#f00";
+  context.fill(new Path2D(HEART));
+  context.fillStyle = "#ff0";
+  context.fill(new Path2D(HEART_FOLD));
+  return canvas;
+}
 
 /** The fabric of the hero, drawn over the beam of globals.css, which shows
  *  wherever this does not run. */
@@ -118,11 +140,17 @@ function weave(box: HTMLElement) {
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, drawHeart());
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
   const time = 0;
 
   function resize() {
-    const { width, top } = hero.getBoundingClientRect();
-    const height = hero.querySelector(".hero-tags")!.getBoundingClientRect().top - top;
+    const { width, top: start } = hero.getBoundingClientRect();
+    const height = hero.querySelector(".hero-tags")!.getBoundingClientRect().top - start;
     const density = devicePixelRatio / Math.ceil(devicePixelRatio / 2);
     canvas.width = Math.ceil(width * density);
     canvas.height = Math.floor(height * density);
@@ -133,6 +161,9 @@ function weave(box: HTMLElement) {
     gl!.uniform1f(at("density"), density);
     gl!.uniform1f(at("rib"), Math.round(5.7 * density));
     gl!.uniform1f(at("logo"), Math.min(460, width * 0.75));
+    let edge = width;
+    const side = Math.max(Math.min(height * 0.52, width * 0.4), 184);
+    const top = Math.max(height * 0.14, 60);
     if (BEAM_ONLY) {
       // Where globals.css draws the beam: a cone in a box 1.6 times the hero, turned about its centre.
       const style = getComputedStyle(hero);
@@ -140,13 +171,17 @@ function weave(box: HTMLElement) {
       const turn = (parseFloat(style.getPropertyValue("--turn")) * Math.PI) / 180;
       const dx = (x / 100 - 0.5) * 1.6 * width;
       const dy = (y / 100 - 0.5) * 1.6 * hero.offsetHeight;
-      gl!.uniform3f(
-        at("beam"),
-        width / 2 + dx * Math.cos(turn) - dy * Math.sin(turn),
-        hero.offsetHeight / 2 + dx * Math.sin(turn) + dy * Math.cos(turn),
-        (from * Math.PI) / 180 + turn,
-      );
+      const beamX = width / 2 + dx * Math.cos(turn) - dy * Math.sin(turn);
+      const beamY = hero.offsetHeight / 2 + dx * Math.sin(turn) + dy * Math.cos(turn);
+      const angle = (from * Math.PI) / 180 + turn;
+      gl!.uniform3f(at("beam"), beamX, beamY, angle);
+      edge = beamX + (beamY - top - side / 2) * Math.tan(angle + (65 * Math.PI) / 180);
     }
+    // The heart hangs on the right, under the menu's button, a little cut by the
+    // fabric's edge. A mere band behind the header has no room for it.
+    const margin = (side * 28) / 200;
+    const left = height < 200 ? 2 * width : edge - side * 0.92;
+    gl!.uniform3f(at("heart"), left - margin, top - margin, side + 2 * margin);
     draw();
   }
 

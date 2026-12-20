@@ -384,3 +384,12 @@ Remplace, dans la section précédente, le tableau des dégradés, la mise en pa
 - Les côtes sont à 45° et non 44° : leur écart tombe ainsi sur un nombre entier de pixels, à toutes les densités et à tous les zooms. C'est ce qui évite le moiré.
 - Densité 3 : le canvas est dessiné à 1,5 et non à 2, pour que l'agrandissement reste entier.
 - `BEAM_ONLY` lit `--fold` et `--turn` dans le CSS : la bande suit le faisceau, sans valeur recopiée.
+
+### Point 2, le cœur : fait
+
+- Fichier : `app/hero-fabric.tsx`.
+- Le cœur est une teinture : il fonce le tissu au lieu de l'éclaircir comme dans la vidéo. Sur un fond pâle, un motif plus clair disparaissait dans les plis lumineux.
+- Taille : 52 % de la hauteur du tissu, sans dépasser 40 % de la largeur ni descendre sous 184 px. Bord droit coupé de 8 %, haut toujours sous « Menu ».
+- Centre vers 91 % de la largeur à 1440 px, et non 88 : à cette taille, 88 % le laissait entier.
+- Quand le tissu n'est qu'une bande derrière l'en-tête (moins de 200 px de haut), pas de cœur : il n'en restait qu'un trapèze.
+- Avec `BEAM_ONLY`, le cœur se cale sur l'arête du faisceau au lieu du bord de l'écran. À sa place d'origine, il n'en restait qu'un bout illisible.

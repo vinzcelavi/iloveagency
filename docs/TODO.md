@@ -25,7 +25,7 @@
 ## Le tissu du hero (brief : [AFK-HERO-TISSU.md](AFK-HERO-TISSU.md))
 
 - [x] **Tissu** : le canvas, la trame, les plis, la lumière, les couleurs, le fondu et le booléen. (fait en AFK : WebGL sans dépendance, canvas limité au haut du hero, côtes calées sur les pixels)
-- [ ] **Cœur** : imprimé dans la trame.
+- [x] **Cœur** : imprimé dans la trame. (fait en AFK : les deux tons du logo, déformé par les plis, traversé par les côtes)
 - [ ] **Mouvement** : l'ondulation et la souris.
 - [ ] **Replis et sobriété** : sans WebGL, sans JavaScript, mouvement réduit, arrêt hors de l'écran.
 - [ ] **Vérifications**, `README.md` et journal.
