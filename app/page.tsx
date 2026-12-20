@@ -108,29 +108,32 @@ export default function Home() {
 
         <div className="dark-stretch">
           <div className="sheets">
+            {/* The anchor is on the article, which stays put while its sheet moves. */}
             {sheets.map((service, index) => (
-              <article className={`sheet on-dark ground-${service.id}`} id={service.id} key={service.id}>
-                <div className="sheet-text">
-                  <div className="sheet-head">
-                    <h3>
-                      <span className="h1 sheet-brand">
-                        I{" "}
-                        <svg viewBox="0 0 200 200" role="img" aria-label="love">
-                          <path d={HEART} fill="currentColor" />
-                        </svg>{" "}
-                        {service.brand}
-                      </span>{" "}
-                      {service.title !== service.brand && <span className="h6">{service.title}</span>}
-                    </h3>
-                    <p className="sheet-number" aria-hidden="true">
-                      0{index + 1}
-                    </p>
+              <article id={service.id} key={service.id}>
+                <div className={`sheet on-dark ground-${service.id}`}>
+                  <div className="sheet-text">
+                    <div className="sheet-head">
+                      <h3>
+                        <span className="h1 sheet-brand">
+                          I{" "}
+                          <svg viewBox="0 0 200 200" role="img" aria-label="love">
+                            <path d={HEART} fill="currentColor" />
+                          </svg>{" "}
+                          {service.brand}
+                        </span>{" "}
+                        {service.title !== service.brand && <span className="h6">{service.title}</span>}
+                      </h3>
+                      <p className="sheet-number" aria-hidden="true">
+                        0{index + 1}
+                      </p>
+                    </div>
+                    <Lines service={service} className="sheet-lines" />
+                    <a className="button button-small">{SERVICES.linkLabel}</a>
                   </div>
-                  <Lines service={service} className="sheet-lines" />
-                  <a className="button button-small">{SERVICES.linkLabel}</a>
-                </div>
-                <div className="sheet-visual">
-                  <Example id={service.id} />
+                  <div className="sheet-visual">
+                    <Example id={service.id} />
+                  </div>
                 </div>
               </article>
             ))}

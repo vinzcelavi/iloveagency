@@ -855,7 +855,7 @@ button.button:hover {
 
 .ground-outils {
   --from: #0a6be0;
-  --via: #6d5af8;
+  --via: #5b4be8;
   --to: #b26bff;
 }
 
@@ -1206,19 +1206,25 @@ button.button:hover {
       animation-range: exit;
     }
 
-    .sheet:last-child {
+    .sheets > :last-child .sheet {
       animation-name: sheet-leave;
     }
   }
 }
 
+/* Once covered, a sheet goes: it would show again behind the next one, as that
+   one tilts back in turn. */
 @keyframes sheet-back {
   0% {
     transform: translateY(0) perspective(3000px) rotateX(0) rotateZ(0) scale(1);
   }
+  99.99% {
+    opacity: 1;
+  }
   100% {
     transform: translateY(min(100%, 100vh)) perspective(3000px) rotateX(-12deg) rotateZ(1deg) scale(0.84);
     filter: brightness(0.65);
+    opacity: 0;
   }
 }
 

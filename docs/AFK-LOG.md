@@ -216,6 +216,9 @@ Les scripts de contrôle sont dans `captures/outils-hero-clair/` (hors git).
 - Branche : `afk/2026-12-20-blocs-metiers`, partie de `main`
 - Début : 14:48
 - Périmètre : les cinq points de `docs/TODO.md`, d'après `docs/AFK-BLOCS-METIERS.md`
+- Fin : 15:10. Cinq points faits, aucun bloqué. Rien n'est poussé.
+
+> **Avant de pousser sur `main`** : `CAL_LINK` (`app/content.ts`) vaut toujours `celavi/15min`. Le remplacer par l'événement d'une heure : un push met le site en ligne, et de vrais visiteurs réserveraient 15 minutes.
 
 ### Point 1, la structure : fait
 
@@ -242,5 +245,67 @@ Les scripts de contrôle sont dans `captures/outils-hero-clair/` (hors git).
 - Fichiers : `app/page.tsx`, `app/globals.css`, `app/mode-shift.tsx`.
 - Trois colonnes, comme avant, sur le vert. La partie vive est un pied vide de 160 px sous les textes.
 - Écart avec le brief : **le logo passe au noir, cœur compris, sur les parties vives** (pied jaune de l'équipe, cartes claires). En blanc, il tombait à 1,4:1 sur le jaune. Il reste tout blanc sur les zones de texte.
-- Le milieu d'Apps passe de `#5b4be8` à `#6d5af8`, pour que ce logo noir reste lisible quand le bloc s'assombrit en partant.
 - Les 200 px de noir avant l'équipe sont gardés. Le logo y reste blanc.
+
+### Point 5, les vérifications : fait
+
+- Fichiers : `app/mode-shift.tsx`, `app/page.tsx`, `app/globals.css`, `README.md`.
+
+Corrigé pendant les contrôles :
+
+- **Bloc fantôme.** Un bloc déjà recouvert réapparaissait derrière le suivant quand celui-ci reculait. `main` a le même défaut, peu visible en gris clair. Un bloc entièrement recouvert s'efface maintenant (`opacity: 0` au dernier instant). Le mouvement lui-même n'a pas changé.
+- **Ancres des blocs.** Elles étaient sur des éléments animés : en arrivant du bas de la page, on tombait jusqu'à 470 px trop bas sur téléphone. Elles sont maintenant sur un conteneur immobile. `main` se décalait aussi.
+- **Logo noir ou blanc.** Le script ne regarde que les 12 % de gauche de l'écran, là où est le logo : une carte au milieu d'un grand écran ne le fait plus changer. Le bas violet d'Apps garde le logo blanc.
+
+Dégradés retenus, avec le contraste le moins favorable mesuré au pixel, sur les huit tailles et les deux moteurs :
+
+| Bloc | Haut | Fin du texte | Bas | Petits textes | Titre et numéro | Textes de la carte |
+|---|---|---|---|---|---|---|
+| Design | `#9a0101` | `#c23802` | `#fd7b03` | 6,1:1 | 7,1:1 | 5,3:1 |
+| Ranking | `#3a54ff` | `#8a4a8f` | `#fd7b03` | 5,8:1 | 5,5:1 | 5,7:1 |
+| Growth | `#1273a6` | `#2b6a94` | `#fd7b03`, mélangé en `oklch` | 5,4:1 | 5,2:1 | 5,8:1 |
+| AI | `#c94100` | `#cf4300` | `#ffb02e` | 4,7:1 | 4,8:1 | 5,8:1 |
+| Apps | `#0a6be0` | `#5b4be8` | `#b26bff` | 5,3:1 | 5,1:1 | 5,7:1 |
+| Équipe | `#04694a` | `#1f7d4a` | `#e6d92a` | 5,2:1 | 5,5:1 | 13,7:1 |
+
+Contrôles, sur la version de production, dans Chromium et WebKit, aux huit tailles du brief. `tsc` et `pnpm build` passent, `/` reste statique.
+
+- **Mise en page** : titre toujours sous l'en-tête, aucun texte coupé, aucun défilement horizontal. Les blocs remplissent l'écran à partir de 992 px.
+- **Défilement** : aucun saut sur tout le trajet, relevé tous les 48 px. 60 images par seconde tenues, comme sur `main`, dans Chromium (1440 px, et 390 px avec le processeur bridé par quatre) et dans WebKit (1440 px).
+- **Mouvement réduit** : les blocs se suivent simplement. Le cas d'un navigateur sans `animation-timeline` donne la même page, mais n'a pas été essayé à part.
+- **Sections non touchées** : hero, titre des métiers, refonte, équipe, méthode, formulaire, carnet, FAQ, fin et pied de page identiques au pixel à `main`, chacun isolé.
+- **Ancres** : celles du menu arrivent aux mêmes hauteurs qu'avant, celles des six blocs pile en haut, dans les deux sens.
+- **Lecteur d'écran** (arbre d'accessibilité de Chromium) : « I love Design Sites web » dans un même titre, sans numéro ni carte.
+- **Console** : propre, hydratation comprise.
+
+Réserves :
+
+- **Logo.** Dans la séquence des blocs, il reste moins de la moitié lisible sur de courts passages, quand une carte arrive ou repart dessous : 1 relevé sur plus de 100 à 390 et 820 px, 2 à 5 sur 108 sur téléphone couché (844 × 390), aucun aux cinq autres tailles. Cause : le changement se fait à 5 % de la hauteur d'écran, comme ailleurs sur le site, et non au centre exact du logo.
+- **Textes sous le logo.** Un texte blanc qui défile sous le logo blanc s'y confond un instant, surtout sur téléphone. L'inversion l'évitait.
+- À 320 px, le bout du logo passe sur la pilule « Voir le détail ».
+- Sans JavaScript, le logo s'inverse sur les blocs, comme sur la section de fin.
+- Un contrôle sans JavaScript (menu, WebKit, 390 px) a échoué une fois, puis réussi trois fois de suite, comme sur `main`.
+- Non testé : Firefox, un vrai Safari, un vrai téléphone.
+
+Captures, dans `captures/blocs-metiers/` (hors git) :
+
+- les six blocs : `bloc-1440-*.png` et `bloc-390-*.png`, et côte à côte `planche-1440.png` et `planche-390.png` ;
+- le défilement : `defilement-1440.png`, `defilement-390.png`, et une bascule en détail, `defilement-bascule-1440.png`.
+
+Les scripts de contrôle sont dans `captures/outils-blocs-metiers/` (hors git).
+
+### À valider
+
+- **Les six dégradés** : les valeurs du brief. Seul Growth change, par le mélange en `oklch`. Écartés : le même en sRGB (gris-brun), et un passage par le vert.
+- **La carte de Growth** : trois tuiles avec une icône, sans titre de carte. Écarté : répéter « Growth » en titre.
+- **Le visuel de l'équipe** : trois pastilles de verre clair en quinconce, sans étiquette « Exemple », et un pied jaune vide de 160 px.
+- **La taille des numéros** : 8rem, et 5rem sur téléphone.
+- **« Voir le détail » sans lien** : la pilule a l'air cliquable et ne mène nulle part, six fois sur la page.
+- **Le logo noir sur les parties claires** : le brief le voulait tout blanc sur les blocs. Écarté : le laisser blanc, illisible sur le jaune et sur les cartes.
+- **Les 200 px de noir avant l'équipe** : gardés. Écarté : coller l'équipe au bloc Apps.
+
+### Suite possible
+
+- Regarder la page sur un vrai iPhone et dans un vrai Safari.
+- Mettre l'événement d'une heure dans `CAL_LINK`, puis fusionner la branche dans `main`.
+- Créer les pages de détail et brancher les six pilules.

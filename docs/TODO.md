@@ -20,4 +20,4 @@
 - [x] **Dégradés** : les cinq fonds, les textes blancs, le logo de l'en-tête sur ces fonds. (fait en AFK : valeurs du brief, Growth mélangé en `oklch`, logo tout blanc)
 - [x] **Maquettes** : les cinq visuels. (fait en AFK : une même carte de verre clair, cinq contenus, sans image)
 - [x] **Votre équipe** : le sixième dégradé et son visuel. (fait en AFK : panneau pleine largeur, trois pastilles, pied vif vide)
-- [ ] **Vérifications**, `README.md` et journal.
+- [x] **Vérifications**, `README.md` et journal. (fait en AFK : contrôles verts dans Chromium et WebKit aux huit tailles, réserves sur le logo dans [AFK-LOG.md](AFK-LOG.md))

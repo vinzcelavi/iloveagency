@@ -25,6 +25,7 @@ met le site en ligne, un push sur une autre branche crée un aperçu.
 ## Où sont les choses
 
 - `app/content.ts` : tous les textes de la page.
+- `app/examples.tsx` : les maquettes en code au pied des cinq blocs métiers.
 - `app/globals.css` et `app/tokens.css` : les styles et les jetons d'Altum.
 - `design/DESIGN.md` et `design/tokens.json` : le système de design d'Altum, qui fait autorité sur le style.
 - `app/booking-drawer.tsx` : le tiroir de réservation cal.com (Silk). L'événement est `CAL_LINK`, dans `app/content.ts`.
@@ -49,4 +50,4 @@ du site en français.
 - Retirer le `noindex` de `app/layout.tsx`.
 - Remplacer `celavi/15min` (`CAL_LINK`) par l'événement d'une heure.
 - Choisir le logo, puis retirer le menu et les cinq autres.
-- Remplacer les carrés gris par les visuels.
+- Remplacer les carrés gris restants (refonte et carnet) par les visuels.
