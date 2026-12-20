@@ -386,6 +386,10 @@ button.button:hover {
   mix-blend-mode: normal;
 }
 
+.header-bright .header-logo {
+  --fg: var(--color-ink);
+}
+
 /* The violets sink into the métiers' gradients. */
 .header-metiers .header-heart path {
   fill: currentColor;
@@ -851,7 +855,7 @@ button.button:hover {
 
 .ground-outils {
   --from: #0a6be0;
-  --via: #5b4be8;
+  --via: #6d5af8;
   --to: #b26bff;
 }
 
@@ -1030,11 +1034,11 @@ button.button:hover {
   align-content: start;
   gap: var(--spacing-16);
   max-width: 26rem;
-  color: var(--tone-medium);
 }
 
 .service-lines dt {
   margin-bottom: var(--spacing-4);
+  color: var(--fg);
 }
 
 /* A card of light glass, white enough for black text on all the gradients. No
@@ -1180,6 +1184,12 @@ button.button:hover {
   background: linear-gradient(90deg, var(--via) 64%, var(--fill-faint) 64%);
 }
 
+/* The black before the team belongs to the blocks: the header's logo stays white
+   over it. */
+.sheets {
+  padding-bottom: 200px;
+}
+
 /* A sheet stays where its last line was read and tilts back while the next one
    slides over it. Scroll-driven rather than `position: sticky`, which would
    hide the foot of a sheet taller than the screen. Without support, or with
@@ -1220,15 +1230,42 @@ button.button:hover {
 }
 
 .apart {
-  display: grid;
+  color: var(--fg);
+}
+
+.apart-columns {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
   gap: var(--gutter);
-  padding: 200px var(--margin) 0;
+  padding-block: var(--spacing-132) var(--spacing-44);
 }
 
-.apart .placeholder {
-  max-width: 400px;
+/* Empty: the bright part, under the three columns. */
+.apart-foot {
+  height: 160px;
+}
+
+/* The glass of the mock-ups. */
+.team-pills {
+  display: grid;
+  gap: var(--spacing-12);
+  color: var(--fg);
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+  line-height: var(--lineHeight-h4);
+  letter-spacing: var(--letterSpacing-h4);
+  white-space: nowrap;
+}
+
+.team-pills li {
+  justify-self: start;
+  padding: var(--spacing-24) var(--spacing-32);
+  border: var(--borderWidth-default) solid color-mix(in srgb, var(--bg) 40%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+
+.team-pills li:nth-child(2) {
+  justify-self: center;
 }
 
 /* ---------- 4. Redesign ---------- */
@@ -1952,11 +1989,11 @@ button.button:hover {
     grid-template: none / 1fr;
   }
 
-  .apart {
+  .apart-columns {
     grid-template-columns: 1fr 1fr;
   }
 
-  .apart > .h2 {
+  .apart-columns > .h2 {
     grid-column: 1 / -1;
     margin-bottom: var(--spacing-32);
   }
@@ -2040,7 +2077,7 @@ button.button:hover {
 
   .split,
   .frame,
-  .apart,
+  .apart-columns,
   .article {
     grid-template-columns: 1fr;
   }
@@ -2105,12 +2142,19 @@ button.button:hover {
     grid-template-columns: 1fr;
   }
 
-  .apart {
-    gap: var(--spacing-32);
-    padding-top: 148px;
+  .sheets {
+    padding-bottom: 148px;
   }
 
-  .apart > .h2 {
+  .apart-columns {
+    gap: var(--spacing-32);
+  }
+
+  .team-pills li {
+    padding: var(--spacing-16) var(--spacing-24);
+  }
+
+  .apart-columns > .h2 {
     margin-bottom: 0;
   }
 

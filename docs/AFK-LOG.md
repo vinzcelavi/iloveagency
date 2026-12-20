@@ -236,3 +236,11 @@ Les scripts de contrôle sont dans `captures/outils-hero-clair/` (hors git).
 - Une même carte pour les cinq : verre blanc à 72 %, étiquette « Exemple », tuiles blanches, traits gris à la place des textes. Les accents (bouton, coches, icônes, barre) prennent la couleur du bloc.
 - Les textes des quatre cartes du hero sont repris de l'historique au caractère près. Growth n'a pas de titre de carte : les trois mots du brief sont les titres de ses trois tuiles.
 - La barre de l'espace client est remplie à 64 %, comme avant, sans chiffre affiché.
+
+### Point 4, votre équipe : fait
+
+- Fichiers : `app/page.tsx`, `app/globals.css`, `app/mode-shift.tsx`.
+- Trois colonnes, comme avant, sur le vert. La partie vive est un pied vide de 160 px sous les textes.
+- Écart avec le brief : **le logo passe au noir, cœur compris, sur les parties vives** (pied jaune de l'équipe, cartes claires). En blanc, il tombait à 1,4:1 sur le jaune. Il reste tout blanc sur les zones de texte.
+- Le milieu d'Apps passe de `#5b4be8` à `#6d5af8`, pour que ce logo noir reste lisible quand le bloc s'assombrit en partant.
+- Les 200 px de noir avant l'équipe sont gardés. Le logo y reste blanc.

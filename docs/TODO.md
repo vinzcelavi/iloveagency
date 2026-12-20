@@ -19,5 +19,5 @@
 - [x] **Structure** : cinq blocs au lieu de trois fiches, avec leur titre, leur numéro et leur cadre. (fait en AFK : un bloc par métier, plein écran dès 992 px)
 - [x] **Dégradés** : les cinq fonds, les textes blancs, le logo de l'en-tête sur ces fonds. (fait en AFK : valeurs du brief, Growth mélangé en `oklch`, logo tout blanc)
 - [x] **Maquettes** : les cinq visuels. (fait en AFK : une même carte de verre clair, cinq contenus, sans image)
-- [ ] **Votre équipe** : le sixième dégradé et son visuel.
+- [x] **Votre équipe** : le sixième dégradé et son visuel. (fait en AFK : panneau pleine largeur, trois pastilles, pied vif vide)
 - [ ] **Vérifications**, `README.md` et journal.

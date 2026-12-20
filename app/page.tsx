@@ -3,6 +3,7 @@ import { BookingButton } from "./booking-button";
 import {
   ANCHORS,
   CLOSING,
+  EXAMPLES,
   FAQ,
   FOOTER,
   FORM,
@@ -135,18 +136,25 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="apart">
-            <h3 className="h2">
-              <span className="unit">{apartLead} :</span> {apartName}
-            </h3>
-            <Placeholder ratio="4 / 5" />
-            <div className="service" id={team.id}>
-              <div className="service-head">
-                <h4 className="h4">{team.title}</h4>
-                <a className="button button-small">{SERVICES.linkLabel}</a>
+          <div className={`apart on-dark ground-${team.id}`} id={team.id}>
+            <div className="sheet-text apart-columns">
+              <h3 className="h2">
+                <span className="unit">{apartLead} :</span> {apartName}
+              </h3>
+              <ul className="team-pills on-light" aria-hidden="true">
+                {EXAMPLES.team.map((role) => (
+                  <li key={role}>{role}</li>
+                ))}
+              </ul>
+              <div className="service">
+                <div className="service-head">
+                  <h4 className="h4">{team.title}</h4>
+                  <a className="button button-small">{SERVICES.linkLabel}</a>
+                </div>
+                <Lines service={team} className="service-lines" />
               </div>
-              <Lines service={team} className="service-lines" />
             </div>
+            <div className="sheet-visual apart-foot" />
           </div>
 
           {/* 4. Refonte: rows between rules, the aside and its button beside. */}
