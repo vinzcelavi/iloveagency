@@ -370,3 +370,17 @@ Remplace, dans la section précédente, le tableau des dégradés, la mise en pa
 - **Réserve** : sur téléphone couché (844 × 390), « Menu » se lit mal par moments pendant la bascule d'un bloc, quand son bord incliné passe dessous (4 relevés sur une centaine).
 - Piège pour les tests : cliquer la croix du tiroir pendant qu'il glisse le bloque, sur la version en ligne aussi. C'est Playwright qui fait défiler l'élément ; attendre qu'il soit immobile.
 - Captures : `captures/menu-coin/` (hors git).
+
+## 2026-12-20 : un tissu violet dans le hero (essai)
+
+- Branche : `afk/2026-12-20-hero-tissu`, partie du `main` local
+- Début : 19:44
+- Périmètre : les cinq points de `docs/TODO.md`, d'après `docs/AFK-HERO-TISSU.md`
+
+### Point 1, le tissu : fait
+
+- Fichiers : `app/hero-fabric.tsx`, `app/page.tsx`, `app/globals.css`.
+- Une enveloppe blanche recouvre le faisceau, et le canvas n'en occupe que le haut, jusqu'à la liste des métiers. Le blanc sous les textes est donc celui de la page, pas un calcul, et il y a moins de pixels à dessiner. La hauteur est mesurée sur la liste elle-même, pas recopiée du tableau du brief : elle suit un changement de texte ou de taille de police.
+- Les côtes sont à 45° et non 44° : leur écart tombe ainsi sur un nombre entier de pixels, à toutes les densités et à tous les zooms. C'est ce qui évite le moiré.
+- Densité 3 : le canvas est dessiné à 1,5 et non à 2, pour que l'agrandissement reste entier.
+- `BEAM_ONLY` lit `--fold` et `--turn` dans le CSS : la bande suit le faisceau, sans valeur recopiée.

@@ -21,3 +21,11 @@
 - [x] **Maquettes** : les cinq visuels. (fait en AFK : une même carte de verre clair, cinq contenus, sans image)
 - [x] **Votre équipe** : le sixième dégradé et son visuel. (fait en AFK : panneau pleine largeur, trois pastilles, pied vif vide)
 - [x] **Vérifications**, `README.md` et journal. (fait en AFK : contrôles verts dans Chromium et WebKit aux huit tailles, réserves sur le logo dans [AFK-LOG.md](AFK-LOG.md))
+
+## Le tissu du hero (brief : [AFK-HERO-TISSU.md](AFK-HERO-TISSU.md))
+
+- [x] **Tissu** : le canvas, la trame, les plis, la lumière, les couleurs, le fondu et le booléen. (fait en AFK : WebGL sans dépendance, canvas limité au haut du hero, côtes calées sur les pixels)
+- [ ] **Cœur** : imprimé dans la trame.
+- [ ] **Mouvement** : l'ondulation et la souris.
+- [ ] **Replis et sobriété** : sans WebGL, sans JavaScript, mouvement réduit, arrêt hors de l'écran.
+- [ ] **Vérifications**, `README.md` et journal.

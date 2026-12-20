@@ -837,6 +837,21 @@ button.button:hover {
   padding: 100px var(--margin) var(--spacing-80);
 }
 
+/* The fabric (hero-fabric.tsx) and the white under it hide the beam, and pass
+   under the veil. */
+.hero-fabric {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  background: var(--color-canvas);
+  pointer-events: none;
+}
+
+.hero-fabric canvas {
+  display: block;
+}
+
 .hero-words {
   display: grid;
   gap: var(--spacing-32);

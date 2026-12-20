@@ -19,6 +19,7 @@ import {
 } from "./content";
 import { Example } from "./examples";
 import { FaqSchema } from "./faq-schema";
+import { HeroFabric } from "./hero-fabric";
 import { HEART, HEART_FOLD } from "./logos";
 import { MenuToggle } from "./menu-toggle";
 import { QualificationForm } from "./qualification-form";
@@ -81,6 +82,7 @@ export default function Home() {
       <main id={ANCHORS.top}>
         {/* 2. First screen: everything at the bottom, under the light. */}
         <section className="hero violet on-light" aria-labelledby="hero-title">
+          <HeroFabric />
           <div className="hero-words">
             <ul className="bullets hero-tags">
               {SERVICES.items.map(({ title }) => (
