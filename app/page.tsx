@@ -3,7 +3,6 @@ import { BookingButton } from "./booking-button";
 import {
   ANCHORS,
   CLOSING,
-  EXAMPLE,
   FAQ,
   FOOTER,
   FORM,
@@ -34,59 +33,6 @@ function MaybeLink({ link, className }: { link: Link; className?: string }) {
 /** Grey stand-in for a missing picture: never a generated or found image. */
 function Placeholder({ ratio }: { ratio: string }) {
   return <div className="placeholder" style={{ aspectRatio: ratio }} aria-hidden="true" />;
-}
-
-const EX = HERO.examples;
-
-/** The four samples of the first screen: dark glass over the violet light. */
-function HeroCards() {
-  return (
-    <div className="hero-cards" aria-hidden="true">
-      <div className="example">
-        <p className="label">{EXAMPLE}</p>
-        <div className="example-body">
-          <p className="h6">{EX.redesign.title}</p>
-          <p className="subtle">{EX.redesign.client}</p>
-          <p className="label">{EX.redesign.before.label}</p>
-          <p className="subtle">
-            <s>{EX.redesign.before.text}</s>
-          </p>
-          <p className="label">{EX.redesign.after.label}</p>
-          <p>{EX.redesign.after.text}</p>
-        </div>
-      </div>
-      <div className="example">
-        <p className="label">{EXAMPLE}</p>
-        <div className="example-body">
-          <p className="h6">{EX.search.title}</p>
-          <p className="example-query">{EX.search.query}</p>
-          <p>{EX.search.answer}</p>
-        </div>
-      </div>
-      <div className="example">
-        <p className="label">{EXAMPLE}</p>
-        <div className="example-body">
-          <p className="h6">{EX.automation.title}</p>
-          <ol className="bullets example-steps">
-            {EX.automation.steps.map((step, index) => (
-              <li key={step} data-next={index === 2 || undefined}>
-                {step}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </div>
-      <div className="example">
-        <p className="label">{EXAMPLE}</p>
-        <div className="example-body">
-          <p className="h6">{EX.app.title}</p>
-          <p className="subtle">{EX.app.screen}</p>
-          <p>{EX.app.text}</p>
-          <div className="example-progress" />
-        </div>
-      </div>
-    </div>
-  );
 }
 
 const services = new Map(SERVICES.items.map((item) => [item.id, item]));
@@ -136,25 +82,22 @@ export default function Home() {
       </header>
 
       <main id={ANCHORS.top}>
-        {/* 2. First screen: everything at the bottom, the samples in the light. */}
+        {/* 2. First screen: everything at the bottom, under the light. */}
         <section className="hero violet on-dark" aria-labelledby="hero-title">
-          <div className="hero-text">
-            <div className="hero-words">
-              <ul className="bullets hero-tags">
-                {SERVICES.items.map(({ title }) => (
-                  <li key={title}>{title}</li>
-                ))}
-              </ul>
-              <h1 className="h1" id="hero-title">
-                {HERO.title}
-              </h1>
-            </div>
-            <div className="hero-side">
-              <p>{HERO.subtitle}</p>
-              <BookingButton />
-            </div>
+          <div className="hero-words">
+            <h1 className="h1" id="hero-title">
+              {HERO.title}
+            </h1>
+            <ul className="bullets hero-tags">
+              {SERVICES.items.map(({ title }) => (
+                <li key={title}>{title}</li>
+              ))}
+            </ul>
           </div>
-          <HeroCards />
+          <div className="hero-side">
+            <p>{HERO.subtitle}</p>
+            <BookingButton />
+          </div>
         </section>
 
         {/* 3. Métiers: the title in light mode, then the page goes black. */}

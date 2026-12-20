@@ -61,29 +61,6 @@ export const HERO = {
   title: "L’agence web qui relie votre site, vos clients et vos outils.",
   subtitle:
     "On refait votre site et on le rend visible sur Google et dans les IA. On automatise ce qui vous prend du temps et on crée les applications qui vous manquent.",
-  /** Gaël's four sample cards of the first screen: illustrations, never proof. */
-  examples: {
-    redesign: {
-      title: "Refonte de site",
-      client: "Cabinet de conseil",
-      before: { label: "Avant", text: "« Des solutions innovantes pour vos enjeux »" },
-      after: { label: "Après", text: "« On réduit la facture d’énergie des usines »" },
-    },
-    search: {
-      title: "Google et les IA",
-      query: "« logiciel de gestion de flotte »",
-      answer: "Votre entreprise, dans les réponses",
-    },
-    automation: {
-      title: "Automatisation",
-      steps: ["Demande reçue", "Fiche client créée", "Relance programmée"],
-    },
-    app: {
-      title: "Application sur mesure",
-      screen: "Espace client",
-      text: "Vos clients suivent leur projet en ligne",
-    },
-  },
 };
 
 /** The six métiers of Gaël's V2 (docs/ACCUEIL-V2.md, block 3). `ia`, `outils`
@@ -494,9 +471,6 @@ export const UI = {
   project: "Décrire mon projet",
   pausePledges: "Arrêter le défilement des engagements",
 };
-
-/** Marks every sample card as an illustration. */
-export const EXAMPLE = "Exemple";
 
 /** Section labels, written for this version (docs/TEXTES-ACCUEIL.md marks them
  *  "(interface)"). */

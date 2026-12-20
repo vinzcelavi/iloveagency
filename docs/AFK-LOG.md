@@ -139,3 +139,9 @@ Choix que le brief ne tranchait pas :
 - Le bouton en haut à droite fait 218 × 64 px, la hauteur de la barre, pour 209 px prévus. Il suit les couleurs de la page, avec un contour d'un pixel de la couleur du fond.
 - Menu ouvert, « Décrire mon projet » est caché dans la barre recouverte : il n'est ni lu ni atteint deux fois.
 - Sur les fiches blanches qui basculent et s'assombrissent, les lettres du logo tombent à environ 3:1 à la toute fin du mouvement. C'était déjà le cas avec l'ancien logo en haut à gauche.
+
+### Point 3, le hero allégé : fait
+
+- Fichiers : `app/page.tsx`, `app/content.ts`, `app/globals.css`.
+- Les cartes sont retirées partout, avec le palier à 1199 px qui ne servait qu'à elles. Le hero passe à deux colonnes simples, puis à une seule sous 992 px.
+- Le hero tient dans l'écran, sauf à 320 × 640 (723 px) et à 844 × 390 (491 px), où l'on défile un peu.

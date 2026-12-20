@@ -757,20 +757,14 @@ button.button:hover {
 
 .hero {
   display: grid;
-  grid-template: "cards cards cards" 1fr "words words side" auto / 1fr 1fr 1fr;
-  gap: var(--spacing-64) var(--gutter);
+  grid-template-columns: 2fr 1fr;
+  align-items: end;
+  gap: var(--spacing-24) var(--gutter);
   min-height: 100svh;
   padding: 100px var(--margin) var(--spacing-32);
 }
 
-/* Only a box on small screens, where it fills the first one. */
-.hero-text {
-  display: contents;
-}
-
 .hero-words {
-  grid-area: words;
-  align-self: end;
   display: grid;
   gap: var(--spacing-32);
 }
@@ -787,81 +781,14 @@ button.button:hover {
 }
 
 .hero-side {
-  grid-area: side;
-  align-self: end;
   display: grid;
   justify-items: start;
   gap: var(--spacing-24);
 }
 
-.hero-cards {
-  grid-area: cards;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: start;
-  gap: var(--gutter);
-  width: calc((100% - var(--gutter)) * 2 / 3);
-  margin-left: auto;
-}
-
-.example {
-  display: grid;
-  align-content: space-between;
-  gap: var(--spacing-32);
-  min-height: 280px;
-  padding: var(--spacing-16);
-  border: var(--borderWidth-default) solid var(--fill-faint);
-  border-radius: var(--radius-default);
-  background: rgba(0, 0, 0, 0.56);
-  backdrop-filter: blur(24px);
-}
-
-.example:nth-child(2) {
-  margin-top: var(--spacing-32);
-}
-
-.example:nth-child(3) {
-  margin-top: var(--spacing-64);
-}
-
-.example:nth-child(4) {
-  margin-top: calc(var(--spacing-64) + var(--spacing-32));
-}
-
-.example-body {
-  display: grid;
-  gap: var(--spacing-8);
-}
-
-.example-body .label {
-  margin-top: var(--spacing-8);
-}
-
-.example-query {
-  padding: var(--spacing-8) var(--spacing-12);
-  border-radius: var(--radius-panel);
-  background: var(--fill-faint);
-}
-
-.example-steps {
-  display: grid;
-  gap: var(--spacing-8);
-}
-
-.example-steps li[data-next] {
-  color: var(--tone-subtle);
-}
-
-.example-steps li[data-next]::before {
-  border: var(--borderWidth-default) solid currentColor;
-  background: none;
-}
-
-.example-progress {
-  height: var(--spacing-4);
-  margin-top: var(--spacing-8);
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--fg) 64%, var(--fill-faint) 64%);
+/* Up there it is in the header. */
+.hero .booking-button {
+  display: none;
 }
 
 /* ---------- 3. Services ---------- */
@@ -1654,7 +1581,7 @@ button.button:hover {
   min-height: 0;
 }
 
-/* ---------- Below 1400px, 1200px, then 992px ---------- */
+/* ---------- Below 1400px, then 992px ---------- */
 
 /* Where the text runs over the fold, the violet is dimmed: white on the full
    one is only 3.7:1. */
@@ -1662,12 +1589,6 @@ button.button:hover {
   .closing {
     --violet: #6252b4;
     --violet-light: #7566c4;
-  }
-}
-
-@media (max-width: 1199px) {
-  .hero-cards {
-    width: 100%;
   }
 }
 
@@ -1682,28 +1603,12 @@ button.button:hover {
   }
 
   .hero {
-    display: block;
-  }
-
-  .hero-text {
-    display: grid;
+    grid-template-columns: 1fr;
     align-content: end;
-    gap: var(--spacing-24);
-    min-height: calc(100svh - 100px - var(--spacing-32));
   }
 
-  .hero-text > * {
-    grid-area: auto;
-  }
-
-  .hero-cards {
-    grid-template-columns: 1fr 1fr;
-    margin-top: var(--spacing-64);
-  }
-
-  .hero .example {
-    min-height: 0;
-    margin-top: 0;
+  .hero .booking-button {
+    display: inline-flex;
   }
 
   .sheet-services-2,
@@ -1813,10 +1718,6 @@ button.button:hover {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-8) var(--spacing-16);
-  }
-
-  .hero-cards {
-    grid-template-columns: 1fr;
   }
 
   .services {
