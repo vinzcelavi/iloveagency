@@ -8,7 +8,7 @@ import { HEART, HEART_FOLD } from "./logos";
 const CORNER_ONLY = true;
 
 /** Whether the logo's heart is printed in the fabric. */
-const SHOW_HEART = true;
+const SHOW_HEART = false;
 
 /** The folds: each is a wave across the cloth. `length` is the distance between
  *  two crests and `speed` how fast they come down, in px and px/s; `lean` tilts
