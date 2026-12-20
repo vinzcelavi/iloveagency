@@ -828,7 +828,7 @@ button.button:hover {
   align-items: end;
   gap: var(--spacing-24) var(--gutter);
   min-height: 100svh;
-  padding: 100px var(--margin) var(--spacing-32);
+  padding: 100px var(--margin) var(--spacing-64);
   background: var(--bg);
   color: var(--fg);
 }
