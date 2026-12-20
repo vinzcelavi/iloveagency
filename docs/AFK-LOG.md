@@ -345,7 +345,7 @@ Remplace, dans la section précédente, le tableau des dégradés, la mise en pa
 
 ## 2026-12-20, suite : cœur, « i » et majuscules
 
-- **Cœur des titres** : toujours blanc, avec son pli à 56 % d'opacité, comme les deux violets du logo. Le logo de l'en-tête n'a pas changé : sur les blocs, son cœur reste d'un seul blanc.
+- **Cœur des titres** : toujours blanc, le pli du bas plein et le reste à 72 % d'opacité, dans le même sens que les deux violets du logo (d'abord essayé à l'envers, à 56 %). Le logo de l'en-tête n'a pas changé : sur les blocs, son cœur reste d'un seul blanc.
 - **« i ♥ Design »** : « i » minuscule dans les cinq blocs, à l'essai.
 - **« À part »** : une étiquette grise en capitales, sans deux-points, comme « Refonte de site ». Le titre devient « Votre équipe ».
 - **Sous-titre de Growth** : « Acquisition de clients », un texte nouveau, **à valider**. Le hero et le pied de page gardent « Growth ».

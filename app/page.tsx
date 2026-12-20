@@ -19,7 +19,7 @@ import {
 } from "./content";
 import { Example } from "./examples";
 import { FaqSchema } from "./faq-schema";
-import { HEART, HEART_FRONT } from "./logos";
+import { HEART, HEART_FOLD } from "./logos";
 import { MenuToggle } from "./menu-toggle";
 import { QualificationForm } from "./qualification-form";
 
@@ -122,8 +122,8 @@ export default function Home() {
                       <span className="h1 sheet-brand">
                         i{" "}
                         <svg viewBox="0 0 200 200" role="img" aria-label="love">
-                          <path d={HEART} fill="currentColor" fillOpacity="0.56" />
-                          <path d={HEART_FRONT} fill="currentColor" />
+                          <path d={HEART} fill="currentColor" fillOpacity="0.72" />
+                          <path d={HEART_FOLD} fill="currentColor" />
                         </svg>{" "}
                         {service.brand}
                       </span>{" "}
