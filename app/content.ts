@@ -20,11 +20,11 @@ export const ANCHORS = {
   journal: "carnet",
 } as const;
 
-/** Gaël's V2 (docs/ACCUEIL-V2.md, block 0), word for word. */
+/** Gaël's V2 (docs/ACCUEIL-V2.md, block 0), word for word but for the offer. */
 export const META = {
   title: "L’agence web qui relie votre site, vos clients et vos outils",
   description:
-    "On refait votre site et on le rend visible sur Google et dans les IA. On automatise vos tâches et on crée vos applications. Premier échange d’1 h gratuit.",
+    "On refait votre site et on le rend visible sur Google et dans les IA. On automatise vos tâches et on crée vos applications. Premier échange offert.",
 };
 
 export const CTA: Link = {
@@ -33,7 +33,7 @@ export const CTA: Link = {
 };
 
 /** Second line of the booking button. */
-export const CTA_NOTE = "1 h en visio, gratuit";
+export const CTA_NOTE = "Premier échange offert";
 
 /** The cal.com event behind every booking button, as `user/event`.
  *  Placeholder: a 15-minute event, until the one-hour one exists. */
@@ -42,7 +42,7 @@ export const CAL_LINK = "celavi/15min";
 /** Texts of the booking drawer (app/booking-drawer.tsx). */
 export const BOOKING = {
   title: CTA.label,
-  description: "1 h en visio, gratuit et sans engagement. Choisissez un créneau.",
+  description: "Premier échange offert, en visio et sans engagement. Choisissez un créneau.",
   close: "Fermer",
 };
 
@@ -205,7 +205,7 @@ export const TEAM = {
     { text: "Code et données à votre nom", icon: 0 },
     { text: "SEO prévu dès le départ", icon: 4 },
     { text: "Zéro dépendance à la pub", icon: 2 },
-    { text: "1 h en visio, gratuit", icon: 3 },
+    { text: "Premier échange offert", icon: 3 },
   ],
 };
 
@@ -215,7 +215,7 @@ export const METHOD = {
   steps: [
     {
       lead: "On fait le point.",
-      text: "1 h en visio, gratuite. On regarde votre site et vos outils, et on vous dit par où commencer.",
+      text: "Un premier échange en visio, offert. On regarde votre site et vos outils, et on vous dit par où commencer.",
     },
     { lead: "On chiffre.", text: "Vous recevez un devis avec ce qui est compris et le calendrier." },
     {
@@ -229,7 +229,7 @@ export const METHOD = {
  *  the help lines, the step 4 title, the field labels and the note for "no
  *  site yet" are interface words written around them. */
 export const FORM = {
-  title: "Parlons de votre site. 1 h en visio, gratuit.",
+  title: "Parlons de votre site. Premier échange offert.",
   duration: "1 min",
   back: "Retour",
   next: "Continuer",
@@ -349,7 +349,7 @@ export const FAQ: {
         {
           question: "Combien coûte la refonte d’un site internet ?",
           answer:
-            "Le prix d’une refonte dépend du nombre de pages, du design, des textes à réécrire et des fonctions à développer. On le chiffre après un premier échange d’1 h, gratuit. Vous recevez un devis détaillé avant de vous engager.",
+            "Le prix d’une refonte dépend du nombre de pages, du design, des textes à réécrire et des fonctions à développer. On le chiffre après un premier échange, offert. Vous recevez un devis détaillé avant de vous engager.",
         },
         {
           question: "Combien de temps prend une refonte ?",
@@ -449,7 +449,7 @@ export const FAQ: {
         {
           question: "Comment se passe le premier rendez-vous ?",
           answer:
-            "C’est une visio d’1 h, gratuite et sans engagement. On ouvre votre site ensemble, vous nous parlez de vos clients et de vos objectifs, et on vous dit par où on commencerait.",
+            "C’est un échange en visio, offert et sans engagement. On ouvre votre site ensemble, vous nous parlez de vos clients et de vos objectifs, et on vous dit par où on commencerait.",
         },
       ],
     },
