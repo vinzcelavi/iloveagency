@@ -7,9 +7,10 @@ import { LogoSwitcher } from "./logo-switcher";
 import { ModeShift } from "./mode-shift";
 import "./globals.css";
 
-// Altum's only family, in the three weights it uses: text, labels, buttons.
+// Altum's only family, in the three weights it uses (text, labels, buttons),
+// and 600 for the menu's button.
 const interTight = Inter_Tight({
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-inter-tight",
 });

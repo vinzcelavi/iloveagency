@@ -9,11 +9,11 @@ import { NAV, SOCIAL, UI, type Link } from "./content";
 function Pill({ label }: { label: string }) {
   return (
     <button type="button" className="menu-pill" popoverTarget="menu-panel" aria-label={label}>
-      <span className="menu-icon" />
       <span className="menu-label">
         <span>{UI.menu}</span>
         <span>{UI.close}</span>
       </span>
+      <span className="menu-icon" />
     </button>
   );
 }

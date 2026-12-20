@@ -353,13 +353,13 @@ button.button:hover {
 
 /* The logo on the left, the menu's button on the right, bare. The panel opens
    from that corner, to the left and down: its closed shape is the button's box,
-   whose width it has to know: the longer word (46px), the icon, their gap and
-   the paddings. 100% is the panel's width. */
+   whose width it has to know: the longer word (52px), its gap to the icon, the
+   icon and the paddings. 100% is the panel's width. */
 .header {
   --bar-height: var(--spacing-64);
   --bar-top: var(--spacing-12);
   --pill-pad: 20px;
-  --pill-width: calc(2.875rem + var(--spacing-8) + 20px + 2 * var(--pill-pad));
+  --pill-width: calc(3.25rem + var(--spacing-16) + var(--spacing-16) + 2 * var(--pill-pad));
   --panel-width: 520px;
   --closed-left: calc(100% - var(--pill-width));
   /* How long the panel takes to fold, and its closed shape to show or go. */
@@ -440,7 +440,7 @@ button.button:hover {
   display: flex;
   justify-content: end;
   align-items: center;
-  gap: var(--spacing-8);
+  gap: var(--spacing-16);
   width: var(--pill-width);
   height: var(--bar-height);
   padding: 0 var(--pill-pad);
@@ -449,9 +449,9 @@ button.button:hover {
   background: none;
   color: var(--fg);
   font-family: inherit;
-  font-size: var(--fontSize-button-small);
-  font-weight: var(--fontWeight-button-small);
-  line-height: var(--lineHeight-button-small);
+  font-size: var(--fontSize-nav-label);
+  font-weight: 600;
+  line-height: var(--lineHeight-nav-label);
   cursor: pointer;
 }
 
@@ -465,12 +465,10 @@ button.button:hover {
 }
 
 /* Two bars of 1.5px that meet and cross: 2px scaled down, because Chrome rounds
-   the height of a box to whole pixels. "Menu" is 9px shorter than "Fermer": the
-   icon stays up against it. */
+   the height of a box to whole pixels. It stays on the margin, after the word. */
 .menu-icon {
   position: relative;
-  translate: calc((1 - var(--open-x)) * 0.5625rem) 0;
-  width: 20px;
+  width: var(--spacing-16);
   height: var(--spacing-16);
 }
 
