@@ -38,6 +38,9 @@
   font-size: calc(var(--side) * 0.088);
   line-height: 1.2;
   text-align: center;
+  /* A layer of its own, moved whole: painted in place, its text would step
+     from pixel to pixel while its frame glides. */
+  will-change: translate;
 }
 
 .ring-card p {

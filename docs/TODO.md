@@ -35,5 +35,5 @@
 - [x] **Header 03** dans le menu, mise en page du 01, sans tissu. (fait en AFK : troisième choix « Cartes en anneau », tissu démonté en 03, anneau chargé à la demande et absent du build de production)
 - [x] **Cartes** : les quatre anciennes simplifiées et les deux nouvelles. (fait en AFK : six cartes blanches au texte droit dans un cadre qui tourne, textes dans `content.ts`)
 - [x] **Anneau** : le cercle, ses points, ses fils et son point central. (fait en AFK : canvas 2D sous les cartes, cinq points par intervalle au plus, fils violet pâle d'un pixel)
-- [ ] **Mouvement** : la rotation, les cartes qui pivotent, la souris.
+- [x] **Mouvement** : la rotation, les cartes qui pivotent, la souris. (fait en AFK : un tour en 60 s, cadres qui tournent avec l'anneau, fils qui s'écartent du curseur, ralenti au survol, sans saut)
 - [ ] **Replis, sobriété, vérifications**, `README.md` et journal.

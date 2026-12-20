@@ -29,6 +29,25 @@ const TILT = 30;
  *  cards leave free, `clear` px from their frames, `apart` px apart at least. */
 const DOTS = { most: 5, clear: 8, apart: 6 };
 
+/** One turn of the ring, in seconds: half as fast as Fourmula's (29 s), whose
+ *  cards carry no text. Hovering the ring takes this share off its speed. */
+const TURN = 60;
+const SLOW = 0.7;
+
+/** The cursor parts the wires near it: at most `push` px, for those `reach` px
+ *  away, less for those nearer or further. */
+const LENS = { reach: 56, push: 12 };
+
+/** Moves `value` to `target` without ever jumping, nor passing it: a critically
+ *  damped spring, exact whatever the step (the fabric's, hero-fabric.tsx). */
+function spring(value: { at: number; speed: number }, target: number, stiffness: number, step: number) {
+  const gap = value.at - target;
+  const push = (value.speed + stiffness * gap) * step;
+  const left = Math.exp(-stiffness * step);
+  value.at = target + (gap + push) * left;
+  value.speed = (value.speed - stiffness * push) * left;
+}
+
 /** How far a point is outside a card's frame, in px, the card at the origin
  *  and turned by `turn`: the distance to a square with rounded corners. */
 function outside(x: number, y: number, side: number, turn: number) {
@@ -55,6 +74,15 @@ function spin(box: HTMLElement) {
   let turn = 0;
   /** Where the dots sit, in degrees from the first card, ring at rest. */
   let dots: number[] = [];
+  let ratio = 0;
+  let last = 0;
+  let frame = 0;
+  const fine = matchMedia("(pointer: fine)");
+  /** The pointer, in the window; the lens that follows it, in the ring; and
+   *  how much the pointer is over the ring. */
+  let pointer: PointerEvent | null = null;
+  const lens = { x: { at: 0, speed: 0 }, y: { at: 0, speed: 0 }, depth: { at: 0, speed: 0 } };
+  const hover = { at: 0, speed: 0 };
 
   /** The largest square between the header and the texts, centred in both
    *  directions. The header is fixed and the hero starts the page: its bottom
@@ -70,7 +98,7 @@ function spin(box: HTMLElement) {
     box.style.cssText = `left: ${(width - size) / 2}px; top: ${(above + below - size) / 2}px; width: ${size}px; height: ${size}px; --side: ${side}px`;
     box.hidden = side < SIDE.least;
     box.toggleAttribute("data-small", side < SIDE.small);
-    const density = devicePixelRatio;
+    const density = (ratio = devicePixelRatio);
     canvas.width = canvas.height = Math.round(size * density);
     context.setTransform(density, 0, 0, density, 0, 0);
     // The arc a card covers: from its centre, along the circle, until the
@@ -110,8 +138,26 @@ function spin(box: HTMLElement) {
     context.globalAlpha = 0.28;
     context.beginPath();
     for (const angle of [...dots, ...cards.map((_, index) => (index * 360) / cards.length)]) {
+      const [x, y] = at(angle);
       context.moveTo(middle, middle);
-      context.lineTo(...(at(angle) as [number, number]));
+      // Pushed away from the lens, across the wire: not at all right under
+      // it, so that nothing jumps when it crosses, most `reach` px away. The
+      // bend is a curve through the wire's point nearest to the lens.
+      const length = Math.hypot(x - middle, y - middle);
+      const [dx, dy] = [(x - middle) / length, (y - middle) / length];
+      const [right, down] = [lens.x.at - middle, lens.y.at - middle];
+      const on = right * dx + down * dy;
+      const off = (down * dx - right * dy) / LENS.reach;
+      const beyond = Math.max(0, -on, on - length) / LENS.reach;
+      const push = -LENS.push * lens.depth.at * off * Math.exp(0.5 - off ** 2 / 2 - beyond ** 2);
+      const t = Math.min(Math.max(on / length, 0.25), 0.75);
+      const bend = push / (2 * t * (1 - t));
+      context.quadraticCurveTo(
+        middle + t * (x - middle) - dy * bend,
+        middle + t * (y - middle) + dx * bend,
+        x,
+        y,
+      );
     }
     context.stroke();
     context.globalAlpha = 1;
@@ -133,11 +179,58 @@ function spin(box: HTMLElement) {
     });
   }
 
+  function follow(step: number) {
+    let depth = 0;
+    let over = 0;
+    if (pointer) {
+      const corner = box.getBoundingClientRect();
+      const x = pointer.clientX - corner.left;
+      const y = pointer.clientY - corner.top;
+      const away = Math.hypot(x - size / 2, y - size / 2);
+      over = away < size / 2 ? 1 : 0;
+      // A new lens forms where the pointer is. One that is still there goes to
+      // it, never in a rush: too far behind, it fades and forms again. Off
+      // the ring, it fades where it is, rather than sweep the wires.
+      if (away < size / 2 + LENS.reach) {
+        if (lens.depth.at < 0.01) Object.assign(lens, { x: { at: x, speed: 0 }, y: { at: y, speed: 0 } });
+        const right = x - lens.x.at;
+        const down = y - lens.y.at;
+        const reach = Math.min(1, 160 / Math.hypot(right, down));
+        depth = reach ** 2;
+        spring(lens.x, lens.x.at + right * reach, 6, step);
+        spring(lens.y, lens.y.at + down * reach, 6, step);
+      }
+    }
+    spring(lens.depth, depth, 4, step);
+    spring(hover, over, 4, step);
+  }
+
+  function tick(now: number) {
+    frame = requestAnimationFrame(tick);
+    // After a pause the ring picks up where it was.
+    const step = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    follow(step);
+    turn = (turn + (360 / TURN) * (1 - SLOW * hover.at) * step) % 360;
+    if (devicePixelRatio !== ratio) resize();
+    else draw();
+  }
+
+  const move = (event: PointerEvent) => {
+    pointer = fine.matches && event.pointerType !== "touch" ? event : null;
+  };
+  const leave = () => {
+    pointer = null;
+  };
+
   const sizes = new ResizeObserver(resize);
 
   function stop() {
+    cancelAnimationFrame(frame);
     sizes.disconnect();
     window.removeEventListener("resize", resize);
+    window.removeEventListener("pointermove", move);
+    document.documentElement.removeEventListener("pointerleave", leave);
     delete box.dataset.ready;
   }
 
@@ -145,6 +238,9 @@ function spin(box: HTMLElement) {
   box.dataset.ready = "";
   for (const element of [hero, ...hero.children]) if (element !== box) sizes.observe(element);
   window.addEventListener("resize", resize);
+  window.addEventListener("pointermove", move, { passive: true });
+  document.documentElement.addEventListener("pointerleave", leave);
+  frame = requestAnimationFrame(tick);
   return stop;
 }
 
