@@ -12,3 +12,57 @@
   opacity: 1;
   transition: opacity var(--duration-fast) var(--easing-in);
 }
+
+/* A card per métier, its text upright in a frame that turns (--turn). Sizes
+   follow the card's side (--side), set by the script. */
+.ring-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: calc(var(--side) * 0.04);
+  width: var(--side);
+  height: var(--side);
+  padding: calc(var(--side) * 0.14);
+  color: var(--tone-subtle);
+  font-size: calc(var(--side) * 0.088);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ring-card p {
+  text-wrap: balance;
+}
+
+/* The frame: the tokens' rule and their two nearest shadows (media-1, media-2),
+   whose offsets turn against the frame so that the light stays above. */
+.ring-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 28%;
+  background: var(--bg);
+  rotate: var(--turn);
+  box-shadow:
+    0 0 0 var(--borderWidth-default) var(--fill-faint),
+    calc(sin(var(--turn)) * 5px) calc(cos(var(--turn)) * 5px) 10px rgba(0, 0, 0, 0.05),
+    calc(sin(var(--turn)) * 19px) calc(cos(var(--turn)) * 19px) 19px rgba(0, 0, 0, 0.04);
+}
+
+.ring-title {
+  color: var(--fg);
+  font-size: calc(var(--side) * 0.1);
+  font-weight: var(--fontWeight-label);
+}
+
+/* Too small for both: the title alone, larger. */
+.hero-ring[data-small] .ring-card p:not(.ring-title) {
+  display: none;
+}
+
+.hero-ring[data-small] .ring-title {
+  font-size: calc(var(--side) * 0.13);
+}

@@ -168,6 +168,18 @@ export const EXAMPLES = {
   team: ["PM", "PO", "Développeurs freelances"],
 };
 
+/** Header 03's ring (app/hero-ring.tsx): a card per métier, in their order.
+ *  Gaël's four sample cards cut down to their title and a short line, then two
+ *  written for the ring, Growth and the team. Illustrations, never proof. */
+export const RING = [
+  { title: EXAMPLES.redesign.title, text: "« On réduit la facture d’énergie »" },
+  { title: EXAMPLES.search.title, text: EXAMPLES.search.answer },
+  { title: "Growth", text: "Au-delà du bouche-à-oreille" },
+  { title: EXAMPLES.automation.title, text: "Demande reçue, client relancé" },
+  { title: EXAMPLES.app.title, text: "Vos clients suivent leur projet" },
+  { title: "Votre équipe tech", text: "Des développeurs en renfort" },
+];
+
 /** "Refonte de site", Gaël's new block after the métiers (block 4): the way
  *  in. Each point is a bold lead, then its sentence. */
 export const REDESIGN = {
