@@ -28,4 +28,4 @@
 - [x] **Cœur** : imprimé dans la trame. (fait en AFK : les deux tons du logo, déformé par les plis, traversé par les côtes)
 - [x] **Mouvement** : l'ondulation et la souris. (fait en AFK : plis à la vitesse de la vidéo, creux amorti sous le curseur, sans saut)
 - [x] **Replis et sobriété** : sans WebGL, sans JavaScript, mouvement réduit, arrêt hors de l'écran. (fait en AFK : repli identique au pixel à `main`, aucun dessin hors de l'écran)
-- [ ] **Vérifications**, `README.md` et journal.
+- [x] **Vérifications**, `README.md` et journal. (fait en AFK : contrôles verts dans Chromium et WebKit, aux huit tailles et dans les deux modes, détail dans [AFK-LOG.md](AFK-LOG.md))

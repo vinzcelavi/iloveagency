@@ -375,7 +375,11 @@ Remplace, dans la section précédente, le tableau des dégradés, la mise en pa
 
 - Branche : `afk/2026-12-20-hero-tissu`, partie du `main` local
 - Début : 19:44
+- Fin : 20:15
 - Périmètre : les cinq points de `docs/TODO.md`, d'après `docs/AFK-HERO-TISSU.md`
+- Résultat : cinq points faits, aucun bloqué. Rien n'est poussé, déployé ni fusionné.
+
+**Rappel : `CAL_LINK` vaut toujours `celavi/15min`, déjà en ligne. À remplacer par l'événement d'une heure.**
 
 ### Point 1, le tissu : fait
 
@@ -408,3 +412,70 @@ Remplace, dans la section précédente, le tableau des dégradés, la mise en pa
 - Sans carte graphique, le navigateur refuse le contexte (`failIfMajorPerformanceCaveat`) et le faisceau reste aussi, plutôt qu'un tissu dessiné par le processeur.
 - Départ après l'événement `load`, apparition en 500 ms.
 - Hors de l'écran : aucun dessin en 120 images, et les plis reprennent où ils étaient. Mouvement réduit : une image fixe, y compris si le réglage change en cours de visite.
+
+### Point 5, les vérifications : fait
+
+- Fichiers : `app/hero-fabric.tsx`, `README.md`, `docs/TODO.md`.
+- Corrigé pendant les contrôles : le bord du cœur scintillait sur quelques pixels (jusqu'à 48/255 en une image). Sa texture est maintenant lissée entre ses réductions : 9/255 au plus.
+
+#### Valeurs retenues
+
+| Sujet | Valeur |
+|---|---|
+| Côtes | À 45°, écart d'environ 4 px, calé sur un nombre entier de pixels |
+| Plis | À 26° ; quatre ondes de 156, 262, 99 et 61 px |
+| Vitesse | 14 à 18 px par seconde en travers des plis, soit 16 à 20 vers le bas |
+| Couleurs | `#9b86ff` dans l'ombre, `#cdc3ff` au milieu, presque blanc en pleine lumière |
+| Déplacement du cœur et des côtes | Environ 5 px en hauteur et 2,5 en largeur par unité de relief, moins que dans la vidéo |
+| Cœur | 52 % de la hauteur du tissu, 184 px au moins, coupé de 8 % |
+| Souris | Creux d'environ 130 px de rayon ; après la sortie, 10 % au bout d'une seconde, 1 % au bout de 1,75 s |
+| Coin du logo | Blanchi à 95 %, sur 460 px au plus |
+
+#### Contrôles, sur la version finale
+
+Dans Chromium (carte graphique) et WebKit, aux huit tailles, avec `BEAM_ONLY` à `false` puis à `true`, sauf mention contraire.
+
+- **Blanc** : 255 partout, de la liste des métiers jusqu'à 60 px dans la section suivante.
+- **Contrastes**, au pire de 20 images sur 15 s, curseur compris :
+
+| | Plancher | Toute la largeur | Faisceau seul |
+|---|---|---|---|
+| Lettres du logo | 7:1 | 12,9:1 | 12,9:1 |
+| Menu | 7:1 | 7,25:1 (1440 px) | 8,47:1 (320 px) |
+| Cœur du logo, 1440 px et plus | 3,4:1 | 3,5:1 | 3,5:1 |
+| Cœur du logo, 820 px | 2,5:1 | 3,5:1 | 3,5:1 |
+| Cœur du logo, 390 px | 2,4:1 | 3,47:1 | 3,47:1 |
+
+- **Côtes** : nettes en densité 1, 2 et 3, et à 90 et 110 % de zoom, d'après les captures (toute la largeur seulement).
+- **Souris** (Chromium, 1440 px, toute la largeur) : entrée rapide, traversée, sortie et défilement sans bouger la souris. Un bloc de 8 px change de 3/255 au plus d'une image à l'autre, contre 0,7 au repos.
+- **Fluidité** (Chromium, Apple M2), curseur en mouvement pendant 10 s : 16,7 ms de médiane et aucune image au-dessus de 25 ms, à 1440 × 900 et 1920 × 1080 en densité 2, et à 390 × 844 en densité 3 avec le processeur bridé par quatre. Une image coûte environ 4 à 5 ms à la carte graphique sur ordinateur, 1 ms à la taille du téléphone. Le démarrage n'ajoute aucune tâche longue.
+- **Replis** : sans JavaScript, sans WebGL et contexte perdu, hero identique au pixel à `main`. Hors de l'écran, aucun dessin en 120 images ; mouvement réduit, une image fixe.
+- **Reste du site** : en-tête, menu et tiroir comme avant ; les neuf autres sections identiques au pixel, ancres aux mêmes hauteurs. Aucun décalage de mise en page, aucune erreur en console ni d'hydratation. En développement, un seul tissu tourne malgré le double montage de React.
+- **Poids** : 3 Ko compressés (2 974 octets ; 3 257 avec `BEAM_ONLY`).
+- `tsc` et `pnpm build` passent, `/` reste statique. Les builds ont tourné dans des copies du dossier, pour ne pas gêner le serveur de développement.
+
+Deux écarts sont apparus puis ont disparu en refaisant la mesure : la photo du bouton, pas encore décodée au moment de la capture, et la section de fin, à 3/255 près, quand plusieurs navigateurs tournaient ensemble (48 captures identiques ensuite).
+
+**Non testé** : un vrai iPhone, un vrai Safari, Firefox, un écran à 120 Hz, une carte graphique faible.
+
+#### Captures, dans `captures/hero-tissu/` (hors git)
+
+- Hero : `hero-1440-toute-la-largeur.png`, `hero-1440-faisceau.png`, `hero-390-toute-la-largeur.png`, `hero-390-faisceau.png`, et `hero-390-safari-*.png` pour un écran de 390 × 664.
+- Mouvement, une image toutes les 0,5 s, comme `planche-video.png` : `mouvement-toute-la-largeur.png`, `mouvement-faisceau.png`.
+- Souris, une image toutes les 0,2 s : `souris-toute-la-largeur.png`, `souris-faisceau.png`.
+- Les scripts de contrôle sont dans `captures/outils-hero-tissu/`.
+
+### À valider
+
+- **Le mode** : je garderais toute la largeur (`false`). On y lit un tissu, avec de longs plis et le cœur à sa place. Le faisceau seul est plus calme et laisse Menu sur du blanc, mais les plis y sont trop courts et le cœur prend le centre de l'écran.
+- **Le tissu sur téléphone** : dans Safari, les barres du navigateur laissent sans doute environ 664 px de haut sur un iPhone de 390 px. Il ne reste alors que 100 px au-dessus de la liste : une bande derrière l'en-tête, sans cœur. Pour en voir plus, il faudrait raccourcir les textes du hero ou le laisser dépasser l'écran. À regarder sur un vrai téléphone.
+- **L'intensité du violet** : les ombres descendent à `#9b86ff`. C'est la limite basse pour Menu, à 7,25:1.
+- **La finesse des côtes** : environ 4 px, comme dans la vidéo.
+- **Le cœur** : plus foncé que le tissu, centré vers 91 % de la largeur, sous Menu. Écarté : plus clair que le tissu, invisible dans les plis lumineux.
+- **La vitesse** : celle de la vidéo.
+- **La force de la souris** : volontairement discrète.
+
+### Suite possible
+
+- Regarder le hero sur un vrai iPhone et dans un vrai Safari, puis choisir le mode.
+- Si l'essai est gardé, retirer `BEAM_ONLY` et le mode écarté, puis fusionner la branche dans `main`.
