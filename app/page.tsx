@@ -107,7 +107,7 @@ export default function Home() {
             </h1>
           </div>
           <div className="hero-side">
-            <p>{HERO.subtitle}</p>
+            <p className="h6">{HERO.subtitle}</p>
             <BookingButton />
           </div>
         </section>
