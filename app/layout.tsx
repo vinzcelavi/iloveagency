@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter_Tight } from "next/font/google";
+import "@silk-hq/components/layered-styles";
+import { BookingDrawerProvider } from "./booking-drawer";
 import { META } from "./content";
 import { LogoSwitcher } from "./logo-switcher";
 import { ModeShift } from "./mode-shift";
@@ -24,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr" className={interTight.variable}>
       <body>
-        {children}
+        <BookingDrawerProvider>{children}</BookingDrawerProvider>
         <ModeShift />
         {process.env.NODE_ENV === "development" && <LogoSwitcher />}
       </body>

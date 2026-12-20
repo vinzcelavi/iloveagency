@@ -5,3 +5,11 @@
 - [x] **Capsule** : le bouton centré en haut, sa version téléphone, le survol, l'en-tête séparé du logo. (fait en AFK : capsule dans son propre calque, logo identique au pixel près)
 - [x] **Ouverture et fermeture** : le panneau qui descend, le libellé, les lignes, le filet, le repli, le mouvement réduit. (fait en AFK : `clip-path` piloté par deux nombres, animation conforme à la vidéo)
 - [x] **Survol des liens et contrôles** : l'estompage sans trait, puis toutes les vérifications du brief. (fait en AFK : tout est vert dans Chromium et WebKit, détail dans [AFK-LOG.md](AFK-LOG.md))
+
+## Le hero clair (brief : [AFK-HERO-LIGHT.md](AFK-HERO-LIGHT.md))
+
+- [x] **cal.com et bouton avec photo** : le tiroir, le bouton partagé, la fin du formulaire. (fait en AFK : tiroir clair sur `celavi/15min`, un seul composant de bouton, réponses du formulaire dans les notes)
+- [ ] **En-tête** : logo à gauche, bouton à droite, Menu et « Décrire mon projet » dans la barre, version téléphone.
+- [ ] **Hero allégé** : cartes supprimées, métiers sous le h1, bouton sous la description à 991 px et moins seulement.
+- [ ] **Barre et panneau clairs**.
+- [ ] **Hero clair**, puis toutes les vérifications du brief et le `README.md`.

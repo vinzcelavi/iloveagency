@@ -114,3 +114,19 @@ Choix que le brief ne tranchait pas :
 
 - Barres de l'icône : 20 px de large et 1,5 px d'épaisseur, au lieu de 16 et 2.
 - Panneau ouvert : 520 px au lieu de 420, soit 60 px de plus que la barre de chaque côté (`--panel-width` dans `app/globals.css`). Rien ne change sous 768 px, où la barre a déjà la largeur du panneau.
+
+## 2026-12-20 : le hero clair, cal.com et le nouvel en-tête
+
+- Branche : `afk/2026-12-20-hero-clair`, partie de `main`
+- Début : 10:19
+- Périmètre : les cinq points de `docs/TODO.md`, d'après `docs/AFK-HERO-LIGHT.md`
+
+### Point 1, cal.com et le bouton avec photo : fait
+
+- Fichiers : `app/booking-drawer.tsx`, `app/booking-button.tsx`, `app/qualification-form.tsx`, `app/content.ts`, `app/layout.tsx`, `app/page.tsx`, `app/menu-toggle.tsx`, `app/globals.css`, `public/gael.jpg`, `package.json`.
+- Le bouton partagé remplace `CtaButton` et le bouton du menu. Le tiroir ferme lui-même le menu avant de s'ouvrir, et rend le focus au bouton Menu.
+- La croix est là à toutes les tailles. Le site principal ne l'a qu'à partir de 768 px et laisse la poignée seule sur téléphone.
+- Safari ne donne pas le focus à ce qu'on clique : les boutons le prennent eux-mêmes, pour que le tiroir sache à qui le rendre.
+- cal.com part après l'événement `load`, puis au premier moment de repos. Sur le site principal, il peut partir avant.
+- **Non vérifié : le vrai calendrier dans Safari.** La page de cal.com fige le WebKit de Playwright, même ouverte seule, sans notre code. Dans WebKit, les contrôles du tiroir se font donc avec un calendrier factice.
+- À l'ouverture du tiroir, Chrome écrit en console « Permissions policy violation: unload is not allowed ». Cela vient de Silk 0.10.1, sans effet visible.

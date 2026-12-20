@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { FORM, FORM_DONE } from "./content";
+import { useBookingDrawer } from "./booking-drawer";
+import { FORM } from "./content";
 
 const STEP_COUNT = 4;
 
@@ -9,8 +10,9 @@ const STEP_COUNT = 4;
  * The four screens of the root site's form (app/qualification-form.tsx), kept
  * in local state: what the visitor wants (several choices), their current
  * site (any address, or none yet), who they are (one click moves on), then
- * first name and email. No cal.com here: "Réserver" swaps the form for a
- * one-sentence confirmation. Nothing is sent.
+ * first name and email. "Réserver" opens the cal.com drawer with the name and
+ * email prefilled and the three answers on one line in the booking notes; the
+ * slot is picked in cal.com. Nothing else is sent.
  *
  * Hooks for CSS: the `qf-*` classes, `data-step` on the form, and
  * `aria-pressed` / `:checked` on the options.
@@ -24,35 +26,27 @@ export function QualificationForm({ className = "" }: { className?: string }) {
   const [profile, setProfile] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [done, setDone] = useState(false);
+  const booking = useBookingDrawer();
 
-  // Move focus to the new question (or the confirmation), so keyboard and
-  // screen reader users follow the change. Never on load.
+  // Move focus to the new question, so keyboard and screen reader users follow
+  // the change. Never on load.
   const heading = useRef<HTMLHeadingElement>(null);
-  const confirmation = useRef<HTMLParagraphElement>(null);
   const shownStep = useRef(step);
   useEffect(() => {
     if (shownStep.current === step) return;
     shownStep.current = step;
     heading.current?.focus({ preventScroll: true });
   }, [step]);
-  useEffect(() => {
-    if (done) confirmation.current?.focus({ preventScroll: true });
-  }, [done]);
-
-  if (done) {
-    return (
-      <div className={`qf qf-done ${className}`}>
-        <p className="qf-confirmation" ref={confirmation} tabIndex={-1} role="status">
-          {FORM_DONE}
-        </p>
-      </div>
-    );
-  }
 
   const question = [FORM.needs, FORM.site, FORM.profile, FORM.contact][step - 1];
   const titleId = `${id}-title`;
   const helpId = `${id}-help`;
+
+  function book() {
+    const siteAnswer = noSite ? FORM.site.noneNote : site.trim();
+    const notes = [needs.join(", "), siteAnswer, profile].filter(Boolean).join(" · ");
+    booking.open({ notes, name: name.trim(), email: email.trim() });
+  }
 
   function toggleNeed(need: string) {
     setNeeds((current) =>
@@ -67,7 +61,7 @@ export function QualificationForm({ className = "" }: { className?: string }) {
       aria-labelledby={titleId}
       onSubmit={(event) => {
         event.preventDefault();
-        if (step === STEP_COUNT) setDone(true);
+        if (step === STEP_COUNT) book();
         else setStep(step + 1);
       }}
     >
@@ -198,7 +192,15 @@ export function QualificationForm({ className = "" }: { className?: string }) {
             </label>
           </div>
           <div className="qf-end">
-            <button type="submit" className="qf-confirm">
+            <button
+              type="submit"
+              className="qf-confirm"
+              // Safari does not focus a clicked button: see booking-button.tsx.
+              onClick={(event) => event.currentTarget.focus()}
+              onPointerEnter={booking.warm}
+              onFocus={booking.warm}
+              aria-haspopup="dialog"
+            >
               {FORM.contact.confirm}
             </button>
           </div>

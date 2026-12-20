@@ -2,7 +2,8 @@
 
 import { useRef, type CSSProperties } from "react";
 import { AgencyLogo } from "./agency-logo";
-import { ANCHORS, CTA, CTA_NOTE, NAV, SOCIAL, UI, type Link } from "./content";
+import { BookingButton } from "./booking-button";
+import { ANCHORS, NAV, SOCIAL, UI, type Link } from "./content";
 
 /** The logo, then the pill: two bars that cross and a word that changes, all
  *  moved by --open-x. Drawn twice, in the bar and in the panel that covers it. */
@@ -50,10 +51,7 @@ export function MenuToggle() {
         <div className="menu-body">
           <ul className="menu-links">{lines(NAV, 0)}</ul>
           <ul className="menu-social">{lines(SOCIAL, 2)}</ul>
-          <a className="button" href={CTA.href} onClick={close}>
-            {CTA.label}
-            <span className="button-note">{CTA_NOTE}</span>
-          </a>
+          <BookingButton />
         </div>
       </nav>
     </>

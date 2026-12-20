@@ -32,8 +32,19 @@ export const CTA: Link = {
   href: `#${ANCHORS.form}`,
 };
 
-/** Second line of the CTA pill. */
+/** Second line of the booking button. */
 export const CTA_NOTE = "1 h en visio, gratuit";
+
+/** The cal.com event behind every booking button, as `user/event`.
+ *  Placeholder: a 15-minute event, until the one-hour one exists. */
+export const CAL_LINK = "celavi/15min";
+
+/** Texts of the booking drawer (app/booking-drawer.tsx). */
+export const BOOKING = {
+  title: CTA.label,
+  description: "1 h en visio, gratuit et sans engagement. Choisissez un créneau.",
+  close: "Fermer",
+};
 
 export const NAV: Link[] = [
   { label: "Nos métiers", href: `#${ANCHORS.services}` },
@@ -486,14 +497,11 @@ export const UI = {
 /** Marks every sample card as an illustration. */
 export const EXAMPLE = "Exemple";
 
-/** Interface words written for this version (docs/TEXTES-ACCUEIL.md marks
- *  them "(interface)"): section labels, the form's confirmation. */
+/** Section labels, written for this version (docs/TEXTES-ACCUEIL.md marks them
+ *  "(interface)"). */
 export const LABELS = {
   services: "Nos métiers",
   redesign: "Refonte de site",
   method: "Méthode",
   form: "Formulaire",
 };
-
-/** Shown in place of the form once "Réserver" is pressed: no booking here. */
-export const FORM_DONE = "Merci, c’est noté : on vous écrit très vite pour fixer le créneau de votre visio.";

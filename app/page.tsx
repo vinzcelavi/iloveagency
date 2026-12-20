@@ -1,9 +1,8 @@
 import { AgencyLogo } from "./agency-logo";
+import { BookingButton } from "./booking-button";
 import {
   ANCHORS,
   CLOSING,
-  CTA,
-  CTA_NOTE,
   EXAMPLE,
   FAQ,
   FOOTER,
@@ -28,16 +27,6 @@ function MaybeLink({ link, className }: { link: Link; className?: string }) {
   return (
     <a className={className} href={link.href}>
       {link.label}
-    </a>
-  );
-}
-
-/** The booking button: Altum's large pill, on two lines. */
-function CtaButton() {
-  return (
-    <a className="button" href={CTA.href}>
-      {CTA.label}
-      <span className="button-note">{CTA_NOTE}</span>
     </a>
   );
 }
@@ -153,7 +142,7 @@ export default function Home() {
             </div>
             <div className="hero-side">
               <p>{HERO.subtitle}</p>
-              <CtaButton />
+              <BookingButton />
             </div>
           </div>
           <HeroCards />
@@ -349,7 +338,7 @@ export default function Home() {
                 </h2>
                 <div className="faq-more">
                   <p>{FAQ.more}</p>
-                  <CtaButton />
+                  <BookingButton />
                 </div>
               </div>
             </div>
@@ -378,7 +367,7 @@ export default function Home() {
           <h2 className="h2" id="closing-title">
             {CLOSING.title}
           </h2>
-          <CtaButton />
+          <BookingButton />
         </section>
       </main>
 

@@ -229,6 +229,25 @@ button.button:hover {
   font-weight: var(--fontWeight-body);
 }
 
+/* Gaël's photo, then the two lines, left-aligned. The photo is as far from the
+   round end as from the top and the bottom. */
+.booking-button {
+  flex-direction: row;
+  gap: var(--spacing-12);
+  padding-left: calc((67px - 40px) / 2);
+  text-align: left;
+}
+
+.booking-button img {
+  flex: none;
+  border-radius: 50%;
+}
+
+.booking-words {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
 .button-small {
   flex: none;
   min-width: 0;
@@ -1111,8 +1130,7 @@ button.button:hover {
   cursor: pointer;
 }
 
-.qf-title,
-.qf-confirmation {
+.qf-title {
   margin-top: var(--spacing-24);
   font-size: var(--fontSize-h4);
   font-weight: var(--fontWeight-h4);
@@ -1120,15 +1138,8 @@ button.button:hover {
   letter-spacing: var(--letterSpacing-h4);
 }
 
-.qf-confirmation {
-  max-width: 22em;
-  padding-top: var(--spacing-44);
-  border-top: var(--borderWidth-default) solid var(--tone-faint);
-}
-
 /* Focus is moved there by script, after a step: nothing to outline. */
-.qf-title:focus,
-.qf-confirmation:focus {
+.qf-title:focus {
   outline: none;
 }
 
@@ -1463,6 +1474,116 @@ button.button:hover {
   from {
     transform: translateY(-50%);
   }
+}
+
+/* ---------- 12. Booking drawer ---------- */
+
+/* A white panel that floats off the edge of the page: on the right from 768px,
+   at the bottom below. Over the header. */
+.booking-view {
+  z-index: 1000;
+}
+
+.booking-backdrop {
+  background: rgba(0, 0, 0, 0.56);
+}
+
+/* Silk paints it white: the panel inside carries the colour. */
+.booking-content {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.booking-content-side {
+  width: min(572px, 100vw);
+  height: 100%;
+  padding: var(--spacing-12) var(--spacing-12) var(--spacing-12) 0;
+}
+
+/* Doubled to outrank Silk's own size. The sliver of page left above keeps it
+   reading as a sheet. */
+.booking-content-bottom.booking-content-bottom {
+  width: 100%;
+  height: calc(100% - max(env(safe-area-inset-top), var(--spacing-12)));
+  padding: 0 var(--spacing-8) max(env(safe-area-inset-bottom), var(--spacing-8));
+}
+
+.booking-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-default);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.booking-handle {
+  flex: none;
+  width: 40px;
+  height: var(--spacing-4);
+  margin: var(--spacing-12) auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--tone-faint);
+}
+
+.booking-head {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--spacing-16);
+  /* The side margin of cal.com's own content. */
+  padding: var(--spacing-24) var(--spacing-16) var(--spacing-12);
+}
+
+.booking-head .h6 {
+  margin-bottom: var(--spacing-4);
+}
+
+/* The cross of the menu's icon. */
+.booking-close {
+  position: relative;
+  flex: none;
+  width: var(--spacing-44);
+  height: var(--spacing-44);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--fill-faint);
+  color: var(--fg);
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--easing-in);
+}
+
+.booking-close::before,
+.booking-close::after {
+  content: "";
+  position: absolute;
+  inset: 21px 13px auto;
+  height: 2px;
+  background: currentColor;
+  scale: 1 0.75;
+  rotate: 45deg;
+}
+
+.booking-close::after {
+  rotate: -45deg;
+}
+
+@media (hover: hover) {
+  .booking-close:hover {
+    background: color-mix(in srgb, var(--fg) 16%, transparent);
+  }
+}
+
+.booking-scroll {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
 }
 
 /* ---------- Below 1400px, 1200px, then 992px ---------- */
