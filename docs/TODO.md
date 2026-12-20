@@ -13,3 +13,11 @@
 - [x] **Hero allégé** : cartes supprimées, métiers sous le h1, bouton sous la description à 991 px et moins seulement. (fait en AFK : cartes retirées du code, des textes et des styles)
 - [x] **Barre et panneau clairs**. (fait en AFK : blanc plein, contour fin, ombres des jetons, animation inchangée)
 - [x] **Hero clair**, puis toutes les vérifications du brief et le `README.md`. (fait en AFK : pli de lumière violet pâle sur blanc, contrôles verts dans Chromium et WebKit, détail dans [AFK-LOG.md](AFK-LOG.md))
+
+## Les cinq blocs métiers (brief : [AFK-BLOCS-METIERS.md](AFK-BLOCS-METIERS.md))
+
+- [x] **Structure** : cinq blocs au lieu de trois fiches, avec leur titre, leur numéro et leur cadre. (fait en AFK : un bloc par métier, plein écran dès 992 px)
+- [ ] **Dégradés** : les cinq fonds, les textes blancs, le logo de l'en-tête sur ces fonds.
+- [ ] **Maquettes** : les cinq visuels.
+- [ ] **Votre équipe** : le sixième dégradé et son visuel.
+- [ ] **Vérifications**, `README.md` et journal.

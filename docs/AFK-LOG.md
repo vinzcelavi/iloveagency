@@ -210,3 +210,15 @@ Les scripts de contrôle sont dans `captures/outils-hero-clair/` (hors git).
 
 - Ouvrir le tiroir dans un vrai Safari et sur un iPhone : c'est le seul endroit où le calendrier n'a pas pu être vérifié.
 - Mettre l'événement d'une heure, puis fusionner la branche dans `main`.
+
+## 2026-12-20, suite : les cinq blocs métiers
+
+- Branche : `afk/2026-12-20-blocs-metiers`, partie de `main`
+- Début : 14:48
+- Périmètre : les cinq points de `docs/TODO.md`, d'après `docs/AFK-BLOCS-METIERS.md`
+
+### Point 1, la structure : fait
+
+- Fichiers : `app/page.tsx`, `app/content.ts`, `app/globals.css`.
+- « Sites web » et les autres métiers s'affichent sous le titre sauf quand les deux mots sont les mêmes : c'est ce qui laisse « I ♥ Growth » seul, sans réglage à part.
+- Le numéro fait 8rem, le double du titre, et 5rem sur téléphone. Quand la ligne est trop étroite pour les deux (320 px), il passe au-dessus du titre, sauf pour « I ♥ AI », plus court.

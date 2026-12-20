@@ -6,7 +6,8 @@
  * tokens.css. Raw values, each from DESIGN.md: the section rhythm (320px,
  * 200px, 160px) and, measured by hand under "Uncertainties", the mobile text
  * sizes and paddings, the 0.0625em label tracking, the button heights (67px,
- * 48px, 36px), the 320px cards and the 400px pictures.
+ * 48px, 36px), the 320px cards and the 400px pictures. Ours: the numbers of
+ * the métier blocks, 8rem (5rem on a phone).
  * Violet is ours (the logo's heart): it stands for Altum's amber photos, in
  * the two `.violet` grounds, pale in the hero and deep in the closing section,
  * and nowhere else.
@@ -871,29 +872,88 @@ button.button:hover {
   padding-block: var(--spacing-100) 160px;
 }
 
+/* A métier fills the screen: its text under the fixed header, then its picture,
+   cut by the bottom edge. */
 .sheet {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: var(--gutter);
-  padding: var(--row) var(--margin);
+  grid-template-rows: 1fr auto;
+  min-height: 100svh;
+  overflow: clip;
   background: var(--bg);
   color: var(--fg);
 }
 
-.sheet-body {
+.sheet-text {
   display: grid;
-  gap: var(--spacing-64);
+  align-content: start;
+  padding: var(--spacing-100) var(--margin) var(--spacing-44);
 }
 
-.sheet-services {
-  display: grid;
-  gap: var(--gutter);
+.sheet-visual {
+  padding-inline: var(--margin);
 }
 
-.sheet-services-2 {
+/* Without room for both, the number goes above the title. */
+.sheet-head {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.sheet-head .h6 {
+  display: block;
+  margin-top: var(--spacing-12);
+}
+
+.sheet-brand {
+  white-space: nowrap;
+}
+
+/* As tall as Inter Tight's capitals, and on their baseline. */
+.sheet-brand svg {
+  height: 0.727em;
+}
+
+/* The line box is cut down to the digits, level with the title's capitals. */
+.sheet-number {
+  margin: 0.07em 0 0 auto;
+  font-size: 8rem;
+  line-height: 0.727;
+  letter-spacing: var(--letterSpacing-h1);
+}
+
+/* Open at the foot. */
+.sheet-lines {
+  display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-44);
+  margin-top: var(--spacing-32);
+  border: var(--borderWidth-default) solid var(--tone-faint);
+  border-bottom: 0;
+}
+
+.sheet-lines > div {
+  min-height: 160px;
+  padding: var(--spacing-24);
+}
+
+.sheet-lines > div + div {
+  border-left: var(--borderWidth-default) solid var(--tone-faint);
+}
+
+.sheet-lines dt {
+  margin-bottom: var(--spacing-12);
+}
+
+.sheet-lines dd {
+  max-width: 26rem;
+  font-size: var(--fontSize-h6);
+  line-height: var(--lineHeight-h6);
+}
+
+.sheet .button {
+  justify-self: center;
 }
 
 .service {
@@ -920,16 +980,6 @@ button.button:hover {
 
 .service-lines dt {
   margin-bottom: var(--spacing-4);
-}
-
-.sheet-services-1 .service-lines {
-  grid-template-columns: 1fr 1fr;
-  max-width: none;
-}
-
-.sheet .placeholder {
-  margin-top: var(--spacing-12);
-  box-shadow: var(--shadow-media-1), var(--shadow-media-2), var(--shadow-media-3), var(--shadow-media-4);
 }
 
 /* A sheet stays where its last line was read and tilts back while the next one
@@ -1675,7 +1725,27 @@ button.button:hover {
     display: inline-flex;
   }
 
-  .sheet-services-2,
+  .sheet {
+    min-height: 0;
+  }
+
+  .sheet-lines {
+    grid-template-columns: 1fr;
+  }
+
+  .sheet-lines > div {
+    min-height: 0;
+  }
+
+  .sheet-lines > div + div {
+    border-top: var(--borderWidth-default) solid var(--tone-faint);
+    border-left: 0;
+  }
+
+  .sheet .button {
+    margin-top: var(--spacing-24);
+  }
+
   .steps {
     grid-template: none / 1fr;
   }
@@ -1768,7 +1838,6 @@ button.button:hover {
 
   .split,
   .frame,
-  .sheet,
   .apart,
   .article {
     grid-template-columns: 1fr;
@@ -1798,16 +1867,18 @@ button.button:hover {
     min-height: 36px;
   }
 
-  .sheet-body,
+  .sheet-text {
+    padding-top: var(--spacing-80);
+  }
+
+  .sheet-number {
+    font-size: 5rem;
+  }
+
   .service {
     gap: var(--spacing-24);
   }
 
-  .sheet-services {
-    gap: var(--spacing-44);
-  }
-
-  .sheet-services-1 .service-lines,
   .rows li,
   .qf-fields {
     grid-template-columns: 1fr;

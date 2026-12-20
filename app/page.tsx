@@ -15,9 +15,9 @@ import {
   TEAM,
   UI,
   type Link,
-  type ServiceId,
 } from "./content";
 import { FaqSchema } from "./faq-schema";
+import { HEART } from "./logos";
 import { MenuToggle } from "./menu-toggle";
 import { QualificationForm } from "./qualification-form";
 
@@ -35,32 +35,26 @@ function Placeholder({ ratio }: { ratio: string }) {
   return <div className="placeholder" style={{ aspectRatio: ratio }} aria-hidden="true" />;
 }
 
-const services = new Map(SERVICES.items.map((item) => [item.id, item]));
-const sheets = SERVICES.groups.slice(0, 3);
-const apart = SERVICES.groups[3];
-const [apartLead, apartName] = apart.title.split(" : ");
+type Service = (typeof SERVICES.items)[number];
+
+const sheets = SERVICES.items.filter(({ brand }) => brand);
+const team = SERVICES.items.find(({ id }) => id === "equipe")!;
+const [apartLead, apartName] = SERVICES.apart.split(" : ");
 const [servicesLead, servicesEnd] = SERVICES.title.split(", ");
 
-/** One métier: its name and its link, then "Avant" and "Avec nous". */
-function Service({ id }: { id: ServiceId }) {
-  const service = services.get(id)!;
+/** "Avant" and "Avec nous". */
+function Lines({ service, className }: { service: Service; className: string }) {
   return (
-    <>
-      <div className="service-head">
-        <h4 className="h4">{service.title}</h4>
-        <a className="button button-small">{SERVICES.linkLabel}</a>
+    <dl className={className}>
+      <div>
+        <dt className="label">{SERVICES.labels.before}</dt>
+        <dd>{service.before}</dd>
       </div>
-      <dl className="service-lines">
-        <div>
-          <dt className="label">{SERVICES.labels.before}</dt>
-          <dd>{service.before}</dd>
-        </div>
-        <div>
-          <dt className="label">{SERVICES.labels.after}</dt>
-          <dd>{service.after}</dd>
-        </div>
-      </dl>
-    </>
+      <div>
+        <dt className="label">{SERVICES.labels.after}</dt>
+        <dd>{service.after}</dd>
+      </div>
+    </dl>
   );
 }
 
@@ -112,21 +106,29 @@ export default function Home() {
 
         <div className="dark-stretch">
           <div className="sheets">
-            {sheets.map(({ title, ids }, index) => (
-              <article className="sheet on-light" key={title}>
-                <p className="h2 sheet-number" aria-hidden="true">
-                  0{index + 1}
-                </p>
-                <div className="sheet-body">
-                  <h3 className="h2">{title}</h3>
-                  <div className={`sheet-services sheet-services-${ids.length}`}>
-                    {ids.map((id) => (
-                      <div className="service" id={id} key={id}>
-                        <Service id={id} />
-                        <Placeholder ratio={ids.length === 1 ? "907 / 400" : "445 / 300"} />
-                      </div>
-                    ))}
+            {sheets.map((service, index) => (
+              <article className="sheet on-light" id={service.id} key={service.id}>
+                <div className="sheet-text">
+                  <div className="sheet-head">
+                    <h3>
+                      <span className="h1 sheet-brand">
+                        I{" "}
+                        <svg viewBox="0 0 200 200" role="img" aria-label="love">
+                          <path d={HEART} fill="currentColor" />
+                        </svg>{" "}
+                        {service.brand}
+                      </span>{" "}
+                      {service.title !== service.brand && <span className="h6">{service.title}</span>}
+                    </h3>
+                    <p className="sheet-number" aria-hidden="true">
+                      0{index + 1}
+                    </p>
                   </div>
+                  <Lines service={service} className="sheet-lines" />
+                  <a className="button button-small">{SERVICES.linkLabel}</a>
+                </div>
+                <div className="sheet-visual">
+                  <Placeholder ratio="800 / 320" />
                 </div>
               </article>
             ))}
@@ -137,8 +139,12 @@ export default function Home() {
               <span className="unit">{apartLead} :</span> {apartName}
             </h3>
             <Placeholder ratio="4 / 5" />
-            <div className="service" id={apart.ids[0]}>
-              <Service id={apart.ids[0]} />
+            <div className="service" id={team.id}>
+              <div className="service-head">
+                <h4 className="h4">{team.title}</h4>
+                <a className="button button-small">{SERVICES.linkLabel}</a>
+              </div>
+              <Lines service={team} className="service-lines" />
             </div>
           </div>
 
