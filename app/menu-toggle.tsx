@@ -1,18 +1,15 @@
 "use client";
 
 import { useRef, type CSSProperties } from "react";
-import { AgencyLogo } from "./agency-logo";
 import { BookingButton } from "./booking-button";
 import { ANCHORS, NAV, SOCIAL, UI, type Link } from "./content";
 
-/** The logo, then the pill: two bars that cross and a word that changes, all
- *  moved by --open-x. Drawn twice, in the bar and in the panel that covers it. */
-function Bar({ label, onHome }: { label: string; onHome: () => void }) {
+/** The pill, with two bars that cross and a word that changes, then the way to
+ *  the form; --open-x moves them all. Drawn twice, in the bar and in the panel
+ *  that covers it. */
+function Bar({ label, onLeave }: { label: string; onLeave: () => void }) {
   return (
-    <div className="menu-bar">
-      <a className="header-logo" href={`#${ANCHORS.top}`} aria-label={UI.logoLabel} onClick={onHome}>
-        <AgencyLogo className="logo" letterColor="currentColor" capitals />
-      </a>
+    <div className="menu-bar on-dark">
       <button type="button" className="menu-pill" popoverTarget="menu-panel" aria-label={label}>
         <span className="menu-icon" />
         <span className="menu-label">
@@ -20,6 +17,9 @@ function Bar({ label, onHome }: { label: string; onHome: () => void }) {
           <span>{UI.close}</span>
         </span>
       </button>
+      <a className="menu-action" href={`#${ANCHORS.form}`} onClick={onLeave}>
+        {UI.project}
+      </a>
     </div>
   );
 }
@@ -45,9 +45,9 @@ export function MenuToggle() {
 
   return (
     <>
-      <Bar label={UI.menu} onHome={close} />
+      <Bar label={UI.menu} onLeave={close} />
       <nav className="menu-panel on-dark" id="menu-panel" popover="auto" aria-label={UI.navLabel} ref={panel}>
-        <Bar label={UI.closeMenu} onHome={close} />
+        <Bar label={UI.closeMenu} onLeave={close} />
         <div className="menu-body">
           <ul className="menu-links">{lines(NAV, 0)}</ul>
           <ul className="menu-social">{lines(SOCIAL, 2)}</ul>

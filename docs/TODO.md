@@ -9,7 +9,7 @@
 ## Le hero clair (brief : [AFK-HERO-LIGHT.md](AFK-HERO-LIGHT.md))
 
 - [x] **cal.com et bouton avec photo** : le tiroir, le bouton partagé, la fin du formulaire. (fait en AFK : tiroir clair sur `celavi/15min`, un seul composant de bouton, réponses du formulaire dans les notes)
-- [ ] **En-tête** : logo à gauche, bouton à droite, Menu et « Décrire mon projet » dans la barre, version téléphone.
+- [x] **En-tête** : logo à gauche, bouton à droite, Menu et « Décrire mon projet » dans la barre, version téléphone. (fait en AFK : trois éléments alignés, à 45 px au moins l'un de l'autre, capsule compacte sous 768 px)
 - [ ] **Hero allégé** : cartes supprimées, métiers sous le h1, bouton sous la description à 991 px et moins seulement.
 - [ ] **Barre et panneau clairs**.
 - [ ] **Hero clair**, puis toutes les vérifications du brief et le `README.md`.

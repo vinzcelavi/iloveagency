@@ -130,3 +130,12 @@ Choix que le brief ne tranchait pas :
 - cal.com part après l'événement `load`, puis au premier moment de repos. Sur le site principal, il peut partir avant.
 - **Non vérifié : le vrai calendrier dans Safari.** La page de cal.com fige le WebKit de Playwright, même ouverte seule, sans notre code. Dans WebKit, les contrôles du tiroir se font donc avec un calendrier factice.
 - À l'ouverture du tiroir, Chrome écrit en console « Permissions policy violation: unload is not allowed ». Cela vient de Silk 0.10.1, sans effet visible.
+
+### Point 2, l'en-tête : fait
+
+- Fichiers : `app/menu-toggle.tsx`, `app/page.tsx`, `app/mode-shift.tsx`, `app/globals.css`, `app/content.ts`.
+- Le logo, la barre et le bouton sont trois éléments fixes, sans calque commun. Le logo reprend ses deux dessins superposés : les lettres s'inversent selon le fond, le cœur garde ses violets.
+- Écarts mesurés à huit tailles, dans les deux moteurs : 46 px au moins entre le logo et la barre (820 px), 46 px entre la barre et le bouton (992 px).
+- Le bouton en haut à droite fait 218 × 64 px, la hauteur de la barre, pour 209 px prévus. Il suit les couleurs de la page, avec un contour d'un pixel de la couleur du fond.
+- Menu ouvert, « Décrire mon projet » est caché dans la barre recouverte : il n'est ni lu ni atteint deux fois.
+- Sur les fiches blanches qui basculent et s'assombrissent, les lettres du logo tombent à environ 3:1 à la toute fin du mouvement. C'était déjà le cas avec l'ancien logo en haut à gauche.

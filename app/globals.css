@@ -346,26 +346,42 @@ button.button:hover {
 
 /* ---------- 1. Header ---------- */
 
-/* The bar, then the panel that opens over it at the same place: both are
-   centred, so one number tells how far apart their sides are. */
+/* Three things on one line: the logo, the bar, the booking button. The panel
+   opens over the bar at the same place, and two numbers tell how far apart
+   their sides are. */
 .header {
   --bar-height: var(--spacing-64);
   --bar-inset: var(--spacing-8);
   --bar-top: var(--spacing-12);
   --bar-width: 400px;
   --panel-width: 520px;
-  --closed-side: calc((var(--panel-width) - var(--bar-width)) / 2);
-  position: fixed;
-  z-index: 999;
-  inset: var(--bar-top) 0 auto;
-  display: flex;
-  justify-content: center;
-  color: var(--fg);
-  pointer-events: none;
+  --closed-left: calc((var(--panel-width) - var(--bar-width)) / 2);
+  --closed-right: var(--closed-left);
 }
 
 .header > * {
-  pointer-events: auto;
+  position: fixed;
+  z-index: 999;
+  top: var(--bar-top);
+}
+
+.header-logo {
+  --fg: var(--color-canvas);
+  left: var(--margin);
+  display: flex;
+  align-items: center;
+  height: var(--bar-height);
+  color: var(--fg);
+  mix-blend-mode: difference;
+}
+
+.header-plain .header-logo,
+.header-heart {
+  mix-blend-mode: normal;
+}
+
+.header-heart {
+  pointer-events: none;
 }
 
 .logo {
@@ -377,15 +393,72 @@ button.button:hover {
   overflow: visible;
 }
 
+/* Same drawing twice, split between the two layers: paths 2 and 3 of
+   agency-logo.tsx are the heart. */
+.logo-letters path:is(:nth-of-type(2), :nth-of-type(3)),
+.logo-heart path:not(:nth-of-type(2), :nth-of-type(3)) {
+  display: none;
+}
+
+/* Follows the page's two colours, with a ring of the ground's: it stands out
+   everywhere, down to the white sheets of the dark stretch and the footer. */
+.header-booking {
+  right: var(--margin);
+  min-width: 0;
+  min-height: var(--bar-height);
+  padding: 0 var(--spacing-24) 0 var(--spacing-12);
+  box-shadow: 0 0 0 1px var(--bg);
+  font-size: var(--fontSize-button-small);
+}
+
+.header-booking .button-note {
+  font-size: var(--fontSize-label);
+}
+
+/* Opaque: the page scrolls under it. */
+.header-booking[href]:hover {
+  background: color-mix(in srgb, var(--fg) 88%, var(--bg));
+}
+
 .menu-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: var(--bar-width);
   height: var(--bar-height);
-  padding: var(--bar-inset) var(--bar-inset) var(--bar-inset) var(--spacing-24);
+  padding: var(--bar-inset);
   border-radius: calc(var(--bar-height) / 2);
   background: var(--color-fill-faint-inverse);
+}
+
+.header > .menu-bar {
+  inset-inline: 0;
+  width: var(--bar-width);
+  margin-inline: auto;
+}
+
+.menu-pill,
+.menu-action {
+  font-size: var(--fontSize-button-small);
+  font-weight: var(--fontWeight-button-small);
+  line-height: var(--lineHeight-button-small);
+  transition: background-color var(--duration-base) var(--easing-in);
+}
+
+.menu-action {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 var(--spacing-16);
+  border-radius: var(--radius-pill);
+  background: var(--fill-faint);
+  color: var(--fg);
+}
+
+/* Covered by its copy once the menu is open: not to be read or reached twice.
+   The delay lets the panel fade in over it with reduced motion. */
+.header:has(.menu-panel:popover-open) > .menu-bar .menu-action {
+  visibility: hidden;
+  transition: visibility 0s var(--duration-base);
 }
 
 .menu-pill {
@@ -398,12 +471,8 @@ button.button:hover {
   border-radius: var(--radius-pill);
   background: var(--fg);
   color: var(--bg);
-  font: inherit;
-  font-size: var(--fontSize-button-small);
-  font-weight: var(--fontWeight-button-small);
-  line-height: var(--lineHeight-button-small);
+  font-family: inherit;
   cursor: pointer;
-  transition: background-color var(--duration-base) var(--easing-in);
 }
 
 /* Two bars of 1.5px that meet and cross: 2px scaled down, because Chrome rounds
@@ -449,7 +518,6 @@ button.button:hover {
 /* The bar and its copy share their states: one takes over from the other under
    the pointer without a flash, and the focus, which stays in the bar when the
    panel covers it, still shows. */
-.header:has(.header-logo:focus-visible) .header-logo,
 .header:has(.menu-pill:focus-visible) .menu-pill {
   outline: var(--borderWidth-thick) solid var(--fg);
   outline-offset: 3px;
@@ -458,6 +526,10 @@ button.button:hover {
 @media (hover: hover) {
   .header:has(.menu-pill:hover) .menu-pill {
     background: var(--tone-subtle);
+  }
+
+  .header:has(.menu-action:hover) .menu-action {
+    background: color-mix(in srgb, var(--fg) 16%, transparent);
   }
 }
 
@@ -488,17 +560,13 @@ button.button:hover {
   opacity: 1;
 }
 
-.menu-panel .menu-bar {
-  width: auto;
-}
-
-/* The logo and the pill hold on to the panel's sides while it grows. */
-.menu-panel .header-logo {
-  translate: calc((1 - var(--open-x)) * var(--closed-side)) 0;
-}
-
+/* The pill and the action hold on to the panel's sides while it grows. */
 .menu-panel .menu-pill {
-  translate: calc((var(--open-x) - 1) * var(--closed-side)) 0;
+  translate: calc((1 - var(--open-x)) * var(--closed-left)) 0;
+}
+
+.menu-panel .menu-action {
+  translate: calc((var(--open-x) - 1) * var(--closed-right)) 0;
 }
 
 /* Scrolls by itself on a screen too short for it; the pill stays in place. The
@@ -576,8 +644,8 @@ button.button:hover {
     --fold: 450ms;
     opacity: 1;
     clip-path: inset(
-      0 calc((1 - var(--open-x)) * var(--closed-side)) calc((1 - var(--open-y)) * (100% - var(--bar-height))) round
-        calc(var(--bar-height) / 2)
+      0 calc((1 - var(--open-x)) * var(--closed-right)) calc((1 - var(--open-y)) * (100% - var(--bar-height)))
+        calc((1 - var(--open-x)) * var(--closed-left)) round calc(var(--bar-height) / 2)
     );
     /* Closing: the height waits for the content to fade. */
     transition:
@@ -600,7 +668,7 @@ button.button:hover {
      stands: the lines only go back behind their masks once the panel is
      hidden. */
   .menu-body {
-    translate: calc((1 - var(--open-x)) * var(--closed-side)) 0;
+    translate: calc((1 - var(--open-x)) * var(--closed-left)) 0;
     opacity: 0;
     transition: opacity var(--duration-base) var(--easing-in);
   }
@@ -1604,6 +1672,10 @@ button.button:hover {
 }
 
 @media (max-width: 991px) {
+  .header-booking {
+    display: none;
+  }
+
   .hero {
     --violet: #6252b4;
     --violet-light: #7566c4;
@@ -1685,19 +1757,44 @@ button.button:hover {
     height: 15.5px;
   }
 
-  /* The bar already has the panel's width. */
+  /* A compact capsule on the right, with the pill alone: the logo leaves no
+     room for more. The pill's width is a number, the longer word (46px), the
+     icon, their gap and the paddings, because the panel has to know where the
+     capsule's left side is. 100% is the panel's width. */
   .header {
     --bar-height: 56px;
     --bar-inset: 6px;
     --bar-top: var(--spacing-8);
-    --bar-width: 100%;
+    --pill-width: calc(2.875rem + 20px + var(--spacing-8) + 2 * var(--spacing-16));
+    --bar-width: calc(var(--pill-width) + 2 * var(--bar-inset));
     --panel-width: auto;
-    --closed-side: 0px;
-    padding-inline: var(--spacing-8);
+    --closed-left: calc(100% - var(--bar-width));
+    --closed-right: 0px;
+  }
+
+  .header > .menu-bar {
+    inset-inline: auto var(--spacing-8);
+  }
+
+  .header > .menu-bar .menu-action {
+    display: none;
+  }
+
+  .menu-bar {
+    flex-direction: row-reverse;
+  }
+
+  .menu-pill {
+    width: var(--pill-width);
   }
 
   .menu-panel {
     margin-inline: var(--spacing-8);
+  }
+
+  /* Both stay in place: the panel uncovers the action as it grows. */
+  .menu-panel :is(.menu-pill, .menu-action) {
+    translate: none;
   }
 
   .split,
