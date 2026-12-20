@@ -229,3 +229,10 @@ Les scripts de contrôle sont dans `captures/outils-hero-clair/` (hors git).
 - Les valeurs du brief sont gardées telles quelles. Seul changement : le bas de Growth est mélangé en `oklch`, du bleu à l'orange par le violet et le rose. En sRGB, il passait par un gris-brun terne.
 - La coupure entre la zone de texte et la partie vive suit la mise en page, sans hauteur écrite en dur : le texte a son dégradé, le visuel le sien, et ils se rejoignent sur la même couleur. Le texte ne peut donc jamais déborder sur la partie vive.
 - Le logo de l'en-tête est tout blanc sur toute la suite des blocs, y compris entre deux blocs (classe `header-metiers`).
+
+### Point 3, les maquettes : fait
+
+- Fichiers : `app/examples.tsx` (nouveau), `app/content.ts`, `app/page.tsx`, `app/globals.css`.
+- Une même carte pour les cinq : verre blanc à 72 %, étiquette « Exemple », tuiles blanches, traits gris à la place des textes. Les accents (bouton, coches, icônes, barre) prennent la couleur du bloc.
+- Les textes des quatre cartes du hero sont repris de l'historique au caractère près. Growth n'a pas de titre de carte : les trois mots du brief sont les titres de ses trois tuiles.
+- La barre de l'espace client est remplie à 64 %, comme avant, sans chiffre affiché.

@@ -1037,6 +1037,149 @@ button.button:hover {
   margin-bottom: var(--spacing-4);
 }
 
+/* A card of light glass, white enough for black text on all the gradients. No
+   blur: it would not show on a smooth ground. Its foot hangs below the block,
+   which cuts it. */
+.example {
+  --cut: var(--spacing-32);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  max-width: 800px;
+  min-height: calc(36svh + var(--cut));
+  margin: 0 auto calc(-1 * var(--cut));
+  padding: var(--spacing-24) var(--spacing-24) 0;
+  border: var(--borderWidth-default) solid color-mix(in srgb, var(--bg) 40%, transparent);
+  border-radius: var(--radius-default);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  color: var(--fg);
+}
+
+.example-body {
+  flex: 1;
+}
+
+.example-halves,
+.example-thirds,
+.example-app {
+  display: grid;
+  gap: var(--spacing-12);
+}
+
+.example-halves {
+  grid-template-columns: 1fr 1fr;
+}
+
+.example-thirds {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.example-app {
+  grid-template-columns: 1fr 2fr;
+}
+
+.example-tile {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-16);
+  padding: var(--spacing-24);
+  border-radius: var(--radius-panel);
+  background: var(--bg);
+}
+
+.example-tile:last-child {
+  padding-bottom: calc(var(--spacing-24) + var(--cut));
+}
+
+.example-past {
+  background: var(--fill-faint);
+}
+
+.example-past .h4 {
+  color: var(--tone-subtle);
+}
+
+.example-bars {
+  display: grid;
+  gap: var(--spacing-8);
+}
+
+.example-bars span {
+  height: var(--spacing-8);
+  border-radius: var(--radius-pill);
+  background: var(--fill-faint);
+}
+
+/* The accents take the colour of their block. */
+.example-icon {
+  width: var(--spacing-32);
+  height: var(--spacing-32);
+  color: var(--via);
+}
+
+.example-button {
+  width: 120px;
+  height: var(--spacing-32);
+  border-radius: var(--radius-pill);
+  background: var(--via);
+}
+
+.example-query {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12) var(--spacing-24);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+}
+
+.example-query .example-icon {
+  flex: none;
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+}
+
+.example-steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.example-steps {
+  gap: var(--spacing-12);
+}
+
+.example-steps li:not(:last-child) {
+  padding-bottom: var(--spacing-12);
+  border-bottom: var(--borderWidth-default) solid var(--fill-faint);
+}
+
+.example-check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--spacing-32);
+  height: var(--spacing-32);
+  border: var(--borderWidth-thick) solid var(--via);
+  border-radius: var(--radius-pill);
+}
+
+.example-check:has(svg) {
+  background: var(--via);
+}
+
+.example-check .example-icon {
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+  color: var(--bg);
+}
+
+.example-progress {
+  height: var(--spacing-8);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--via) 64%, var(--fill-faint) 64%);
+}
+
 /* A sheet stays where its last line was read and tilts back while the next one
    slides over it. Scroll-driven rather than `position: sticky`, which would
    hide the foot of a sheet taller than the screen. Without support, or with
@@ -1801,6 +1944,10 @@ button.button:hover {
     margin-top: var(--spacing-24);
   }
 
+  .example {
+    min-height: 0;
+  }
+
   .steps {
     grid-template: none / 1fr;
   }
@@ -1928,6 +2075,25 @@ button.button:hover {
 
   .sheet-number {
     font-size: 5rem;
+  }
+
+  .example {
+    padding: var(--spacing-16) var(--spacing-16) 0;
+  }
+
+  .example-halves,
+  .example-thirds,
+  .example-app {
+    grid-template-columns: 1fr;
+  }
+
+  .example-thirds .example-tile {
+    display: flex;
+    align-items: center;
+  }
+
+  .example-thirds .example-bars {
+    display: none;
   }
 
   .service {

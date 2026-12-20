@@ -16,6 +16,7 @@ import {
   UI,
   type Link,
 } from "./content";
+import { Example } from "./examples";
 import { FaqSchema } from "./faq-schema";
 import { HEART } from "./logos";
 import { MenuToggle } from "./menu-toggle";
@@ -128,7 +129,7 @@ export default function Home() {
                   <a className="button button-small">{SERVICES.linkLabel}</a>
                 </div>
                 <div className="sheet-visual">
-                  <Placeholder ratio="800 / 320" />
+                  <Example id={service.id} />
                 </div>
               </article>
             ))}

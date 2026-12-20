@@ -129,6 +129,36 @@ export const SERVICES: {
   apart: "À part : votre équipe",
 };
 
+/** The word on every mock-up of the métier blocks: illustrations, never proof. */
+export const EXAMPLE = "Exemple";
+
+/** What the mock-ups show: Gaël's four sample cards, then the words of the
+ *  Growth and team métiers above. */
+export const EXAMPLES = {
+  redesign: {
+    title: "Refonte de site",
+    client: "Cabinet de conseil",
+    before: { label: "Avant", text: "« Des solutions innovantes pour vos enjeux »" },
+    after: { label: "Après", text: "« On réduit la facture d’énergie des usines »" },
+  },
+  search: {
+    title: "Google et les IA",
+    query: "« logiciel de gestion de flotte »",
+    answer: "Votre entreprise, dans les réponses",
+  },
+  automation: {
+    title: "Automatisation",
+    steps: ["Demande reçue", "Fiche client créée", "Relance programmée"],
+  },
+  app: {
+    title: "Application sur mesure",
+    screen: "Espace client",
+    text: "Vos clients suivent leur projet en ligne",
+  },
+  growth: ["Lead magnets", "E-mailing", "Prospection LinkedIn"],
+  team: ["PM", "PO", "Développeurs freelances"],
+};
+
 /** "Refonte de site", Gaël's new block after the métiers (block 4): the way
  *  in. Each point is a bold lead, then its sentence. */
 export const REDESIGN = {
