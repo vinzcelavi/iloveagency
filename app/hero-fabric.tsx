@@ -280,6 +280,7 @@ function weave(box: HTMLElement) {
     screen.disconnect();
     reduced.removeEventListener("change", play);
     window.removeEventListener("pointermove", move);
+    window.removeEventListener("resize", resize);
     document.documentElement.removeEventListener("pointerleave", leave);
     canvas.removeEventListener("webglcontextlost", stop);
     canvas.remove();
@@ -294,6 +295,8 @@ function weave(box: HTMLElement) {
   screen.observe(canvas);
   reduced.addEventListener("change", play);
   window.addEventListener("pointermove", move, { passive: true });
+  // The texts can move without changing size (another layout of the hero).
+  window.addEventListener("resize", resize);
   document.documentElement.addEventListener("pointerleave", leave);
   // The browser took the context back: plain white again.
   canvas.addEventListener("webglcontextlost", stop);
