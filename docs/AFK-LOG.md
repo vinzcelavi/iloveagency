@@ -479,3 +479,16 @@ Deux écarts sont apparus puis ont disparu en refaisant la mesure : la photo du 
 
 - Regarder le hero sur un vrai iPhone et dans un vrai Safari, puis choisir le mode.
 - Si l'essai est gardé, retirer `BEAM_ONLY` et le mode écarté, puis fusionner la branche dans `main`.
+
+## 2026-12-20, suite : le tissu dans le coin
+
+Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le mode « faisceau seul ».
+
+- **Place** : le tissu ne remplit plus que le coin en haut à droite, à toutes les largeurs, d'après un tracé de Vincent. Sa limite part un peu avant le milieu du bord haut et s'écarte vers la droite ; sur téléphone, elle commence plus à gauche pour ne pas effacer le cœur.
+- **Réglages**, en tête de `app/hero-fabric.tsx` : `CORNER_ONLY` (à `true`) remplace `BEAM_ONLY` ; à `false`, le tissu reprend toute la largeur. `SHOW_HEART` (à `true`) affiche ou cache le cœur du logo.
+- Le cœur revient contre le bord droit de l'écran dans les deux modes. Le tissu ne lit plus `--fold` ni `--turn`.
+- **Corrigé en pleine largeur** : au-delà de 1 864 px, le logo s'écarte du bord et sortait de la zone éclaircie pour lui. À 2 560 px, son cœur tombait à 1,36:1. Cette zone suit maintenant la marge de la page. Les contrôles précédents s'arrêtaient à 1 920 px.
+- **Contrôles**, dans Chromium et WebKit, aux huit tailles plus 2 560 × 1 360, avec les deux réglages à `true` puis à `false` : blanc pur sous les textes, Menu à 7,25:1 au moins, cœur du logo à 3,66:1 dans le mode coin et au-dessus du plancher en pleine largeur, replis identiques au pixel à `main`.
+- **Fluidité** : 16,7 ms de médiane à 2 560 × 1 360 en densité 2, environ 8 ms de carte graphique par image. Poids : environ 3,1 Ko compressés.
+- L'en-tête, le menu et le tiroir n'ont pas été repassés au script : rien de ce qui a changé ne les touche.
+- Captures : `captures/hero-tissu/hero-*-coin*.png` (hors git).

@@ -3,9 +3,12 @@
 import { useEffect, useRef } from "react";
 import { HEART, HEART_FOLD } from "./logos";
 
-/** `true`: the fabric only fills the diagonal band of the beam it covers, the
- *  rest is white. `false`: it fills the top of the hero, edge to edge. */
-const BEAM_ONLY = false;
+/** `true`: the fabric only fills the top right corner, the rest is white.
+ *  `false`: it fills the top of the hero, edge to edge. */
+const CORNER_ONLY = true;
+
+/** Whether the logo's heart is printed in the fabric. */
+const SHOW_HEART = true;
 
 /** The folds: each is a wave across the cloth. `length` is the distance between
  *  two crests and `speed` how fast they come down, in px and px/s; `lean` tilts
@@ -30,10 +33,9 @@ precision highp float;
 uniform vec2 size;
 uniform float density;
 uniform float rib;
-uniform float logo;
+uniform vec2 logo;
 uniform vec3 heart;
 uniform sampler2D dye;
-uniform vec3 beam;
 uniform float folds[${FOLDS.length}];
 uniform float bends[${BENDS.length}];
 uniform vec3 cursor;
@@ -94,15 +96,14 @@ ${FOLDS.map(
   color *= mix(vec3(1.), vec3(.76, .68, 1.), (print.r - .45 * print.g) * (1. - .45 * r));
 
   // White before the list, and almost white under the logo, whose heart is violet too.
-  float white = smoothstep(.15, .98, p.y / size.y);
-  white = max(white, .95 - .95 * smoothstep(logo * .25, logo, length(p * vec2(1., 1.7))));
+  float white = smoothstep(${CORNER_ONLY ? ".4" : ".15"}, .98, p.y / size.y);
+  white = max(white, .95 - .95 * smoothstep(logo.y * .25, logo.y, length(vec2(max(p.x - logo.x, 0.), p.y * 1.7))));
 ${
-  BEAM_ONLY
+  CORNER_ONLY
     ? `
-  // The sector of the beam: a slow rise, then its sharp edge.
-  vec2 d = p - beam.xy;
-  a = degrees(mod(atan(d.x, -d.y) - beam.z, 6.2832));
-  white = max(white, 1. - smoothstep(14., 48., a) * (1. - smoothstep(60., 70., a)));`
+  // The corner: right of a line that leaves the middle of the top edge, sooner on
+  // a phone to keep the heart whole, and leans outwards.
+  white = mix(1., white, smoothstep(0., .24, p.x / size.x - min(.48, 1. - 250. / size.x) - .22 * p.y / size.y));`
     : ""
 }
   color = mix(color, vec3(1.), white);
@@ -198,27 +199,14 @@ function weave(box: HTMLElement) {
     gl!.uniform2f(at("size"), canvas.width / density, canvas.height / density);
     gl!.uniform1f(at("density"), density);
     gl!.uniform1f(at("rib"), Math.round(5.7 * density));
-    gl!.uniform1f(at("logo"), Math.min(460, width * 0.75));
-    let edge = width;
+    // The logo stands on the page's margin, far from the edge on a wide screen.
+    gl!.uniform2f(at("logo"), parseFloat(getComputedStyle(hero).paddingLeft), Math.min(430, width * 0.7));
     const side = Math.max(Math.min(height * 0.52, width * 0.4), 184);
     const top = Math.max(height * 0.14, 60);
-    if (BEAM_ONLY) {
-      // Where globals.css draws the beam: a cone in a box 1.6 times the hero, turned about its centre.
-      const style = getComputedStyle(hero);
-      const [from, x, y] = style.getPropertyValue("--fold").match(/[\d.]+/g)!.map(Number);
-      const turn = (parseFloat(style.getPropertyValue("--turn")) * Math.PI) / 180;
-      const dx = (x / 100 - 0.5) * 1.6 * width;
-      const dy = (y / 100 - 0.5) * 1.6 * hero.offsetHeight;
-      const beamX = width / 2 + dx * Math.cos(turn) - dy * Math.sin(turn);
-      const beamY = hero.offsetHeight / 2 + dx * Math.sin(turn) + dy * Math.cos(turn);
-      const angle = (from * Math.PI) / 180 + turn;
-      gl!.uniform3f(at("beam"), beamX, beamY, angle);
-      edge = beamX + (beamY - top - side / 2) * Math.tan(angle + (65 * Math.PI) / 180);
-    }
     // The heart hangs on the right, under the menu's button, a little cut by the
-    // fabric's edge. A mere band behind the header has no room for it.
+    // screen's edge. A mere band behind the header has no room for it.
     const margin = (side * 28) / 200;
-    const left = height < 200 ? 2 * width : edge - side * 0.92;
+    const left = SHOW_HEART && height >= 200 ? width - side * 0.92 : 2 * width;
     gl!.uniform3f(at("heart"), left - margin, top - margin, side + 2 * margin);
     draw();
   }
