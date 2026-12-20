@@ -357,6 +357,8 @@ button.button:hover {
   --panel-width: 520px;
   --closed-left: calc((var(--panel-width) - var(--bar-width)) / 2);
   --closed-right: var(--closed-left);
+  /* How long the panel takes to fold. */
+  --fold: 450ms;
 }
 
 .header > * {
@@ -427,13 +429,34 @@ button.button:hover {
   height: var(--bar-height);
   padding: var(--bar-inset);
   border-radius: calc(var(--bar-height) / 2);
-  background: var(--color-fill-faint-inverse);
+  background: var(--bg);
 }
 
 .header > .menu-bar {
   inset-inline: 0;
   width: var(--bar-width);
   margin-inline: auto;
+}
+
+/* What lifts the bar and the panel off a white page: the same for both, so that
+   one takes over from the other unseen. */
+.header > .menu-bar,
+.menu-panel::before {
+  box-shadow:
+    0 0 0 1px var(--fill-faint),
+    var(--shadow-media-1),
+    var(--shadow-media-2),
+    var(--shadow-media-3),
+    var(--shadow-media-4);
+}
+
+/* The panel brings its own: two would show. */
+.header > .menu-bar {
+  transition: box-shadow var(--duration-base) var(--easing-in);
+}
+
+.header:has(.menu-panel:popover-open) > .menu-bar {
+  box-shadow: none;
 }
 
 .menu-pill,
@@ -537,6 +560,7 @@ button.button:hover {
    for it to fold. */
 .menu-panel {
   --open-x: 1;
+  --open-y: 1;
   display: block;
   visibility: hidden;
   position: fixed;
@@ -545,11 +569,12 @@ button.button:hover {
   margin: 0 auto;
   padding: 0;
   border: 0;
-  border-radius: calc(var(--bar-height) / 2);
-  overflow: clip;
-  background: var(--color-fill-faint-inverse);
+  overflow: visible;
+  background: none;
   color: var(--fg);
   opacity: 0;
+  /* Not around the sheet while it grows. */
+  pointer-events: none;
   transition:
     opacity var(--duration-base) var(--easing-in),
     visibility var(--duration-base);
@@ -558,6 +583,24 @@ button.button:hover {
 .menu-panel:popover-open {
   visibility: visible;
   opacity: 1;
+}
+
+/* A clip-path cuts shadows: they come from a box of their own, behind the sheet
+   and always the size of its visible part. */
+.menu-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc((1 - var(--open-x)) * var(--closed-right)) calc((1 - var(--open-y)) * (100% - var(--bar-height)))
+    calc((1 - var(--open-x)) * var(--closed-left));
+  border-radius: calc(var(--bar-height) / 2);
+}
+
+.menu-sheet {
+  border-radius: calc(var(--bar-height) / 2);
+  overflow: clip;
+  background: var(--bg);
+  pointer-events: auto;
 }
 
 /* The pill and the action hold on to the panel's sides while it grows. */
@@ -603,7 +646,7 @@ button.button:hover {
   color: var(--tone-subtle);
 }
 
-/* The link under the pointer, or with the focus, keeps its white: the others
+/* The link under the pointer, or with the focus, keeps its black: the others
    step back. */
 .menu-panel ul:has(a:focus-visible) a:not([href]:hover, :focus-visible) {
   color: var(--tone-faint);
@@ -641,17 +684,27 @@ button.button:hover {
   .menu-panel {
     --open-x: 0;
     --open-y: 0;
-    --fold: 450ms;
     opacity: 1;
-    clip-path: inset(
-      0 calc((1 - var(--open-x)) * var(--closed-right)) calc((1 - var(--open-y)) * (100% - var(--bar-height)))
-        calc((1 - var(--open-x)) * var(--closed-left)) round calc(var(--bar-height) / 2)
-    );
     /* Closing: the height waits for the content to fade. */
     transition:
       --open-x var(--fold) var(--easing-in),
       --open-y var(--fold) cubic-bezier(0.65, 0, 0.2, 1),
       visibility var(--fold);
+  }
+
+  .menu-sheet {
+    clip-path: inset(
+      0 calc((1 - var(--open-x)) * var(--closed-right)) calc((1 - var(--open-y)) * (100% - var(--bar-height)))
+        calc((1 - var(--open-x)) * var(--closed-left)) round calc(var(--bar-height) / 2)
+    );
+  }
+
+  .header > .menu-bar {
+    transition: box-shadow 0s var(--fold);
+  }
+
+  .header:has(.menu-panel:popover-open) > .menu-bar {
+    transition: none;
   }
 
   .menu-panel:popover-open {

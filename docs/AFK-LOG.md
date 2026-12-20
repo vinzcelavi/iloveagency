@@ -145,3 +145,11 @@ Choix que le brief ne tranchait pas :
 - Fichiers : `app/page.tsx`, `app/content.ts`, `app/globals.css`.
 - Les cartes sont retirées partout, avec le palier à 1199 px qui ne servait qu'à elles. Le hero passe à deux colonnes simples, puis à une seule sous 992 px.
 - Le hero tient dans l'écran, sauf à 320 × 640 (723 px) et à 844 × 390 (491 px), où l'on défile un peu.
+
+### Point 4, la barre et le panneau clairs : fait
+
+- Fichiers : `app/menu-toggle.tsx`, `app/globals.css`.
+- Écart avec le brief : l'ombre vient bien d'un élément non découpé, mais par `box-shadow` sur une boîte qui suit l'ouverture, pas par `filter: drop-shadow`. Les jetons d'ombre ne s'écrivent pas dans `drop-shadow`, et la barre et le panneau devaient avoir exactement la même ombre pour se relayer.
+- La barre perd son ombre tant que le panneau est là, sinon les deux s'additionneraient. Mesuré sur fond blanc, au moment du relais : 10/255 d'écart au plus, uniquement sur les bords.
+- Le panneau ne capte pas les clics autour de sa partie visible.
+- Vu dans WebKit, et déjà présent avant cette session : en rouvrant le menu à mi-fermeture, une ligne de texte saute parfois (1 essai sur 28 sur l'ancienne version, 2 mesures sur 5 passages du script complet sur la nouvelle, 0 sur 28 en essai ciblé). Laissé tel quel.

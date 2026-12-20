@@ -9,7 +9,7 @@ import { ANCHORS, NAV, SOCIAL, UI, type Link } from "./content";
  *  that covers it. */
 function Bar({ label, onLeave }: { label: string; onLeave: () => void }) {
   return (
-    <div className="menu-bar on-dark">
+    <div className="menu-bar on-light">
       <button type="button" className="menu-pill" popoverTarget="menu-panel" aria-label={label}>
         <span className="menu-icon" />
         <span className="menu-label">
@@ -25,7 +25,7 @@ function Bar({ label, onLeave }: { label: string; onLeave: () => void }) {
 }
 
 /**
- * The bar and the dark panel that opens right over it, with a bar of its own.
+ * The bar and the panel that opens right over it, with a bar of its own.
  * The panel is a native popover: Escape, a click outside and its pill all close
  * it, and it opens without JavaScript. Only closing it from a link needs a
  * script.
@@ -46,12 +46,14 @@ export function MenuToggle() {
   return (
     <>
       <Bar label={UI.menu} onLeave={close} />
-      <nav className="menu-panel on-dark" id="menu-panel" popover="auto" aria-label={UI.navLabel} ref={panel}>
-        <Bar label={UI.closeMenu} onLeave={close} />
-        <div className="menu-body">
-          <ul className="menu-links">{lines(NAV, 0)}</ul>
-          <ul className="menu-social">{lines(SOCIAL, 2)}</ul>
-          <BookingButton />
+      <nav className="menu-panel on-light" id="menu-panel" popover="auto" aria-label={UI.navLabel} ref={panel}>
+        <div className="menu-sheet">
+          <Bar label={UI.closeMenu} onLeave={close} />
+          <div className="menu-body">
+            <ul className="menu-links">{lines(NAV, 0)}</ul>
+            <ul className="menu-social">{lines(SOCIAL, 2)}</ul>
+            <BookingButton />
+          </div>
         </div>
       </nav>
     </>
