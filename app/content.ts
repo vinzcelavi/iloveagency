@@ -68,8 +68,16 @@ export const HERO = {
  *  debug menu's drawings do not change. */
 export type ServiceId = "web" | "seo" | "growth" | "ia" | "outils" | "equipe";
 
-/** `brand`: the word after the heart, "I ♥ Design". The team has none. */
-type Service = { id: ServiceId; title: string; brand?: string; before: string; after: string };
+/** `brand`: the word after the heart, "i ♥ Design". The team has none.
+ *  `subtitle`: the line under it, when the title would repeat the brand. */
+type Service = {
+  id: ServiceId;
+  title: string;
+  brand?: string;
+  subtitle?: string;
+  before: string;
+  after: string;
+};
 
 export const SERVICES: {
   title: string;
@@ -77,8 +85,8 @@ export const SERVICES: {
   labels: { before: string; after: string };
   /** The métiers in Gaël's order: also the order of the hero tags and the footer. */
   items: Service[];
-  /** Gaël's intertitle over the team, the one métier without a block. */
-  apart: string;
+  /** Gaël's intertitle over the team, the one métier without a block: its label, its title. */
+  apart: { label: string; title: string };
 } = {
   title: "Six métiers, un seul interlocuteur.",
   linkLabel: "Voir le détail",
@@ -88,45 +96,46 @@ export const SERVICES: {
       id: "web",
       title: "Sites web",
       brand: "Design",
-      before: "le site existe, mais il amène peu de demandes.",
-      after: "un design à votre image, une offre claire et un parcours qui mène à la prise de contact.",
+      before: "Le site existe, mais il amène peu de demandes.",
+      after: "Un design à votre image, une offre claire et un parcours qui mène à la prise de contact.",
     },
     {
       id: "seo",
       title: "SEO / GEO",
       brand: "Ranking",
-      before: "vous êtes absent de Google et des réponses des IA.",
-      after: "des pages qui répondent aux vraies recherches de vos clients.",
+      before: "Vous êtes absent de Google et des réponses des IA.",
+      after: "Des pages qui répondent aux vraies recherches de vos clients.",
     },
     {
       id: "growth",
       title: "Growth",
       brand: "Growth",
-      before: "vos clients viennent surtout du bouche-à-oreille.",
-      after: "des lead magnets, de l’e-mailing et de la prospection LinkedIn.",
+      subtitle: "Acquisition de clients",
+      before: "Vos clients viennent surtout du bouche-à-oreille.",
+      after: "Des lead magnets, de l’e-mailing et de la prospection LinkedIn.",
     },
     {
       id: "ia",
       title: "IA et automatisation",
       brand: "AI",
-      before: "on recopie les demandes et on oublie des relances.",
-      after: "des outils reliés, des relances automatiques et des équipes formées.",
+      before: "On recopie les demandes et on oublie des relances.",
+      after: "Des outils reliés, des relances automatiques et des équipes formées.",
     },
     {
       id: "outils",
       title: "Produits et applications",
       brand: "Apps",
-      before: "des fichiers partout, et aucun logiciel qui colle à votre métier.",
-      after: "votre outil interne, votre espace client, votre SaaS ou votre app iOS.",
+      before: "Des fichiers partout, et aucun logiciel qui colle à votre métier.",
+      after: "Votre outil interne, votre espace client, votre SaaS ou votre app iOS.",
     },
     {
       id: "equipe",
       title: "Renforcer votre équipe tech",
-      before: "l’équipe est sous l’eau et le projet n’attend pas.",
-      after: "des PM, des PO et des développeurs freelances de notre réseau.",
+      before: "L’équipe est sous l’eau et le projet n’attend pas.",
+      after: "Des PM, des PO et des développeurs freelances de notre réseau.",
     },
   ],
-  apart: "À part : votre équipe",
+  apart: { label: "À part", title: "Votre équipe" },
 };
 
 /** The word on every mock-up of the métier blocks: illustrations, never proof. */

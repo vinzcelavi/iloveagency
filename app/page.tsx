@@ -19,7 +19,7 @@ import {
 } from "./content";
 import { Example } from "./examples";
 import { FaqSchema } from "./faq-schema";
-import { HEART } from "./logos";
+import { HEART, HEART_FRONT } from "./logos";
 import { MenuToggle } from "./menu-toggle";
 import { QualificationForm } from "./qualification-form";
 
@@ -41,7 +41,6 @@ type Service = (typeof SERVICES.items)[number];
 
 const sheets = SERVICES.items.filter(({ brand }) => brand);
 const team = SERVICES.items.find(({ id }) => id === "equipe")!;
-const [apartLead, apartName] = SERVICES.apart.split(" : ");
 const [servicesLead, servicesEnd] = SERVICES.title.split(", ");
 
 /** "Avant" and "Avec nous" in their frame, the link hanging from it. */
@@ -121,13 +120,14 @@ export default function Home() {
                     </p>
                     <h3>
                       <span className="h1 sheet-brand">
-                        I{" "}
+                        i{" "}
                         <svg viewBox="0 0 200 200" role="img" aria-label="love">
-                          <path d={HEART} fill="currentColor" />
+                          <path d={HEART} fill="currentColor" fillOpacity="0.56" />
+                          <path d={HEART_FRONT} fill="currentColor" />
                         </svg>{" "}
                         {service.brand}
                       </span>{" "}
-                      {service.title !== service.brand && <span className="h6">{service.title}</span>}
+                      <span className="h6">{service.subtitle ?? service.title}</span>
                     </h3>
                     <Lines service={service} />
                   </div>
@@ -139,15 +139,13 @@ export default function Home() {
             ))}
           </div>
 
-          {/* The team, in the same thirds on the page's black: its title takes
-              the number's place too. */}
+          {/* The team, in the same thirds on the page's black, a label in the
+              number's place. */}
           <div className="apart" id={team.id}>
             <div className="sheet-text">
-              <h3 className="apart-title">
-                <span className="h1">{apartLead} :</span>{" "}
-                <span>
-                  <span className="h1">{apartName}</span> <span className="h6">{team.title}</span>
-                </span>
+              <p className="label">{SERVICES.apart.label}</p>
+              <h3>
+                <span className="h1">{SERVICES.apart.title}</span> <span className="h6">{team.title}</span>
               </h3>
               <Lines service={team} />
             </div>

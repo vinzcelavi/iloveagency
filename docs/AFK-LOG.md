@@ -342,3 +342,13 @@ Remplace, dans la section précédente, le tableau des dégradés, la mise en pa
 - **Contrôles** : textes à 4,76:1 au moins, sections non touchées identiques au pixel à `main`, 60 images par seconde tenues. Deux relevés de mouvement dépassaient de peu le seuil du script à 844 × 390 (60,6 px pour 60) : refaits avec un pas quatre fois plus fin, ils sont quatre fois plus petits, donc sans saut.
 - **Logo** : cinq relevés de transition peu lisibles sur environ 3 400, à 320 et 390 px.
 - Captures : `captures/blocs-metiers-3/` (hors git).
+
+## 2026-12-20, suite : cœur, « i » et majuscules
+
+- **Cœur des titres** : toujours blanc, avec son pli à 56 % d'opacité, comme les deux violets du logo. Le logo de l'en-tête n'a pas changé : sur les blocs, son cœur reste d'un seul blanc.
+- **« i ♥ Design »** : « i » minuscule dans les cinq blocs, à l'essai.
+- **« À part »** : une étiquette grise en capitales, sans deux-points, comme « Refonte de site ». Le titre devient « Votre équipe ».
+- **Sous-titre de Growth** : « Acquisition de clients », un texte nouveau, **à valider**. Le hero et le pied de page gardent « Growth ».
+- **Majuscules** aux douze phrases « Avant » et « Avec nous ».
+- Contrôles rejoués : textes, mise en page, ancres et console, dans Chromium et WebKit aux huit tailles (336 verts, 4,76:1 au moins). Le défilement, l'en-tête et les autres sections n'ont pas été revérifiés : rien de ce qui a changé ne les touche.
+- Captures : `captures/blocs-metiers-4/` (hors git).

@@ -936,8 +936,7 @@ button.button:hover {
 }
 
 .sheet-text,
-.sheet-visual,
-.apart-title {
+.sheet-visual {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   column-gap: var(--gutter);
@@ -1192,10 +1191,6 @@ button.button:hover {
 
 .apart {
   margin-top: var(--spacing-100);
-}
-
-.apart-title {
-  grid-column: 1 / -1;
 }
 
 /* Two roles side by side, the third under them: as wide and as tall as the
@@ -2056,17 +2051,14 @@ button.button:hover {
     min-height: 36px;
   }
 
-  .sheet-text,
-  .apart-title {
-    grid-template: none / 1fr;
-  }
-
   .sheet-text {
+    grid-template: none / 1fr;
     align-content: start;
     padding-top: var(--spacing-80);
   }
 
-  .sheet-number {
+  .sheet-number,
+  .apart .label {
     margin: 0 0 var(--spacing-24);
   }
 
