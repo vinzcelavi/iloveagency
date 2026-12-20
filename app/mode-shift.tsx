@@ -27,14 +27,17 @@ function watchLine(selector: string, line: number, className: string) {
  * white.
  *
  * The logo inverts itself against black and white (blend mode), but over the
- * violet it would turn olive: there it stops blending, black on the light hero
- * and white on the closing section. The body starts with the hero's class.
+ * violet it would turn olive, and blue over the métiers' oranges: there it
+ * stops blending, black on the light hero, white on the closing section and on
+ * the métiers, where its heart is white too. The body starts with the hero's
+ * class.
  */
 export function ModeShift() {
   useEffect(() => {
     const stops = [
       watchLine(".dark-stretch", 50, "mode-dark"),
       watchLine(".hero", 5, "header-hero"),
+      watchLine(".sheets", 5, "header-metiers"),
       watchLine(".closing", 5, "header-closing"),
     ];
     return () => stops.forEach((stop) => stop());

@@ -17,7 +17,7 @@
 ## Les cinq blocs métiers (brief : [AFK-BLOCS-METIERS.md](AFK-BLOCS-METIERS.md))
 
 - [x] **Structure** : cinq blocs au lieu de trois fiches, avec leur titre, leur numéro et leur cadre. (fait en AFK : un bloc par métier, plein écran dès 992 px)
-- [ ] **Dégradés** : les cinq fonds, les textes blancs, le logo de l'en-tête sur ces fonds.
+- [x] **Dégradés** : les cinq fonds, les textes blancs, le logo de l'en-tête sur ces fonds. (fait en AFK : valeurs du brief, Growth mélangé en `oklch`, logo tout blanc)
 - [ ] **Maquettes** : les cinq visuels.
 - [ ] **Votre équipe** : le sixième dégradé et son visuel.
 - [ ] **Vérifications**, `README.md` et journal.

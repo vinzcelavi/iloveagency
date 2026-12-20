@@ -222,3 +222,10 @@ Les scripts de contrôle sont dans `captures/outils-hero-clair/` (hors git).
 - Fichiers : `app/page.tsx`, `app/content.ts`, `app/globals.css`.
 - « Sites web » et les autres métiers s'affichent sous le titre sauf quand les deux mots sont les mêmes : c'est ce qui laisse « I ♥ Growth » seul, sans réglage à part.
 - Le numéro fait 8rem, le double du titre, et 5rem sur téléphone. Quand la ligne est trop étroite pour les deux (320 px), il passe au-dessus du titre, sauf pour « I ♥ AI », plus court.
+
+### Point 2, les dégradés : fait
+
+- Fichiers : `app/globals.css`, `app/page.tsx`, `app/mode-shift.tsx`.
+- Les valeurs du brief sont gardées telles quelles. Seul changement : le bas de Growth est mélangé en `oklch`, du bleu à l'orange par le violet et le rose. En sRGB, il passait par un gris-brun terne.
+- La coupure entre la zone de texte et la partie vive suit la mise en page, sans hauteur écrite en dur : le texte a son dégradé, le visuel le sien, et ils se rejoignent sur la même couleur. Le texte ne peut donc jamais déborder sur la partie vive.
+- Le logo de l'en-tête est tout blanc sur toute la suite des blocs, y compris entre deux blocs (classe `header-metiers`).

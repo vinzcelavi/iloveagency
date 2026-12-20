@@ -8,9 +8,10 @@
  * sizes and paddings, the 0.0625em label tracking, the button heights (67px,
  * 48px, 36px), the 320px cards and the 400px pictures. Ours: the numbers of
  * the métier blocks, 8rem (5rem on a phone).
- * Violet is ours (the logo's heart): it stands for Altum's amber photos, in
- * the two `.violet` grounds, pale in the hero and deep in the closing section,
- * and nowhere else.
+ * Colour is ours too. Violet (the logo's heart) stands for Altum's amber
+ * photos, in the two `.violet` grounds, pale in the hero and deep in the
+ * closing section. Between them, each métier has its gradient ("The six
+ * gradients"). Nothing else is coloured.
  */
 
 /* ---------- The shift: two colours for the whole page ---------- */
@@ -380,8 +381,14 @@ button.button:hover {
 }
 
 .header-closing .header-logo,
+.header-metiers .header-logo,
 .header-heart {
   mix-blend-mode: normal;
+}
+
+/* The violets sink into the métiers' gradients. */
+.header-metiers .header-heart path {
+  fill: currentColor;
 }
 
 /* Without JavaScript the body would keep this class down the whole page. */
@@ -413,7 +420,7 @@ button.button:hover {
 }
 
 /* Follows the page's two colours, with a ring of the ground's: it stands out
-   everywhere, down to the white sheets of the dark stretch and the footer. */
+   everywhere, down to the gradients of the dark stretch and the footer. */
 .header-booking {
   right: var(--margin);
   min-width: 0;
@@ -812,6 +819,48 @@ button.button:hover {
   background: var(--veil);
 }
 
+/* ---------- The six gradients ---------- */
+
+/* From top to bottom. White text stands between the first two colours only, at
+   4.5:1 or more on both; the last one, bright, belongs to the picture. */
+.ground-web {
+  --from: #9a0101;
+  --via: #c23802;
+  --to: #fd7b03;
+}
+
+.ground-seo {
+  --from: #3a54ff;
+  --via: #8a4a8f;
+  --to: #fd7b03;
+}
+
+.ground-growth {
+  --from: #1273a6;
+  --via: #2b6a94;
+  --to: #fd7b03;
+  /* Through violet and pink: sRGB would go through grey. */
+  --mix: in oklch;
+}
+
+.ground-ia {
+  --from: #c94100;
+  --via: #cf4300;
+  --to: #ffb02e;
+}
+
+.ground-outils {
+  --from: #0a6be0;
+  --via: #5b4be8;
+  --to: #b26bff;
+}
+
+.ground-equipe {
+  --from: #04694a;
+  --via: #1f7d4a;
+  --to: #e6d92a;
+}
+
 /* ---------- 2. Hero ---------- */
 
 /* On white the fold is drawn the other way round: pale, with its deepest violet
@@ -880,18 +929,22 @@ button.button:hover {
   grid-template-rows: 1fr auto;
   min-height: 100svh;
   overflow: clip;
-  background: var(--bg);
+  background: var(--via);
   color: var(--fg);
 }
 
+/* The gradient is cut where the picture starts: the bright part is as tall as
+   the picture, whatever the length of the text. */
 .sheet-text {
   display: grid;
   align-content: start;
   padding: var(--spacing-100) var(--margin) var(--spacing-44);
+  background: linear-gradient(var(--from), var(--via));
 }
 
 .sheet-visual {
   padding-inline: var(--margin);
+  background: linear-gradient(var(--mix, in srgb), var(--via), var(--to));
 }
 
 /* Without room for both, the number goes above the title. */
@@ -942,8 +995,10 @@ button.button:hover {
   border-left: var(--borderWidth-default) solid var(--tone-faint);
 }
 
+/* Full white: the greys are too pale on the gradients. */
 .sheet-lines dt {
   margin-bottom: var(--spacing-12);
+  color: var(--fg);
 }
 
 .sheet-lines dd {

@@ -107,7 +107,7 @@ export default function Home() {
         <div className="dark-stretch">
           <div className="sheets">
             {sheets.map((service, index) => (
-              <article className="sheet on-light" id={service.id} key={service.id}>
+              <article className={`sheet on-dark ground-${service.id}`} id={service.id} key={service.id}>
                 <div className="sheet-text">
                   <div className="sheet-head">
                     <h3>
