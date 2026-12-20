@@ -47,12 +47,14 @@ const PARTS = ".sheet-text, .sheet-visual, .example, .team-pills";
  */
 export function ModeShift() {
   useEffect(() => {
+    const logo = document.querySelector(".header-logo")!.getBoundingClientRect();
+    const line = Math.round(((logo.top + logo.height / 2) / innerHeight) * 100);
     const stops = [
       watchLine(".dark-stretch", 50, "mode-dark"),
-      watchLine(".hero", 5, "header-hero"),
-      watchLine(".sheets, .apart", 5, "header-metiers"),
-      watchLine(LIGHT, 5, "header-bright", PARTS),
-      watchLine(".closing", 5, "header-closing"),
+      watchLine(".hero", line, "header-hero"),
+      watchLine(".sheets, .apart", line, "header-metiers"),
+      watchLine(LIGHT, line, "header-bright", PARTS),
+      watchLine(".closing", line, "header-closing"),
     ];
     return () => stops.forEach((stop) => stop());
   }, []);

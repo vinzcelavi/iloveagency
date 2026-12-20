@@ -113,6 +113,9 @@ export default function Home() {
               <article id={service.id} key={service.id}>
                 <div className={`sheet on-dark ground-${service.id}`}>
                   <div className="sheet-text">
+                    <p className="sheet-number" aria-hidden="true">
+                      0{index + 1}
+                    </p>
                     <div className="sheet-head">
                       <h3>
                         <span className="h1 sheet-brand">
@@ -124,12 +127,9 @@ export default function Home() {
                         </span>{" "}
                         {service.title !== service.brand && <span className="h6">{service.title}</span>}
                       </h3>
-                      <p className="sheet-number" aria-hidden="true">
-                        0{index + 1}
-                      </p>
+                      <a className="button button-small">{SERVICES.linkLabel}</a>
                     </div>
                     <Lines service={service} className="sheet-lines" />
-                    <a className="button button-small">{SERVICES.linkLabel}</a>
                   </div>
                   <div className="sheet-visual">
                     <Example id={service.id} />

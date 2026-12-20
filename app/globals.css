@@ -7,7 +7,7 @@
  * 200px, 160px) and, measured by hand under "Uncertainties", the mobile text
  * sizes and paddings, the 0.0625em label tracking, the button heights (67px,
  * 48px, 36px), the 320px cards and the 400px pictures. Ours: the numbers of
- * the métier blocks, 8rem (5rem on a phone).
+ * the métier blocks, 5rem.
  * Colour is ours too. Violet (the logo's heart) stands for Altum's amber
  * photos, in the two `.violet` grounds, pale in the hero and deep in the
  * closing section. Between them, each métier has its gradient ("The six
@@ -825,44 +825,49 @@ button.button:hover {
 
 /* ---------- The six gradients ---------- */
 
-/* From top to bottom. White text stands between the first two colours only, at
-   4.5:1 or more on both; the last one, bright, belongs to the picture. */
+/* Two neighbouring hues each, over the whole height of the block. The hint is
+   where they are half mixed: below the middle, so that white text keeps 4.5:1
+   down to the picture, without a visible stop. */
 .ground-web {
   --from: #9a0101;
-  --via: #c23802;
+  --hint: 57%;
   --to: #fd7b03;
 }
 
 .ground-seo {
-  --from: #3a54ff;
-  --via: #8a4a8f;
-  --to: #fd7b03;
+  --from: #5a16a8;
+  --hint: 53%;
+  --to: #ff5f9e;
 }
 
 .ground-growth {
-  --from: #1273a6;
-  --via: #2b6a94;
-  --to: #fd7b03;
-  /* Through violet and pink: sRGB would go through grey. */
-  --mix: in oklch;
+  --from: #084a7d;
+  --hint: 66%;
+  --to: #27d3d0;
 }
 
 .ground-ia {
-  --from: #c94100;
-  --via: #cf4300;
-  --to: #ffb02e;
+  --from: #b83200;
+  --hint: 77%;
+  --to: #ffa51f;
 }
 
 .ground-outils {
-  --from: #0a6be0;
-  --via: #5b4be8;
+  --from: #0a5be0;
+  --hint: 58%;
   --to: #b26bff;
 }
 
 .ground-equipe {
-  --from: #04694a;
-  --via: #1f7d4a;
-  --to: #e6d92a;
+  --from: #046048;
+  --hint: 78%;
+  --to: #b4dc32;
+}
+
+.sheet,
+.apart {
+  background: linear-gradient(var(--from), var(--hint), var(--to));
+  color: var(--fg);
 }
 
 /* ---------- 2. Hero ---------- */
@@ -925,38 +930,47 @@ button.button:hover {
   padding-block: var(--spacing-100) 160px;
 }
 
-/* A métier fills the screen: its text under the fixed header, then its picture,
-   cut by the bottom edge. */
+/* A métier fills the screen, in Altum's thirds: the number and the labels in the
+   first one, the texts, then the picture, in the other two. */
 .sheet {
   position: relative;
   display: grid;
   grid-template-rows: 1fr auto;
   min-height: 100svh;
-  overflow: clip;
-  background: var(--via);
-  color: var(--fg);
 }
 
-/* The gradient is cut where the picture starts: the bright part is as tall as
-   the picture, whatever the length of the text. */
-.sheet-text {
+.sheet-text,
+.sheet-visual,
+.sheet-lines > div {
   display: grid;
-  align-content: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: var(--gutter);
+}
+
+/* The title under the fixed header, the lines down on the picture. */
+.sheet-text {
+  grid-template-rows: auto 1fr;
+  row-gap: var(--spacing-64);
   padding: var(--spacing-100) var(--margin) var(--spacing-44);
-  background: linear-gradient(var(--from), var(--via));
 }
 
 .sheet-visual {
-  padding-inline: var(--margin);
-  background: linear-gradient(var(--mix, in srgb), var(--via), var(--to));
+  padding: 0 var(--margin) var(--row);
 }
 
-/* Without room for both, the number goes above the title. */
+/* The line box is cut down to the digits, level with the title's capitals. */
+.sheet-number {
+  margin-top: calc(0.137 * var(--fontSize-h1));
+  font-size: 5rem;
+  line-height: 0.727;
+  letter-spacing: var(--letterSpacing-h1);
+}
+
 .sheet-head {
   display: flex;
-  flex-wrap: wrap-reverse;
   justify-content: space-between;
-  gap: var(--spacing-8);
+  align-items: start;
+  gap: var(--spacing-16);
 }
 
 .sheet-head .h6 {
@@ -973,35 +987,19 @@ button.button:hover {
   height: 0.727em;
 }
 
-/* The line box is cut down to the digits, level with the title's capitals. */
-.sheet-number {
-  margin: 0.07em 0 0 auto;
-  font-size: 8rem;
-  line-height: 0.727;
-  letter-spacing: var(--letterSpacing-h1);
-}
-
-/* Open at the foot. */
 .sheet-lines {
+  grid-column: 1 / -1;
+  align-self: end;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-top: var(--spacing-32);
-  border: var(--borderWidth-default) solid var(--tone-faint);
-  border-bottom: 0;
+  gap: var(--spacing-16);
 }
 
 .sheet-lines > div {
-  min-height: 160px;
-  padding: var(--spacing-24);
-}
-
-.sheet-lines > div + div {
-  border-left: var(--borderWidth-default) solid var(--tone-faint);
+  align-items: baseline;
 }
 
 /* Full white: the greys are too pale on the gradients. */
 .sheet-lines dt {
-  margin-bottom: var(--spacing-12);
   color: var(--fg);
 }
 
@@ -1009,10 +1007,7 @@ button.button:hover {
   max-width: 26rem;
   font-size: var(--fontSize-h6);
   line-height: var(--lineHeight-h6);
-}
-
-.sheet .button {
-  justify-self: center;
+  text-wrap: balance;
 }
 
 .service {
@@ -1042,17 +1037,14 @@ button.button:hover {
 }
 
 /* A card of light glass, white enough for black text on all the gradients. No
-   blur: it would not show on a smooth ground. Its foot hangs below the block,
-   which cuts it. */
+   blur: it would not show on a smooth ground. */
 .example {
-  --cut: var(--spacing-32);
+  grid-column: 2;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-12);
-  max-width: 800px;
-  min-height: calc(36svh + var(--cut));
-  margin: 0 auto calc(-1 * var(--cut));
-  padding: var(--spacing-24) var(--spacing-24) 0;
+  min-height: 40svh;
+  padding: var(--spacing-24);
   border: var(--borderWidth-default) solid color-mix(in srgb, var(--bg) 40%, transparent);
   border-radius: var(--radius-default);
   background: color-mix(in srgb, var(--bg) 72%, transparent);
@@ -1091,10 +1083,6 @@ button.button:hover {
   background: var(--bg);
 }
 
-.example-tile:last-child {
-  padding-bottom: calc(var(--spacing-24) + var(--cut));
-}
-
 .example-past {
   background: var(--fill-faint);
 }
@@ -1118,14 +1106,14 @@ button.button:hover {
 .example-icon {
   width: var(--spacing-32);
   height: var(--spacing-32);
-  color: var(--via);
+  color: var(--from);
 }
 
 .example-button {
   width: 120px;
   height: var(--spacing-32);
   border-radius: var(--radius-pill);
-  background: var(--via);
+  background: var(--from);
 }
 
 .example-query {
@@ -1164,12 +1152,12 @@ button.button:hover {
   place-items: center;
   width: var(--spacing-32);
   height: var(--spacing-32);
-  border: var(--borderWidth-thick) solid var(--via);
+  border: var(--borderWidth-thick) solid var(--from);
   border-radius: var(--radius-pill);
 }
 
 .example-check:has(svg) {
-  background: var(--via);
+  background: var(--from);
 }
 
 .example-check .example-icon {
@@ -1181,7 +1169,7 @@ button.button:hover {
 .example-progress {
   height: var(--spacing-8);
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--via) 64%, var(--fill-faint) 64%);
+  background: linear-gradient(90deg, var(--from) 64%, var(--fill-faint) 64%);
 }
 
 /* The black before the team belongs to the blocks: the header's logo stays white
@@ -1236,19 +1224,23 @@ button.button:hover {
 }
 
 .apart {
-  color: var(--fg);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100svh;
 }
 
 .apart-columns {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template: none / repeat(3, minmax(0, 1fr));
   align-items: center;
+  align-content: center;
   gap: var(--gutter);
-  padding-block: var(--spacing-132) var(--spacing-44);
+  padding-bottom: 0;
 }
 
 /* Empty: the bright part, under the three columns. */
 .apart-foot {
-  height: 160px;
+  height: 24svh;
+  padding: 0;
 }
 
 /* The glass of the mock-ups. */
@@ -1970,24 +1962,8 @@ button.button:hover {
     min-height: 0;
   }
 
-  .sheet-lines {
-    grid-template-columns: 1fr;
-  }
-
-  .sheet-lines > div {
-    min-height: 0;
-  }
-
-  .sheet-lines > div + div {
-    border-top: var(--borderWidth-default) solid var(--tone-faint);
-    border-left: 0;
-  }
-
-  .sheet .button {
-    margin-top: var(--spacing-24);
-  }
-
   .example {
+    grid-column: 1 / -1;
     min-height: 0;
   }
 
@@ -1997,6 +1973,11 @@ button.button:hover {
 
   .apart-columns {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* The texts stay clear of it on a low screen. */
+  .apart-foot {
+    height: max(24svh, 300px);
   }
 
   .apart-columns > .h2 {
@@ -2083,7 +2064,6 @@ button.button:hover {
 
   .split,
   .frame,
-  .apart-columns,
   .article {
     grid-template-columns: 1fr;
   }
@@ -2112,16 +2092,33 @@ button.button:hover {
     min-height: 36px;
   }
 
+  /* The number and the button on one line, the title under them. */
   .sheet-text {
+    grid-template: auto auto 1fr / 1fr auto;
+    align-items: center;
+    row-gap: var(--spacing-32);
     padding-top: var(--spacing-80);
   }
 
   .sheet-number {
-    font-size: 5rem;
+    margin-top: 0;
+  }
+
+  .sheet-head {
+    display: contents;
+  }
+
+  .sheet-head h3 {
+    grid-area: 2 / 1 / auto / -1;
+  }
+
+  .sheet-lines > div {
+    grid-template-columns: 1fr;
+    row-gap: var(--spacing-8);
   }
 
   .example {
-    padding: var(--spacing-16) var(--spacing-16) 0;
+    padding: var(--spacing-16);
   }
 
   .example-halves,
@@ -2153,7 +2150,17 @@ button.button:hover {
   }
 
   .apart-columns {
+    grid-template: none / 1fr;
     gap: var(--spacing-32);
+  }
+
+  .apart-foot {
+    height: 24svh;
+  }
+
+  /* Under the texts, like the mock-ups: the ground is light there. */
+  .team-pills {
+    order: 1;
   }
 
   .team-pills li {

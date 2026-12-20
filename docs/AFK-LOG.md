@@ -309,3 +309,26 @@ Les scripts de contrôle sont dans `captures/outils-blocs-metiers/` (hors git).
 - Regarder la page sur un vrai iPhone et dans un vrai Safari.
 - Mettre l'événement d'une heure dans `CAL_LINK`, puis fusionner la branche dans `main`.
 - Créer les pages de détail et brancher les six pilules.
+
+## 2026-12-20, suite : blocs métiers, retours
+
+Remplace, dans la section précédente, le tableau des dégradés, la mise en page et les points « À valider » sur le même sujet.
+
+- **Dégradés** : un seul par bloc, sur toute sa hauteur, entre deux teintes voisines. Un point milieu placé sous la moitié garde le texte blanc lisible, sans cassure visible. Plus d'orange sous Ranking et Growth, plus de jaune sous l'équipe.
+
+| Bloc | Haut | Milieu à | Bas | Petits textes, au pire |
+|---|---|---|---|---|
+| Design | `#9a0101` | 57 % | `#fd7b03` | 5,3:1 |
+| Ranking | `#5a16a8` | 53 % | `#ff5f9e` | 5,4:1 |
+| Growth | `#084a7d` | 66 % | `#27d3d0` | 5,0:1 |
+| AI | `#b83200` | 77 % | `#ffa51f` | 4,7:1 |
+| Apps | `#0a5be0` | 58 % | `#b26bff` | 4,8:1 |
+| Équipe | `#046048` | 78 % | `#b4dc32` | 4,9:1 |
+
+- **Figma** : la limite d'appels bloque toujours. Seuls 160:2213 et 160:2214 ont été vus, dans `captures/ref-degrades/`. Les couleurs de Ranking et de Growth sont donc un choix dans le même esprit, sans avoir vu 160:2212 ni 160:2215.
+- **Mise en page** : celle des fiches d'Altum. Numéro à gauche (5rem), titre au tiers, « Voir le détail » en haut à droite, « Avant » et « Avec nous » dans la colonne de gauche, carte entière sur deux tiers. Le cadre en filets est retiré. Textes et maquettes inchangés.
+- **Petits écrans** : carte sur toute la largeur sous 992 px. Sous 768 px, numéro et bouton sur une ligne, titre dessous.
+- **Votre équipe** : au moins `100svh` partout. Sur téléphone, les pastilles passent sous les textes.
+- **Logo** : sa couleur change maintenant à sa hauteur réelle, et non à 5 % de l'écran. Il reste un seul relevé de transition peu lisible (390 px, mouvement réduit), contre vingt avant.
+- **Contrôles** : 846 verts dans Chromium et WebKit aux huit tailles, sections non touchées identiques au pixel à `main`, 60 images par seconde tenues.
+- Captures : `captures/blocs-metiers-2/` (hors git).
