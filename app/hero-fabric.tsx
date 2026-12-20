@@ -143,6 +143,8 @@ function weave(box: HTMLElement) {
     antialias: false,
     depth: false,
     powerPreference: "low-power",
+    // No graphics card: the beam, rather than a processor drawing cloth.
+    failIfMajorPerformanceCaveat: true,
   });
   if (!gl) return;
 
@@ -176,6 +178,7 @@ function weave(box: HTMLElement) {
   let frame = 0;
   let ratio = 0;
   let visible = false;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const fine = matchMedia("(pointer: fine)");
   /** The pointer, in the window, and the dent that follows it, in the fabric. */
   let pointer: PointerEvent | null = null;
@@ -259,10 +262,14 @@ function weave(box: HTMLElement) {
     else draw();
   }
 
-  /** Runs while the fabric is on screen (a hidden tab has no frames). */
+  /** Runs while the fabric is on screen (a hidden tab has no frames). With
+   *  reduced motion, one still image. */
   function play() {
     cancelAnimationFrame(frame);
-    if (visible) frame = requestAnimationFrame(tick);
+    if (reduced.matches) {
+      dent.depth = { at: 0, speed: 0 };
+      draw();
+    } else if (visible) frame = requestAnimationFrame(tick);
   }
 
   const move = (event: PointerEvent) => {
@@ -282,11 +289,13 @@ function weave(box: HTMLElement) {
     cancelAnimationFrame(frame);
     sizes.disconnect();
     screen.disconnect();
+    reduced.removeEventListener("change", play);
     window.removeEventListener("pointermove", move);
     document.documentElement.removeEventListener("pointerleave", leave);
+    canvas.removeEventListener("webglcontextlost", stop);
     canvas.remove();
     delete box.dataset.ready;
-    gl!.getExtension("WEBGL_lose_context")?.loseContext();
+    if (!gl!.isContextLost()) gl!.getExtension("WEBGL_lose_context")?.loseContext();
   }
 
   box.append(canvas);
@@ -294,13 +303,28 @@ function weave(box: HTMLElement) {
   box.dataset.ready = "";
   for (const element of [hero, ...hero.children]) if (element !== box) sizes.observe(element);
   screen.observe(canvas);
+  reduced.addEventListener("change", play);
   window.addEventListener("pointermove", move, { passive: true });
   document.documentElement.addEventListener("pointerleave", leave);
+  // The browser took the context back: the beam is still there, underneath.
+  canvas.addEventListener("webglcontextlost", stop);
   return stop;
 }
 
 export function HeroFabric() {
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => weave(box.current!), []);
+  useEffect(() => {
+    let stop: (() => void) | undefined;
+    const start = () => {
+      stop = weave(box.current!);
+    };
+    // Never before the page itself.
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      stop?.();
+    };
+  }, []);
   return <div className="hero-fabric" ref={box} aria-hidden="true" />;
 }

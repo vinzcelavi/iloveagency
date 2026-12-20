@@ -400,3 +400,11 @@ Remplace, dans la section précédente, le tableau des dégradés, la mise en pa
 - Quatre ondes de longueurs et de vitesses différentes : le motif ne se répète jamais exactement. Le temps est replié à chaque image, en double précision, avant d'arriver au shader.
 - Souris : un creux qui suit le curseur avec un ressort amorti. Trop loin derrière, il s'efface et se reforme sous le curseur au lieu de traverser l'écran. Première version écartée : il courait, et un bloc de 8 px changeait de 10/255 en une image.
 - Le tissu passe au-dessus du voile et porte son propre fondu. Sous le voile, Chromium arrondissait le blanc à 254 sous les textes. `::before` et `::after` du hero passent donc de `z-index: -1` à `-2`, dans le même ordre : sans le tissu, rien ne change.
+
+### Point 4, les replis et la sobriété : fait
+
+- Fichier : `app/hero-fabric.tsx`.
+- Sans JavaScript, sans WebGL ou contexte perdu : hero identique au pixel à `main`, dans Chromium et WebKit, aux huit tailles et dans les deux modes. Un contexte perdu n'est pas redemandé : le faisceau reste.
+- Sans carte graphique, le navigateur refuse le contexte (`failIfMajorPerformanceCaveat`) et le faisceau reste aussi, plutôt qu'un tissu dessiné par le processeur.
+- Départ après l'événement `load`, apparition en 500 ms.
+- Hors de l'écran : aucun dessin en 120 images, et les plis reprennent où ils étaient. Mouvement réduit : une image fixe, y compris si le réglage change en cours de visite.
