@@ -11,10 +11,10 @@ const BEAM_ONLY = false;
  *  two crests and `speed` how fast they come down, in px and px/s; `lean` tilts
  *  them away from one another, so that no two folds are parallel. */
 const FOLDS = [
-  { length: 182, speed: 16, height: 1, lean: 0.0012 },
-  { length: 305, speed: 19, height: 0.8, lean: -0.0017 },
-  { length: 113, speed: 13, height: 0.36, lean: 0.0034 },
-  { length: 67, speed: 15, height: 0.14, lean: -0.0058 },
+  { length: 156, speed: 16.5, height: 1, lean: 0.0014 },
+  { length: 262, speed: 18, height: 0.8, lean: -0.002 },
+  { length: 99, speed: 14, height: 0.36, lean: 0.0038 },
+  { length: 61, speed: 15, height: 0.14, lean: -0.0062 },
 ];
 
 /** How fast the folds bend sideways, in radians per second. */
@@ -36,6 +36,7 @@ uniform sampler2D dye;
 uniform vec3 beam;
 uniform float folds[${FOLDS.length}];
 uniform float bends[${BENDS.length}];
+uniform vec3 cursor;
 
 const vec3 DEEP = vec3(.608, .525, 1.);   // #9b86ff
 const vec3 PALE = vec3(.804, .765, 1.);   // #cdc3ff
@@ -51,9 +52,13 @@ float noise(vec2 p) {
 void main() {
   vec2 p = vec2(gl_FragCoord.x, size.y * density - gl_FragCoord.y) / density;
 
+  // How much of the cursor's dent there is here.
+  vec2 away = (p - cursor.xy) / 130.;
+  float dent = cursor.z * exp(-dot(away, away));
+
   // Along the folds and across them: they climb to the right at 26 degrees.
   float u = dot(p, vec2(.899, -.438)), v = dot(p, vec2(.438, .899));
-  v += 22. * sin(u / 330. + bends[0]) + 7. * sin(u / 131. + v / 190. + bends[1]);
+  v += 22. * sin(u / 330. + bends[0]) + 7. * sin(u / 131. + v / 190. + bends[1]) + 30. * dent;
 
   // Height of the cloth, and its slope, which is what catches the light. Each
   // wave leans over, long above and steep below, and comes and goes along u.
@@ -65,6 +70,10 @@ ${FOLDS.map(
   height += h * sin(a); slope += h * cos(a + .55 * sin(a));`,
 ).join("")}
 
+  // Pressed cloth: deeper folds, around a hollow that has its own light.
+  height = height * (1. + .4 * dent) - .9 * dent;
+  slope = slope * (1. + .35 * dent) + 1.3 * dent * dot(away, vec2(.438, .899));
+
   // The cloth moves with its folds, and the ribs with it.
   vec2 q = p + vec2(-2.5, 5.) * height;
   float r = .5 + .5 * cos(6.2832 * (q.x + q.y) * density / rib);
@@ -72,7 +81,7 @@ ${FOLDS.map(
   vec2 c = vec2(dot(q, vec2(.899, -.438)), dot(q, vec2(.438, .899)));
   float wear = noise(q / vec2(70., 52.)) + noise(c / vec2(95., 17.)) + .6 * noise(q / 5.) - 1.3;
 
-  float light = .53 + .25 * slope + .07 * height + .1 * wear;
+  float light = .57 + .25 * slope + .07 * height + .1 * wear;
   // The ribs show everywhere, a little less where the light is full.
   light += (r * r - .375) * .3 * (1.2 - light);
 
@@ -85,8 +94,8 @@ ${FOLDS.map(
   color *= mix(vec3(1.), vec3(.76, .68, 1.), (print.r - .45 * print.g) * (1. - .45 * r));
 
   // White before the list, and almost white under the logo, whose heart is violet too.
-  float white = smoothstep(.66, .98, p.y / size.y);
-  white = max(white, .9 - .9 * smoothstep(logo * .25, logo, length(p * vec2(1., 1.7))));
+  float white = smoothstep(.15, .98, p.y / size.y);
+  white = max(white, .95 - .95 * smoothstep(logo * .25, logo, length(p * vec2(1., 1.7))));
 ${
   BEAM_ONLY
     ? `
@@ -114,12 +123,27 @@ function drawHeart() {
   return canvas;
 }
 
-/** The fabric of the hero, drawn over the beam of globals.css, which shows
- *  wherever this does not run. */
+/** Moves `value` to `target` without ever jumping, nor passing it: a critically
+ *  damped spring, exact whatever the step. */
+function spring(value: { at: number; speed: number }, target: number, stiffness: number, step: number) {
+  const gap = value.at - target;
+  const push = (value.speed + stiffness * gap) * step;
+  const left = Math.exp(-stiffness * step);
+  value.at = target + (gap + push) * left;
+  value.speed = (value.speed - stiffness * push) * left;
+}
+
+/** The fabric of the hero, drawn over the beam of globals.css and its veil,
+ *  which show wherever this does not run. */
 function weave(box: HTMLElement) {
   const hero = box.parentElement!;
   const canvas = document.createElement("canvas");
-  const gl = canvas.getContext("webgl", { alpha: false, antialias: false, depth: false });
+  const gl = canvas.getContext("webgl", {
+    alpha: false,
+    antialias: false,
+    depth: false,
+    powerPreference: "low-power",
+  });
   if (!gl) return;
 
   const program = gl.createProgram();
@@ -133,6 +157,7 @@ function weave(box: HTMLElement) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
   gl.useProgram(program);
   const at = (name: string) => gl.getUniformLocation(program, name);
+  const [folds, bends, cursor] = ["folds", "bends", "cursor"].map(at);
 
   // One triangle, larger than the canvas.
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -146,11 +171,20 @@ function weave(box: HTMLElement) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
-  const time = 0;
+  let time = 0;
+  let last = 0;
+  let frame = 0;
+  let ratio = 0;
+  let visible = false;
+  const fine = matchMedia("(pointer: fine)");
+  /** The pointer, in the window, and the dent that follows it, in the fabric. */
+  let pointer: PointerEvent | null = null;
+  const dent = { x: { at: 0, speed: 0 }, y: { at: 0, speed: 0 }, depth: { at: 0, speed: 0 } };
 
   function resize() {
     const { width, top: start } = hero.getBoundingClientRect();
     const height = hero.querySelector(".hero-tags")!.getBoundingClientRect().top - start;
+    ratio = devicePixelRatio;
     const density = devicePixelRatio / Math.ceil(devicePixelRatio / 2);
     canvas.width = Math.ceil(width * density);
     canvas.height = Math.floor(height * density);
@@ -187,19 +221,82 @@ function weave(box: HTMLElement) {
 
   function draw() {
     const turn = 2 * Math.PI;
-    gl!.uniform1fv(at("folds"), FOLDS.map(({ length, speed }) => ((time * speed) / length % 1) * turn));
-    gl!.uniform1fv(at("bends"), BENDS.map((speed) => (time * speed) % turn));
+    // Turns are counted here, in double precision: the shader only gets what is
+    // left of them, and the folds do not shake after an hour.
+    gl!.uniform1fv(folds, FOLDS.map(({ length, speed }) => (((time * speed) / length) % 1) * turn));
+    gl!.uniform1fv(bends, BENDS.map((speed) => (time * speed) % turn));
+    gl!.uniform3f(cursor, dent.x.at, dent.y.at, dent.depth.at);
     gl!.drawArrays(gl!.TRIANGLES, 0, 3);
   }
 
-  box.append(canvas);
-  const sizes = new ResizeObserver(resize);
-  for (const element of [hero, ...hero.children]) if (element !== box) sizes.observe(element);
-  return () => {
-    sizes.disconnect();
-    canvas.remove();
-    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  function follow(step: number) {
+    let depth = 0;
+    if (pointer) {
+      const corner = canvas.getBoundingClientRect();
+      const x = pointer.clientX - corner.left;
+      const y = pointer.clientY - corner.top;
+      // A new dent forms where the pointer is. One that is still there goes to
+      // it, never in a rush: too far behind, it fades and forms again.
+      if (dent.depth.at < 0.01) Object.assign(dent, { x: { at: x, speed: 0 }, y: { at: y, speed: 0 } });
+      const right = x - dent.x.at;
+      const down = y - dent.y.at;
+      const reach = Math.min(1, 160 / Math.hypot(right, down));
+      depth = reach ** 2;
+      spring(dent.x, dent.x.at + right * reach, 6, step);
+      spring(dent.y, dent.y.at + down * reach, 6, step);
+    }
+    spring(dent.depth, depth, 4, step);
+  }
+
+  function tick(now: number) {
+    frame = requestAnimationFrame(tick);
+    // After a pause the cloth picks up where it was.
+    const step = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    time += step;
+    follow(step);
+    if (devicePixelRatio !== ratio) resize();
+    else draw();
+  }
+
+  /** Runs while the fabric is on screen (a hidden tab has no frames). */
+  function play() {
+    cancelAnimationFrame(frame);
+    if (visible) frame = requestAnimationFrame(tick);
+  }
+
+  const move = (event: PointerEvent) => {
+    pointer = fine.matches && event.pointerType !== "touch" ? event : null;
   };
+  const leave = () => {
+    pointer = null;
+  };
+
+  const sizes = new ResizeObserver(resize);
+  const screen = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    play();
+  });
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    sizes.disconnect();
+    screen.disconnect();
+    window.removeEventListener("pointermove", move);
+    document.documentElement.removeEventListener("pointerleave", leave);
+    canvas.remove();
+    delete box.dataset.ready;
+    gl!.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+
+  box.append(canvas);
+  resize();
+  box.dataset.ready = "";
+  for (const element of [hero, ...hero.children]) if (element !== box) sizes.observe(element);
+  screen.observe(canvas);
+  window.addEventListener("pointermove", move, { passive: true });
+  document.documentElement.addEventListener("pointerleave", leave);
+  return stop;
 }
 
 export function HeroFabric() {

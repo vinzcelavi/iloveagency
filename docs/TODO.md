@@ -26,6 +26,6 @@
 
 - [x] **Tissu** : le canvas, la trame, les plis, la lumière, les couleurs, le fondu et le booléen. (fait en AFK : WebGL sans dépendance, canvas limité au haut du hero, côtes calées sur les pixels)
 - [x] **Cœur** : imprimé dans la trame. (fait en AFK : les deux tons du logo, déformé par les plis, traversé par les côtes)
-- [ ] **Mouvement** : l'ondulation et la souris.
+- [x] **Mouvement** : l'ondulation et la souris. (fait en AFK : plis à la vitesse de la vidéo, creux amorti sous le curseur, sans saut)
 - [ ] **Replis et sobriété** : sans WebGL, sans JavaScript, mouvement réduit, arrêt hors de l'écran.
 - [ ] **Vérifications**, `README.md` et journal.

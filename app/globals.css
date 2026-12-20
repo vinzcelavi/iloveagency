@@ -837,15 +837,27 @@ button.button:hover {
   padding: 100px var(--margin) var(--spacing-80);
 }
 
-/* The fabric (hero-fabric.tsx) and the white under it hide the beam, and pass
-   under the veil. */
+/* The fabric (hero-fabric.tsx) and the white under it hide the beam and its
+   veil, and fade by themselves: a veil over white is not quite white in Chrome. */
+.hero::before,
+.hero::after {
+  z-index: -2;
+}
+
 .hero-fabric {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: clip;
   background: var(--color-canvas);
+  opacity: 0;
   pointer-events: none;
+}
+
+/* Its first image is drawn. The way back, to the beam, is immediate. */
+.hero-fabric[data-ready] {
+  opacity: 1;
+  transition: opacity var(--duration-fast) var(--easing-in);
 }
 
 .hero-fabric canvas {

@@ -393,3 +393,10 @@ Remplace, dans la section précédente, le tableau des dégradés, la mise en pa
 - Centre vers 91 % de la largeur à 1440 px, et non 88 : à cette taille, 88 % le laissait entier.
 - Quand le tissu n'est qu'une bande derrière l'en-tête (moins de 200 px de haut), pas de cœur : il n'en restait qu'un trapèze.
 - Avec `BEAM_ONLY`, le cœur se cale sur l'arête du faisceau au lieu du bord de l'écran. À sa place d'origine, il n'en restait qu'un bout illisible.
+
+### Point 3, le mouvement : fait
+
+- Fichiers : `app/hero-fabric.tsx`, `app/globals.css`.
+- Quatre ondes de longueurs et de vitesses différentes : le motif ne se répète jamais exactement. Le temps est replié à chaque image, en double précision, avant d'arriver au shader.
+- Souris : un creux qui suit le curseur avec un ressort amorti. Trop loin derrière, il s'efface et se reforme sous le curseur au lieu de traverser l'écran. Première version écartée : il courait, et un bloc de 8 px changeait de 10/255 en une image.
+- Le tissu passe au-dessus du voile et porte son propre fondu. Sous le voile, Chromium arrondissait le blanc à 254 sous les textes. `::before` et `::after` du hero passent donc de `z-index: -1` à `-2`, dans le même ordre : sans le tissu, rien ne change.
