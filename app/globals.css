@@ -867,6 +867,68 @@ button.button:hover {
   gap: var(--spacing-12) var(--spacing-32);
 }
 
+.hero-tags .hero-tag-copy {
+  display: none;
+}
+
+/* One métier at a time rolls up into a window of 2.2 lines, its neighbours fading
+   above and below. With reduced motion, the list above stays as it is. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .hero-tags {
+    --row: 1.25em;
+    display: block;
+    height: calc(2.2 * var(--row));
+    padding-top: calc(0.6 * var(--row));
+    overflow: clip;
+    font-size: var(--fontSize-h4);
+    line-height: var(--row);
+    letter-spacing: var(--letterSpacing-h4);
+    white-space: nowrap;
+    mask-image: linear-gradient(transparent, #000 38%, #000 62%, transparent);
+  }
+
+  .hero .hero-tags li {
+    display: block;
+    animation: hero-roll 15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  .hero .hero-tags li::before {
+    content: none;
+  }
+}
+
+/* shortcut: one stop per métier, six of them; add a stop if a métier is added.
+   About 2 s still, then half a second to roll on. */
+@keyframes hero-roll {
+  0%,
+  13.5% {
+    translate: 0 calc(-1 * var(--row));
+  }
+  16.67%,
+  30.2% {
+    translate: 0 calc(-2 * var(--row));
+  }
+  33.33%,
+  46.8% {
+    translate: 0 calc(-3 * var(--row));
+  }
+  50%,
+  63.5% {
+    translate: 0 calc(-4 * var(--row));
+  }
+  66.67%,
+  80.2% {
+    translate: 0 calc(-5 * var(--row));
+  }
+  83.33%,
+  96.9% {
+    translate: 0 calc(-6 * var(--row));
+  }
+  100% {
+    translate: 0 calc(-7 * var(--row));
+  }
+}
+
 .hero-side {
   display: grid;
   justify-items: start;

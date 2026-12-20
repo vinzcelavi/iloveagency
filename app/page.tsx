@@ -40,6 +40,7 @@ function Placeholder({ ratio }: { ratio: string }) {
 
 type Service = (typeof SERVICES.items)[number];
 
+const heroTags = SERVICES.items.map(({ title }) => title);
 const sheets = SERVICES.items.filter(({ brand }) => brand);
 const team = SERVICES.items.find(({ id }) => id === "equipe")!;
 const [servicesLead, servicesEnd] = SERVICES.title.split(", ");
@@ -84,10 +85,17 @@ export default function Home() {
         <section className="hero on-light" aria-labelledby="hero-title">
           <HeroFabric />
           <div className="hero-words">
+            {/* The métiers roll by: a copy of the last before the first and of the
+                first after the last close the loop. */}
             <ul className="bullets hero-tags">
-              {SERVICES.items.map(({ title }) => (
-                <li key={title}>{title}</li>
-              ))}
+              {[heroTags.at(-1), ...heroTags, heroTags[0]].map((title, index) => {
+                const copy = index === 0 || index === heroTags.length + 1;
+                return (
+                  <li key={index} className={copy ? "hero-tag-copy" : undefined} aria-hidden={copy || undefined}>
+                    {title}
+                  </li>
+                );
+              })}
             </ul>
             <h1 className="h1" id="hero-title">
               {HERO.title}
