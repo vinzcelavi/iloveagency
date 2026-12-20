@@ -867,29 +867,32 @@ button.button:hover {
   gap: var(--spacing-12) var(--spacing-32);
 }
 
-.hero-tags .hero-tag-copy {
-  display: none;
-}
-
-/* One métier at a time rolls up into a window of 2.2 lines, its neighbours fading
-   above and below. With reduced motion, the list above stays as it is. */
+/* One métier at a time, by its fixed bullet: the old one tips back over a drum
+   as it leaves, blurred, then the next comes up from below; about 2 s each.
+   With reduced motion, the list above stays as it is. */
 @media (prefers-reduced-motion: no-preference) {
   .hero .hero-tags {
-    --row: 1.25em;
-    display: block;
-    height: calc(2.2 * var(--row));
-    padding-top: calc(0.6 * var(--row));
-    overflow: clip;
-    font-size: var(--fontSize-h4);
-    line-height: var(--row);
-    letter-spacing: var(--letterSpacing-h4);
-    white-space: nowrap;
-    mask-image: linear-gradient(transparent, #000 38%, #000 62%, transparent);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--spacing-8);
+    font-size: var(--fontSize-h6);
+    line-height: var(--lineHeight-h6);
+  }
+
+  .hero .hero-tags::before {
+    content: "";
+    width: var(--spacing-8);
+    height: var(--spacing-8);
+    border-radius: var(--radius-bullet);
+    background: currentColor;
   }
 
   .hero .hero-tags li {
-    display: block;
-    animation: hero-roll 15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    grid-area: 1 / 2;
+    justify-self: start;
+    transform-origin: 50% 50% -0.6em;
+    animation: hero-swap 15.6s ease-in-out calc(var(--i) * 2.6s) infinite backwards;
   }
 
   .hero .hero-tags li::before {
@@ -897,35 +900,25 @@ button.button:hover {
   }
 }
 
-/* shortcut: one stop per métier, six of them; add a stop if a métier is added.
-   About 2 s still, then half a second to roll on. */
-@keyframes hero-roll {
-  0%,
-  13.5% {
-    translate: 0 calc(-1 * var(--row));
+/* shortcut: a slot of 2.6 s for each of the six métiers (one sixth of the loop);
+   change the loop's length if a métier is added. In 0.3 s, out 0.3 s. */
+@keyframes hero-swap {
+  0% {
+    opacity: 0;
+    filter: blur(2px);
+    transform: perspective(20em) rotateX(-40deg);
+  }
+  1.92%,
+  14.74% {
+    opacity: 1;
+    filter: blur(0);
+    transform: perspective(20em) rotateX(0);
   }
   16.67%,
-  30.2% {
-    translate: 0 calc(-2 * var(--row));
-  }
-  33.33%,
-  46.8% {
-    translate: 0 calc(-3 * var(--row));
-  }
-  50%,
-  63.5% {
-    translate: 0 calc(-4 * var(--row));
-  }
-  66.67%,
-  80.2% {
-    translate: 0 calc(-5 * var(--row));
-  }
-  83.33%,
-  96.9% {
-    translate: 0 calc(-6 * var(--row));
-  }
   100% {
-    translate: 0 calc(-7 * var(--row));
+    opacity: 0;
+    filter: blur(2px);
+    transform: perspective(20em) rotateX(40deg);
   }
 }
 
