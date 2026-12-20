@@ -29,3 +29,11 @@
 - [x] **Mouvement** : l'ondulation et la souris. (fait en AFK : plis à la vitesse de la vidéo, creux amorti sous le curseur, sans saut)
 - [x] **Replis et sobriété** : sans WebGL, sans JavaScript, mouvement réduit, arrêt hors de l'écran. (fait en AFK : repli identique au pixel à `main`, aucun dessin hors de l'écran)
 - [x] **Vérifications**, `README.md` et journal. (fait en AFK : contrôles verts dans Chromium et WebKit, aux huit tailles et dans les deux modes, détail dans [AFK-LOG.md](AFK-LOG.md))
+
+## Le header 03, des cartes en anneau (brief : [AFK-HEADER-03.md](AFK-HEADER-03.md))
+
+- [x] **Header 03** dans le menu, mise en page du 01, sans tissu. (fait en AFK : troisième choix « Cartes en anneau », tissu démonté en 03, anneau chargé à la demande et absent du build de production)
+- [ ] **Cartes** : les quatre anciennes simplifiées et les deux nouvelles.
+- [ ] **Anneau** : le cercle, ses points, ses fils et son point central.
+- [ ] **Mouvement** : la rotation, les cartes qui pivotent, la souris.
+- [ ] **Replis, sobriété, vérifications**, `README.md` et journal.

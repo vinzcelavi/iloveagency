@@ -1,0 +1,14 @@
+/* Header 03's ring (hero-ring.tsx), in place of the fabric: loaded with it, and
+   placed and sized by its script, between the header and the texts. */
+.hero-ring {
+  position: absolute;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Its first image is drawn. */
+.hero-ring[data-ready] {
+  opacity: 1;
+  transition: opacity var(--duration-fast) var(--easing-in);
+}

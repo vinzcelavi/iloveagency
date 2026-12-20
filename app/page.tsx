@@ -24,6 +24,11 @@ import { HEART, HEART_FOLD } from "./logos";
 import { MenuToggle } from "./menu-toggle";
 import { QualificationForm } from "./qualification-form";
 
+/* Development only: the development menu can swap the fabric for header 03's
+   ring. A required module in a dead branch stays out of the production build. */
+const HeroBackdrop: () => React.ReactNode =
+  process.env.NODE_ENV === "development" ? require("./hero-backdrop").HeroBackdrop : HeroFabric;
+
 /** A link to a page that may not exist yet: no href, no link. */
 function MaybeLink({ link, className }: { link: Link; className?: string }) {
   return (
@@ -82,7 +87,7 @@ export default function Home() {
       <main id={ANCHORS.top}>
         {/* 2. First screen: everything at the bottom, under the light. */}
         <section className="hero on-light" aria-labelledby="hero-title">
-          <HeroFabric />
+          <HeroBackdrop />
           <div className="hero-words">
             {/* The métiers take turns, each one in its own slot (--i), letter by
                 letter (--c); the whole word is what is read out. */}

@@ -22,12 +22,13 @@ const GROUPS: { name: string; ids: LogoId[] }[] = [
 const HEROES = [
   { id: "01", name: "Textes en bas" },
   { id: "02", name: "Titre au milieu" },
+  { id: "03", name: "Cartes en anneau" },
 ];
 
 /* Kept like the logo, in a cookie shared by the local sites. */
 const HERO_COOKIE = "iloveagency-hero";
 
-const readHero = () => document.cookie.match(new RegExp(`(?:^|; )${HERO_COOKIE}=(\\d+)`))?.[1] ?? "01";
+export const readHero = () => document.cookie.match(new RegExp(`(?:^|; )${HERO_COOKIE}=(\\d+)`))?.[1] ?? "01";
 
 export function LogoSwitcher() {
   const current = useLogo();

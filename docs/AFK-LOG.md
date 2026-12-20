@@ -500,3 +500,22 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - **Contrôles**, dans Chromium et WebKit, aux huit tailles plus 1 280 × 715 et 2 560 × 1 360 : blanc pur sous les textes, Menu à 7,25:1 au moins, cœur du logo à 3,66:1 ; sans le tissu, hero identique au pixel à celui de `main` privé de son faisceau ; les neuf autres sections, les ancres, l'en-tête, le menu et le tiroir comme avant.
 - Deux écarts isolés dans Chromium, disparus en refaisant la mesure sans charge : la photo du bouton pas encore décodée, et la section de fin à 3/255 près, que `main` montre aussi face à lui-même.
 - Captures : `captures/hero-tissu/hero-*-coin-large.png` (hors git).
+
+## 2026-12-21 : le header 03, des cartes en anneau (essai)
+
+- Branche : `afk/2026-12-21-header-03`, partie du `main` local (9a01022)
+- Début : 00:28
+- Périmètre : les cinq points de `docs/TODO.md`, d'après `docs/AFK-HEADER-03.md`
+
+**Rappel : `CAL_LINK` vaut toujours `celavi/15min`, déjà en ligne. À remplacer par l'événement d'une heure.**
+
+- Point 1 attaqué : le header 03 dans le menu.
+
+### Point 1, le header 03 : fait
+
+- Fichiers : `app/logo-switcher.tsx`, `app/hero-backdrop.tsx` (nouveau), `app/hero-ring.tsx` et `app/hero-ring.css` (nouveaux, encore vides), `app/page.tsx`.
+- Le menu gagne « Header 03 — Cartes en anneau ». Le hero garde la mise en page du 01 : aucune règle `[data-hero="03"]` n'est nécessaire.
+- `HeroBackdrop` (développement seulement) monte le tissu en 01 et 02, l'anneau en 03. Démonter le tissu suffit à l'arrêter : son propre nettoyage rend le contexte. Le tissu reste tel quel.
+- Le choix est lu dans le cookie du menu, relu à chaque `resize` que le menu envoie, et non dans `<html data-hero>` : le menu y écrit 01 avant de lire son cookie, ce qui aurait lancé le tissu une fraction de seconde en 03.
+- **Production** : un premier essai, avec `next/dynamic` importé par la page, ajoutait 1,4 Ko compressés de JavaScript et découpait le CSS en trois fichiers. `page.tsx` charge maintenant `HeroBackdrop` par un `require` placé dans une branche que le build de production élimine (comme React choisit sa version de production), et le CSS de l'anneau est dans `hero-ring.css`, chargé avec lui. Résultat en header 01 : CSS identique à l'octet, JavaScript +59 octets (30 compressés), qui sont l'entrée « Header 03 » du menu : ce menu est déjà livré en production sur `main` sans jamais s'afficher (piste en fin de journal).
+- Contrôles, dans Chromium et WebKit, à 1440 et 390 px, sur le serveur de développement : 01 → 03 → 02 → 01 sans recharger, puis rechargement en 03. En 03, aucun tissu, aucun contexte WebGL vivant, aucune image demandée, textes au pixel près à leur place du 01 ; de retour en 02 et 01, un seul contexte. Rechargé en 03, aucun contexte créé. Console propre.
