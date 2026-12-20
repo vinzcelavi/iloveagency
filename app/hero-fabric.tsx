@@ -101,9 +101,10 @@ ${FOLDS.map(
 ${
   CORNER_ONLY
     ? `
-  // The corner: right of a line that leaves the middle of the top edge, sooner on
-  // a phone to keep the heart whole, and leans outwards.
-  white = mix(1., white, smoothstep(0., .24, p.x / size.x - min(.48, 1. - 250. / size.x) - .22 * p.y / size.y));`
+  // The corner: almost half of the screen, a little less on a very wide one, on
+  // the right of a line that leans outwards.
+  float start = mix(.34, .48, smoothstep(1440., 2560., size.x));
+  white = mix(1., white, smoothstep(0., .24, p.x / size.x - start - .22 * p.y / size.y));`
     : ""
 }
   color = mix(color, vec3(1.), white);
@@ -134,8 +135,7 @@ function spring(value: { at: number; speed: number }, target: number, stiffness:
   value.speed = (value.speed - stiffness * push) * left;
 }
 
-/** The fabric of the hero, drawn over the beam of globals.css and its veil,
- *  which show wherever this does not run. */
+/** The fabric of the hero. Wherever this does not run, the hero is white. */
 function weave(box: HTMLElement) {
   const hero = box.parentElement!;
   const canvas = document.createElement("canvas");
@@ -144,7 +144,7 @@ function weave(box: HTMLElement) {
     antialias: false,
     depth: false,
     powerPreference: "low-power",
-    // No graphics card: the beam, rather than a processor drawing cloth.
+    // No graphics card: plain white, rather than a processor drawing cloth.
     failIfMajorPerformanceCaveat: true,
   });
   if (!gl) return;
@@ -295,7 +295,7 @@ function weave(box: HTMLElement) {
   reduced.addEventListener("change", play);
   window.addEventListener("pointermove", move, { passive: true });
   document.documentElement.addEventListener("pointerleave", leave);
-  // The browser took the context back: the beam is still there, underneath.
+  // The browser took the context back: plain white again.
   canvas.addEventListener("webglcontextlost", stop);
   return stop;
 }

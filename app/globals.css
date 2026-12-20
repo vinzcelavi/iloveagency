@@ -9,8 +9,8 @@
  * 48px, 36px), the 320px cards and the 400px pictures. Ours: the numbers of
  * the métier blocks, 5rem.
  * Colour is ours too. Violet (the logo's heart) stands for Altum's amber
- * photos, in the two `.violet` grounds, pale in the hero and deep in the
- * closing section. Between them, each métier block has its gradient ("The five
+ * photos: a pale fabric in the hero, a deep `.violet` ground in the closing
+ * section. Between them, each métier block has its gradient ("The five
  * gradients"). Nothing else is coloured.
  */
 
@@ -735,10 +735,10 @@ button.button:hover {
   }
 }
 
-/* ---------- The violet grounds ---------- */
+/* ---------- The violet ground ---------- */
 
 /* A fold of light, where Altum has its amber photos: the violet rises slowly,
-   then falls at a sharp edge. Each section sets its place (--fold, --turn),
+   then falls at a sharp edge. The closing section sets its place (--fold, --turn),
    what it rises from (--ground) and the veil that clears the text side. */
 .violet {
   position: relative;
@@ -818,43 +818,30 @@ button.button:hover {
 
 /* ---------- 2. Hero ---------- */
 
-/* On white the fold is drawn the other way round: pale, with its deepest violet
-   at the edge. The text stands on the bottom: --clear is its height at most, from
-   the title down, and all of it is white. The list above may touch the violet. */
 .hero {
-  --violet: #cdc3ff;
-  --violet-light: #9b86ff;
-  --fold: from 298deg at 68% 94%;
-  --turn: -14deg;
-  --ground: var(--color-canvas);
-  --clear: 304px;
-  --veil: linear-gradient(transparent 8%, var(--color-canvas) calc(100% - var(--clear)));
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 2fr 1fr;
   align-items: end;
   gap: var(--spacing-24) var(--gutter);
   min-height: 100svh;
   padding: 100px var(--margin) var(--spacing-80);
+  background: var(--bg);
+  color: var(--fg);
 }
 
-/* The fabric (hero-fabric.tsx) and the white under it hide the beam and its
-   veil, and fade by themselves: a veil over white is not quite white in Chrome. */
-.hero::before,
-.hero::after {
-  z-index: -2;
-}
-
+/* The fabric (hero-fabric.tsx) fades to white by itself, above the texts. */
 .hero-fabric {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: clip;
-  background: var(--color-canvas);
   opacity: 0;
   pointer-events: none;
 }
 
-/* Its first image is drawn. The way back, to the beam, is immediate. */
+/* Its first image is drawn. */
 .hero-fabric[data-ready] {
   opacity: 1;
   transition: opacity var(--duration-fast) var(--easing-in);
@@ -1873,7 +1860,6 @@ button.button:hover {
 
 @media (max-width: 991px) {
   .hero {
-    --clear: 424px;
     grid-template-columns: 1fr;
     align-content: end;
   }
@@ -1970,12 +1956,6 @@ button.button:hover {
 
   .split {
     gap: var(--spacing-24);
-  }
-
-  /* The fold moves to the right, clear of the logo's heart. */
-  .hero {
-    --fold: from 298deg at 84% 94%;
-    --clear: 543px;
   }
 
   .hero-tags {

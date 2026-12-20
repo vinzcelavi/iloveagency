@@ -81,7 +81,7 @@ export default function Home() {
 
       <main id={ANCHORS.top}>
         {/* 2. First screen: everything at the bottom, under the light. */}
-        <section className="hero violet on-light" aria-labelledby="hero-title">
+        <section className="hero on-light" aria-labelledby="hero-title">
           <HeroFabric />
           <div className="hero-words">
             <ul className="bullets hero-tags">

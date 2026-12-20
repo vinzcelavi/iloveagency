@@ -492,3 +492,11 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - **Fluidité** : 16,7 ms de médiane à 2 560 × 1 360 en densité 2, environ 8 ms de carte graphique par image. Poids : environ 3,1 Ko compressés.
 - L'en-tête, le menu et le tiroir n'ont pas été repassés au script : rien de ce qui a changé ne les touche.
 - Captures : `captures/hero-tissu/hero-*-coin*.png` (hors git).
+
+## 2026-12-20, suite : coin plus large, faisceau retiré du hero
+
+- **Coin** : jusqu'à 1 440 px de large, le tissu arrive presque à la moitié de l'écran. Au-delà, il se resserre peu à peu, jusqu'au tracé de Vincent à 2 560 px.
+- **Faisceau** : retiré du hero, il se voyait au chargement avant le tissu. Le hero est maintenant blanc, puis le tissu apparaît. Sans JavaScript, sans WebGL ou contexte perdu, il reste blanc : cela remplace le repli sur le faisceau décrit plus haut. La section de fin garde son faisceau.
+- **Contrôles**, dans Chromium et WebKit, aux huit tailles plus 1 280 × 715 et 2 560 × 1 360 : blanc pur sous les textes, Menu à 7,25:1 au moins, cœur du logo à 3,66:1 ; sans le tissu, hero identique au pixel à celui de `main` privé de son faisceau ; les neuf autres sections, les ancres, l'en-tête, le menu et le tiroir comme avant.
+- Deux écarts isolés dans Chromium, disparus en refaisant la mesure sans charge : la photo du bouton pas encore décodée, et la section de fin à 3/255 près, que `main` montre aussi face à lui-même.
+- Captures : `captures/hero-tissu/hero-*-coin-large.png` (hors git).
