@@ -1,0 +1,304 @@
+import type { CSSProperties, ReactNode } from "react";
+import { HEART, HEART_FOLD } from "./logos";
+import "./hero-illustrations.css";
+
+/**
+ * Header 03 (development menu): three candidate drawings for the "Sites web"
+ * métier, above the title. All three are in the page, the menu shows
+ * one (<html data-illustration>). Flat, in the logo's violets only; the CSS
+ * moves them, and what is drawn here is the still of reduced motion. Once one
+ * is picked, delete the two others here and in hero-illustrations.css.
+ */
+
+type Vars = CSSProperties & Record<`--${string}`, string | number>;
+
+/** The logo's heart, `size` px wide. */
+function Heart({ size }: { size: number }) {
+  return (
+    <g transform={`scale(${size / 200})`}>
+      <path className="ill-light" d={HEART} />
+      <path className="ill-strong" d={HEART_FOLD} />
+    </g>
+  );
+}
+
+/** Patterns are looked up by id: each drawing has its own, since a hidden SVG
+ *  lends nothing to the others. */
+function Hatch({ id }: { id: string }) {
+  return (
+    <pattern id={id} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path className="ill-hatch" d="M0 0V7" />
+    </pattern>
+  );
+}
+
+/** A square handle centred on a corner. */
+function Handle({ x, y }: { x: number; y: number }) {
+  return <rect className="ill-strong" x={x - 3} y={y - 3} width="6" height="6" />;
+}
+
+/* ---------- A. The page put together on its plan ---------- */
+
+/** One piece of the page: it comes `from` a little further, in its turn. */
+function Piece({ turn, from = "0, 12px", children }: { turn: number; from?: string; children: ReactNode }) {
+  return (
+    <g className="compose-piece" style={{ "--turn": turn, "--from": from } as Vars}>
+      {children}
+    </g>
+  );
+}
+
+const CARDS_A = [116, 256, 396];
+
+function Compose() {
+  return (
+    <>
+      <Hatch id="hatch-a" />
+      <path className="ill-guide" d="M88 0V480M552 0V480M0 72H640M320 0V72M0 312H88M552 312H640" />
+      <rect className="ill-sheet" x="88" y="72" width="464" height="480" rx="10" />
+      <path className="ill-line" d="M88 106H552" />
+      {[106, 120, 134].map((x) => (
+        <circle className="ill-line" key={x} cx={x} cy="89" r="4" />
+      ))}
+      <rect className="ill-soft" x="250" y="82" width="140" height="14" rx="7" />
+
+      {/* The plan: it shows while the pieces are away. */}
+      <path
+        className="ill-guide compose-plan"
+        d={`M116 164H296V252H116ZM116 264H214V296H116ZM330 146H524V296H330Z${CARDS_A.map((x) => `M${x} 324h128v190h-128Z`).join("")}`}
+      />
+
+      <Piece turn={0}>
+        <g transform="translate(116 122)">
+          <Heart size={18} />
+        </g>
+        {[420, 458, 496].map((x) => (
+          <rect className="ill-mid" key={x} x={x} y="128" width="28" height="5" rx="2.5" />
+        ))}
+      </Piece>
+      <Piece turn={1} from="64px, 0">
+        <rect className="ill-paper" x="330" y="146" width="194" height="150" />
+        <rect fill="url(#hatch-a)" x="330" y="146" width="194" height="150" />
+        <rect className="ill-edge" x="330" y="146" width="194" height="150" />
+        <circle className="ill-paper" cx="427" cy="221" r="46" />
+        <g transform="translate(400 194)">
+          <Heart size={54} />
+        </g>
+        {[330, 524].map((x) => [146, 296].map((y) => <Handle key={`${x} ${y}`} x={x} y={y} />))}
+      </Piece>
+      <Piece turn={3}>
+        <rect className="ill-light" x="116" y="164" width="180" height="16" rx="3" />
+        <rect className="ill-light" x="116" y="188" width="132" height="16" rx="3" />
+      </Piece>
+      <Piece turn={4}>
+        <rect className="ill-mid" x="116" y="220" width="168" height="5" rx="2.5" />
+        <rect className="ill-mid" x="116" y="233" width="146" height="5" rx="2.5" />
+        <rect className="ill-mid" x="116" y="246" width="96" height="5" rx="2.5" />
+      </Piece>
+      {CARDS_A.map((x, index) => (
+        <Piece key={x} turn={5 + index}>
+          <rect className="ill-sheet" x={x} y="324" width="128" height="190" />
+          <rect fill="url(#hatch-a)" x={x + 12} y="336" width="104" height="40" />
+          <rect className="ill-mid" x={x + 12} y="390" width="70" height="7" rx="3.5" />
+          <rect className="ill-soft" x={x + 12} y="408" width="104" height="5" rx="2.5" />
+          <rect className="ill-soft" x={x + 12} y="421" width="84" height="5" rx="2.5" />
+        </Piece>
+      ))}
+      <Piece turn={9}>
+        <rect className="ill-strong" x="116" y="264" width="98" height="32" rx="16" />
+        <text className="ill-text ill-on-strong" x="165" y="284.5" textAnchor="middle" fontSize="13">
+          Contact
+        </text>
+      </Piece>
+      {/* What the page is for: a request comes in. */}
+      <g className="compose-request">
+        <rect className="ill-sheet ill-front" x="390" y="318" width="218" height="62" rx="12" />
+        <g transform="translate(410 338)">
+          <Heart size={22} />
+        </g>
+        <text className="ill-text" x="448" y="354.5" fontSize="16">
+          Nouvelle demande
+        </text>
+      </g>
+    </>
+  );
+}
+
+/* ---------- B. The same page on three screens ---------- */
+
+/** x, y, width, height on the computer, the tablet and the phone. */
+type Box = [number, number, number, number];
+type Boxes = [Box, Box, Box];
+
+const SCREENS: Boxes = [
+  [60, 84, 520, 460],
+  [150, 84, 340, 460],
+  [240, 84, 160, 460],
+];
+
+const PHOTO: Boxes = [
+  [330, 156, 226, 128],
+  [366, 150, 102, 112],
+  [256, 258, 128, 84],
+];
+
+const CARDS_B: Boxes[] = [
+  [[84, 308, 146, 200], [172, 286, 140, 88], [256, 356, 128, 72]],
+  [[247, 308, 146, 200], [328, 286, 140, 88], [256, 440, 128, 72]],
+  [[410, 308, 146, 200], [172, 390, 296, 120], [256, 524, 128, 72]],
+];
+
+const BARS_B: { tone: string; boxes: Boxes }[] = [
+  /* The three links, which become the menu's three lines. */
+  { tone: "ill-mid", boxes: [[454, 101, 26, 5], [386, 101, 22, 5], [366, 97, 18, 2.5]] },
+  { tone: "ill-mid", boxes: [[492, 101, 26, 5], [416, 101, 22, 5], [366, 102.5, 18, 2.5]] },
+  { tone: "ill-mid", boxes: [[530, 101, 26, 5], [446, 101, 22, 5], [366, 108, 18, 2.5]] },
+  { tone: "ill-light", boxes: [[84, 156, 210, 16], [172, 150, 172, 14], [256, 146, 128, 12]] },
+  { tone: "ill-light", boxes: [[84, 180, 156, 16], [172, 171, 126, 14], [256, 165, 92, 12]] },
+  { tone: "ill-mid", boxes: [[84, 213, 190, 5], [172, 201, 150, 5], [256, 189, 120, 4]] },
+  { tone: "ill-mid", boxes: [[84, 226, 150, 5], [172, 213, 120, 5], [256, 199, 100, 4]] },
+  { tone: "ill-strong", boxes: [[84, 252, 104, 32], [172, 234, 96, 28], [256, 216, 128, 28]] },
+  /* Its label. */
+  { tone: "ill-paper", boxes: [[114, 265.5, 44, 5], [198, 245.5, 44, 5], [298, 227.5, 44, 5]] },
+];
+
+/** A box that goes from one screen to the next; drawn on the phone. */
+function Reflow({ boxes, ...rest }: { boxes: Boxes; className?: string; fill?: string; rx?: number }) {
+  const [x, y, width, height] = boxes[2];
+  const style: Vars = {};
+  boxes.forEach((box, screen) =>
+    box.forEach((value, side) => {
+      style[`--${"xywh"[side]}${screen + 1}`] = `${value}px`;
+    }),
+  );
+  return <rect {...rest} data-reflow="" style={style} x={x} y={y} width={width} height={height} />;
+}
+
+const around = (boxes: Boxes, place: (box: Box) => Box) => boxes.map(place) as Boxes;
+
+function Responsive() {
+  return (
+    <>
+      <Hatch id="hatch-b" />
+      {/* The three widths, always there, and the ruler that names them. */}
+      <path className="ill-guide" d="M60 84V0M580 84V0M0 84H60M580 84H640" />
+      <rect className="ill-paper" x="60" y="84" width="520" height="460" rx="12" />
+      <rect fill="url(#hatch-b)" x="60" y="84" width="520" height="460" rx="12" />
+      {SCREENS.map(([x, y, width, height]) => (
+        <rect className="ill-guide ill-guide-strong" key={x} x={x} y={y} width={width} height={height} rx="12" />
+      ))}
+      <path className="ill-line" d="M60 56H580M60 50V62M580 50V62M150 50V62M490 50V62M240 50V62M400 50V62" />
+      {["1440", "768", "390"].map((label, index) => {
+        const [x, , width] = SCREENS[index];
+        return (
+          <text className={`ill-text reflow-label reflow-label-${index + 1}`} key={label} x={x + width} y="38" textAnchor="middle" fontSize="15">
+            {label}
+          </text>
+        );
+      })}
+      <Reflow className="ill-strong" boxes={around(SCREENS, ([x, , width]) => [x, 55, width, 2])} />
+
+      <Reflow className="ill-sheet ill-front" boxes={SCREENS} rx={12} />
+      <Reflow className="ill-mid" boxes={around(SCREENS, ([x, , width]) => [x, 122, width, 1])} />
+      <g className="reflow-heart">
+        <Heart size={18} />
+      </g>
+      <Reflow className="ill-paper" boxes={PHOTO} />
+      <Reflow fill="url(#hatch-b)" boxes={PHOTO} />
+      <Reflow className="ill-edge" boxes={PHOTO} />
+      {CARDS_B.map((boxes, index) => (
+        <g key={index}>
+          <Reflow className="ill-sheet" boxes={boxes} rx={6} />
+          <Reflow className="ill-mid" boxes={around(boxes, ([x, y, width]) => [x + 14, y + 14, width * 0.45, 6])} rx={3} />
+          <Reflow className="ill-soft" boxes={around(boxes, ([x, y, width]) => [x + 14, y + 30, width - 28, 5])} rx={2.5} />
+          {/* A picture, for which only the tall cards have room. */}
+          <Reflow fill="url(#hatch-b)" boxes={around(boxes, ([x, y, width, height]) => [x + 14, y + 50, width - 28, Math.max(height - 88, 0)])} />
+        </g>
+      ))}
+      {BARS_B.map(({ tone, boxes }, index) => (
+        <Reflow className={tone} key={index} boxes={boxes} rx={tone === "ill-strong" ? 16 : 2.5} />
+      ))}
+      {/* The hands on the edges. */}
+      <Reflow className="ill-strong" boxes={around(SCREENS, ([x]) => [x - 2, 250, 4, 40])} rx={2} />
+      <Reflow className="ill-strong" boxes={around(SCREENS, ([x, , width]) => [x + width - 2, 250, 4, 40])} rx={2} />
+    </>
+  );
+}
+
+/* ---------- C. The pages of the site, one after the other ---------- */
+
+const PAGES = ["Accueil", "Services", "Tarifs", "Réalisations", "À propos", "Carnet", "Contact"];
+/** From one page to the next, a page's width, the low pages' top and how much
+ *  higher the front one stands: hero-illustrations.css has STEP and RISE too. */
+const STEP = 62;
+const PAGE = 204;
+const LOW = 238;
+const RISE = 150;
+
+/** The wave the corners follow, one crest every seven pages: over two pages it
+ *  climbs to the front one's left corner, then falls from its right corner. The
+ *  control points make a sine of it, as the CSS does. */
+const SLOPE = 2 * STEP;
+const NEAR = 0.3642 * SLOPE;
+const WAVE = [-2, -1, 0, 1]
+  .map((turn) => {
+    const x = 32 + turn * PAGES.length * STEP;
+    return `M${x - SLOPE} ${LOW}c${NEAR} 0 ${SLOPE - NEAR} ${-RISE} ${SLOPE} ${-RISE}h${PAGE}c${NEAR} 0 ${SLOPE - NEAR} ${RISE} ${SLOPE} ${RISE}`;
+  })
+  .join("");
+
+function Pages() {
+  return (
+    <g className="pages">
+      <Hatch id="hatch-c" />
+      <path className="ill-guide" d="M0 88H640M0 238H640" />
+      <g className="pages-wave">
+        <path className="ill-guide ill-guide-strong" d={WAVE} />
+      </g>
+      {PAGES.map((page, index) => (
+        <g className="page" key={page} style={{ "--i": index } as Vars}>
+          <g transform={`translate(${32 + index * STEP} ${LOW})`}>
+            <rect className="ill-sheet" width={PAGE} height="420" rx="10" />
+            {[16, 29, 42].map((x) => (
+              <circle className="ill-line" key={x} cx={x} cy="18" r="4" />
+            ))}
+            <path className="ill-line" d={`M0 36H${PAGE}`} />
+            <rect className="ill-light" x="14" y="51" width="36" height="10" rx="3" />
+            <rect className="ill-soft" x="14" y="92" width="36" height="5" rx="2.5" />
+            <rect className="ill-soft" x="14" y="105" width="26" height="5" rx="2.5" />
+            <rect fill="url(#hatch-c)" x="14" y="126" width={PAGE - 28} height="110" />
+            <rect className="ill-edge" x="14" y="126" width={PAGE - 28} height="110" />
+            <rect className="ill-soft" x="14" y="254" width="36" height="5" rx="2.5" />
+            <rect className="ill-soft" x="14" y="267" width="26" height="5" rx="2.5" />
+            <g className="page-front">
+              <rect className="ill-edge ill-edge-strong" width={PAGE} height="420" rx="10" />
+              <text className="ill-text" x="58" y="23.5" fontSize="16">
+                {page}
+              </text>
+              <rect className="ill-light" x="40" y="51" width="92" height="10" rx="3" />
+              <g transform={`translate(${PAGE - 30} 10)`}>
+                <Heart size={16} />
+              </g>
+              <Handle x={0} y={0} />
+              <Handle x={PAGE} y={0} />
+            </g>
+          </g>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+const ILLUSTRATIONS = { compose: <Compose />, responsive: <Responsive />, pages: <Pages /> };
+
+export function HeroIllustrations() {
+  return (
+    <div className="hero-card" aria-hidden="true">
+      {Object.entries(ILLUSTRATIONS).map(([id, drawing]) => (
+        <svg className={`ill ill-${id}`} key={id} viewBox="0 0 640 480">
+          {drawing}
+        </svg>
+      ))}
+    </div>
+  );
+}

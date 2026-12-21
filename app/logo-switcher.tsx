@@ -7,11 +7,12 @@ import "./logo-switcher.css";
 
 /**
  * Development menu to compare the logos, the hero's layouts, the métier blocks'
- * gradients and the avatars' shape: the mirror of Next's own indicator, bottom
- * right, with its sizes, colours and behaviour (measured on Next 16.3.1).
- * Native radios, so the arrows walk through them. Delete this file, its CSS,
- * the unused entries of logos.ts, and the other layouts, the vivid gradients
- * and the rounded avatars of globals.css once the choices are made.
+ * gradients, the avatars' shape and header 03's drawings: the mirror of Next's
+ * own indicator, bottom right, with its sizes, colours and behaviour (measured
+ * on Next 16.3.1). Native radios, so the arrows walk through them. Delete this
+ * file, its CSS, the unused entries of logos.ts, and the other layouts, the
+ * vivid gradients and the rounded avatars of globals.css once the choices are
+ * made; hero-illustrations.tsx and its CSS too, if header 03 is not kept.
  */
 
 const GROUPS: { name: string; ids: LogoId[] }[] = [
@@ -23,6 +24,7 @@ const GROUPS: { name: string; ids: LogoId[] }[] = [
 const HEROES = [
   { id: "01", name: "Textes en bas" },
   { id: "02", name: "Titre au milieu" },
+  { id: "03", name: "Illustration au-dessus" },
 ];
 
 /* Kept like the logo, in a cookie shared by the local sites. */
@@ -47,6 +49,15 @@ const CHOICES = [
     options: [
       { id: "round", name: "ronds", note: "Par défaut" },
       { id: "rounded", name: "arrondis", note: "Comme les cartes" },
+    ],
+  },
+  {
+    key: "illustration",
+    label: "Illustration",
+    options: [
+      { id: "compose", name: "A", note: "La page se compose" },
+      { id: "responsive", name: "B", note: "Trois écrans" },
+      { id: "pages", name: "C", note: "Page après page" },
     ],
   },
 ];

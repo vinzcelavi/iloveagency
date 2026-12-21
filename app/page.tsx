@@ -21,6 +21,7 @@ import {
 import { Example } from "./examples";
 import { FaqSchema } from "./faq-schema";
 import { HeroFabric } from "./hero-fabric";
+import { HeroIllustrations } from "./hero-illustrations";
 import { HEART, HEART_FOLD } from "./logos";
 import { MenuToggle } from "./menu-toggle";
 import { QualificationForm } from "./qualification-form";
@@ -84,6 +85,7 @@ export default function Home() {
         {/* 2. First screen: everything at the bottom, under the light. */}
         <section className="hero on-light" aria-labelledby="hero-title">
           <HeroFabric />
+          {process.env.NODE_ENV === "development" && <HeroIllustrations />}
           <div className="hero-words">
             {/* The métiers take turns, each one in its own slot (--i), letter by
                 letter (--c); the whole word is what is read out. */}

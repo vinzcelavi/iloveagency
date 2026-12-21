@@ -1,0 +1,446 @@
+/* Header 03, picked in the development menu (logo-switcher.tsx): header 01 with
+   a drawing above the words, as far from the logo as from them. */
+
+.hero-card {
+  display: none;
+}
+
+[data-hero="03"] .hero {
+  /* 60px: the bottom of the logo. */
+  --air: clamp(32px, 7svh, 64px);
+  grid-template-rows: 1fr auto;
+  row-gap: var(--air);
+  padding-top: calc(60px + var(--air));
+}
+
+[data-hero="03"] .hero-card {
+  position: relative;
+  display: block;
+  grid-area: 1 / 1;
+  align-self: center;
+  justify-self: start;
+  height: min(80%, 432px);
+  min-height: 200px;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+/* The grid, behind the drawing's top: it has melted into the white before the
+   drawing's foot, which would let it through. Its squares are 16 of the
+   drawings' units: 50 by 26 of them. */
+.hero-card::before {
+  --grid: color-mix(in srgb, var(--violet-light) 30%, transparent);
+  content: "";
+  position: absolute;
+  top: calc(-152 / 480 * 100%);
+  left: calc(-48 / 640 * 100%);
+  width: calc(800 / 640 * 100%);
+  height: calc(416 / 480 * 100%);
+  background:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / calc(100% / 50) 100%,
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% calc(100% / 26);
+  mask: radial-gradient(closest-side, #000 25%, transparent);
+}
+
+[data-hero="03"] .hero-words {
+  grid-area: 2 / 1;
+}
+
+[data-hero="03"] .hero-side {
+  grid-area: 2 / 2;
+}
+
+@media (max-width: 991px) {
+  [data-hero="03"] .hero {
+    grid-template-rows: auto;
+  }
+
+  [data-hero="03"] .hero-card {
+    width: 80%;
+    max-width: 432px;
+    height: auto;
+    min-height: 0;
+  }
+
+  [data-hero="03"] .hero-side {
+    grid-area: 3 / 1;
+  }
+}
+
+/* ---------- The drawings ---------- */
+
+.ill {
+  --mid: color-mix(in srgb, var(--violet-light) 55%, var(--color-canvas));
+  --soft: color-mix(in srgb, var(--violet-light) 30%, var(--color-canvas));
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  /* The window's top left corner, on the texts' margin and on the grid; what
+     is seen of the drawing, halfway between the logo and the texts. */
+  translate: calc(var(--x) / 640 * 100%) calc(var(--y) / 480 * 100%);
+  /* It dissolves at its foot, and its guides on the sides. */
+  mask:
+    linear-gradient(#000 78%, transparent),
+    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
+}
+
+.ill-compose {
+  --x: -88;
+  --y: -32;
+}
+
+.ill-responsive {
+  --x: -60;
+  --y: -12;
+}
+
+.ill-pages {
+  --x: -32;
+  --y: -48;
+}
+
+[data-illustration="compose"] .ill-compose,
+[data-illustration="responsive"] .ill-responsive,
+[data-illustration="pages"] .ill-pages {
+  display: block;
+}
+
+.ill-strong {
+  fill: var(--violet);
+}
+
+.ill-light {
+  fill: var(--violet-light);
+}
+
+.ill-mid {
+  fill: var(--mid);
+}
+
+.ill-soft {
+  fill: var(--soft);
+}
+
+.ill-paper {
+  fill: var(--color-canvas);
+}
+
+.ill-sheet {
+  fill: var(--color-canvas);
+  stroke: var(--mid);
+  stroke-width: 1;
+}
+
+.ill-front {
+  stroke: var(--violet);
+}
+
+.ill-edge {
+  fill: none;
+  stroke: var(--violet-light);
+  stroke-width: 1;
+}
+
+.ill-edge-strong {
+  stroke: var(--violet);
+}
+
+.ill-line {
+  fill: none;
+  stroke: var(--mid);
+  stroke-width: 1;
+}
+
+.ill-hatch {
+  stroke: var(--mid);
+  stroke-width: 1;
+}
+
+.ill-guide {
+  fill: none;
+  stroke: var(--mid);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.ill-guide-strong {
+  stroke: var(--violet-light);
+}
+
+.ill-text {
+  fill: var(--violet);
+  font-weight: 500;
+}
+
+.ill-on-strong {
+  fill: var(--color-canvas);
+}
+
+/* A. The page is whole. */
+.compose-plan {
+  opacity: 0;
+}
+
+/* B. Drawn on the phone: its heart, and its width lit on the ruler. */
+.reflow-heart {
+  transform: translate(256px, 94px);
+}
+
+.reflow-label {
+  fill: var(--violet-light);
+}
+
+.reflow-label-3 {
+  fill: var(--violet);
+}
+
+/* C. `--wave`: which page stands in front, from 0 to 7, which is 0 again. */
+@property --wave {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 3;
+}
+
+.page {
+  /* How many pages away from the crest, round the seven, then how high. */
+  --turn: calc(mod(var(--i) - var(--wave) + 10.5, 7) - 3.5);
+  --away: max(var(--turn), -1 * var(--turn));
+  --rise: calc(0.5 - 0.5 * cos(max(0, 1 - var(--away) / 2) * 180deg));
+  transform: translateY(calc(var(--rise) * -150px));
+}
+
+/* Gone before the next page covers it. */
+.page-front {
+  opacity: calc(1 - 4 * var(--away));
+}
+
+.pages-wave {
+  transform: translateX(calc(var(--wave) * 62px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .compose-piece {
+    animation: compose 10s calc(var(--turn) * 130ms) infinite backwards;
+  }
+
+  .compose-plan {
+    animation: compose-plan 10s infinite;
+  }
+
+  .compose-request {
+    animation: compose-request 10s infinite;
+  }
+
+  .ill [data-reflow] {
+    animation: reflow 12s infinite;
+  }
+
+  .reflow-heart {
+    animation: reflow-heart 12s infinite;
+  }
+
+  .reflow-label {
+    animation: reflow-label 12s infinite backwards;
+  }
+
+  .reflow-label-1 {
+    animation-name: reflow-label-1;
+  }
+
+  .reflow-label-2 {
+    animation-name: reflow-label-2;
+  }
+
+  .reflow-label-3 {
+    animation-name: reflow-label-3;
+  }
+
+  .pages {
+    animation: pages 15.4s -6.6s infinite;
+  }
+}
+
+@keyframes compose {
+  0% {
+    opacity: 0;
+    transform: translate(var(--from));
+    animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  9%,
+  82% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.1, 1);
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--from));
+  }
+}
+
+@keyframes compose-plan {
+  0%,
+  14%,
+  86%,
+  100% {
+    opacity: 1;
+  }
+  22%,
+  82% {
+    opacity: 0;
+  }
+}
+
+/* Once the page is whole; it leaves first. */
+@keyframes compose-request {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(-16px);
+    animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  39%,
+  79% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.1, 1);
+  }
+  83%,
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes reflow {
+  0%,
+  18%,
+  100% {
+    x: var(--x1);
+    y: var(--y1);
+    width: var(--w1);
+    height: var(--h1);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.1, 1);
+  }
+  28%,
+  46% {
+    x: var(--x2);
+    y: var(--y2);
+    width: var(--w2);
+    height: var(--h2);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.1, 1);
+  }
+  56%,
+  80% {
+    x: var(--x3);
+    y: var(--y3);
+    width: var(--w3);
+    height: var(--h3);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.1, 1);
+  }
+  92% {
+    x: var(--x1);
+    y: var(--y1);
+    width: var(--w1);
+    height: var(--h1);
+  }
+}
+
+@keyframes reflow-heart {
+  0%,
+  18%,
+  100% {
+    transform: translate(84px, 94px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.1, 1);
+  }
+  28%,
+  46% {
+    transform: translate(172px, 94px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.1, 1);
+  }
+  56%,
+  80% {
+    transform: translate(256px, 94px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.1, 1);
+  }
+  92% {
+    transform: translate(84px, 94px);
+  }
+}
+
+@keyframes reflow-label-1 {
+  0%,
+  20%,
+  89%,
+  100% {
+    fill: var(--violet);
+  }
+  23%,
+  86% {
+    fill: var(--violet-light);
+  }
+}
+
+@keyframes reflow-label-2 {
+  0%,
+  22%,
+  51%,
+  100% {
+    fill: var(--violet-light);
+  }
+  25%,
+  48% {
+    fill: var(--violet);
+  }
+}
+
+@keyframes reflow-label-3 {
+  0%,
+  50%,
+  86%,
+  100% {
+    fill: var(--violet-light);
+  }
+  53%,
+  83% {
+    fill: var(--violet);
+  }
+}
+
+@keyframes pages {
+  0% {
+    --wave: 0;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.15, 1);
+  }
+  14.286% {
+    --wave: 1;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.15, 1);
+  }
+  28.571% {
+    --wave: 2;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.15, 1);
+  }
+  42.857% {
+    --wave: 3;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.15, 1);
+  }
+  57.143% {
+    --wave: 4;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.15, 1);
+  }
+  71.429% {
+    --wave: 5;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.15, 1);
+  }
+  85.714% {
+    --wave: 6;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.15, 1);
+  }
+  100% {
+    --wave: 7;
+  }
+}
