@@ -1513,10 +1513,15 @@ button.button:hover {
     var(--shadow-media-4);
 }
 
-/* "À propos": the two of us, in the same cards, the photo rounded like them. */
+/* "À propos": the two of us, in the same cards, the photo rounded like them.
+   Round instead, picked in the development menu (logo-switcher.tsx) to compare. */
 .people .avatar {
   margin-bottom: var(--spacing-64);
   border-radius: var(--radius-default);
+}
+
+[data-avatars="round"] .people .avatar {
+  border-radius: 50%;
 }
 
 /* ---------- 7. Form ---------- */

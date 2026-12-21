@@ -6,12 +6,12 @@ import { HEART, HEART_FOLD, LOGOS, type LogoId } from "./logos";
 import "./logo-switcher.css";
 
 /**
- * Development menu to compare the logos, the hero's layouts and the métier
- * blocks' gradients: the mirror of Next's own indicator, bottom right, with its
- * sizes, colours and behaviour (measured on Next 16.3.1). Native radios, so the
- * arrows walk through them. Delete this file, its CSS, the unused entries of
- * logos.ts, the other layouts and the vivid gradients of globals.css once the
- * choices are made.
+ * Development menu to compare the logos, the hero's layouts, the métier blocks'
+ * gradients and the avatars' shape: the mirror of Next's own indicator, bottom
+ * right, with its sizes, colours and behaviour (measured on Next 16.3.1).
+ * Native radios, so the arrows walk through them. Delete this file, its CSS,
+ * the unused entries of logos.ts, and the other layouts, the vivid gradients
+ * and the round avatars of globals.css once the choices are made.
  */
 
 const GROUPS: { name: string; ids: LogoId[] }[] = [
@@ -30,28 +30,43 @@ const HERO_COOKIE = "iloveagency-hero";
 
 const readHero = () => document.cookie.match(new RegExp(`(?:^|; )${HERO_COOKIE}=(\\d+)`))?.[1] ?? "01";
 
-/** The métier blocks' gradients: globals.css draws the vivid ones from
- *  <html data-grounds>. */
-const GROUNDS = [
-  { id: "soft", name: "Désaturés", note: "Par défaut" },
-  { id: "vivid", name: "Vifs", note: "D’origine" },
+/** Other choices globals.css draws from an attribute of <html> (`key`), each
+ *  kept in its cookie. The first option is the default, the site's own. */
+const CHOICES = [
+  {
+    key: "grounds",
+    label: "Dégradés",
+    options: [
+      { id: "soft", name: "désaturés", note: "Par défaut" },
+      { id: "vivid", name: "vifs", note: "D’origine" },
+    ],
+  },
+  {
+    key: "avatars",
+    label: "Avatars",
+    options: [
+      { id: "rounded", name: "arrondis", note: "Par défaut" },
+      { id: "round", name: "ronds", note: "En cercle" },
+    ],
+  },
 ];
 
-const GROUNDS_COOKIE = "iloveagency-grounds";
+const readChoice = (key: string, fallback: string) =>
+  document.cookie.match(new RegExp(`(?:^|; )iloveagency-${key}=(\\w+)`))?.[1] ?? fallback;
 
-const readGrounds = () => document.cookie.match(new RegExp(`(?:^|; )${GROUNDS_COOKIE}=(\\w+)`))?.[1] ?? "soft";
+const defaults = () => Object.fromEntries(CHOICES.map(({ key, options }) => [key, options[0].id]));
 
 export function LogoSwitcher() {
   const current = useLogo();
   const [hero, setHero] = useState("01");
-  const [grounds, setGrounds] = useState("soft");
+  const [choices, setChoices] = useState<Record<string, string>>(defaults);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setHero(readHero());
-    setGrounds(readGrounds());
+    setChoices(Object.fromEntries(Object.entries(defaults()).map(([key, id]) => [key, readChoice(key, id)])));
   }, []);
 
   useEffect(() => {
@@ -66,12 +81,12 @@ export function LogoSwitcher() {
   };
 
   useEffect(() => {
-    document.documentElement.dataset.grounds = grounds;
-  }, [grounds]);
+    Object.assign(document.documentElement.dataset, choices);
+  }, [choices]);
 
-  const pickGrounds = (id: string) => {
-    document.cookie = `${GROUNDS_COOKIE}=${id}; path=/; max-age=31536000; samesite=lax`;
-    setGrounds(id);
+  const pick = (key: string, id: string) => {
+    document.cookie = `iloveagency-${key}=${id}; path=/; max-age=31536000; samesite=lax`;
+    setChoices({ ...choices, [key]: id });
   };
 
   useEffect(() => {
@@ -129,21 +144,25 @@ export function LogoSwitcher() {
               </label>
             ))}
           </div>
-          <div className="logo-switch-group" role="radiogroup" aria-label="Dégradés">
-            {GROUNDS.map(({ id, name, note }) => (
-              <label className="logo-switch-item" key={id}>
-                <input
-                  type="radio"
-                  name="grounds-switch"
-                  checked={id === grounds}
-                  onChange={() => pickGrounds(id)}
-                  aria-label={`Dégradés ${name.toLowerCase()}, ${note.toLowerCase()}`}
-                />
-                <span>Dégradés {name.toLowerCase()}</span>
-                <span className="logo-switch-value">{note}</span>
-              </label>
-            ))}
-          </div>
+          {CHOICES.map(({ key, label, options }) => (
+            <div className="logo-switch-group" role="radiogroup" aria-label={label} key={key}>
+              {options.map(({ id, name, note }) => (
+                <label className="logo-switch-item" key={id}>
+                  <input
+                    type="radio"
+                    name={`${key}-switch`}
+                    checked={id === choices[key]}
+                    onChange={() => pick(key, id)}
+                    aria-label={`${label} ${name}, ${note.toLowerCase()}`}
+                  />
+                  <span>
+                    {label} {name}
+                  </span>
+                  <span className="logo-switch-value">{note}</span>
+                </label>
+              ))}
+            </div>
+          ))}
         </div>
       )}
       <button
@@ -153,7 +172,7 @@ export function LogoSwitcher() {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls="logo-switch-menu"
-        aria-label={open ? "Fermer les réglages" : "Choisir le logo, le header et les dégradés"}
+        aria-label={open ? "Fermer les réglages" : "Ouvrir les réglages"}
       >
         <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
           <path d={HEART} fill="#896EFF" />

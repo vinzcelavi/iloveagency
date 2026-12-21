@@ -34,7 +34,7 @@ met le site en ligne, un push sur une autre branche crée un aperçu.
 - `app/menu-toggle.tsx` : le bouton du menu et son panneau.
 - `app/hero-fabric.tsx` : le tissu violet du hero, en WebGL sans dépendance. Deux réglages en tête du fichier : `CORNER_ONLY` le limite au coin en haut à droite (`true`) ou l'étend sur toute la largeur (`false`) ; `SHOW_HEART` affiche ou cache le cœur du logo dans la trame. Sans WebGL ou sans JavaScript, le fond reste blanc.
 - `app/logos.ts` : les six logos candidats. `app/logo-switcher.tsx` : le menu qui les compare, en bas à droite, en développement seulement. En production, le logo est `DEFAULT_LOGO` dans `app/agency-logo.tsx`.
-- Le même menu propose les dégradés des blocs métiers : désaturés (par défaut, et seuls en production) ou vifs, ceux d'origine, gardés pour comparer (règles `[data-grounds="vivid"]` de `app/globals.css`, cookie `iloveagency-grounds`).
+- Le même menu propose les dégradés des blocs métiers : désaturés (par défaut, et seuls en production) ou vifs, ceux d'origine, gardés pour comparer (règles `[data-grounds="vivid"]` de `app/globals.css`, cookie `iloveagency-grounds`). Et la forme des avatars d'« À propos » : à coins arrondis comme les cartes (par défaut) ou ronds (`[data-avatars="round"]`, cookie `iloveagency-avatars`).
 - `app/favicon.ico`, `icon0.svg`, `icon1.png`, `apple-icon.png`, `manifest.json` et `public/` : l'icône, par RealFaviconGenerator.
 
 ## Version précédente
@@ -52,5 +52,5 @@ du site en français.
 - Retirer le `noindex` de `app/layout.tsx`.
 - Remplacer `celavi/15min` (`CAL_LINK`) par l'événement d'une heure.
 - Choisir le logo, puis retirer le menu et les cinq autres.
-- Retirer les dégradés vifs (`[data-grounds="vivid"]`) si les désaturés sont gardés.
+- Retirer les dégradés vifs (`[data-grounds="vivid"]`) si les désaturés sont gardés, et la forme d'avatar écartée.
 - Remplacer les carrés gris restants (refonte et carnet) par les visuels.
