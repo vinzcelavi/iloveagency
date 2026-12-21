@@ -49,5 +49,5 @@
 - [x] **Avant : Growth**. (fait en AFK : trois personnes reliées par des bulles, une liste presque vide ; une fois par boucle, un contact passe de l'une à l'autre et arrive ; boucle de 12 s)
 - [x] **Avant : IA et automatisation**. (fait en AFK : trois fenêtres sans lien et des pense-bêtes ; un curseur recopie une ligne à la main, un pense-bête se décolle et tombe ; boucle de 12 s)
 - [x] **Avant : Produits et applications**. (fait en AFK : le même ordinateur, l'écran vide, douze fichiers épars et en tas ; deux fichiers se posent sur le tas ; boucle de 11 s)
-- [ ] **Avant : Équipe tech**.
+- [x] **Avant : Équipe tech**. (fait en AFK : deux personnes, quatre places en pointillés ; la première colonne déborde, la dernière est vide ; deux tâches s'y ajoutent ; boucle de 11 s)
 - [ ] **La série** : les six paires, corrections, vérifications, `README.md` et journal.

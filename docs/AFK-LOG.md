@@ -664,3 +664,13 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - Un seul est rangé, droit, avec un nom : « suivi-clients.xlsx », qui répond à « Espace client » d'en face. **Mot inventé**, à valider ; sans chiffre.
 - Essayé puis écarté : un fichier débordant sur le socle de l'ordinateur (on lisait « il tombe de l'écran », pas « en désordre ») ; un fond derrière le nom, qui dépassait du bord de l'écran en `line`.
 - Vérifié dans Chromium et WebKit : planche, raccord sans écart, aucune animation en mouvement réduit, les deux rendus.
+
+### Point 8, Avant : Équipe tech : fait
+
+- Fichiers : `app/sheet-illustrations.tsx` et `.css`, `app/hero-illustrations.tsx` (`Task` exporté).
+- **Histoire** : les deux mêmes personnes, et les quatre places en pointillés, sans cœur ni rôle. Le même tableau : la première colonne est pleine à ras, et ce qui n'y tient plus déborde de travers sur la deuxième ; une seule tâche en cours ; la colonne terminée est vide. Deux tâches tombent sur la première colonne, à quatre secondes d'écart. Aucune n'avance. Boucle de **11 s** ; l'image fixe montre les deux tâches arrivées.
+- Aucun mot : les rôles restent à « Avec nous », où ils arrivent.
+- Les en-têtes de colonnes sont tous pâles ; celui de « terminé » n'est plus plein.
+- Essayé puis écarté : allonger la colonne vers le bas (tout tombait dans le fondu du pied, on ne voyait rien s'ajouter).
+- Vérifié dans Chromium et WebKit : planche, raccord sans écart, aucune animation en mouvement réduit, les deux rendus.
+- Avec ce dessin, les six « Avant » existent : `BEFORE` couvre tous les `ServiceId`, la place n'est plus jamais vide.

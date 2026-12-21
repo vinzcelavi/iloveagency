@@ -1,6 +1,19 @@
 import type { ReactNode } from "react";
 import { EXAMPLES, type ServiceId } from "./content";
-import { Bar, Beat, Bend, CHANNEL_ICONS, Hatch, ILLUSTRATIONS, Move, Plan, Result, type Drawing, type Vars } from "./hero-illustrations";
+import {
+  Bar,
+  Beat,
+  Bend,
+  CHANNEL_ICONS,
+  Hatch,
+  ILLUSTRATIONS,
+  Move,
+  Plan,
+  Result,
+  Task,
+  type Drawing,
+  type Vars,
+} from "./hero-illustrations";
 import { HEART, HEART_FOLD } from "./logos";
 import "./sheet-illustrations.css";
 
@@ -469,12 +482,83 @@ function OutilsBefore() {
   );
 }
 
-const BEFORE: Partial<Record<ServiceId, Drawing>> = {
+/* ---------- Renforcer votre équipe tech. Two people, and the first column overflows ---------- */
+
+/** A task at a slant, turned on its middle. */
+function Askew({ x, y, lean, width }: { x: number; y: number; lean: number; width: number }) {
+  return (
+    <g transform={`rotate(${lean} ${x + 73} ${y + 19})`}>
+      <Task x={x} y={y} width={width} />
+    </g>
+  );
+}
+
+/** The first column, packed: its tasks from the top, their first bar. */
+const PACKED = [84, 70, 78, 62, 80, 72];
+/** What no longer fits in it spills over the next one: x, y, lean, bar. */
+const SPILLED: [number, number, number, number][] = [
+  [146, 236, 5, 74],
+  [124, 318, -4, 66],
+];
+/** What keeps coming, and when. */
+const PILING: { at: number; task: [number, number, number, number] }[] = [
+  { at: 1.6, task: [134, 196, -6, 78] },
+  { at: 5.6, task: [158, 276, 7, 68] },
+];
+
+function EquipeBefore({ hatch }: { hatch: string }) {
+  return (
+    <>
+      <Hatch id={hatch} />
+      <path className="ill-guide" d="M88 0V480M600 0V480M0 72H640M0 98H640" />
+      {[114, 190].map((x) => (
+        <g key={x}>
+          <circle className="ill-sheet" cx={x} cy="98" r="26" />
+          <path className="ill-icon ill-icon-light" d={`M${x - 7} 92a7 7 0 0 1 14 0a7 7 0 0 1-14 0ZM${x - 13} 115a13 11 0 0 1 26 0`} />
+          <Bar x={x - 18} y={137} width={36} tone="mid" />
+        </g>
+      ))}
+      {/* The four places, still empty. */}
+      {[286, 374, 478, 566].map((x) => (
+        <g key={x}>
+          <circle className="ill-paper" cx={x} cy="98" r="26" />
+          <circle className="ill-guide" cx={x} cy="98" r="26" />
+        </g>
+      ))}
+
+      {/* The same board: to do, in progress, done. */}
+      <rect className="ill-sheet" x="88" y="168" width="512" height="400" rx="10" />
+      <rect fill={`url(#${hatch})`} x="430" y="200" width="170" height="368" />
+      <path className="ill-line" d="M88 200H600M259 168V568M430 168V568" />
+      {[0, 1, 2].map((column) => (
+        <g key={column}>
+          <Bar x={100 + column * 171} y={175} width={64} height={18} />
+          <Bar x={112 + column * 171} y={181.5} width={40} tone="mid" />
+        </g>
+      ))}
+      {PACKED.map((width, row) => (
+        <Task key={row} x={100} y={212 + row * 42} width={width} />
+      ))}
+      <Task x={271} y={212} width={70} />
+      {SPILLED.map(([x, y, lean, width]) => (
+        <Askew key={y} x={x} y={y} lean={lean} width={width} />
+      ))}
+      {PILING.map(({ at, task: [x, y, lean, width] }) => (
+        <Beat key={at} at={at} from={[0, -30]}>
+          <Askew x={x} y={y} lean={lean} width={width} />
+        </Beat>
+      ))}
+    </>
+  );
+}
+
+const BEFORE: Record<ServiceId, Drawing> = {
   web: WebBefore,
   seo: SeoBefore,
   growth: GrowthBefore,
   ia: IaBefore,
   outils: OutilsBefore,
+  equipe: EquipeBefore,
 };
 
 /** The subjects, in the drawings' 640 by 480: texts of 13 are 10px at 1440px.
@@ -486,7 +570,7 @@ export function SheetPicture({ id, side }: { id: ServiceId; side: "before" | "af
   return (
     <div className={`sheet-picture sheet-picture-${side}`} aria-hidden="true">
       <svg className={`ill ill-${side === "after" ? AFTER[id] : `before-${id}`}`} viewBox={VIEW_BOX} preserveAspectRatio="xMidYMin meet">
-        {Drawing && <Drawing hatch={`hatch-${side}-${id}`} />}
+        <Drawing hatch={`hatch-${side}-${id}`} />
       </svg>
     </div>
   );

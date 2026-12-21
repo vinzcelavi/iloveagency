@@ -84,8 +84,14 @@
   --until: 10;
 }
 
+.ill-before-equipe {
+  --loop: 11;
+  --t: 8;
+  --until: 10;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  [data-playing] :is(.ill-before-web, .ill-before-seo, .ill-before-growth, .ill-before-ia, .ill-before-outils) {
+  [data-playing] [class*="ill-before-"] {
     animation: told calc(var(--loop) * 1s) linear infinite;
   }
 }

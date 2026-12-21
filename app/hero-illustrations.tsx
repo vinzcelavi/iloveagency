@@ -784,7 +784,7 @@ const TASKS = [
   [0, 2],
 ];
 
-function Task({ x, y, width }: { x: number; y: number; width: number }) {
+export function Task({ x, y, width }: { x: number; y: number; width: number }) {
   return (
     <>
       <rect className="ill-sheet" x={x} y={y} width="147" height="38" rx="6" />
