@@ -847,8 +847,41 @@ button.button:hover {
 }
 
 .sheet {
-  background: linear-gradient(var(--from), var(--hint), var(--to));
+  background: var(--texture, none), linear-gradient(var(--from), var(--hint), var(--to));
+  background-blend-mode: var(--texture-blend, normal), normal;
   color: var(--fg);
+}
+
+/* Five textures to try, over their gradient and under the texts and drawings:
+   a film grain on "Sites web", a linen on "SEO / GEO", a twill on "Growth", a
+   paper on "IA", a brushed metal on "Apps". Noise from an SVG filter, in greys,
+   blended into the gradient; its tile is stitched, so that it repeats without
+   a seam. The twill's ribs run at 45 degrees, a period that divides the tile:
+   they carry on from one to the next. The paper is noise lit from the side; it
+   and the metal are brought back to the gradient's mean colour, measured. */
+.ground-web {
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncA type='linear' slope='0' intercept='0.3'/%3E%3C/feComponentTransfer%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0.3 .5 1'/%3E%3CfeFuncG type='table' tableValues='0.3 .5 1'/%3E%3CfeFuncB type='table' tableValues='0.3 .5 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E") 0 0 / 200px;
+  --texture-blend: overlay;
+}
+
+.ground-seo {
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='w' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.7' numOctaves='2' seed='3' stitchTiles='stitch' result='h'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7 0.04' numOctaves='2' seed='8' stitchTiles='stitch' result='v'/%3E%3CfeBlend in='h' in2='v' mode='multiply'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-0.1'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-0.1'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-0.1'/%3E%3CfeFuncA type='linear' slope='0' intercept='0.27'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23w%29'/%3E%3C/svg%3E") 0 0 / 240px;
+  --texture-blend: soft-light;
+}
+
+.ground-growth {
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='t' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.11' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComposite in='SourceGraphic' operator='arithmetic' k2='0.9299999999999999' k3='0.14' k4='-0.07'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1' intercept='0'/%3E%3CfeFuncG type='linear' slope='1' intercept='0'/%3E%3CfeFuncB type='linear' slope='1' intercept='0'/%3E%3CfeFuncA type='linear' slope='0' intercept='0.27'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cg filter='url%28%23t%29'%3E%3Crect width='240' height='240' fill='%23808080'/%3E%3Cpath d='M0 0L-240 240M6 0L-234 240M12 0L-228 240M18 0L-222 240M24 0L-216 240M30 0L-210 240M36 0L-204 240M42 0L-198 240M48 0L-192 240M54 0L-186 240M60 0L-180 240M66 0L-174 240M72 0L-168 240M78 0L-162 240M84 0L-156 240M90 0L-150 240M96 0L-144 240M102 0L-138 240M108 0L-132 240M114 0L-126 240M120 0L-120 240M126 0L-114 240M132 0L-108 240M138 0L-102 240M144 0L-96 240M150 0L-90 240M156 0L-84 240M162 0L-78 240M168 0L-72 240M174 0L-66 240M180 0L-60 240M186 0L-54 240M192 0L-48 240M198 0L-42 240M204 0L-36 240M210 0L-30 240M216 0L-24 240M222 0L-18 240M228 0L-12 240M234 0L-6 240M240 0L0 240M246 0L6 240M252 0L12 240M258 0L18 240M264 0L24 240M270 0L30 240M276 0L36 240M282 0L42 240M288 0L48 240M294 0L54 240M300 0L60 240M306 0L66 240M312 0L72 240M318 0L78 240M324 0L84 240M330 0L90 240M336 0L96 240M342 0L102 240M348 0L108 240M354 0L114 240M360 0L120 240M366 0L126 240M372 0L132 240M378 0L138 240M384 0L144 240M390 0L150 240M396 0L156 240M402 0L162 240M408 0L168 240M414 0L174 240M420 0L180 240M426 0L186 240M432 0L192 240M438 0L198 240M444 0L204 240M450 0L210 240M456 0L216 240M462 0L222 240M468 0L228 240M474 0L234 240M480 0L240 240' stroke='%23a8a8a8' stroke-width='2'/%3E%3Cpath d='M-3.0 0L-243.0 240M3.0 0L-237.0 240M9.0 0L-231.0 240M15.0 0L-225.0 240M21.0 0L-219.0 240M27.0 0L-213.0 240M33.0 0L-207.0 240M39.0 0L-201.0 240M45.0 0L-195.0 240M51.0 0L-189.0 240M57.0 0L-183.0 240M63.0 0L-177.0 240M69.0 0L-171.0 240M75.0 0L-165.0 240M81.0 0L-159.0 240M87.0 0L-153.0 240M93.0 0L-147.0 240M99.0 0L-141.0 240M105.0 0L-135.0 240M111.0 0L-129.0 240M117.0 0L-123.0 240M123.0 0L-117.0 240M129.0 0L-111.0 240M135.0 0L-105.0 240M141.0 0L-99.0 240M147.0 0L-93.0 240M153.0 0L-87.0 240M159.0 0L-81.0 240M165.0 0L-75.0 240M171.0 0L-69.0 240M177.0 0L-63.0 240M183.0 0L-57.0 240M189.0 0L-51.0 240M195.0 0L-45.0 240M201.0 0L-39.0 240M207.0 0L-33.0 240M213.0 0L-27.0 240M219.0 0L-21.0 240M225.0 0L-15.0 240M231.0 0L-9.0 240M237.0 0L-3.0 240M243.0 0L3.0 240M249.0 0L9.0 240M255.0 0L15.0 240M261.0 0L21.0 240M267.0 0L27.0 240M273.0 0L33.0 240M279.0 0L39.0 240M285.0 0L45.0 240M291.0 0L51.0 240M297.0 0L57.0 240M303.0 0L63.0 240M309.0 0L69.0 240M315.0 0L75.0 240M321.0 0L81.0 240M327.0 0L87.0 240M333.0 0L93.0 240M339.0 0L99.0 240M345.0 0L105.0 240M351.0 0L111.0 240M357.0 0L117.0 240M363.0 0L123.0 240M369.0 0L129.0 240M375.0 0L135.0 240M381.0 0L141.0 240M387.0 0L147.0 240M393.0 0L153.0 240M399.0 0L159.0 240M405.0 0L165.0 240M411.0 0L171.0 240M417.0 0L177.0 240M423.0 0L183.0 240M429.0 0L189.0 240M435.0 0L195.0 240M441.0 0L201.0 240M447.0 0L207.0 240M453.0 0L213.0 240M459.0 0L219.0 240M465.0 0L225.0 240M471.0 0L231.0 240M477.0 0L237.0 240M483.0 0L243.0 240' stroke='%235a5a5a' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px;
+  --texture-blend: soft-light;
+}
+
+.ground-ia {
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='0.8' lighting-color='%23fff' diffuseConstant='1'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.5' intercept='-0.969'/%3E%3CfeFuncG type='linear' slope='1.5' intercept='-0.969'/%3E%3CfeFuncB type='linear' slope='1.5' intercept='-0.969'/%3E%3CfeFuncA type='linear' slope='0' intercept='0.32'/%3E%3C/feComponentTransfer%3E%3CfeComponentTransfer%3E%3CfeFuncR type='table' tableValues='0.084 .23 .5 .75 1'/%3E%3CfeFuncG type='table' tableValues='0.084 .23 .5 .75 1'/%3E%3CfeFuncB type='table' tableValues='0.084 .23 .5 .75 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E") 0 0 / 240px;
+  --texture-blend: soft-light;
+}
+
+.ground-outils {
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='b' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7 0.004' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-0.84'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-0.84'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-0.84'/%3E%3CfeFuncA type='linear' slope='0' intercept='0.08'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23b%29'/%3E%3C/svg%3E") 0 0 / 240px;
+  --texture-blend: soft-light;
 }
 
 /* ---------- 2. Hero ---------- */
