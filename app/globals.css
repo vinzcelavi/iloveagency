@@ -1232,6 +1232,15 @@ button.button:hover {
     .sheets > :last-child .sheet {
       animation-name: sheet-leave;
     }
+
+    /* Firefox draws the whole tilting sheet again at each frame: cut off what
+       the next one covers, less a pixel for the seam. Not elsewhere, where it
+       gains nothing and would stop the drawings early (play-on-screen.tsx). */
+    @supports (-moz-appearance: none) {
+      .sheets > :not(:last-child) {
+        clip-path: inset(0 0 -1px);
+      }
+    }
   }
 }
 

@@ -766,3 +766,33 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - **La course** : le bloc est enveloppé d'une piste (`.sheet-track`) qui dépasse de l'`<article>` d'un écran (`margin-bottom: -100svh` et un `::after` de `100svh`), recouvert par l'article suivant. L'`<article>` est en `flow-root` et garde exactement la taille et la place de son bloc : ancres, ligne de temps (`view-timeline: --sheet`, nommée sur lui) et `play-on-screen.tsx` n'ont pas bougé. La plage n'a donc pas eu à être recalée.
 - **Le bloc plus haut que l'écran** : `top: calc(100svh - var(--height))`, la hauteur posée par un `ResizeObserver` (`HoldSheets`). Sans JavaScript, la variable manque, `top` retombe à `auto` : le bloc n'est pas retenu, il s'incline en défilant, et tout se lit. Le `min(0px, …)` du brief est inutile : un bloc fait au moins `100svh`.
 - **Mesuré dans Zen**, fenêtre filmée seule, aux cinq bascules : plus aucun aller-retour de plus de 2 px du « 01 », en descente comme en remontée, lentement comme vite, à 1440 × 900 et à 2048 × 982 (contre 39 px au pire sur `main`).
+
+### Point 3, la cadence : fait
+
+- Fichier : `app/globals.css`.
+- **Protocole** : une seule page Zen, les variantes injectées en CSS et alternées toutes les 2,5 s sur quatre ou cinq tours, avec le temps GPU consommé par image par mon instance seule (`ioreg`). Mesurer les variantes l'une après l'autre ne valait rien : ce Mac sans ventilateur ralentit en chauffant, et la première mesure d'une série gagnait toujours.
+- **Gardé, dans Firefox seulement** : l'`<article>` coupe ce que le suivant recouvre (`clip-path: inset(0 0 -1px)`, le pixel de plus cache la couture). Firefox redessine tout le bloc incliné à chaque image ; il en dessine maintenant la moitié en moyenne. À 2048 × 982, à chaud : de 15 à 10 ms de GPU par image, de 34 à 50 img/s. Réservé à Firefox par `@supports (-moz-appearance: none)` : ailleurs il ne gagne rien, et Chromium arrêterait les dessins d'un bloc dès qu'ils sont recouverts (son `IntersectionObserver` tient compte du `clip-path`, celui de Firefox non : vérifié, mêmes départs et arrêts que `main` dans les trois moteurs).
+- **Le passage à `sticky`** (point 2) compte aussi : de 19 à 15 ms par image.
+- **Essayé et laissé** :
+  - Voile noir de 0 à 0,35 au lieu de `filter: brightness(0.65)` : le premier essai, sur deux blocs, l'avait donné gagnant, mais en alternance il fait jeu égal dans Zen (9,7 contre 10,9 ms ; 10,2 contre 10,3), Chromium et WebKit. Le `filter` reste.
+  - Dessins mis en pause (`animation-play-state`) : rien de mesurable.
+  - `mask` des dessins retiré : rien.
+  - `mix-blend-mode: hard-light` : **il pèse** (sans lui, de 34 à 56 img/s à chaud). Aucune façon de garder le même rendu n'a été moins chère : un filtre SVG qui refait le fondu (trois étapes, plus cher que le fondu), une seule matrice de couleurs (aussi cher), le fondu limité à la surface de chaque dessin avec une copie du dégradé derrière lui, posée au pixel (gagne sans la coupe, plus rien avec), un seul dessin fondu (peu). Laissé ; voir « À valider ».
+  - `animation-fill-mode: forwards`, pour ne pas mettre de perspective sur un bloc pas encore incliné : rien.
+- **Les textures** (non commitées, laissées dans l'arbre de travail) : mesurées par-dessus la branche. Voir le tableau et « À valider ».
+
+#### Cadence, images par seconde pendant les cinq bascules
+
+Zen à chaud : médiane de quatre tours alternés, la fenêtre Zen de Vincent prenant 55 % du GPU. Chromium et WebKit : défilement réglé par `requestAnimationFrame`, densité 2.
+
+| | Défilement simple | `main` | Branche | Branche + textures |
+|---|---|---|---|---|
+| Zen 2048 × 982 | 60 | 27,6 (20,8 ms GPU) | 51,6 (9,9 ms) | 35,2 (16,7 ms) |
+| Zen 1440 × 900 | 60 | 47,1 (12,7 ms) | 60 (8,2 ms) | 53,6 (10,7 ms) |
+| Zen à froid, 2048 | 60 | 58 | 60 | 45 |
+| Chromium 1440 × 900 | 60 | 60 | 60 | 54,8 |
+| Chromium 2048 × 982 | 60 | 60 | 60 | 60 |
+| WebKit 1440 × 900 | 59,1 | 59,2 | 54,8 | 45,1 |
+| WebKit 2048 × 982 | 60,1 | 59,1 | 57,2 | 41,0 |
+
+- **Critère du brief (à 10 % près du défilement simple)** : tenu dans Chromium, dans WebKit (−7 % et −5 %) et dans Zen à 1440 ; à 2048 dans Zen, tenu à froid, **pas à chaud** (−14 %). WebKit perd 2 à 4 img/s avec `sticky`.

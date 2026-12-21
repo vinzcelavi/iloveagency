@@ -56,5 +56,5 @@
 
 - [x] **Mesure** : reproduire dans Zen, chiffrer l'état actuel, confirmer la cause. (fait en AFK : jusqu'à 39 px d'aller-retour, dus au `translateY` calculé en retard sur le défilement)
 - [x] **Tremblement** : le bloc retenu par le navigateur, plus par une animation. (fait en AFK : `position: sticky` sur une piste d'un écran de plus, plus aucun aller-retour dans Zen)
-- [ ] **Cadence** : ce qui coûte pendant la bascule, piste par piste.
+- [x] **Cadence** : ce qui coûte pendant la bascule, piste par piste. (fait en AFK : dans Firefox, la partie recouverte n'est plus dessinée ; de 28 à 52 img/s à chaud, 60 à froid)
 - [ ] **Vérifications**, `README.md` et journal.
