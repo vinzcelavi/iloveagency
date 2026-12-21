@@ -374,10 +374,14 @@ button.button:hover {
   top: var(--bar-top);
 }
 
+/* Each on a layer of its own, so that the blend is the compositor's: in WebKit,
+   painted with the page, it doubled the frames' length while the page turns
+   black, up to 60ms. */
 .header-logo,
 .header > .menu-pill {
   --fg: var(--color-canvas);
   mix-blend-mode: difference;
+  will-change: transform;
 }
 
 .header-logo {
