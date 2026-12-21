@@ -54,10 +54,10 @@
 
 ## Le bloc qui tremble au défilement (brief : [AFK-BLOCS-DEFILEMENT.md](AFK-BLOCS-DEFILEMENT.md))
 
-- [ ] **Mesure** : reproduire dans Zen, chiffrer l'état actuel, confirmer la cause.
-- [ ] **Tremblement** : le bloc retenu par le navigateur, plus par une animation.
-- [ ] **Cadence** : ce qui coûte pendant la bascule, piste par piste.
-- [ ] **Vérifications**, `README.md` et journal.
+- [x] **Mesure** : reproduire dans Zen, chiffrer l'état actuel, confirmer la cause. (fait en AFK : jusqu'à 39 px d'aller-retour, dus au `translateY` calculé en retard sur le défilement)
+- [x] **Tremblement** : le bloc retenu par le navigateur, plus par une animation. (fait en AFK : `position: sticky` sur une piste d'un écran de plus, plus aucun aller-retour dans Zen)
+- [x] **Cadence** : ce qui coûte pendant la bascule, piste par piste. (fait en AFK : dans Firefox, la partie recouverte n'est plus dessinée ; de 28 à 52 img/s à chaud, 60 à froid)
+- [x] **Vérifications**, `README.md` et journal. (fait en AFK : tout identique à `main` hors tremblement et cadence, dans Zen, Chromium et WebKit ; `README.md` inchangé, détail dans [AFK-LOG.md](AFK-LOG.md))
 
 ## Le bouton du hero en métal (brief : [AFK-CTA-METAL.md](AFK-CTA-METAL.md))
 

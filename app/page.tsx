@@ -20,6 +20,7 @@ import {
 import { FaqSchema } from "./faq-schema";
 import { HeroFabric } from "./hero-fabric";
 import { HeroIllustrations } from "./hero-illustrations";
+import { HoldSheets } from "./hold-sheets";
 import { HEART, HEART_FOLD } from "./logos";
 import { MenuToggle } from "./menu-toggle";
 import { PlayOnScreen } from "./play-on-screen";
@@ -166,25 +167,27 @@ export default function Home() {
             {/* The anchor is on the article, which stays put while its sheet moves. */}
             {sheets.map((service, index) => (
               <article id={service.id} key={service.id}>
-                <div className={`sheet on-dark ground-${service.id}`}>
-                  {/* Where the gradient is light, for the header (mode-shift.tsx). */}
-                  <div className="sheet-foot" />
-                  <div className="sheet-text">
-                    <p className="sheet-number" aria-hidden="true">
-                      0{index + 1}
-                    </p>
-                    <h3>
-                      <span className="h1 sheet-brand">
-                        i{" "}
-                        <svg viewBox="0 0 200 200" role="img" aria-label="love">
-                          <path d={HEART} fill="currentColor" fillOpacity="0.72" />
-                          <path d={HEART_FOLD} fill="currentColor" />
-                        </svg>{" "}
-                        {service.brand}
-                      </span>{" "}
-                      <span className="h6">{service.subtitle ?? service.title}</span>
-                    </h3>
-                    <Lines service={service} />
+                <div className="sheet-track">
+                  <div className={`sheet on-dark ground-${service.id}`}>
+                    {/* Where the gradient is light, for the header (mode-shift.tsx). */}
+                    <div className="sheet-foot" />
+                    <div className="sheet-text">
+                      <p className="sheet-number" aria-hidden="true">
+                        0{index + 1}
+                      </p>
+                      <h3>
+                        <span className="h1 sheet-brand">
+                          i{" "}
+                          <svg viewBox="0 0 200 200" role="img" aria-label="love">
+                            <path d={HEART} fill="currentColor" fillOpacity="0.72" />
+                            <path d={HEART_FOLD} fill="currentColor" />
+                          </svg>{" "}
+                          {service.brand}
+                        </span>{" "}
+                        <span className="h6">{service.subtitle ?? service.title}</span>
+                      </h3>
+                      <Lines service={service} />
+                    </div>
                   </div>
                 </div>
               </article>
@@ -202,6 +205,7 @@ export default function Home() {
               <Lines service={team} />
             </div>
           </div>
+          <HoldSheets />
           <PlayOnScreen />
         </div>
 
