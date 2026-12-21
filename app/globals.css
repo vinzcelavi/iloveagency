@@ -1032,10 +1032,9 @@ button.button:hover {
 
 /* ---------- 3. Services ---------- */
 
-/* Deep enough for the title to be read in light mode when the menu lands on
-   it: the page goes black once the dark stretch reaches mid-screen. */
+/* 160px from the title to the first block, with the dark stretch's own 100px. */
 .services {
-  padding: 200px 0 max(160px, 28svh);
+  padding: 200px 0 calc(160px - var(--spacing-100));
 }
 
 .dark-stretch {
