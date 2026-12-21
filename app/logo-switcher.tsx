@@ -11,7 +11,7 @@ import "./logo-switcher.css";
  * right, with its sizes, colours and behaviour (measured on Next 16.3.1).
  * Native radios, so the arrows walk through them. Delete this file, its CSS,
  * the unused entries of logos.ts, and the other layouts, the vivid gradients
- * and the round avatars of globals.css once the choices are made.
+ * and the rounded avatars of globals.css once the choices are made.
  */
 
 const GROUPS: { name: string; ids: LogoId[] }[] = [
@@ -45,8 +45,8 @@ const CHOICES = [
     key: "avatars",
     label: "Avatars",
     options: [
-      { id: "rounded", name: "arrondis", note: "Par défaut" },
-      { id: "round", name: "ronds", note: "En cercle" },
+      { id: "round", name: "ronds", note: "Par défaut" },
+      { id: "rounded", name: "arrondis", note: "Comme les cartes" },
     ],
   },
 ];
