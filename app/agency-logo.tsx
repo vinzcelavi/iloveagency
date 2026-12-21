@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { HEART, HEART_FOLD, LOGOS, REGISTERED, type LogoId } from "./logos";
 
 /** The logo shown until another one is picked in the settings menu. */
-const DEFAULT_LOGO: LogoId = "lower-700";
+const DEFAULT_LOGO: LogoId = "lower-600";
 
 /* The pick of the settings menu (logo-switcher.tsx) lives in a cookie:
    localhost shares its cookies between ports, so the three sites follow it. */

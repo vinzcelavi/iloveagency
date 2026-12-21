@@ -4,7 +4,7 @@ import { HEART, HEART_FOLD } from "./logos";
 import "./hero-illustrations.css";
 
 /**
- * Header 03 (settings menu): a drawing above the title, one per métier, and
+ * Hero 03 (settings menu): a drawing above the title, one per métier, and
  * three candidates for "Sites web". All are in the page, the menu shows one
  * (<html data-illustration>). Flat, in the logo's violets only; the CSS moves
  * them, and what is drawn here is the still of reduced motion. Once a "Sites

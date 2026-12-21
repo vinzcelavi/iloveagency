@@ -7,15 +7,16 @@ import "./logo-switcher.css";
 
 /**
  * Settings menu, in production too, to compare the logos, the hero's layouts,
- * the métier blocks' gradients and drawings, the avatars' shape and header 03's
- * drawings: the mirror of Next's own indicator, bottom right, with its sizes,
- * colours and behaviour (measured on Next 16.3.1). Four tabs, their bar at the
+ * the métier blocks' gradients and drawings, the avatars' shape and hero 03's
+ * drawings, and the titles' typeface: the mirror of Next's own indicator, bottom
+ * right, with its sizes, colours and behaviour (measured on Next 16.3.1). Five
+ * tabs, their bar at the
  * foot, against the button, so that it stays put when the height changes.
  * Native radios, so up and down walk through a group; left and right go from
  * tab to tab. Its first choices are the site's own. Delete this file, its CSS,
  * the unused entries of logos.ts, and the other layouts, the vivid gradients,
  * and the rounded avatars once the choices are
- * made; hero-illustrations.tsx and its CSS too, if header 03 is not kept, but
+ * made; hero-illustrations.tsx and its CSS too, if hero 03 is not kept, but
  * for the drawings the blocks reuse.
  */
 
@@ -29,6 +30,7 @@ const HEROES = [
   { id: "01", name: "Textes en bas" },
   { id: "02", name: "Titre au milieu" },
   { id: "03", name: "Illustration au-dessus" },
+  { id: "04", name: "Titre centré" },
 ];
 
 /** The tabs, in this order; a choice says in which one it is. */
@@ -37,6 +39,7 @@ const TABS = [
   { id: "hero", name: "Hero" },
   { id: "metiers", name: "Métiers" },
   { id: "about", name: "À propos" },
+  { id: "titles", name: "Titres" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -44,11 +47,23 @@ type TabId = (typeof TABS)[number]["id"];
 /* Kept like the logo, in a cookie shared by the local sites. */
 const HERO_COOKIE = "iloveagency-hero";
 
-const readHero = () => document.cookie.match(new RegExp(`(?:^|; )${HERO_COOKIE}=(\\d+)`))?.[1] ?? "01";
+/** Hero 04 by default, also on <html> in layout.tsx, for the first paint. */
+const DEFAULT_HERO = "04";
+
+const readHero = () => document.cookie.match(new RegExp(`(?:^|; )${HERO_COOKIE}=(\\d+)`))?.[1] ?? DEFAULT_HERO;
+
+/* Bump when the defaults change: a browser that kept other picks drops its
+   logo, hero and titles once, before the page is drawn, and gets the new
+   defaults. */
+const DEFAULTS = "iloveagency-defaults=3";
+if (typeof document !== "undefined" && !document.cookie.split("; ").includes(DEFAULTS)) {
+  for (const key of ["logo", "hero", "titles"]) document.cookie = `iloveagency-${key}=; path=/; max-age=0`;
+  document.cookie = `${DEFAULTS}; path=/; max-age=31536000; samesite=lax`;
+}
 
 /** Other choices globals.css draws from an attribute of <html> (`key`), each
  *  kept in its cookie. The first option is the default, the site's own. The
- *  hero's are only shown with header 03, the one they draw. */
+ *  hero's are only shown with hero 03, the one they draw. */
 const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; name: string; note: string }[] }[] = [
   {
     key: "grounds",
@@ -66,6 +81,15 @@ const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; 
     options: [
       { id: "round", name: "Avatars ronds", note: "Par défaut" },
       { id: "rounded", name: "Avatars arrondis", note: "Comme les cartes" },
+    ],
+  },
+  {
+    key: "titles",
+    tab: "titles",
+    label: "Titres",
+    options: [
+      { id: "serif", name: "Titres en Geist Serif", note: "Par défaut" },
+      { id: "sans", name: "Titres en Inter Tight", note: "Comme le texte" },
     ],
   },
   {
@@ -104,7 +128,7 @@ const defaults = () => Object.fromEntries(CHOICES.map(({ key, options }) => [key
 
 export function LogoSwitcher() {
   const current = useLogo();
-  const [hero, setHero] = useState("01");
+  const [hero, setHero] = useState(DEFAULT_HERO);
   const [choices, setChoices] = useState<Record<string, string>>(defaults);
   const [open, setOpen] = useState(false);
   // Kept while the menu is closed: it opens again on the last tab.
@@ -218,7 +242,7 @@ export function LogoSwitcher() {
     )),
     hero: (
       <>
-        <div className="logo-switch-group" role="radiogroup" aria-label="Header">
+        <div className="logo-switch-group" role="radiogroup" aria-label="Hero">
           {HEROES.map(({ id, name }) => (
             <label className="logo-switch-item" key={id}>
               <input
@@ -226,9 +250,9 @@ export function LogoSwitcher() {
                 name="hero-switch"
                 checked={id === hero}
                 onChange={() => pickHero(id)}
-                aria-label={`Header ${id}, ${name}`}
+                aria-label={`Hero ${id}, ${name}`}
               />
-              <span>Header {id}</span>
+              <span>Hero {id}</span>
               <span className="logo-switch-value">{name}</span>
             </label>
           ))}
@@ -238,6 +262,7 @@ export function LogoSwitcher() {
     ),
     metiers: groups("metiers"),
     about: groups("about"),
+    titles: groups("titles"),
   };
 
   return (

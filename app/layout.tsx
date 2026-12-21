@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GeistSerifRegular } from "geist/font/serif/regular";
 import { Inter_Tight } from "next/font/google";
 import "@silk-hq/components/layered-styles";
 import { BookingDrawerProvider } from "./booking-drawer";
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={interTight.variable}>
+    <html lang="fr" className={`${interTight.variable} ${GeistSerifRegular.variable}`} data-hero="04" data-titles="serif">
       <body className="header-hero">
         <BookingDrawerProvider>{children}</BookingDrawerProvider>
         <ModeShift />

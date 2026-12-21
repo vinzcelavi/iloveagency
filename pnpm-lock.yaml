@@ -14,6 +14,9 @@ importers:
       '@silk-hq/components':
         specifier: 0.10.1
         version: 0.10.1(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      geist:
+        specifier: 1.10.0
+        version: 1.10.0(next@16.3.1(@types/node@22.20.8)(react-dom@19.2.0(react@19.2.0))(react@19.2.0))
       next:
         specifier: 16.3.1
         version: 16.3.1(@types/node@22.20.8)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -309,6 +312,14 @@ packages:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
 
+  geist@1.10.0:
+    resolution: {integrity: sha512-se//HRh8eqvCv5jtWppNgmtAegg9tDHEfLJJcd7uJTDD0PLNwD3HcLQISGXzksmKGEEqSOK2mAxU3foHLI1fjQ==}
+    peerDependencies:
+      next: '>=13.2.0'
+    peerDependenciesMeta:
+      next:
+        optional: true
+
   nanoid@3.3.20:
     resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
@@ -580,6 +591,10 @@ snapshots:
 
   detect-libc@2.1.2:
     optional: true
+
+  geist@1.10.0(next@16.3.1(@types/node@22.20.8)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)):
+    optionalDependencies:
+      next: 16.3.1(@types/node@22.20.8)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
 
   nanoid@3.3.20: {}
 

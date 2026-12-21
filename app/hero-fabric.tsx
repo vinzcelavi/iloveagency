@@ -39,6 +39,7 @@ uniform sampler2D dye;
 uniform float folds[${FOLDS.length}];
 uniform float bends[${BENDS.length}];
 uniform vec3 cursor;
+uniform vec4 tip;
 
 const vec3 DEEP = vec3(.608, .525, 1.);   // #9b86ff
 const vec3 PALE = vec3(.804, .765, 1.);   // #cdc3ff
@@ -96,8 +97,8 @@ ${FOLDS.map(
   color *= mix(vec3(1.), vec3(.76, .68, 1.), (print.r - .45 * print.g) * (1. - .45 * r));
 
   // White before the list, and almost white under the logo, whose heart is violet too.
-  float white = smoothstep(${CORNER_ONLY ? ".4" : ".15"}, .98, p.y / size.y);
-  white = max(white, .95 - .95 * smoothstep(logo.y * .25, logo.y, length(vec2(max(p.x - logo.x, 0.), p.y * 1.7))));
+  float clear = .95 - .95 * smoothstep(logo.y * .25, logo.y, length(vec2(max(p.x - logo.x, 0.), p.y * 1.7)));
+  float white = max(smoothstep(${CORNER_ONLY ? ".4" : ".15"}, .98, p.y / size.y), clear);
 ${
   CORNER_ONLY
     ? `
@@ -107,6 +108,16 @@ ${
   white = mix(1., white, smoothstep(0., .24, p.x / size.x - start - .22 * p.y / size.y));`
     : ""
 }
+  // Hero 04: the cloth hangs from the top instead, in a V whose tip, rounded,
+  // is behind the title, and fades fast under it. Each side wavers on its own,
+  // and frays with the wear, less on a narrow screen.
+  if (tip.z > 0.) {
+    vec2 d = p - tip.xy;
+    float scale = min(1., size.x / 1440.);
+    float waver = 160. * (mix(noise(vec2(p.y / 190., 2.)), noise(vec2(p.y / 190., 7.)), smoothstep(-80., 80., d.x)) - .5);
+    float beyond = sqrt(d.x * d.x + 3600.) + d.y * tip.z + max(d.y, 0.) + scale * (waver + 50. * wear);
+    white = max(smoothstep(-tip.w, tip.w, beyond), clear);
+  }
   color = mix(color, vec3(1.), white);
   gl_FragColor = vec4(color, 1.);
 }`;
@@ -188,13 +199,16 @@ function weave(box: HTMLElement) {
 
   function resize() {
     const { width, top: start } = hero.getBoundingClientRect();
-    // Header 02 (development menu) puts the list in the middle of the hero:
-    // measured where header 01 has it, the fabric keeps its height.
+    // Heroes 02 and 03 (settings menu) move the list: measured where hero 01
+    // has it, the fabric keeps its height. Hero 04 has it all over the hero,
+    // its V down to the title.
     const root = document.documentElement;
     const layout = root.dataset.hero;
-    if (layout) root.dataset.hero = "01";
-    const height = hero.querySelector(".hero-tags")!.getBoundingClientRect().top - start;
-    if (layout) root.dataset.hero = layout;
+    const centred = layout === "04";
+    if (layout && !centred) root.dataset.hero = "01";
+    const title = hero.querySelector(".h1")!.getBoundingClientRect();
+    const height = centred ? hero.offsetHeight : hero.querySelector(".hero-tags")!.getBoundingClientRect().top - start;
+    if (layout && !centred) root.dataset.hero = layout;
     ratio = devicePixelRatio;
     const density = devicePixelRatio / Math.ceil(devicePixelRatio / 2);
     canvas.width = Math.ceil(width * density);
@@ -214,6 +228,10 @@ function weave(box: HTMLElement) {
     const margin = (side * 28) / 200;
     const left = SHOW_HEART && height >= 200 ? width - side * 0.92 : 2 * width;
     gl!.uniform3f(at("heart"), left - margin, top - margin, side + 2 * margin);
+    // The V: its tip, then how fast its sides part going up, at most 40% of the
+    // screen on each side at the top, and their blur.
+    const tip = title.bottom - start;
+    gl!.uniform4f(at("tip"), width / 2, tip, centred ? Math.min(0.85, (width * 0.4) / tip) : 0, Math.max(36, width * 0.06));
     draw();
   }
 
