@@ -1,28 +1,19 @@
-/* The drawings of the métier blocks (sheet-illustrations.tsx), three renderings
-   picked in the settings menu (<html data-render>, logo-switcher.tsx).
-
-   By default, `glass`: the light glass of the cards they replace, white enough
-   for the drawing in the block's colour. `--from` is the dark end of each
-   gradient, so the vivid ones follow. The team, on the page's black, has none:
-   its glass is dark, as its pills were, and its drawing white. */
+/* The drawings of the métier blocks (sheet-illustrations.tsx): in white,
+   straight on the gradient. Drawn on a grey and blended in hard light: above
+   mid-grey a colour lightens the gradient exactly as `screen` would (white
+   stays white), below it darkens it. So the surfaces stay opaque to one another
+   and let the gradient through, darkened by 20 %: enough for the white texts to
+   keep 4.5:1, down to the lightest foot at 1024px. */
 .sheet-picture {
-  --color-canvas: #fff;
-  --violet: var(--from);
-  --violet-light: color-mix(in srgb, var(--from) 62%, #fff);
-  overflow: clip;
-  border: var(--borderWidth-default) solid color-mix(in srgb, var(--color-canvas) 40%, transparent);
-  border-radius: var(--radius-default);
-  background: color-mix(in srgb, var(--color-canvas) 72%, transparent);
-}
-
-.apart .sheet-picture {
-  --color-canvas: #1f1f1f;
+  --color-canvas: #666;
   --violet: #fff;
-  --violet-light: var(--color-tone-subtle-inverse);
-  border-color: color-mix(in srgb, #fff 16%, transparent);
+  --violet-light: #e2e2e2;
 }
 
 .sheet-picture .ill {
+  /* What `screen` makes of the hero's mid and soft on black. */
+  --mid: #b5b5b5;
+  --soft: #9d9d9d;
   display: block;
   width: 100%;
   height: 100%;
@@ -32,30 +23,6 @@
     linear-gradient(transparent, #000 4%, #000 76%, transparent),
     linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent);
   mask-composite: intersect;
-}
-
-/* `line` and `pale`: in white, straight on the gradient. Drawn on a grey and
-   blended in hard light: above mid-grey a colour lightens the gradient exactly
-   as `screen` would (white stays white), below it darkens it. So the surfaces
-   stay opaque to one another and let the gradient through, darker: by 40 % in
-   `line`, by 15 % in `pale`, enough for the white texts to keep 4.5:1. */
-:is([data-render="line"], [data-render="pale"]) .sheet-picture {
-  --color-canvas: #4d4d4d;
-  --violet: #fff;
-  --violet-light: #e2e2e2;
-  border: 0;
-  border-radius: 0;
-  background: none;
-}
-
-[data-render="pale"] .sheet-picture {
-  --color-canvas: #6c6c6c;
-}
-
-:is([data-render="line"], [data-render="pale"]) .sheet-picture .ill {
-  /* What `screen` makes of the hero's mid and soft on black. */
-  --mid: #b5b5b5;
-  --soft: #9d9d9d;
   mix-blend-mode: hard-light;
 }
 
@@ -124,4 +91,37 @@
   transform-origin: 50% 0;
   transform: translateY(calc(var(--drop) * var(--drop) * 160px)) rotate(calc(var(--peel) * 12deg + var(--drop) * 30deg));
   opacity: calc(var(--on) * (1 - var(--drop)) + (1 - var(--on)) * clamp(0, (var(--t) - var(--back)) / 0.6, 1));
+}
+
+/* ---------- "Avant" turned down, "Avec nous" on its result ---------- */
+
+/* "Avant" is turned down, its drawing faded: the eye ends on "Avec nous". Its
+   texts are then decorative, like the drawing they belong to (aria-hidden). */
+.sheet-picture-before .ill {
+  opacity: 0.55;
+}
+
+/* "Avec nous" comes on screen with its story told, its still, then tells it
+   again: it never looks emptier than "Avant" beside it. The delays are its
+   still, `--t` in hero-illustrations.css, and the middle of `compose`. */
+@media (prefers-reduced-motion: no-preference) {
+  .sheet-picture-after[data-playing] :is(.ill-seo, .ill-equipe) {
+    animation-delay: -10s;
+  }
+
+  .sheet-picture-after[data-playing] :is(.ill-growth, .ill-ia) {
+    animation-delay: -9s;
+  }
+
+  .sheet-picture-after[data-playing] .ill-outils {
+    animation-delay: -11s;
+  }
+
+  .sheet-picture-after[data-playing] .compose-piece {
+    animation-delay: calc(var(--turn) * 130ms - 5s);
+  }
+
+  .sheet-picture-after[data-playing] :is(.compose-plan, .compose-request) {
+    animation-delay: -5s;
+  }
 }

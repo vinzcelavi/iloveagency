@@ -7,6 +7,7 @@ import {
   CHANNEL_ICONS,
   Hatch,
   ILLUSTRATIONS,
+  ANSWER,
   Move,
   Plan,
   Result,
@@ -20,9 +21,8 @@ import "./sheet-illustrations.css";
 /**
  * The two drawings of a métier block, under "Avant" and "Avec nous": the
  * problem, then the hero's drawing of the métier, with the same framing and the
- * same objects in the same places. On light glass in the block's colour, or in
- * white on its gradient (<html data-render="line"> or "pale"). They move while the
- * block is on screen (play-on-screen.tsx); what is drawn here is their last
+ * same objects in the same places, in white on the block's gradient. Each moves
+ * while it is on screen (play-on-screen.tsx); what is drawn here is their last
  * picture, as in the hero.
  */
 
@@ -195,7 +195,7 @@ function SeoBefore({ hatch }: { hatch: string }) {
         <rect className="ill-mid" x="517" y="158" width="6" height="6" />
         <rect className="ill-mid" x="565" y="188" width="6" height="6" />
       </Beat>
-      <path className="ill-sheet" d="M358 191H594a14 14 0 0 1 14 14V297a14 14 0 0 1-14 14H344V205a14 14 0 0 1 14-14Z" />
+      <path className="ill-sheet" d={ANSWER} />
       <Beat at={0.5} until={1.5} from={[0, 0]}>
         {[367, 381, 395].map((x) => (
           <circle className="ill-mid" key={x} cx={x} cy="214" r="3.5" />
@@ -214,6 +214,17 @@ function SeoBefore({ hatch }: { hatch: string }) {
       </Write>
       <Write at={3.4}>
         <Bar x={362} y={284} width={190} tone="mid" />
+      </Write>
+      {/* Its sources: others. */}
+      <Write at={4}>
+        <path className="ill-line" d="M358 301H594" />
+        {[358, 476].map((x) => (
+          <g key={x}>
+            <rect className="ill-sheet" x={x} y="312" width="110" height="26" rx="13" />
+            <circle className="ill-soft" cx={x + 14} cy="325" r="6" />
+            <Bar x={x + 26} y={322.5} width={68} />
+          </g>
+        ))}
       </Write>
     </>
   );
@@ -273,7 +284,7 @@ function GrowthBefore({ hatch }: { hatch: string }) {
 
       {/* The list, nearly empty. */}
       <rect className="ill-sheet" x="352" y="72" width="256" height="480" rx="10" />
-      {/* Its title on the surface, which carries a white text in either rendering. */}
+      {/* Its title on the surface, which darkens the gradient under a white text. */}
       <text className="ill-text" x="370" y="97" fontSize="14">
         Contacts
       </text>

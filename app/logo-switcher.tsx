@@ -14,7 +14,7 @@ import "./logo-switcher.css";
  * Native radios, so up and down walk through a group; left and right go from
  * tab to tab. Its first choices are the site's own. Delete this file, its CSS,
  * the unused entries of logos.ts, and the other layouts, the vivid gradients,
- * the rounded avatars and the drawings' unused renderings once the choices are
+ * and the rounded avatars once the choices are
  * made; hero-illustrations.tsx and its CSS too, if header 03 is not kept, but
  * for the drawings the blocks reuse.
  */
@@ -57,16 +57,6 @@ const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; 
     options: [
       { id: "soft", name: "Dégradés désaturés", note: "Par défaut" },
       { id: "vivid", name: "Dégradés vifs", note: "D’origine" },
-    ],
-  },
-  {
-    key: "render",
-    tab: "metiers",
-    label: "Rendu des illustrations",
-    options: [
-      { id: "glass", name: "Illustrations sur verre", note: "Par défaut" },
-      { id: "line", name: "Illustrations au trait", note: "Fond sombre" },
-      { id: "pale", name: "Illustrations au trait", note: "Fond plus clair" },
     ],
   },
   {

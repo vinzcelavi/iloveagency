@@ -54,13 +54,20 @@ function Lines({ service }: { service: Service }) {
     <>
       <a className="button button-small sheet-link">{SERVICES.linkLabel}</a>
       <div className="sheet-lines">
-        <dl className="sheet-line">
+        <dl className="sheet-line sheet-line-before">
           <dt>{SERVICES.labels.before}</dt>
           <dd>{service.before}</dd>
         </dl>
         <SheetPicture id={service.id} side="before" />
-        <dl className="sheet-line">
-          <dt>{SERVICES.labels.after}</dt>
+        <dl className="sheet-line sheet-line-after">
+          <dt>
+            {/* The logo's heart in the bullet's place: "nous" is the brand. */}
+            <svg className="sheet-heart" viewBox="0 0 200 200" aria-hidden="true">
+              <path d={HEART} fill="currentColor" fillOpacity="0.72" />
+              <path d={HEART_FOLD} fill="currentColor" />
+            </svg>
+            {SERVICES.labels.after}
+          </dt>
           <dd>{service.after}</dd>
         </dl>
         <SheetPicture id={service.id} side="after" />

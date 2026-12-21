@@ -35,12 +35,11 @@ function watchPoint([x, y]: Point, className: string, selector: string, among = 
   return () => observer.disconnect();
 }
 
-/* What is too light for a white header: the blocks' feet, except the violet one,
-   and their drawings on glass; drawn in white on the gradient, they darken it
-   under their surfaces. The team's, on the page's black, need nothing: there
-   the header still inverts itself. The parts, in the page's order, are also
-   the order in which they are painted. */
-const LIGHT = ".sheet:not(.ground-outils) > .sheet-foot, :root:not([data-render='line'], [data-render='pale']) .sheet .sheet-picture";
+/* What is too light for a white header: the blocks' feet, except the violet one.
+   Their drawings, in white on the gradient, darken it under their surfaces: the
+   header stays white over them. The parts, in the page's order, are also the
+   order in which they are painted. */
+const LIGHT = ".sheet:not(.ground-outils) > .sheet-foot";
 const PARTS = ".sheet, .sheet-foot, .sheet-picture";
 
 /**

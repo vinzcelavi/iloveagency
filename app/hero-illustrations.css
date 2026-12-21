@@ -372,8 +372,8 @@
   opacity: calc(1 - clamp(0, (var(--t) - var(--at)) / 0.35, 1));
 }
 
-/* In a métier block, only while it is on screen ([data-playing], set by
-   play-on-screen.tsx): from the start at each entry. */
+/* In a métier block, only while the drawing is on screen ([data-playing] on
+   its picture, set by play-on-screen.tsx): from the start at each entry. */
 @media (prefers-reduced-motion: no-preference) {
   :is(.hero-card, [data-playing]) :is(.ill-seo, .ill-growth, .ill-ia, .ill-outils, .ill-equipe) {
     --t: calc(var(--told) * var(--loop));

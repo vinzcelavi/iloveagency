@@ -346,6 +346,8 @@ export function Bar({ x, y, width, height = 5, tone = "soft" }: { x: number; y: 
 /* ---------- SEO / GEO. The page climbs, then the answer quotes it ---------- */
 
 const RESULT = 60;
+/** The answer's card, over the results, its sources at its foot. */
+export const ANSWER = "M358 191H594a14 14 0 0 1 14 14V337a14 14 0 0 1-14 14H344V205a14 14 0 0 1 14-14Z";
 /** The three it overtakes, from the top: its first bar, its second. */
 const RESULTS = [
   [120, 176],
@@ -377,10 +379,17 @@ function Seo({ hatch }: { hatch: string }) {
       <circle className="ill-strong" cx="496" cy="96" r="17" />
       <path className="ill-icon ill-icon-on-strong" d="M500 100L504 104M501.5 95.5a6 6 0 1 1-12 0a6 6 0 0 1 12 0Z" />
 
-      <Plan at={1} d={[0, 1, 2, 3, 4].map((slot) => `M88 ${136 + slot * RESULT}h432v50h-432Z`).join("")} />
-      <Beat at={1.4}>
-        <Result y={136 + 4 * RESULT} title={130} text={180} hatch={hatch} />
-      </Beat>
+      <Plan at={1} d={[0, 1, 2, 3, 4, 5, 6].map((slot) => `M88 ${136 + slot * RESULT}h432v50h-432Z`).join("")} />
+      {/* The list goes on below, into the fade. */}
+      {[
+        [130, 180],
+        [112, 170],
+        [140, 150],
+      ].map(([title, text], index) => (
+        <Beat key={title} at={1.4 + index * 0.1}>
+          <Result y={136 + (4 + index) * RESULT} title={title} text={text} hatch={hatch} />
+        </Beat>
+      ))}
       {RESULTS.map(([title, text], index) => (
         <Beat key={title} at={1 + index * 0.1}>
           {/* Down one line, the last one first. */}
@@ -407,10 +416,10 @@ function Seo({ hatch }: { hatch: string }) {
         </Move>
       </Beat>
 
-      {/* The answer, over the two lines below, quotes the page. */}
+      {/* The answer, over the lines below, quotes the page and gives it as its source. */}
       <Beat at={6.2} until={11.5} from={[0, -16]}>
         <path className="ill-guide ill-guide-strong" d="M520 161H568V191" />
-        <path className="ill-sheet ill-front" d="M358 191H594a14 14 0 0 1 14 14V297a14 14 0 0 1-14 14H344V205a14 14 0 0 1 14-14Z" />
+        <path className="ill-sheet ill-front" d={ANSWER} />
         <Handle x={520} y={161} />
         <Handle x={568} y={191} />
         <Beat at={6.4} until={6.9} from={[0, 0]}>
@@ -430,6 +439,17 @@ function Seo({ hatch }: { hatch: string }) {
         </Beat>
         <Beat at={7.8}>
           <Bar x={362} y={284} width={190} tone="mid" />
+        </Beat>
+        <Beat at={8.2} from={[0, 8]}>
+          <path className="ill-line" d="M358 301H594" />
+          <rect className="ill-sheet ill-front" x="358" y="312" width="124" height="26" rx="13" />
+          <g transform="translate(368 319)">
+            <Heart size={12} />
+          </g>
+          <Bar x={386} y={322.5} width={82} tone="mid" />
+          <rect className="ill-sheet" x="490" y="312" width="104" height="26" rx="13" />
+          <circle className="ill-soft" cx="504" cy="325" r="6" />
+          <Bar x={516} y={322.5} width={64} />
         </Beat>
       </Beat>
     </>
