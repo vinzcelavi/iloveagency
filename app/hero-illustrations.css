@@ -137,12 +137,21 @@
   --until: 11.2;
 }
 
+.ill-outils {
+  --x: -88;
+  --y: -32;
+  --loop: 13;
+  --t: 11;
+  --until: 11.9;
+}
+
 [data-illustration="compose"] .ill-compose,
 [data-illustration="responsive"] .ill-responsive,
 [data-illustration="pages"] .ill-pages,
 [data-illustration="seo"] .ill-seo,
 [data-illustration="growth"] .ill-growth,
-[data-illustration="ia"] .ill-ia {
+[data-illustration="ia"] .ill-ia,
+[data-illustration="outils"] .ill-outils {
   display: block;
 }
 
@@ -319,10 +328,31 @@
   stroke: var(--violet-light);
 }
 
+/* Produits: a file, 68 by 84, that stretches into its block on the way. */
+.file {
+  --way: clamp(0, (var(--t) - var(--at)) / 1, 1);
+  --left: pow(1 - pow(var(--way), 2.4), 8.5);
+  transform: translate(calc(var(--left) * var(--dx) * 1px), calc(var(--left) * var(--dy) * 1px))
+    rotate(calc(var(--left) * var(--lean) * 1deg));
+}
+
+.file > rect:first-child {
+  --cut: calc(var(--left) * 14px);
+  width: calc((var(--wide) + var(--left) * (68 - var(--wide))) * 1px);
+  height: calc((var(--high) + var(--left) * (84 - var(--high))) * 1px);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+/* What makes it a file goes as it leaves. */
+.file-only {
+  opacity: calc(1 - clamp(0, (var(--t) - var(--at)) / 0.35, 1));
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .ill-seo,
   .ill-growth,
-  .ill-ia {
+  .ill-ia,
+  .ill-outils {
     animation: told calc(var(--loop) * 1s) linear infinite;
   }
 

@@ -534,3 +534,11 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - Quatre petits aplats foncés (trois coches et la demande) au lieu d'un ou deux : ils tracent la diagonale que l'œil suit.
 - Essayé puis écarté : l'escalier seul, trop vide à côté de A et arrêté net avant le pied ; des coches au trait, trop discrètes.
 - Boucle dans WebKit : 1/255 d'écart au plus entre la fin et le début, un arrondi de rendu.
+
+### Point 5, Produits et applications : fait
+
+- **Histoire** : quatre fichiers épars rejoignent l'appli et s'étirent pour en devenir les blocs. Le téléphone arrive devant, et les quatre étapes du projet avancent ensemble sur les deux écrans. Boucle de **13 s**, résultat tenu 2,5 s.
+- Les fichiers penchent de 4 à 8 degrés, dans le plan de l'image : c'est ce qui les fait lire « épars ». Toujours ni perspective, ni ombre.
+- Ici `width` et `height` s'animent, comme dans B : le fichier et le bloc sont le même rectangle.
+- Essayé puis écarté : les fichiers en une seule pile à droite, trop rangés.
+- Une rangée manquait sur une planche WebKit. C'était l'outil de capture, qui n'attendait pas le décodage des images ; corrigé dans la copie de travail.

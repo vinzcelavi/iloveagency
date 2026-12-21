@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { EXAMPLES } from "./content";
 import { HEART, HEART_FOLD } from "./logos";
 import "./hero-illustrations.css";
@@ -623,6 +623,147 @@ function Ia() {
   );
 }
 
+/* ---------- Produits et applications. The files become the app ---------- */
+
+/** A file is 68 by 84. Where it lies and leans, when it leaves, and the block
+ *  it becomes in the app: x, y, width, height. */
+const FILES: { from: [number, number]; lean: number; at: number; block: Box }[] = [
+  { from: [458, 152], lean: -7, at: 1.6, block: [194, 124, 250, 46] },
+  { from: [540, 104], lean: 8, at: 2.2, block: [194, 182, 119, 76] },
+  { from: [444, 32], lean: -4, at: 2.8, block: [325, 182, 119, 76] },
+  { from: [522, 252], lean: -6, at: 3.4, block: [194, 270, 250, 64] },
+];
+
+/** The project's four stages: they light up on both screens at once. */
+function Progress({ x, y, width }: { x: number; y: number; width: number }) {
+  const stage = (width - 3 * 5) / 4;
+  return [0, 1, 2, 3].map((index) => (
+    <g key={index}>
+      <Bar x={x + index * (stage + 5)} y={y} width={stage} height={8} />
+      <g className="write" style={{ "--at": 5.8 + index * 0.9 } as Vars}>
+        <Bar x={x + index * (stage + 5)} y={y} width={stage} height={8} tone="strong" />
+      </g>
+    </g>
+  ));
+}
+
+/** Done, once the four stages are. */
+function Done({ x, y }: { x: number; y: number }) {
+  return (
+    <Beat at={9.3} from={[0, 4]}>
+      <path className="ill-icon" d={`M${x - 5} ${y}l3.5 3.5l6.5 -7`} />
+    </Beat>
+  );
+}
+
+function Outils() {
+  /** What each block shows once in place, from its corner. */
+  const blocks = [
+    <Fragment key="progress">
+      <Progress x={12} y={27} width={226} />
+      <Done x={233} y={14} />
+    </Fragment>,
+    <Fragment key="picture">
+      <rect fill="url(#hatch-outils)" x="12" y="28" width="95" height="36" />
+      <rect className="ill-edge" x="12" y="28" width="95" height="36" />
+    </Fragment>,
+    <Fragment key="list">
+      {[34, 48, 62].map((y, index) => (
+        <Fragment key={y}>
+          <circle className="ill-line" cx="16" cy={y} r="4" />
+          <Bar x={28} y={y - 2.5} width={[74, 56, 66][index]} />
+        </Fragment>
+      ))}
+    </Fragment>,
+    <Fragment key="table">
+      <path className="ill-line" d="M0 26H250M0 45H250M150 26V64" />
+      {[33, 52].map((y, index) => (
+        <Fragment key={y}>
+          <Bar x={12} y={y} width={[96, 76][index]} />
+          <Bar x={162} y={y} width={[54, 68][index]} />
+        </Fragment>
+      ))}
+    </Fragment>,
+  ];
+  return (
+    <>
+      <Hatch id="hatch-outils" />
+      <path className="ill-guide" d="M104 0V72M536 0V72M0 72H640M0 370H88M552 370H640" />
+
+      {/* The computer, with the app's frame. */}
+      <rect className="ill-sheet" x="104" y="72" width="432" height="290" rx="14" />
+      <rect className="ill-sheet" x="114" y="82" width="412" height="270" rx="6" />
+      <path className="ill-sheet" d="M88 356H552V360a12 12 0 0 1-12 12H100a12 12 0 0 1-12-12Z" />
+      <path className="ill-line" d="M284 356a6 6 0 0 0 6 6H350a6 6 0 0 0 6-6M178 82V352" />
+      <g transform="translate(135 98)">
+        <Heart size={20} />
+      </g>
+      {[142, 164, 186, 208].map((y, index) => (
+        <Bar key={y} x={128} y={y} width={[36, 28, 34, 24][index]} tone={index ? "soft" : "mid"} />
+      ))}
+      <text className="ill-text" x="194" y="109" fontSize="14">
+        {EXAMPLES.app.screen}
+      </text>
+      <Bar x={452} y={102} width={36} />
+      <circle className="ill-line" cx="506" cy="104.5" r="8" />
+
+      {FILES.map(({ from, lean, at, block: [x, y, width, height] }, index) => (
+        <g key={index}>
+          <Plan at={at + 0.1} d={`M${x} ${y}h${width}v${height}h${-width}Z`} />
+          <Beat at={0.1 + index * 0.1}>
+            <g transform={`translate(${x} ${y})`}>
+              <g
+                className="file"
+                style={{ "--at": at, "--dx": from[0] - x, "--dy": from[1] - y, "--lean": lean, "--wide": width, "--high": height } as Vars}
+              >
+                <rect className="ill-sheet" width={width} height={height} rx="4" />
+                <g className="file-only">
+                  <path className="ill-line" d="M54 0V14H68Z" />
+                  {[30, 42, 54, 66].map((line, row) => (
+                    <Bar key={line} x={12} y={line} width={[44, 34, 40, 26][(row + index) % 4]} />
+                  ))}
+                </g>
+                <Bar x={12} y={12} width={32} height={6} tone="light" />
+              </g>
+              <Beat at={at + 0.8} from={[0, 0]}>
+                {blocks[index]}
+              </Beat>
+            </g>
+          </Beat>
+        </g>
+      ))}
+
+      {/* The same app on the phone, in front. */}
+      <Beat at={4.5} until={11.7} from={[0, 40]}>
+        <rect className="ill-sheet ill-front" x="456" y="140" width="152" height="400" rx="22" />
+        <Bar x={514} y={151} width={36} tone="mid" />
+        <g transform="translate(470 172)">
+          <Heart size={16} />
+        </g>
+        <text className="ill-text" x="493" y="185" fontSize="13">
+          {EXAMPLES.app.screen}
+        </text>
+        <rect className="ill-sheet" x="468" y="202" width="128" height="46" rx="4" />
+        <Bar x={478} y={212} width={32} height={6} tone="light" />
+        <Progress x={478} y={229} width={108} />
+        <Done x={583} y={215} />
+        <rect className="ill-sheet" x="468" y="258" width="128" height="76" rx="4" />
+        <Bar x={478} y={268} width={32} height={6} tone="light" />
+        <rect fill="url(#hatch-outils)" x="478" y="284" width="108" height="40" />
+        <rect className="ill-edge" x="478" y="284" width="108" height="40" />
+        <rect className="ill-sheet" x="468" y="344" width="128" height="80" rx="4" />
+        <Bar x={478} y={354} width={32} height={6} tone="light" />
+        {[376, 390, 404].map((y, index) => (
+          <Fragment key={y}>
+            <circle className="ill-line" cx="482" cy={y} r="4" />
+            <Bar x={494} y={y - 2.5} width={[74, 56, 66][index]} />
+          </Fragment>
+        ))}
+      </Beat>
+    </>
+  );
+}
+
 const ILLUSTRATIONS = {
   compose: <Compose />,
   responsive: <Responsive />,
@@ -630,6 +771,7 @@ const ILLUSTRATIONS = {
   seo: <Seo />,
   growth: <Growth />,
   ia: <Ia />,
+  outils: <Outils />,
 };
 
 export function HeroIllustrations() {

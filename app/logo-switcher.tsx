@@ -62,6 +62,7 @@ const CHOICES = [
       { id: "seo", name: "SEO / GEO", note: "La page monte" },
       { id: "growth", name: "Growth", note: "La liste se remplit" },
       { id: "ia", name: "IA et automatisation", note: "La chaîne" },
+      { id: "outils", name: "Produits et applications", note: "L’appli" },
     ],
   },
   {
