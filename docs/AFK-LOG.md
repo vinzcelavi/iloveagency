@@ -722,3 +722,11 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 
 - Choisir le rendu, puis supprimer l'autre (`sheet-illustrations.css`, `mode-shift.tsx`) et le choix du menu.
 - Réduire le poids : ne garder dans le hero que le dessin choisi, ou ne plus y mettre de dessin si le header 03 est abandonné.
+
+## 2026-12-21, suite : les dessins dans le cadre, trois rendus
+
+- Fichiers : `app/page.tsx`, `app/globals.css`, `app/sheet-illustrations.tsx` et `.css`, `app/logo-switcher.tsx`, `app/mode-shift.tsx`, `README.md`.
+- **Mise en page** : chaque dessin est maintenant dans sa colonne du cadre, sous son texte ; « Voir le détail » est à droite du titre, au niveau de sa première ligne (sous le titre sur téléphone). Le cadre trace lui-même ses bords et son trait du milieu, ouvert au pied. Dessins de 428 × 341 px à 1440, textes à 10 px ; le sujet du dessin s'aligne sur le texte. Chaque bloc tient dans l'écran aux trois tailles d'ordinateur, mêmes places dans Chromium et WebKit.
+- **Trois rendus** : `glass` par défaut, le verre clair des anciennes cartes (blanc à 72 %, bord blanc à 40 %), le dessin dans la teinte du bloc ; sur le noir de l'équipe, un verre sombre et un dessin blanc, comme ses anciennes pastilles. `line`, le trait sur fond sombre (surfaces assombries de 40 %), inchangé. `pale`, le trait sur fond plus clair (surfaces assombries de 15 %). Le fond blanc est supprimé ; un ancien cookie `panel` retombe sur le verre.
+- **Contraste**, Chromium, 126 textes, dégradés désaturés et vifs : `glass` 5,76:1 au pire, `line` 8,36:1, `pale` 5,15:1. Plus clair que `pale`, on passerait sous 4,7:1.
+- À valider : les textes des dessins tombent à 6,8 px à 1024 × 768 (dessins plus étroits dans les colonnes) ; à 1440 × 900, le bas du cadre reste vide sur environ 80 px sous les dessins.

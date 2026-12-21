@@ -20,8 +20,8 @@ import "./sheet-illustrations.css";
 /**
  * The two drawings of a métier block, under "Avant" and "Avec nous": the
  * problem, then the hero's drawing of the métier, with the same framing and the
- * same objects in the same places. On a white panel in the block's colour, or
- * in white on its gradient (<html data-render="line">). They move while the
+ * same objects in the same places. On light glass in the block's colour, or in
+ * white on its gradient (<html data-render="line"> or "pale"). They move while the
  * block is on screen (play-on-screen.tsx); what is drawn here is their last
  * picture, as in the hero.
  */

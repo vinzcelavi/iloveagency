@@ -46,24 +46,26 @@ const sheets = SERVICES.items.filter(({ brand }) => brand);
 const team = SERVICES.items.find(({ id }) => id === "equipe")!;
 const [servicesLead, servicesEnd] = SERVICES.title.split(", ");
 
-/** "Avant" and "Avec nous" in their frame, the link hanging from it, and the
- *  drawing of each under it. In the order of the phone, where each drawing
- *  follows its text; side by side, the grid puts them back in rows. */
+/** The link, level with the title; then "Avant" and "Avec nous" in their
+ *  frame, each with its drawing under it. In the order of the phone; side by
+ *  side, the grid puts the texts in a row and the drawings in another. */
 function Lines({ service }: { service: Service }) {
   return (
-    <div className="sheet-lines">
-      <dl className="sheet-line">
-        <dt>{SERVICES.labels.before}</dt>
-        <dd>{service.before}</dd>
-      </dl>
-      <SheetPicture id={service.id} side="before" />
-      <dl className="sheet-line">
-        <dt>{SERVICES.labels.after}</dt>
-        <dd>{service.after}</dd>
-      </dl>
-      <SheetPicture id={service.id} side="after" />
-      <a className="button button-small">{SERVICES.linkLabel}</a>
-    </div>
+    <>
+      <a className="button button-small sheet-link">{SERVICES.linkLabel}</a>
+      <div className="sheet-lines">
+        <dl className="sheet-line">
+          <dt>{SERVICES.labels.before}</dt>
+          <dd>{service.before}</dd>
+        </dl>
+        <SheetPicture id={service.id} side="before" />
+        <dl className="sheet-line">
+          <dt>{SERVICES.labels.after}</dt>
+          <dd>{service.after}</dd>
+        </dl>
+        <SheetPicture id={service.id} side="after" />
+      </div>
+    </>
   );
 }
 

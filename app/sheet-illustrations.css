@@ -1,21 +1,25 @@
-/* The drawings of the métier blocks (sheet-illustrations.tsx), two renderings
+/* The drawings of the métier blocks (sheet-illustrations.tsx), three renderings
    picked in the settings menu (<html data-render>, logo-switcher.tsx).
 
-   By default, `panel`: a white panel, the drawing in the block's colour.
-   `--from` is the dark end of each gradient, so the vivid ones follow; the
-   team, on the page's black, has none and is drawn in blacks. */
+   By default, `glass`: the light glass of the cards they replace, white enough
+   for the drawing in the block's colour. `--from` is the dark end of each
+   gradient, so the vivid ones follow. The team, on the page's black, has none:
+   its glass is dark, as its pills were, and its drawing white. */
 .sheet-picture {
   --color-canvas: #fff;
   --violet: var(--from);
   --violet-light: color-mix(in srgb, var(--from) 62%, #fff);
   overflow: clip;
+  border: var(--borderWidth-default) solid color-mix(in srgb, var(--color-canvas) 40%, transparent);
   border-radius: var(--radius-default);
-  background: var(--color-canvas);
+  background: color-mix(in srgb, var(--color-canvas) 72%, transparent);
 }
 
 .apart .sheet-picture {
-  --violet: var(--color-ink);
-  --violet-light: var(--color-tone-subtle);
+  --color-canvas: #1f1f1f;
+  --violet: #fff;
+  --violet-light: var(--color-tone-subtle-inverse);
+  border-color: color-mix(in srgb, #fff 16%, transparent);
 }
 
 .sheet-picture .ill {
@@ -30,20 +34,25 @@
   mask-composite: intersect;
 }
 
-/* `line`: in white, straight on the gradient. Drawn on a grey and blended in
-   hard light: above mid-grey a colour lightens the gradient exactly as `screen`
-   would (white stays white), below it darkens it. So the surfaces stay opaque
-   to one another and let the gradient through, darker: enough for the white
-   texts to keep 4.5:1 on the light feet. */
-[data-render="line"] .sheet-picture {
+/* `line` and `pale`: in white, straight on the gradient. Drawn on a grey and
+   blended in hard light: above mid-grey a colour lightens the gradient exactly
+   as `screen` would (white stays white), below it darkens it. So the surfaces
+   stay opaque to one another and let the gradient through, darker: by 40 % in
+   `line`, by 15 % in `pale`, enough for the white texts to keep 4.5:1. */
+:is([data-render="line"], [data-render="pale"]) .sheet-picture {
   --color-canvas: #4d4d4d;
   --violet: #fff;
   --violet-light: #e2e2e2;
+  border: 0;
   border-radius: 0;
   background: none;
 }
 
-[data-render="line"] .sheet-picture .ill {
+[data-render="pale"] .sheet-picture {
+  --color-canvas: #6c6c6c;
+}
+
+:is([data-render="line"], [data-render="pale"]) .sheet-picture .ill {
   /* What `screen` makes of the hero's mid and soft on black. */
   --mid: #b5b5b5;
   --soft: #9d9d9d;

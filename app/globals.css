@@ -1093,42 +1093,49 @@ button.button:hover {
   height: 0.727em;
 }
 
-/* The frame, open at the foot down to the button, on which its middle rule
-   ends; then a drawing under each of its columns (sheet-illustrations.tsx). */
+/* The title on the left, the link on the right, level with its first line. */
+.sheet-text > :is(.sheet-number, .label) {
+  grid-area: 1 / 1;
+}
+
+.sheet-text h3,
+.sheet-link {
+  grid-area: 1 / 2;
+}
+
+.sheet-link {
+  align-self: start;
+  justify-self: end;
+  margin-top: calc((var(--fontSize-h1) * var(--lineHeight-h1) - 48px) / 2);
+}
+
+/* The frame, open at the foot: a column each for "Avant" and "Avec nous", the
+   text at the top, its drawing under it (sheet-illustrations.tsx). The frame
+   draws its own middle rule, which runs through both. */
 .sheet-lines {
-  grid-column: 2;
+  grid-area: 2 / 2;
   display: grid;
-  grid-template: 1fr auto auto / 1fr 1fr;
+  grid-template: auto 1fr / 1fr 1fr;
   margin-top: var(--spacing-44);
+  border: var(--borderWidth-default) solid var(--tone-faint);
+  border-bottom: 0;
+  background: linear-gradient(var(--tone-faint), var(--tone-faint)) 50% 0 / var(--borderWidth-default) 100% no-repeat;
 }
 
 .sheet-line {
   grid-row: 1;
-  min-height: 144px;
   padding: var(--spacing-24);
-  border: 0 solid var(--tone-faint);
-  border-width: var(--borderWidth-default) 0 0 var(--borderWidth-default);
 }
 
-.sheet-line ~ .sheet-line {
-  border-right-width: var(--borderWidth-default);
-}
-
-/* As wide as their column, 12px apart; as tall as the cards they replace. A
-   little closer to the button on a short screen, which the block fits. Their
-   width is set: from a stretched one, WebKit would narrow them to keep their
-   ratio under the maximum height. */
+/* The drawing's left edge is 16 of its units from its subject: 12px out, the
+   subject lines up with the text. Its width is set, as WebKit would narrow a
+   stretched one to keep its ratio. */
 .sheet-picture {
-  grid-row: 3;
-  justify-self: start;
-  width: calc(100% - 6px);
+  grid-row: 2;
+  align-self: start;
+  width: calc(100% - 24px);
   aspect-ratio: 552 / 440;
-  max-height: 40svh;
-  margin-top: min(var(--spacing-44), 4svh);
-}
-
-.sheet-picture-after {
-  justify-self: end;
+  margin: 0 12px 12px;
 }
 
 .sheet-lines dt {
@@ -1142,11 +1149,6 @@ button.button:hover {
   text-wrap: balance;
 }
 
-.sheet-lines .button {
-  grid-row: 2;
-  grid-column: 1 / -1;
-  justify-self: center;
-}
 
 /* A sheet stays where its last line was read and tilts back while the next one
    slides over it. Scroll-driven rather than `position: sticky`, which would
@@ -1896,25 +1898,22 @@ button.button:hover {
     min-height: 0;
   }
 
-  /* Each drawing under its text, then the button. */
+  /* One column, each drawing under its text, a rule between the two. */
   .sheet-lines {
     grid-template: none / 1fr;
+    background: none;
   }
 
-  .sheet-lines > *,
-  .sheet-lines .button {
+  .sheet-lines > * {
     grid-row: auto;
   }
 
-  .sheet-line {
-    min-height: 0;
-    border-right-width: var(--borderWidth-default);
+  .sheet-line ~ .sheet-line {
+    border-top: var(--borderWidth-default) solid var(--tone-faint);
   }
 
   .sheet-picture {
-    width: 100%;
-    max-height: none;
-    margin: 0 0 var(--spacing-24);
+    margin-bottom: var(--spacing-24);
   }
 
   .steps {
@@ -2004,8 +2003,14 @@ button.button:hover {
     margin: 0 0 var(--spacing-24);
   }
 
-  .sheet-lines {
-    grid-column: 1;
+  /* The link under the title. */
+  .sheet-text > :is(*, .sheet-number, .label) {
+    grid-area: auto;
+  }
+
+  .sheet-link {
+    justify-self: start;
+    margin-top: var(--spacing-24);
   }
 
   .sheet-lines {

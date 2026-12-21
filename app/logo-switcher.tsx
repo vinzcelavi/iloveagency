@@ -14,7 +14,7 @@ import "./logo-switcher.css";
  * Native radios, so up and down walk through a group; left and right go from
  * tab to tab. Its first choices are the site's own. Delete this file, its CSS,
  * the unused entries of logos.ts, and the other layouts, the vivid gradients,
- * the rounded avatars and the drawings' second rendering once the choices are
+ * the rounded avatars and the drawings' unused renderings once the choices are
  * made; hero-illustrations.tsx and its CSS too, if header 03 is not kept, but
  * for the drawings the blocks reuse.
  */
@@ -64,8 +64,9 @@ const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; 
     tab: "metiers",
     label: "Rendu des illustrations",
     options: [
-      { id: "panel", name: "Illustrations sur panneau", note: "Par défaut" },
-      { id: "line", name: "Illustrations au trait", note: "Sur le dégradé" },
+      { id: "glass", name: "Illustrations sur verre", note: "Par défaut" },
+      { id: "line", name: "Illustrations au trait", note: "Fond sombre" },
+      { id: "pale", name: "Illustrations au trait", note: "Fond plus clair" },
     ],
   },
   {
@@ -103,8 +104,11 @@ const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; 
   },
 ];
 
-const readChoice = (key: string, fallback: string) =>
-  document.cookie.match(new RegExp(`(?:^|; )iloveagency-${key}=(\\w+)`))?.[1] ?? fallback;
+/** A choice kept in its cookie, unless that option has since been removed. */
+const readChoice = (key: string, fallback: string) => {
+  const id = document.cookie.match(new RegExp(`(?:^|; )iloveagency-${key}=(\\w+)`))?.[1];
+  return CHOICES.find((choice) => choice.key === key)?.options.some((option) => option.id === id) ? id! : fallback;
+};
 
 const defaults = () => Object.fromEntries(CHOICES.map(({ key, options }) => [key, options[0].id]));
 
