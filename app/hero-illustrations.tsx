@@ -316,6 +316,17 @@ function Move({ at, from, children }: Told & { from: [number, number] }) {
   );
 }
 
+/** Travels home along a bent line: across, up or down, across again. It starts
+ *  `from` lower than home (higher when negative). */
+function Bend({ at, across, from, children }: Told & { across: [number, number]; from: number }) {
+  const style: Vars = { "--at": at, "--first": across[0], "--last": across[1], "--fall": Math.abs(from), "--side": Math.sign(from) };
+  return (
+    <g className="bend" style={style}>
+      {children}
+    </g>
+  );
+}
+
 /** The dotted plan of what comes at `at`. */
 function Plan({ at, d }: { at: number; d: string }) {
   return <path className="ill-guide plan" style={{ "--at": at } as Vars} d={d} />;
@@ -354,7 +365,7 @@ function Seo() {
       <Hatch id="hatch-seo" />
       <path className="ill-guide" d="M88 0V72M520 0V72M0 72H640" />
       <rect className="ill-sheet ill-front" x="88" y="72" width="432" height="48" rx="24" />
-      <text className="ill-text write" x="112" y="101" fontSize="15">
+      <text className="ill-text write" style={{ "--at": 0.1 } as Vars} x="112" y="101" fontSize="15">
         {EXAMPLES.search.query}
       </text>
       <circle className="ill-strong" cx="496" cy="96" r="17" />
@@ -475,10 +486,10 @@ function Growth() {
             </Beat>
             {/* It comes out of its channel, and follows the dots to its line. */}
             <Beat at={at - 0.3} from={[0, 0]}>
-              <g className="signal" style={{ "--at": at, "--fall": Math.abs(fall), "--down": Math.sign(fall) } as Vars}>
+              <Bend at={at} across={[50, 62]} from={fall}>
                 <circle className="ill-sheet ill-front" cx={FACE} cy={y} r="12" />
                 <path className="ill-icon" d={`M${FACE - 3} ${y - 3}a3 3 0 0 1 6 0a3 3 0 0 1-6 0ZM${FACE - 6} ${y + 7}a6 5.5 0 0 1 12 0`} />
-              </g>
+              </Bend>
             </Beat>
           </g>
         );
@@ -514,12 +525,111 @@ function Growth() {
   );
 }
 
+/* ---------- IA et automatisation. A request goes down the chain ---------- */
+
+/** Line icons, 20 wide, centred on 0: a tray, a card, a clock. */
+const STEP_ICONS = [
+  "M-10 1V8H10V1L6 -8H-6ZM-10 1H-4L-2 4H2L4 1H10",
+  "M-10 -8H10V8H-10ZM-6.5 4a3.5 3.5 0 0 1 7 0M-5 -2.5a2 2 0 0 1 4 0a2 2 0 0 1-4 0ZM4 -2H7M4 2H7",
+  "M-9 0a9 9 0 0 1 18 0a9 9 0 0 1-18 0ZM0 -5V0L3.5 2",
+];
+/** When the request gets into each step, and how long it stays. */
+const STEP_AT = [1, 3.3, 5.6];
+const STAY = 1.2;
+const OUT_AT = STEP_AT.map((at) => at + STAY);
+
+function Ia() {
+  return (
+    <>
+      <Hatch id="hatch-ia" />
+      <path className="ill-guide" d="M88 0V72M336 0V72M384 0V72M560 0V72M0 72H640M0 176H200M448 176H640" />
+      <path className="ill-guide ill-guide-strong" d="M144 0V72M144 148V214H200M256 252V318H312M560 318H640M336 110H384M216 252V280M464 356V384" />
+
+      {/* What each step leaves behind: the message, the client's file, the date. */}
+      <Plan at={OUT_AT[0] - 0.3} d="M394 72H550a10 10 0 0 1 10 10V138a10 10 0 0 1-10 10H394a10 10 0 0 1-10-10V82a10 10 0 0 1 10-10Z" />
+      <Beat at={OUT_AT[0]} from={[-24, 0]}>
+        <rect className="ill-sheet" x="384" y="72" width="176" height="76" rx="10" />
+        <Bar x={400} y={90} width={92} height={7} tone="mid" />
+        <Bar x={400} y={108} width={144} />
+        <Bar x={400} y={122} width={112} />
+      </Beat>
+      <Plan at={OUT_AT[1] - 0.3} d="M88 480V290a10 10 0 0 1 10-10H222a10 10 0 0 1 10 10V480" />
+      <Beat at={OUT_AT[1]} from={[0, -24]}>
+        <rect className="ill-sheet" x="88" y="280" width="144" height="260" rx="10" />
+        <rect fill="url(#hatch-ia)" x="102" y="294" width="44" height="44" />
+        <rect className="ill-edge" x="102" y="294" width="44" height="44" />
+        <circle className="ill-paper" cx="124" cy="316" r="16" />
+        <path className="ill-icon" d="M120 312a4 4 0 0 1 8 0a4 4 0 0 1-8 0ZM116 325a8 7 0 0 1 16 0" />
+        <Bar x={158} y={305} width={58} height={7} tone="light" />
+        <Bar x={158} y={321} width={42} tone="mid" />
+        {[354, 370, 386, 402, 418].map((y, index) => (
+          <Bar key={y} x={102} y={y} width={[116, 88, 104, 72, 96][index]} />
+        ))}
+      </Beat>
+      <Plan at={OUT_AT[2] - 0.3} d="M312 480V394a10 10 0 0 1 10-10H550a10 10 0 0 1 10 10V480" />
+      <Beat at={OUT_AT[2]} from={[0, -24]}>
+        <rect className="ill-sheet" x="312" y="384" width="248" height="160" rx="10" />
+        <path className="ill-line" d="M312 408H560M312 440H560M312 472H560M361.5 408V544M411 408V544M461 408V544M510.5 408V544" />
+        <rect className="ill-light" x="411" y="408" width="50" height="32" />
+      </Beat>
+
+      {/* It goes under each step, and comes out once the step is done. */}
+      <Beat at={0} until={10.7} from={[0, 0]}>
+        <Move at={0.4} from={[0, -94]}>
+          <Bend at={OUT_AT[0]} across={[0, 112]} from={-104}>
+            <Bend at={OUT_AT[1]} across={[0, 112]} from={-104}>
+              <Move at={OUT_AT[2]} from={[-224, 0]}>
+                <rect className="ill-strong" x="576" y="302" width="32" height="32" rx="8" />
+                <path className="ill-icon ill-icon-on-strong" d="M584 312H600V325H584ZM584 312.5L592 319L600 312.5" />
+              </Move>
+            </Bend>
+          </Bend>
+        </Move>
+      </Beat>
+
+      {EXAMPLES.automation.steps.map((step, index) => {
+        const x = 88 + index * 112;
+        const y = 72 + index * 104;
+        const at = STEP_AT[index];
+        return (
+          <g key={step} style={{ "--until": 11.2 - index * 0.1 } as Vars}>
+            <rect className="ill-sheet" x={x} y={y} width="248" height="76" rx="10" />
+            <Beat at={at} from={[0, 0]}>
+              <rect className="ill-edge ill-edge-strong" x={x} y={y} width="248" height="76" rx="10" />
+            </Beat>
+            <rect fill="url(#hatch-ia)" x={x + 14} y={y + 16} width="44" height="44" />
+            <rect className="ill-edge" x={x + 14} y={y + 16} width="44" height="44" />
+            <circle className="ill-paper" cx={x + 36} cy={y + 38} r="16" />
+            <path className="ill-icon" transform={`translate(${x + 36} ${y + 38})`} d={STEP_ICONS[index]} />
+            <text className="ill-text" x={x + 70} y={y + 35} fontSize="14">
+              {step}
+            </text>
+            <Bar x={x + 70} y={y + 47} width={118} height={6} />
+            <g className="write" style={{ "--at": at + 0.2 } as Vars}>
+              <Bar x={x + 70} y={y + 47} width={118} height={6} tone="light" />
+            </g>
+            <Plan at={at + STAY - 0.4} d={`M${x + 213} ${y + 38}a11 11 0 0 1 22 0a11 11 0 0 1-22 0Z`} />
+            <Beat at={at + STAY} from={[0, 6]}>
+              <circle className="ill-strong" cx={x + 224} cy={y + 38} r="11.5" />
+              <path className="ill-icon ill-icon-on-strong" d={`M${x + 219} ${y + 38.5}l3.5 3.5l6.5 -7`} />
+            </Beat>
+          </g>
+        );
+      })}
+      {[[144, 72], [144, 148], [200, 214], [256, 252], [312, 318], [560, 318], [336, 110], [216, 252], [464, 356]].map(([x, y]) => (
+        <Handle key={`${x} ${y}`} x={x} y={y} />
+      ))}
+    </>
+  );
+}
+
 const ILLUSTRATIONS = {
   compose: <Compose />,
   responsive: <Responsive />,
   pages: <Pages />,
   seo: <Seo />,
   growth: <Growth />,
+  ia: <Ia />,
 };
 
 export function HeroIllustrations() {

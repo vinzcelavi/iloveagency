@@ -35,7 +35,7 @@
 - [x] **Menu** : les noms des illustrations, prêts pour huit choix. (fait en AFK : « Sites web » A, B et C, mêmes cookies)
 - [x] **SEO / GEO**. (fait en AFK : votre page monte en tête des résultats, puis une réponse la cite ; boucle de 13 s)
 - [x] **Growth**. (fait en AFK : trois canaux remplissent à tour de rôle une liste de contacts ; boucle de 12 s)
-- [ ] **IA et automatisation**.
+- [x] **IA et automatisation**. (fait en AFK : une demande descend trois étapes, qui se cochent et laissent chacune une trace ; boucle de 12 s)
 - [ ] **Produits et applications**.
 - [ ] **Renforcer votre équipe tech**.
 - [ ] **La série** : les six côte à côte, corrections, vérifications, `README.md` et journal.

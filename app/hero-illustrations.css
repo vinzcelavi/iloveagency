@@ -129,11 +129,20 @@
   --until: 10.9;
 }
 
+.ill-ia {
+  --x: -88;
+  --y: -32;
+  --loop: 12;
+  --t: 9;
+  --until: 11.2;
+}
+
 [data-illustration="compose"] .ill-compose,
 [data-illustration="responsive"] .ill-responsive,
 [data-illustration="pages"] .ill-pages,
 [data-illustration="seo"] .ill-seo,
-[data-illustration="growth"] .ill-growth {
+[data-illustration="growth"] .ill-growth,
+[data-illustration="ia"] .ill-ia {
   display: block;
 }
 
@@ -286,25 +295,24 @@
   transform: translate(calc(var(--left) * var(--dx) * 1px), calc(var(--left) * var(--dy) * 1px));
 }
 
+/* What is left of the way, seen from its end. */
+.bend {
+  --way: clamp(0, (var(--t) - var(--at)) / 1.3, 1);
+  --left: pow(1 - pow(var(--way), 2.4), 8.5) * (var(--first) + var(--fall) + var(--last));
+  transform: translate(
+    calc((min(var(--left), var(--last)) + max(0, var(--left) - var(--last) - var(--fall))) * -1px),
+    calc(clamp(0, var(--left) - var(--last), var(--fall)) * var(--side) * 1px)
+  );
+}
+
 /* Gone once the piece is in place, back once it has left. */
 .plan {
   opacity: calc(1 - clamp(0, (var(--t) - var(--at) - 0.4) / 0.4, 1) + clamp(0, (var(--t) - var(--until) - 0.2) / 0.4, 1));
 }
 
-/* SEO: the query, typed. */
+/* Written from left to right. */
 .write {
-  clip-path: inset(-20% calc(100% - 100% * clamp(0, (var(--t) - 0.1) / 1, 1) + 100% * clamp(0, (var(--t) - var(--until)) / 0.4, 1)) -20% 0);
-}
-
-/* Growth: what is left of the way, along the bus: 62 across, `--fall` up or
-   down, 50 across, seen from the end. */
-.signal {
-  --way: clamp(0, (var(--t) - var(--at)) / 1.3, 1);
-  --left: pow(1 - pow(var(--way), 2.4), 8.5) * (112 + var(--fall));
-  transform: translate(
-    calc((min(var(--left), 62) + max(0, var(--left) - 62 - var(--fall))) * -1px),
-    calc(clamp(0, var(--left) - 62, var(--fall)) * var(--down) * 1px)
-  );
+  clip-path: inset(-20% calc(100% - 100% * clamp(0, (var(--t) - var(--at)) / 1, 1) + 100% * clamp(0, (var(--t) - var(--until)) / 0.4, 1)) -20% 0);
 }
 
 .ill-icon-light {
@@ -313,7 +321,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .ill-seo,
-  .ill-growth {
+  .ill-growth,
+  .ill-ia {
     animation: told calc(var(--loop) * 1s) linear infinite;
   }
 

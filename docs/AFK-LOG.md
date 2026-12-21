@@ -526,3 +526,11 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - La pastille qui part du canal est celle qui reste dans la liste, et l'icône au bout de la ligne rappelle d'où elle vient.
 - Mot ajouté : « Contacts », le titre de la liste.
 - Essayé puis écarté : un pied de liste vide, qui contredisait « pleine » (des hachures le remplacent) ; des pointillés encore visibles sous les lignes à leur arrivée.
+
+### Point 4, IA et automatisation : fait
+
+- **Histoire** : une demande entre par le haut, passe sous chaque étape, qui se coche derrière elle et laisse sa trace : le message, la fiche du client, la date de relance. Boucle de **12 s**, résultat tenu 2,5 s.
+- Les trois étapes descendent en escalier : c'est la silhouette du dessin.
+- Quatre petits aplats foncés (trois coches et la demande) au lieu d'un ou deux : ils tracent la diagonale que l'œil suit.
+- Essayé puis écarté : l'escalier seul, trop vide à côté de A et arrêté net avant le pied ; des coches au trait, trop discrètes.
+- Boucle dans WebKit : 1/255 d'écart au plus entre la fin et le début, un arrondi de rendu.

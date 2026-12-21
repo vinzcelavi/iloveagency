@@ -61,6 +61,7 @@ const CHOICES = [
       { id: "pages", name: "Sites web C", note: "Page après page" },
       { id: "seo", name: "SEO / GEO", note: "La page monte" },
       { id: "growth", name: "Growth", note: "La liste se remplit" },
+      { id: "ia", name: "IA et automatisation", note: "La chaîne" },
     ],
   },
   {
