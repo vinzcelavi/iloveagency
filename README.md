@@ -1,6 +1,6 @@
 # iloveagency
 
-Le site d'iloveagency, l'agence web qui relie votre site, vos clients et vos
+Le site d'iloveagency, l'agence web qui réunit votre site, vos clients et vos
 outils. Pour l'instant, la page d'accueil seule : un projet Next 16, page
 statique, sans Tailwind, dans le système de design d'Altum.
 

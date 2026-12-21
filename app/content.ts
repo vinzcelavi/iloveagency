@@ -23,7 +23,7 @@ export const ANCHORS = {
 
 /** Gaël's V2 (docs/ACCUEIL-V2.md, block 0), word for word but for the offer. */
 export const META = {
-  title: "L’agence web qui relie votre site, vos clients et vos outils",
+  title: "L’agence web qui réunit votre site, vos clients et vos outils",
   description:
     "On refait votre site et on le rend visible sur Google et dans les IA. On automatise vos tâches et on crée vos applications. Premier échange offert.",
 };
@@ -59,7 +59,7 @@ export const NAV: Link[] = [
 export const SOCIAL: Link[] = [{ label: "LinkedIn" }, { label: "Instagram" }];
 
 export const HERO = {
-  title: "L’agence web qui relie votre site, vos clients et vos outils.",
+  title: "L’agence web qui réunit votre site, vos clients et vos outils.",
   subtitle:
     "On refait votre site et on le rend visible sur Google et dans les IA. On automatise ce qui vous prend du temps et on crée les applications qui vous manquent.",
 };
@@ -480,7 +480,7 @@ export const FOOTER: {
   copyright: string;
   legal: Link[];
 } = {
-  tagline: "L’agence web qui relie votre site, vos clients et vos outils. À Montpellier et partout en France.",
+  tagline: "L’agence web qui réunit votre site, vos clients et vos outils. À Montpellier et partout en France.",
   columns: [
     // Gaël's V2 (block 11): Services, Agence and Zones as he gives them.
     { title: "Services", links: SERVICES.items.map(({ title }) => ({ label: title })) },
