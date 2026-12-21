@@ -51,3 +51,17 @@
 - [x] **Avant : Produits et applications**. (fait en AFK : le même ordinateur, l'écran vide, douze fichiers épars et en tas ; deux fichiers se posent sur le tas ; boucle de 11 s)
 - [x] **Avant : Équipe tech**. (fait en AFK : deux personnes, quatre places en pointillés ; la première colonne déborde, la dernière est vide ; deux tâches s'y ajoutent ; boucle de 11 s)
 - [x] **La série** : les six paires, corrections, vérifications, `README.md` et journal. (fait en AFK : IA allégée et recalée, largeur des dessins fixée pour WebKit, en-tête corrigé sur le trait et sur l'équipe ; contrôles verts dans Chromium et WebKit, détail dans [AFK-LOG.md](AFK-LOG.md))
+
+## Le bloc qui tremble au défilement (brief : [AFK-BLOCS-DEFILEMENT.md](AFK-BLOCS-DEFILEMENT.md))
+
+- [ ] **Mesure** : reproduire dans Zen, chiffrer l'état actuel, confirmer la cause.
+- [ ] **Tremblement** : le bloc retenu par le navigateur, plus par une animation.
+- [ ] **Cadence** : ce qui coûte pendant la bascule, piste par piste.
+- [ ] **Vérifications**, `README.md` et journal.
+
+## Le bouton du hero en métal (brief : [AFK-CTA-METAL.md](AFK-CTA-METAL.md))
+
+- [ ] **Le métal au repos** : deux nappes, la frontière et sa frange, le volume, la dérive.
+- [ ] **Le reflet** qui suit le curseur, et son retour à la sortie.
+- [ ] **L'option** « Bouton plat / Bouton métal » dans l'onglet Hero, pour tous les heros.
+- [ ] **Vérifications**, `README.md` et journal.
