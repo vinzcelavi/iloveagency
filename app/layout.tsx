@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="header-hero">
         <BookingDrawerProvider>{children}</BookingDrawerProvider>
         <ModeShift />
-        {process.env.NODE_ENV === "development" && <LogoSwitcher />}
+        <LogoSwitcher />
       </body>
     </html>
   );

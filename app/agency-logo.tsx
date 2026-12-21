@@ -3,16 +3,15 @@
 import { useSyncExternalStore } from "react";
 import { HEART, HEART_FOLD, LOGOS, REGISTERED, type LogoId } from "./logos";
 
-/** The logo the production site shows, and the first one in development. */
+/** The logo shown until another one is picked in the settings menu. */
 const DEFAULT_LOGO: LogoId = "lower-700";
 
-/* The pick of the development menu (logo-switcher.tsx) lives in a cookie:
+/* The pick of the settings menu (logo-switcher.tsx) lives in a cookie:
    localhost shares its cookies between ports, so the three sites follow it. */
 const COOKIE = "iloveagency-logo";
 const CHANGE = "iloveagency-logo-change";
 
 function readLogo(): LogoId {
-  if (process.env.NODE_ENV !== "development") return DEFAULT_LOGO;
   const id = document.cookie.match(new RegExp(`(?:^|; )${COOKIE}=([\\w-]+)`))?.[1];
   return id && id in LOGOS ? (id as LogoId) : DEFAULT_LOGO;
 }

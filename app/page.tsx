@@ -85,7 +85,7 @@ export default function Home() {
         {/* 2. First screen: everything at the bottom, under the light. */}
         <section className="hero on-light" aria-labelledby="hero-title">
           <HeroFabric />
-          {process.env.NODE_ENV === "development" && <HeroIllustrations />}
+          <HeroIllustrations />
           <div className="hero-words">
             {/* The métiers take turns, each one in its own slot (--i), letter by
                 letter (--c); the whole word is what is read out. */}

@@ -6,13 +6,14 @@ import { HEART, HEART_FOLD, LOGOS, type LogoId } from "./logos";
 import "./logo-switcher.css";
 
 /**
- * Development menu to compare the logos, the hero's layouts, the métier blocks'
- * gradients, the avatars' shape and header 03's drawings: the mirror of Next's
- * own indicator, bottom right, with its sizes, colours and behaviour (measured
- * on Next 16.3.1). Native radios, so the arrows walk through them. Delete this
- * file, its CSS, the unused entries of logos.ts, and the other layouts, the
- * vivid gradients and the rounded avatars of globals.css once the choices are
- * made; hero-illustrations.tsx and its CSS too, if header 03 is not kept.
+ * Settings menu, in production too, to compare the logos, the hero's layouts,
+ * the métier blocks' gradients, the avatars' shape and header 03's drawings:
+ * the mirror of Next's own indicator, bottom right, with its sizes, colours and
+ * behaviour (measured on Next 16.3.1). Native radios, so the arrows walk
+ * through them. Its first choices are the site's own. Delete this file, its
+ * CSS, the unused entries of logos.ts, and the other layouts, the vivid
+ * gradients and the rounded avatars of globals.css once the choices are made;
+ * hero-illustrations.tsx and its CSS too, if header 03 is not kept.
  */
 
 const GROUPS: { name: string; ids: LogoId[] }[] = [

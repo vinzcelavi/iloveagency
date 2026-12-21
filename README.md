@@ -33,9 +33,9 @@ met le site en ligne, un push sur une autre branche crée un aperçu.
 - `app/qualification-form.tsx` : le formulaire, quatre écrans ; « Réserver » ouvre le tiroir avec le prénom, l'e-mail et les réponses déjà remplis.
 - `app/menu-toggle.tsx` : le bouton du menu et son panneau.
 - `app/hero-fabric.tsx` : le tissu violet du hero, en WebGL sans dépendance. Deux réglages en tête du fichier : `CORNER_ONLY` le limite au coin en haut à droite (`true`) ou l'étend sur toute la largeur (`false`) ; `SHOW_HEART` affiche ou cache le cœur du logo dans la trame. Sans WebGL ou sans JavaScript, le fond reste blanc.
-- `app/logos.ts` : les six logos candidats. `app/logo-switcher.tsx` : le menu qui les compare, en bas à droite, en développement seulement. En production, le logo est `DEFAULT_LOGO` dans `app/agency-logo.tsx`.
-- Le même menu propose les dégradés des blocs métiers : désaturés (par défaut, et seuls en production) ou vifs, ceux d'origine, gardés pour comparer (règles `[data-grounds="vivid"]` de `app/globals.css`, cookie `iloveagency-grounds`). Et la forme des avatars d'« À propos » : ronds (par défaut) ou à coins arrondis comme les cartes (`[data-avatars="rounded"]`, cookie `iloveagency-avatars`).
-- Et le header 03 (POC) : le header 01 avec une illustration au-dessus du titre, à égale distance du logo et des textes. Trois dessins à comparer pour « Sites web » : A (la page se compose), B (trois écrans), C (page après page). SVG et CSS, sans JavaScript, dans `app/hero-illustrations.tsx` et `.css`, en développement seulement (`[data-hero="03"]`, `[data-illustration]`, cookie `iloveagency-illustration`). Leurs teintes sont violettes (par défaut) ou noires (`[data-tint="black"]`, cookie `iloveagency-tint`).
+- `app/logos.ts` : les six logos candidats. `app/logo-switcher.tsx` : le menu de réglages qui les compare, en bas à droite, en production comme en développement. Sans choix, le logo est `DEFAULT_LOGO` dans `app/agency-logo.tsx`.
+- Le même menu propose les dégradés des blocs métiers : désaturés (par défaut) ou vifs, ceux d'origine, gardés pour comparer (règles `[data-grounds="vivid"]` de `app/globals.css`, cookie `iloveagency-grounds`). Et la forme des avatars d'« À propos » : ronds (par défaut) ou à coins arrondis comme les cartes (`[data-avatars="rounded"]`, cookie `iloveagency-avatars`).
+- Et le header 03 (POC) : le header 01 avec une illustration au-dessus du titre, à égale distance du logo et des textes. Trois dessins à comparer pour « Sites web » : A (la page se compose), B (trois écrans), C (page après page). SVG et CSS, sans JavaScript, dans `app/hero-illustrations.tsx` et `.css` (`[data-hero="03"]`, `[data-illustration]`, cookie `iloveagency-illustration`). Leurs teintes sont violettes (par défaut) ou noires (`[data-tint="black"]`, cookie `iloveagency-tint`).
 - `app/favicon.ico`, `icon0.svg`, `icon1.png`, `apple-icon.png`, `manifest.json` et `public/` : l'icône, par RealFaviconGenerator.
 
 ## Version précédente
@@ -54,5 +54,6 @@ du site en français.
 - Remplacer `celavi/15min` (`CAL_LINK`) par l'événement d'une heure.
 - Choisir le logo, puis retirer le menu et les cinq autres.
 - Retirer les dégradés vifs (`[data-grounds="vivid"]`) si les désaturés sont gardés, et la forme d'avatar écartée.
-- Choisir une illustration du header 03 (ou aucune), supprimer les autres, puis la sortir du mode développement.
+- Choisir une illustration du header 03 (ou aucune) et supprimer les autres.
+- Retirer le menu de réglages (`<LogoSwitcher />` dans `app/layout.tsx`) une fois tous les choix faits.
 - Remplacer les carrés gris restants (refonte et carnet) par les visuels.
