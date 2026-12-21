@@ -40,7 +40,7 @@
   text-align: center;
   /* A layer of its own, moved whole: painted in place, its text would step
      from pixel to pixel while its frame glides. */
-  will-change: translate;
+  will-change: transform;
 }
 
 .ring-card p {

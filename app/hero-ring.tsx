@@ -77,6 +77,8 @@ function spin(box: HTMLElement) {
   let ratio = 0;
   let last = 0;
   let frame = 0;
+  let visible = false;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const fine = matchMedia("(pointer: fine)");
   /** The pointer, in the window; the lens that follows it, in the ring; and
    *  how much the pointer is over the ring. */
@@ -92,7 +94,7 @@ function spin(box: HTMLElement) {
     const above = header.getBoundingClientRect().bottom + MARGIN;
     const below = Math.min(...texts.map((text) => text.getBoundingClientRect().top)) - start - MARGIN;
     size = Math.max(0, Math.min(below - above, width - 2 * MARGIN));
-    const fit = (ratio: number) => size / (2 * (ratio + REACH));
+    const fit = (radiusInSides: number) => size / (2 * (radiusInSides + REACH));
     side = Math.min(Math.max(fit(RADIUS.loose), Math.min(fit(RADIUS.tight), SIDE.small)), SIDE.max);
     radius = size / 2 - REACH * side;
     box.style.cssText = `left: ${(width - size) / 2}px; top: ${(above + below - size) / 2}px; width: ${size}px; height: ${size}px; --side: ${side}px`;
@@ -174,7 +176,7 @@ function spin(box: HTMLElement) {
     cards.forEach((card, index) => {
       const angle = (index * 360) / cards.length;
       const [x, y] = at(angle);
-      card.style.translate = `${x - side / 2}px ${y - side / 2}px`;
+      card.style.transform = `translate(${x - side / 2}px, ${y - side / 2}px)`;
       card.style.setProperty("--turn", `${angle + turn - 90 + TILT}deg`);
     });
   }
@@ -216,6 +218,17 @@ function spin(box: HTMLElement) {
     else draw();
   }
 
+  /** Runs while the ring is on screen (a hidden tab has no frames). With
+   *  reduced motion, one still image, without the cursor. */
+  function play() {
+    cancelAnimationFrame(frame);
+    if (reduced.matches) {
+      lens.depth = { at: 0, speed: 0 };
+      hover.at = hover.speed = 0;
+      draw();
+    } else if (visible) frame = requestAnimationFrame(tick);
+  }
+
   const move = (event: PointerEvent) => {
     pointer = fine.matches && event.pointerType !== "touch" ? event : null;
   };
@@ -224,10 +237,16 @@ function spin(box: HTMLElement) {
   };
 
   const sizes = new ResizeObserver(resize);
+  const screen = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    play();
+  });
 
   function stop() {
     cancelAnimationFrame(frame);
     sizes.disconnect();
+    screen.disconnect();
+    reduced.removeEventListener("change", play);
     window.removeEventListener("resize", resize);
     window.removeEventListener("pointermove", move);
     document.documentElement.removeEventListener("pointerleave", leave);
@@ -237,10 +256,11 @@ function spin(box: HTMLElement) {
   resize();
   box.dataset.ready = "";
   for (const element of [hero, ...hero.children]) if (element !== box) sizes.observe(element);
+  screen.observe(box);
+  reduced.addEventListener("change", play);
   window.addEventListener("resize", resize);
   window.addEventListener("pointermove", move, { passive: true });
   document.documentElement.addEventListener("pointerleave", leave);
-  frame = requestAnimationFrame(tick);
   return stop;
 }
 

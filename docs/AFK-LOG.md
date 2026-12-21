@@ -542,5 +542,72 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - Fichiers : `app/hero-ring.tsx`, `app/hero-ring.css`.
 - **Vitesse de Fourmula, mesurée** sur la vidéo en suivant une carte : 12,4° par seconde, soit un tour en 29 s et non une quarantaine ; les cadres tournent au même rythme que l'anneau. Ici, **un tour en 60 s** (6° par seconde, une place toutes les 10 s) : à la vitesse de la vidéo, le texte des cartes filait à 40 px/s à 1440 px et 85 px/s à 2560. Les cadres pivotent avec l'anneau, le texte reste droit.
 - **Souris** (pointeur fin seulement) : une lentille suit le curseur avec le ressort amorti du tissu (copié, le tissu restant tel quel). Elle écarte les fils de part et d'autre : 12 px au plus pour un fil à 56 px du curseur, rien pour un fil juste dessous, d'où aucun saut quand il traverse un fil. Chaque fil courbé passe par son point le plus proche de la lentille. Hors de l'anneau, la lentille s'éteint sur place : un premier essai la laissait suivre le curseur qui s'en allait, et elle balayait les fils (20/255 d'une image à l'autre). Au survol, l'anneau ralentit à 30 % de sa vitesse (1,8° par seconde) ; il la retrouve, et les fils se redressent, en une seconde à une seconde et demie.
-- **Texte des cartes** : peint avec la carte, il avançait par pixels entiers pendant que le cadre glissait, soit un saut d'un pixel toutes les trois images. Chaque carte a maintenant son calque (`will-change: translate`) : le texte glisse avec elle et reste net.
+- **Texte des cartes** : peint avec la carte, il avançait par pixels entiers pendant que le cadre glissait, soit un saut d'un pixel toutes les trois images. Chaque carte a maintenant son calque (`will-change: transform`) : le texte glisse avec elle et reste net.
 - **Contrôles** (Chromium, 1440 × 900, horloge figée, une image toutes les 16 ms), plus grand écart d'un bloc de 8 px d'une image à l'autre, fils seuls : 7 à 8/255 au repos (la rotation) ; entrée rapide 11,1, traversée 8,0, sortie 11,8, défilement sans bouger la souris 11,6 (le temps que la lentille se forme). Cartes comprises, aucun scénario ne dépasse le repos (34/255, le glissement du texte). Vitesse : 6,0°/s, 1,8°/s au survol, 5,9°/s une seconde et demie après la sortie.
+
+### Point 5, les replis, la sobriété et les vérifications : fait
+
+- Fichiers : `app/hero-ring.tsx`, `app/hero-ring.css`, `README.md`, `docs/TODO.md`.
+- **Mouvement réduit** : une image fixe, sans boucle ni lentille, y compris quand le réglage change en cours de visite ; la boucle reprend quand il est retiré. **Hors de l'écran** : aucune image ni demande d'image ; l'anneau reprend où il était. Onglet caché : la boucle passe par `requestAnimationFrame`, que le navigateur suspend (non testé, comme pour le tissu).
+- **Départ** après l'événement `load`, apparition en 500 ms. Sans JavaScript : la page de production est celle de `main` (HTML identique hormis les noms de fichiers et l'identifiant de build).
+- Cartes déplacées par `transform` plutôt que par `translate`, la propriété la plus reconnue pour leur calque.
+
+#### Valeurs retenues
+
+| Sujet | Valeur |
+|---|---|
+| Taille de l'anneau | La plus grande qui tient entre le bas de l'en-tête (76 px, 64 sur téléphone) et le haut des textes, à 32 px de l'un et de l'autre, centrée. 972 px à 2560 × 1360, 692 à 1920 × 1080, 629 à 820 × 1180, 509 à 1440 × 900, 324 à 1280 × 715, 316 à 1024 et 992 × 768 |
+| Cartes | Côté à 26,5 % de l'anneau sur un petit anneau, 160 px au plus (122 px à 1440 × 900, 86 à 1280 × 715) ; coins à 28 % ; titre seul sous 120 px ; anneau caché sous 80 px |
+| Rayon | 1,5 côté, jusqu'à 1,3 sur un petit anneau |
+| Points | 5 par intervalle, 30 en tout ; 1 par intervalle (6) sur un petit anneau ; 3 px de diamètre ; point central de 6 px |
+| Fils | 1 px, violet du logo (`--violet`) à 28 %, soit environ `#d6cdff` sur blanc |
+| Vitesse | Un tour en 60 s (6°/s), la moitié de Fourmula (12,4°/s mesurés) ; 30 % au survol (1,8°/s) |
+| Souris | Fils écartés de 12 px au plus, à 56 px du curseur ; lentille sur ressort (raideur 6), force et ralenti sur ressort (raideur 4) : retour au calme en 1 à 1,5 s |
+
+#### Contrôles, sur la version finale
+
+Builds de production dans des copies du dossier : `main` (8942), la branche (8941) et la branche avec le menu gardé en production (8943), pour mesurer le header 03 sans React de développement. Le reste sur le serveur de développement (8817). Chromium et WebKit, aux dix tailles de `lib.mjs`, sauf mention contraire.
+
+- **Header 03 et textes** : sans tissu ni anneau, la fenêtre du 03 est celle du 01 au pixel près, aux dix tailles et dans les deux moteurs (mouvement réduit, pour que les métiers ne bougent pas) ; mouvement actif, mêmes boîtes au centième de pixel pour les textes, le logo et Menu. Un écart unique à 992 × 768 dans Chromium (la photo du bouton, 7/255) a disparu aux deux mesures suivantes.
+- **Anneau entier, centré, sans rien recouvrir** : il ne change aucun pixel au-dessus du bas de l'en-tête ni sous le haut des textes, à plus de 2/255 près. Restent 250 à 450 pixels à 1 ou 2/255, au bout de l'ombre de la carte du bas : invisibles. Centré à moins d'un demi-pixel dans les deux sens. Caché, il ne dessine rien.
+- **Bascule** 01 → 03 → 02 → 01 sans recharger, puis rechargement en 03, aux dix tailles : en 03, aucun tissu, aucun contexte WebGL, une seule boucle (30 images en 0,5 s malgré le double montage de React en développement), aucune quand l'anneau est caché ; textes à la place du 01. Console propre, hydratation comprise.
+- **Mouvement et souris** (1440 × 900, horloge figée, voir le point 4) : aucun saut à l'entrée rapide, à la traversée, à la sortie ni au défilement sans bouger la souris, dans Chromium comme dans WebKit (fils seuls : 11,8/255 au plus dans Chromium, 11,4 dans WebKit, contre 7 à 8 et 5 au repos).
+- **Mouvement réduit et hors de l'écran** : voir plus haut, dans les deux moteurs.
+- **Fluidité** (Chromium, Apple M2, curseur en mouvement sur l'anneau pendant 10 s) : 16,7 ms de médiane, aucune image au-dessus de 25 ms, aucune tâche longue, à 1440 × 900, 1920 × 1080 et 2560 × 1360 en densité 2 ; à 390 × 844 en densité 3 avec le processeur bridé par quatre (anneau caché), et, anneau visible, à 820 × 1180 et 1280 × 715 en densité 2, processeur bridé par quatre. Fil principal par image : 2,9 ms à 1440 px contre 2,8 pour le tissu, 4,3 ms à 820 px bridé contre 2,3.
+- **Poids** : en header 01, CSS identique à l'octet, JavaScript +59 octets (30 compressés), l'entrée « Header 03 » du menu de développement. L'anneau, chargé seulement en 03 : 5,7 Ko (2,7 compressés), dont 4,5 Ko de JavaScript et 1,1 Ko de CSS.
+- **Reste du site**, builds de production : les dix sections identiques au pixel à `main` (hero compris, tissu masqué), ancres aux mêmes hauteurs ; liens, clavier et ancres (208 contrôles) ; en-tête, menu et tiroir (360 contrôles verts, et les mêmes 20 échecs que sur `main`, dont le script attend encore 80 px sous les textes du hero au lieu de 64) ; sans JavaScript, 14 contrôles verts. Deux écarts de 3/255 sur la section de fin et le pied de page dans Chromium, sous charge, ont disparu en refaisant la mesure seule ; `main` face à lui-même et la branche face à elle-même sont identiques. En header 03 (build avec menu) : le bouton du hero ouvre le tiroir, le menu s'ouvre par-dessus l'anneau, un clic sur une carte tombe sur le hero.
+- `tsc` et `pnpm build` passent, `/` reste statique.
+
+**Réserve** : dans WebKit sous Playwright, en densité 1, le texte des cartes avance encore par pixels entiers pendant que leur cadre glisse ; le calque n'y change rien. À regarder dans un vrai Safari, où la densité 2 réduit ce pas à un demi-pixel.
+
+**Non testé** : un vrai iPhone, un vrai Safari, Firefox, un écran à 120 Hz.
+
+#### Captures, dans `captures/header-03/` (hors git)
+
+- Hero en 03 : `hero-03-x2-cr-1440x900.png` (densité 2), `hero-03-cr-2560x1360.png`, `-1920x1080`, `-1280x715` et `-1024x768` (titres seuls), `-820x1180`, `-390x844` et `-844x390` (anneau caché).
+- Planches de 20 images, une toutes les 0,5 s : `planche-1440.png`, `planche-820.png`, `planche-1280.png` ; à comparer à `planche-video-fourmula.png` et `planche-video-cantor8.png`, tirées des deux vidéos. À 390 px, l'anneau est caché : pas de planche.
+- Souris : `planche-souris-1440.png` et `souris-1440-six-images.png` (avant, curseur posé, déplacé, puis sorti).
+- `petits-anneaux-1280-1024.png`, `mouvement-reduit-chromium.png`, `mouvement-reduit-webkit.png`.
+- Les scripts de contrôle sont dans `captures/outils-header-03/`.
+
+### Bilan
+
+- Fin : 01:25
+- Résultat : cinq points faits, aucun bloqué. Rien n'est poussé, déployé ni fusionné.
+
+#### À valider
+
+- **Textes des deux nouvelles cartes** : Growth, « Au-delà du bouche-à-oreille » ; Votre équipe tech, « Des développeurs en renfort ». Et trois lignes raccourcies pour tenir en deux lignes dans une carte : « « On réduit la facture d’énergie » » (sans « des usines »), « Demande reçue, client relancé » (au lieu des trois étapes), « Vos clients suivent leur projet » (sans « en ligne »). Écarté : « Des clients au-delà du bouche-à-oreille », qui se coupait aux traits d'union.
+- **Le pivot des cartes** : d'après la vidéo, chez Fourmula c'est le cadre qui tourne et la photo qui reste droite ; ici, le cadre tourne avec l'anneau et le texte reste droit. Écarté : la carte entière qui tourne, illisible.
+- **La taille de l'anneau** : la plus grande qui tient, sans maximum, mais avec des cartes de 160 px au plus. Je la garderais : au-delà de 1900 px de large, l'anneau grandit et s'aère, et l'on retrouve l'étoile de fils de Cantor8 entre les cartes.
+- **La vitesse** : un tour en 60 s, deux fois moins vite que Fourmula (29 s mesurées, et non une quarantaine). Je la garderais : les cartes portent du texte, et à la vitesse de la vidéo il défilait à 40 px/s à 1440 px. Au survol, 30 % de cette vitesse.
+- **Le nombre de points** : 30 (5 par intervalle), et 6 sur un petit anneau, où les cartes ne laissent qu'un trou de quelques pixels. Je le garderais.
+- **La force de la souris** : 12 px au plus, une courbure douce. Plus fort (16 px), les fils tournaient en tourbillon autour du centre.
+- **Les petits écrans** : l'anneau est caché à 390 × 844 (177 px de place, il en faut 300 pour des titres de 10 px), à 320 × 640 et sur téléphone couché, donc aussi sur un vrai iPhone. Il l'est aussi à 1024 et 992 × 768 avec le mouvement réduit, où la liste complète des métiers prend plus de place. Mon avis : le laisser caché ; les textes du hero remplissent déjà l'écran d'un téléphone. Autres pistes : un anneau sans texte sur téléphone, purement décoratif ; ou un hero plus haut que l'écran.
+- **Les ombres des cartes** : `media-1` et `media-2` seulement ; `media-3` et `media-4` tombaient à 42 et 75 px, plus loin que la moitié d'une carte.
+
+#### Suite possible
+
+- Regarder le header 03 sur un vrai iPhone, dans un vrai Safari (le texte qui glisse) et dans Firefox, puis choisir le header.
+- Le menu de développement est livré en production sur `main` sans jamais s'afficher ; le même `require` dans une branche morte, dans `app/layout.tsx`, l'en retirerait. Pas fait ici : hors du périmètre.
+- Une fois le header choisi, retirer les deux autres et `app/hero-backdrop.tsx` (noté dans le `README.md`).

@@ -34,6 +34,9 @@ met le site en ligne, un push sur une autre branche crée un aperçu.
 - `app/menu-toggle.tsx` : le bouton du menu et son panneau.
 - `app/hero-fabric.tsx` : le tissu violet du hero, en WebGL sans dépendance. Deux réglages en tête du fichier : `CORNER_ONLY` le limite au coin en haut à droite (`true`) ou l'étend sur toute la largeur (`false`) ; `SHOW_HEART` affiche ou cache le cœur du logo dans la trame. Sans WebGL ou sans JavaScript, le fond reste blanc.
 - `app/logos.ts` : les six logos candidats. `app/logo-switcher.tsx` : le menu qui les compare, en bas à droite, en développement seulement. En production, le logo est `DEFAULT_LOGO` dans `app/agency-logo.tsx`.
+- Le même menu compare trois headers (groupe « Header », gardé dans le cookie `iloveagency-hero`) : 01, les textes en bas ; 02, le titre au milieu (règles `[data-hero="02"]` de `app/globals.css`) ; 03, la mise en page du 01 avec un anneau de cartes à la place du tissu. En production, le site reste en header 01.
+- `app/hero-backdrop.tsx` : en développement, monte le tissu (01 et 02) ou l'anneau (03). Le build de production ne le contient pas : `app/page.tsx` y affiche directement le tissu.
+- `app/hero-ring.tsx` et `app/hero-ring.css` : l'anneau du header 03, chargé seulement quand on le choisit. Six cartes (textes dans `RING`, `app/content.ts`), un cercle de points et des fils vers le centre en canvas 2D, sans dépendance. Il se cache quand la place au-dessus des textes est trop petite pour que les titres se lisent (téléphones).
 - `app/favicon.ico`, `icon0.svg`, `icon1.png`, `apple-icon.png`, `manifest.json` et `public/` : l'icône, par RealFaviconGenerator.
 
 ## Version précédente
@@ -51,4 +54,5 @@ du site en français.
 - Retirer le `noindex` de `app/layout.tsx`.
 - Remplacer `celavi/15min` (`CAL_LINK`) par l'événement d'une heure.
 - Choisir le logo, puis retirer le menu et les cinq autres.
+- Choisir le header, puis retirer les deux autres et `app/hero-backdrop.tsx`.
 - Remplacer les carrés gris restants (refonte et carnet) par les visuels.
