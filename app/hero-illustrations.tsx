@@ -419,7 +419,108 @@ function Seo() {
   );
 }
 
-const ILLUSTRATIONS = { compose: <Compose />, responsive: <Responsive />, pages: <Pages />, seo: <Seo /> };
+/* ---------- Growth. Each channel sends contacts to the list ---------- */
+
+/** Line icons, 20 wide, centred on 0: a magnet, an envelope, a message. */
+const CHANNEL_ICONS = [
+  "M-8 -8V0a8 8 0 0 0 16 0V-8H3V0a3 3 0 0 1-6 0V-8ZM-8 -4H-3M3 -4H8",
+  "M-10 -7H10V7H-10ZM-10 -6L0 2L10 -6",
+  "M-9 -8H9a1 1 0 0 1 1 1V4a1 1 0 0 1-1 1H-2L-7 9V5H-9a1 1 0 0 1-1-1V-7a1 1 0 0 1 1-1ZM-5 -3.5H5M-5 0.5H1",
+];
+const channelY = (channel: number) => 112 + channel * 104;
+const contactY = (contact: number) => 138 + contact * 44;
+/** The bus between the two, and where a contact ends up. */
+const BUS = 320;
+const FACE = 382;
+
+/** Each contact's two bars; the channels take turns. */
+const CONTACTS = [
+  [92, 124],
+  [120, 88],
+  [76, 132],
+  [108, 104],
+  [88, 128],
+  [116, 92],
+];
+
+function Growth() {
+  return (
+    <>
+      <Hatch id="hatch-growth" />
+      <path className="ill-guide" d="M88 0V72M288 0V72M352 0V72M608 0V72M0 72H640" />
+      <path
+        className="ill-guide ill-guide-strong"
+        d={`M${BUS} ${channelY(0)}V${contactY(5)}${[0, 1, 2].map((channel) => `M288 ${channelY(channel)}H${BUS}`).join("")}${CONTACTS.map((_, index) => `M${BUS} ${contactY(index)}H352`).join("")}`}
+      />
+
+      <rect className="ill-sheet ill-front" x="352" y="72" width="256" height="480" rx="10" />
+      <path className="ill-strong" d="M352 82a10 10 0 0 1 10-10H598a10 10 0 0 1 10 10V112H352Z" />
+      <text className="ill-text ill-on-strong" x="370" y="97" fontSize="14">
+        Contacts
+      </text>
+      <path className="ill-line" d={CONTACTS.map((_, index) => `M352 ${contactY(index) + 22}H608`).join("")} />
+      <rect fill="url(#hatch-growth)" x="352" y="380" width="256" height="172" />
+      {CONTACTS.map((bars, index) => {
+        const y = contactY(index);
+        const at = 0.7 + index * 1.05;
+        const until = 10.9 - index * 0.06;
+        const fall = channelY(index % 3) - y;
+        return (
+          <g key={index} style={{ "--until": until } as Vars}>
+            <Plan at={at - 0.2} d={`M404 ${y - 11}h${bars[0]}v8h${-bars[0]}ZM404 ${y + 4}h${bars[1]}v6h${-bars[1]}ZM${FACE - 12} ${y}a12 12 0 0 1 24 0a12 12 0 0 1-24 0Z`} />
+            <Beat at={at + 0.9} from={[-16, 0]}>
+              <Bar x={404} y={y - 10} width={bars[0]} height={7} tone="light" />
+              <Bar x={404} y={y + 4} width={bars[1]} />
+              <path className="ill-icon ill-icon-light" transform={`translate(584 ${y}) scale(0.8)`} d={CHANNEL_ICONS[index % 3]} />
+            </Beat>
+            {/* It comes out of its channel, and follows the dots to its line. */}
+            <Beat at={at - 0.3} from={[0, 0]}>
+              <g className="signal" style={{ "--at": at, "--fall": Math.abs(fall), "--down": Math.sign(fall) } as Vars}>
+                <circle className="ill-sheet ill-front" cx={FACE} cy={y} r="12" />
+                <path className="ill-icon" d={`M${FACE - 3} ${y - 3}a3 3 0 0 1 6 0a3 3 0 0 1-6 0ZM${FACE - 6} ${y + 7}a6 5.5 0 0 1 12 0`} />
+              </g>
+            </Beat>
+          </g>
+        );
+      })}
+      {/* The list is full. */}
+      <Beat at={7.2} until={10.4}>
+        <path className="ill-icon ill-icon-on-strong" d="M578 92L583 97L592 87" />
+      </Beat>
+
+      {EXAMPLES.growth.map((channel, index) => {
+        const y = channelY(index);
+        return (
+          <g key={channel}>
+            <rect className="ill-sheet" x="88" y={y - 40} width="200" height="80" rx="10" />
+            {[0, 3.15].map((turn) => (
+              <Beat key={turn} at={0.4 + index * 1.05 + turn} until={1.5 + index * 1.05 + turn} from={[0, 0]}>
+                <rect className="ill-edge ill-edge-strong" x="88" y={y - 40} width="200" height="80" rx="10" />
+              </Beat>
+            ))}
+            <rect fill="url(#hatch-growth)" x="100" y={y - 20} width="40" height="40" />
+            <rect className="ill-edge" x="100" y={y - 20} width="40" height="40" />
+            <circle className="ill-paper" cx="120" cy={y} r="15" />
+            <path className="ill-icon" transform={`translate(120 ${y})`} d={CHANNEL_ICONS[index]} />
+            <text className="ill-text" x="152" y={y - 4} fontSize="13">
+              {channel}
+            </text>
+            <Bar x={152} y={y + 9} width={[96, 112, 84][index]} />
+            <Handle x={288} y={y} />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+
+const ILLUSTRATIONS = {
+  compose: <Compose />,
+  responsive: <Responsive />,
+  pages: <Pages />,
+  seo: <Seo />,
+  growth: <Growth />,
+};
 
 export function HeroIllustrations() {
   return (

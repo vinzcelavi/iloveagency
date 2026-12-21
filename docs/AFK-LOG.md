@@ -519,3 +519,10 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - **Une horloge par dessin** : `--t`, en secondes, avance sur le SVG, et chaque pièce calcule sa place d'après l'heure où elle arrive (`Beat`, `Move`, `Plan`). Une seule animation CSS par dessin au lieu d'une dizaine de `@keyframes`, comme `--wave` dans C. L'image fixe est un moment de cette horloge.
 - Les deux courbes de `compose` sont approchées par un calcul : 3 % d'écart au plus pour l'arrivée, 5 % pour le déplacement.
 - Essayé puis écarté : des pointillés verticaux sur toute la hauteur, qui doublaient le bord des résultats ; une réponse qui arrivait vide, remplacée par trois points de saisie.
+
+### Point 3, Growth : fait
+
+- **Histoire** : chaque canal envoie à son tour un contact, qui suit les pointillés jusqu'à sa ligne ; à la sixième, la liste est pleine et se coche. Boucle de **12 s**, résultat tenu 3 s.
+- La pastille qui part du canal est celle qui reste dans la liste, et l'icône au bout de la ligne rappelle d'où elle vient.
+- Mot ajouté : « Contacts », le titre de la liste.
+- Essayé puis écarté : un pied de liste vide, qui contredisait « pleine » (des hachures le remplacent) ; des pointillés encore visibles sous les lignes à leur arrivée.
