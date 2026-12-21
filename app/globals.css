@@ -1047,29 +1047,28 @@ button.button:hover {
 }
 
 /* A métier fills the screen, in Altum's thirds: the number in the first one, the
-   texts, then the picture, in the other two. */
+   texts, then their drawings, in the other two. */
 .sheet,
 .apart {
   position: relative;
   display: grid;
-  grid-template-rows: 1fr auto;
   min-height: 100svh;
 }
 
-.sheet-text,
-.sheet-visual {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  column-gap: var(--gutter);
-}
-
 .sheet-text {
-  grid-template-rows: auto 1fr auto;
-  padding: var(--spacing-100) var(--margin) var(--spacing-44);
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: var(--gutter);
+  padding: var(--spacing-100) var(--margin) var(--row);
 }
 
-.sheet-visual {
-  padding: 0 var(--margin) var(--row);
+/* The light part of the gradient, for the header (mode-shift.tsx): as tall as
+   the drawings' band at 1440 by 900. */
+.sheet-foot {
+  position: absolute;
+  inset: auto 0 0;
+  height: 43%;
+  pointer-events: none;
 }
 
 /* The line box is cut down to the digits, level with the title's capitals. */
@@ -1094,23 +1093,43 @@ button.button:hover {
   height: 0.727em;
 }
 
-/* Open at the foot, down to the button: the middle rule ends on it. */
+/* The frame, open at the foot down to the button, on which its middle rule
+   ends; then a drawing under each of its columns (sheet-illustrations.tsx). */
 .sheet-lines {
   grid-column: 2;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template: 1fr auto auto / 1fr 1fr;
   margin-top: var(--spacing-44);
-  border: var(--borderWidth-default) solid var(--tone-faint);
-  border-bottom: 0;
 }
 
-.sheet-lines > div {
+.sheet-line {
+  grid-row: 1;
   min-height: 144px;
   padding: var(--spacing-24);
+  border: 0 solid var(--tone-faint);
+  border-width: var(--borderWidth-default) 0 0 var(--borderWidth-default);
 }
 
-.sheet-lines > div + div {
-  border-left: var(--borderWidth-default) solid var(--tone-faint);
+.sheet-line ~ .sheet-line {
+  border-right-width: var(--borderWidth-default);
+}
+
+/* As wide as their column, 12px apart; as tall as the cards they replace. A
+   little closer to the button on a short screen, which the block fits. */
+.sheet-picture {
+  grid-row: 3;
+  justify-self: stretch;
+  aspect-ratio: 552 / 440;
+  max-height: 40svh;
+  margin-top: min(var(--spacing-44), 4svh);
+}
+
+.sheet-picture-before {
+  margin-right: 6px;
+}
+
+.sheet-picture-after {
+  margin-left: 6px;
 }
 
 .sheet-lines dt {
@@ -1124,145 +1143,10 @@ button.button:hover {
   text-wrap: balance;
 }
 
-.sheet-text .button {
-  grid-column: 2;
+.sheet-lines .button {
+  grid-row: 2;
+  grid-column: 1 / -1;
   justify-self: center;
-}
-
-/* A card of light glass, white enough for black text on all the gradients. No
-   blur: it would not show on a smooth ground. */
-.example {
-  grid-column: 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-12);
-  min-height: 40svh;
-  padding: var(--spacing-24);
-  border: var(--borderWidth-default) solid color-mix(in srgb, var(--bg) 40%, transparent);
-  border-radius: var(--radius-default);
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  color: var(--fg);
-}
-
-.example-body {
-  flex: 1;
-}
-
-.example-halves,
-.example-thirds,
-.example-app {
-  display: grid;
-  gap: var(--spacing-12);
-}
-
-.example-halves {
-  grid-template-columns: 1fr 1fr;
-}
-
-.example-thirds {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.example-app {
-  grid-template-columns: 1fr 2fr;
-}
-
-.example-tile {
-  display: grid;
-  align-content: start;
-  gap: var(--spacing-16);
-  padding: var(--spacing-24);
-  border-radius: var(--radius-panel);
-  background: var(--bg);
-}
-
-.example-past {
-  background: var(--fill-faint);
-}
-
-.example-past .h4 {
-  color: var(--tone-subtle);
-}
-
-.example-bars {
-  display: grid;
-  gap: var(--spacing-8);
-}
-
-.example-bars span {
-  height: var(--spacing-8);
-  border-radius: var(--radius-pill);
-  background: var(--fill-faint);
-}
-
-/* The accents take the colour of their block. */
-.example-icon {
-  width: var(--spacing-32);
-  height: var(--spacing-32);
-  color: var(--from);
-}
-
-.example-button {
-  width: 120px;
-  height: var(--spacing-32);
-  border-radius: var(--radius-pill);
-  background: var(--from);
-}
-
-.example-query {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-12);
-  padding: var(--spacing-12) var(--spacing-24);
-  border-radius: var(--radius-pill);
-  background: var(--bg);
-}
-
-.example-query .example-icon {
-  flex: none;
-  width: var(--spacing-24);
-  height: var(--spacing-24);
-}
-
-.example-steps li {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-12);
-}
-
-.example-steps {
-  gap: var(--spacing-12);
-}
-
-.example-steps li:not(:last-child) {
-  padding-bottom: var(--spacing-12);
-  border-bottom: var(--borderWidth-default) solid var(--fill-faint);
-}
-
-.example-check {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--spacing-32);
-  height: var(--spacing-32);
-  border: var(--borderWidth-thick) solid var(--from);
-  border-radius: var(--radius-pill);
-}
-
-.example-check:has(svg) {
-  background: var(--from);
-}
-
-.example-check .example-icon {
-  width: var(--spacing-24);
-  height: var(--spacing-24);
-  color: var(--bg);
-}
-
-.example-progress {
-  height: var(--spacing-8);
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--from) 64%, var(--fill-faint) 64%);
 }
 
 /* A sheet stays where its last line was read and tilts back while the next one
@@ -1312,29 +1196,6 @@ button.button:hover {
 
 .apart {
   margin-top: var(--spacing-100);
-}
-
-/* Two roles side by side, the third under them: as wide and as tall as the
-   blocks' cards. */
-.team-pills {
-  grid-column: 2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-12);
-  min-height: 40svh;
-}
-
-.team-pills li {
-  display: grid;
-  place-items: center;
-  min-height: 120px;
-  padding: var(--spacing-12) var(--spacing-24);
-  border-radius: var(--radius-pill);
-  background: var(--fill-faint);
-}
-
-.team-pills li:last-child {
-  grid-column: 1 / -1;
 }
 
 /* ---------- 4. Redesign ---------- */
@@ -2036,32 +1897,24 @@ button.button:hover {
     min-height: 0;
   }
 
+  /* Each drawing under its text, then the button. */
   .sheet-lines {
-    grid-template-columns: 1fr;
+    grid-template: none / 1fr;
   }
 
-  .sheet-lines > div {
+  .sheet-lines > *,
+  .sheet-lines .button {
+    grid-row: auto;
+  }
+
+  .sheet-line {
     min-height: 0;
+    border-right-width: var(--borderWidth-default);
   }
 
-  .sheet-lines > div + div {
-    border-top: var(--borderWidth-default) solid var(--tone-faint);
-    border-left: 0;
-  }
-
-  .sheet-text .button {
-    margin-top: var(--spacing-24);
-  }
-
-  .example,
-  .team-pills {
-    grid-column: 1 / -1;
-    min-height: 0;
-  }
-
-  /* The height left over goes to the pills rather than to the frame. */
-  .apart {
-    grid-template-rows: auto 1fr;
+  .sheet-picture {
+    max-height: none;
+    margin: 0 0 var(--spacing-24);
   }
 
   .steps {
@@ -2151,8 +2004,7 @@ button.button:hover {
     margin: 0 0 var(--spacing-24);
   }
 
-  .sheet-lines,
-  .sheet-text .button {
+  .sheet-lines {
     grid-column: 1;
   }
 
@@ -2160,34 +2012,9 @@ button.button:hover {
     margin-top: var(--spacing-32);
   }
 
-  .example {
-    padding: var(--spacing-16);
-  }
-
-  .example-halves,
-  .example-thirds,
-  .example-app {
-    grid-template-columns: 1fr;
-  }
-
-  .example-thirds .example-tile {
-    display: flex;
-    align-items: center;
-  }
-
-  .example-thirds .example-bars {
-    display: none;
-  }
-
   .rows li,
   .qf-fields {
     grid-template-columns: 1fr;
-  }
-
-  .team-pills li {
-    min-height: 80px;
-    padding-inline: var(--spacing-16);
-    font-size: var(--fontSize-h4);
   }
 
   .redesign,

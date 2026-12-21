@@ -43,7 +43,7 @@
 ## « Avant » et « Avec nous » illustrés dans les blocs métiers (brief : [AFK-BLOCS-AVANT-APRES.md](AFK-BLOCS-AVANT-APRES.md))
 
 - [x] **Menu de réglages** en onglets. (fait en AFK : quatre onglets, leur barre en bas contre le cœur, 13 lignes au plus, plus aucun défilement à 1280 × 720)
-- [ ] **Structure** : les deux places, les six « Avec nous », les deux rendus, le départ à l'écran.
+- [x] **Structure** : les deux places, les six « Avec nous », les deux rendus, le départ à l'écran. (fait en AFK : un dessin sous chaque colonne du cadre, `panel` et `line`, `data-playing` posé par bloc à l'écran, carte « Exemple » retirée)
 - [ ] **Avant : Sites web**.
 - [ ] **Avant : SEO / GEO**.
 - [ ] **Avant : Growth**.

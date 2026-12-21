@@ -80,9 +80,14 @@
 
 /* ---------- The drawings ---------- */
 
+/* Also under "Avec nous" in the métier blocks (sheet-illustrations.css): what
+   places them, shows one and starts them is the hero's only. */
 .ill {
   --mid: color-mix(in srgb, var(--violet-light) 55%, var(--color-canvas));
   --soft: color-mix(in srgb, var(--violet-light) 30%, var(--color-canvas));
+}
+
+.hero-card .ill {
   position: absolute;
   inset: 0;
   display: none;
@@ -153,14 +158,14 @@
   --until: 11.3;
 }
 
-[data-illustration="compose"] .ill-compose,
-[data-illustration="responsive"] .ill-responsive,
-[data-illustration="pages"] .ill-pages,
-[data-illustration="seo"] .ill-seo,
-[data-illustration="growth"] .ill-growth,
-[data-illustration="ia"] .ill-ia,
-[data-illustration="outils"] .ill-outils,
-[data-illustration="equipe"] .ill-equipe {
+[data-illustration="compose"] .hero-card .ill-compose,
+[data-illustration="responsive"] .hero-card .ill-responsive,
+[data-illustration="pages"] .hero-card .ill-pages,
+[data-illustration="seo"] .hero-card .ill-seo,
+[data-illustration="growth"] .hero-card .ill-growth,
+[data-illustration="ia"] .hero-card .ill-ia,
+[data-illustration="outils"] .hero-card .ill-outils,
+[data-illustration="equipe"] .hero-card .ill-equipe {
   display: block;
 }
 
@@ -357,24 +362,22 @@
   opacity: calc(1 - clamp(0, (var(--t) - var(--at)) / 0.35, 1));
 }
 
+/* In a métier block, only while it is on screen ([data-playing], set by
+   play-on-screen.tsx): from the start at each entry. */
 @media (prefers-reduced-motion: no-preference) {
-  .ill-seo,
-  .ill-growth,
-  .ill-ia,
-  .ill-outils,
-  .ill-equipe {
+  :is(.hero-card, [data-playing]) :is(.ill-seo, .ill-growth, .ill-ia, .ill-outils, .ill-equipe) {
     animation: told calc(var(--loop) * 1s) linear infinite;
   }
 
-  .compose-piece {
+  :is(.hero-card, [data-playing]) .compose-piece {
     animation: compose 10s calc(var(--turn) * 130ms) infinite backwards;
   }
 
-  .compose-plan {
+  :is(.hero-card, [data-playing]) .compose-plan {
     animation: compose-plan 10s infinite;
   }
 
-  .compose-request {
+  :is(.hero-card, [data-playing]) .compose-request {
     animation: compose-request 10s infinite;
   }
 

@@ -36,9 +36,14 @@ function watchPoint([x, y]: Point, className: string, selector: string, among = 
 }
 
 /* What is too light for a white header: the blocks' feet, except the violet one,
-   and their cards. */
-const LIGHT = ".sheet > .sheet-visual:not(.ground-outils > *), .example";
-const PARTS = ".sheet > *, .example";
+   and their drawings: on a white panel, or in white on those feet. The parts,
+   in the page's order, are also the order in which they are painted. */
+const LIGHT = [
+  ".sheet:not(.ground-outils) > .sheet-foot",
+  ".sheet:not(.ground-outils) .sheet-picture",
+  ":root:not([data-render='line']) .sheet-picture",
+].join(", ");
+const PARTS = ".sheet, .sheet-foot, .sheet-picture";
 
 /**
  * Altum's signature: the whole page goes black while a dark stretch fills the
@@ -50,8 +55,8 @@ const PARTS = ".sheet > *, .example";
  * (blend mode), but over the violet they would turn olive, and blue over the
  * métiers' oranges: there they stop blending, black on the light hero, white on
  * the closing section and on the métiers, heart included, then black on their
- * bright feet and light cards, each for itself. The body starts with the hero's
- * class.
+ * bright feet and white panels, each for itself. The body starts with the
+ * hero's class.
  */
 export function ModeShift() {
   useEffect(() => {

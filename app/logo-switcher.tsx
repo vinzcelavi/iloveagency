@@ -7,15 +7,16 @@ import "./logo-switcher.css";
 
 /**
  * Settings menu, in production too, to compare the logos, the hero's layouts,
- * the métier blocks' gradients, the avatars' shape and header 03's drawings:
- * the mirror of Next's own indicator, bottom right, with its sizes, colours and
- * behaviour (measured on Next 16.3.1). Four tabs, their bar at the foot, against
- * the button, so that it stays put when the height changes. Native radios, so
- * up and down walk through a group; left and right go from tab to tab. Its first
- * choices are the site's own. Delete this file, its
- * CSS, the unused entries of logos.ts, and the other layouts, the vivid
- * gradients and the rounded avatars of globals.css once the choices are made;
- * hero-illustrations.tsx and its CSS too, if header 03 is not kept.
+ * the métier blocks' gradients and drawings, the avatars' shape and header 03's
+ * drawings: the mirror of Next's own indicator, bottom right, with its sizes,
+ * colours and behaviour (measured on Next 16.3.1). Four tabs, their bar at the
+ * foot, against the button, so that it stays put when the height changes.
+ * Native radios, so up and down walk through a group; left and right go from
+ * tab to tab. Its first choices are the site's own. Delete this file, its CSS,
+ * the unused entries of logos.ts, and the other layouts, the vivid gradients,
+ * the rounded avatars and the drawings' second rendering once the choices are
+ * made; hero-illustrations.tsx and its CSS too, if header 03 is not kept, but
+ * for the drawings the blocks reuse.
  */
 
 const GROUPS: { name: string; ids: LogoId[] }[] = [
@@ -56,6 +57,15 @@ const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; 
     options: [
       { id: "soft", name: "Dégradés désaturés", note: "Par défaut" },
       { id: "vivid", name: "Dégradés vifs", note: "D’origine" },
+    ],
+  },
+  {
+    key: "render",
+    tab: "metiers",
+    label: "Rendu des illustrations",
+    options: [
+      { id: "panel", name: "Illustrations sur panneau", note: "Par défaut" },
+      { id: "line", name: "Illustrations au trait", note: "Sur le dégradé" },
     ],
   },
   {

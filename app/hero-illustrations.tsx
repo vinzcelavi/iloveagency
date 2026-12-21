@@ -9,12 +9,18 @@ import "./hero-illustrations.css";
  * (<html data-illustration>). Flat, in the logo's violets only; the CSS moves
  * them, and what is drawn here is the still of reduced motion. Once a "Sites
  * web" is picked, delete the two others here and in hero-illustrations.css.
+ * The métier blocks show them again under "Avec nous" (sheet-illustrations.tsx),
+ * which is why each takes the id of its hatching: a pattern is looked up by id,
+ * and a hidden SVG lends nothing to the others.
  */
 
-type Vars = CSSProperties & Record<`--${string}`, string | number>;
+export type Vars = CSSProperties & Record<`--${string}`, string | number>;
+
+/** A drawing, given the id of its hatching. */
+export type Drawing = (props: { hatch: string }) => ReactNode;
 
 /** The logo's heart, `size` px wide. */
-function Heart({ size }: { size: number }) {
+export function Heart({ size }: { size: number }) {
   return (
     <g transform={`scale(${size / 200})`}>
       <path className="ill-light" d={HEART} />
@@ -25,7 +31,7 @@ function Heart({ size }: { size: number }) {
 
 /** Patterns are looked up by id: each drawing has its own, since a hidden SVG
  *  lends nothing to the others. */
-function Hatch({ id }: { id: string }) {
+export function Hatch({ id }: { id: string }) {
   return (
     <pattern id={id} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <path className="ill-hatch" d="M0 0V7" />
@@ -34,7 +40,7 @@ function Hatch({ id }: { id: string }) {
 }
 
 /** A square handle centred on a corner. */
-function Handle({ x, y }: { x: number; y: number }) {
+export function Handle({ x, y }: { x: number; y: number }) {
   return <rect className="ill-strong" x={x - 3} y={y - 3} width="6" height="6" />;
 }
 
@@ -51,10 +57,10 @@ function Piece({ turn, from = "0, 12px", children }: { turn: number; from?: stri
 
 const CARDS_A = [116, 256, 396];
 
-function Compose() {
+function Compose({ hatch }: { hatch: string }) {
   return (
     <>
-      <Hatch id="hatch-a" />
+      <Hatch id={hatch} />
       <path className="ill-guide" d="M88 0V480M552 0V480M0 72H640M320 0V72M0 312H88M552 312H640" />
       <rect className="ill-sheet" x="88" y="72" width="464" height="480" rx="10" />
       <path className="ill-line" d="M88 106H552" />
@@ -79,7 +85,7 @@ function Compose() {
       </Piece>
       <Piece turn={1} from="64px, 0">
         <rect className="ill-paper" x="330" y="146" width="194" height="150" />
-        <rect fill="url(#hatch-a)" x="330" y="146" width="194" height="150" />
+        <rect fill={`url(#${hatch})`} x="330" y="146" width="194" height="150" />
         <rect className="ill-edge" x="330" y="146" width="194" height="150" />
         <circle className="ill-paper" cx="427" cy="221" r="46" />
         <g transform="translate(400 194)">
@@ -99,7 +105,7 @@ function Compose() {
       {CARDS_A.map((x, index) => (
         <Piece key={x} turn={5 + index}>
           <rect className="ill-sheet" x={x} y="324" width="128" height="190" />
-          <rect fill="url(#hatch-a)" x={x + 12} y="336" width="104" height="40" />
+          <rect fill={`url(#${hatch})`} x={x + 12} y="336" width="104" height="40" />
           <rect className="ill-mid" x={x + 12} y="390" width="70" height="7" rx="3.5" />
           <rect className="ill-soft" x={x + 12} y="408" width="104" height="5" rx="2.5" />
           <rect className="ill-soft" x={x + 12} y="421" width="84" height="5" rx="2.5" />
@@ -177,14 +183,14 @@ function Reflow({ boxes, ...rest }: { boxes: Boxes; className?: string; fill?: s
 
 const around = (boxes: Boxes, place: (box: Box) => Box) => boxes.map(place) as Boxes;
 
-function Responsive() {
+function Responsive({ hatch }: { hatch: string }) {
   return (
     <>
-      <Hatch id="hatch-b" />
+      <Hatch id={hatch} />
       {/* The three widths, always there, and the ruler that names them. */}
       <path className="ill-guide" d="M60 84V0M580 84V0M0 84H60M580 84H640" />
       <rect className="ill-paper" x="60" y="84" width="520" height="460" rx="12" />
-      <rect fill="url(#hatch-b)" x="60" y="84" width="520" height="460" rx="12" />
+      <rect fill={`url(#${hatch})`} x="60" y="84" width="520" height="460" rx="12" />
       {SCREENS.map(([x, y, width, height]) => (
         <rect className="ill-guide ill-guide-strong" key={x} x={x} y={y} width={width} height={height} rx="12" />
       ))}
@@ -205,7 +211,7 @@ function Responsive() {
         <Heart size={18} />
       </g>
       <Reflow className="ill-paper" boxes={PHOTO} />
-      <Reflow fill="url(#hatch-b)" boxes={PHOTO} />
+      <Reflow fill={`url(#${hatch})`} boxes={PHOTO} />
       <Reflow className="ill-edge" boxes={PHOTO} />
       {CARDS_B.map((boxes, index) => (
         <g key={index}>
@@ -213,7 +219,7 @@ function Responsive() {
           <Reflow className="ill-mid" boxes={around(boxes, ([x, y, width]) => [x + 14, y + 14, width * 0.45, 6])} rx={3} />
           <Reflow className="ill-soft" boxes={around(boxes, ([x, y, width]) => [x + 14, y + 30, width - 28, 5])} rx={2.5} />
           {/* A picture, for which only the tall cards have room. */}
-          <Reflow fill="url(#hatch-b)" boxes={around(boxes, ([x, y, width, height]) => [x + 14, y + 50, width - 28, Math.max(height - 88, 0)])} />
+          <Reflow fill={`url(#${hatch})`} boxes={around(boxes, ([x, y, width, height]) => [x + 14, y + 50, width - 28, Math.max(height - 88, 0)])} />
         </g>
       ))}
       {BARS_B.map(({ tone, boxes }, index) => (
@@ -248,10 +254,10 @@ const WAVE = [-2, -1, 0, 1]
   })
   .join("");
 
-function Pages() {
+function Pages({ hatch }: { hatch: string }) {
   return (
     <g className="pages">
-      <Hatch id="hatch-c" />
+      <Hatch id={hatch} />
       <path className="ill-guide" d="M0 88H640M0 238H640" />
       <g className="pages-wave">
         <path className="ill-guide ill-guide-strong" d={WAVE} />
@@ -267,7 +273,7 @@ function Pages() {
             <rect className="ill-light" x="14" y="51" width="36" height="10" rx="3" />
             <rect className="ill-soft" x="14" y="92" width="36" height="5" rx="2.5" />
             <rect className="ill-soft" x="14" y="105" width="26" height="5" rx="2.5" />
-            <rect fill="url(#hatch-c)" x="14" y="126" width={PAGE - 28} height="110" />
+            <rect fill={`url(#${hatch})`} x="14" y="126" width={PAGE - 28} height="110" />
             <rect className="ill-edge" x="14" y="126" width={PAGE - 28} height="110" />
             <rect className="ill-soft" x="14" y="254" width="36" height="5" rx="2.5" />
             <rect className="ill-soft" x="14" y="267" width="26" height="5" rx="2.5" />
@@ -299,7 +305,7 @@ type Told = { at: number; children: ReactNode };
 
 /** Comes at `at` from `from` a little further, and goes at `until`: by default
  *  the drawing's own `--until`. */
-function Beat({ at, until, from = [0, 12], children }: Told & { until?: number; from?: [number, number] }) {
+export function Beat({ at, until, from = [0, 12], children }: Told & { until?: number; from?: [number, number] }) {
   return (
     <g className="beat" style={{ "--at": at, "--until": until, "--dx": from[0], "--dy": from[1] } as Vars}>
       {children}
@@ -308,7 +314,7 @@ function Beat({ at, until, from = [0, 12], children }: Told & { until?: number; 
 }
 
 /** Stands `from` away until `at`, then travels home. */
-function Move({ at, from, children }: Told & { from: [number, number] }) {
+export function Move({ at, from, children }: Told & { from: [number, number] }) {
   return (
     <g className="move" style={{ "--at": at, "--dx": from[0], "--dy": from[1] } as Vars}>
       {children}
@@ -318,7 +324,7 @@ function Move({ at, from, children }: Told & { from: [number, number] }) {
 
 /** Travels home along a bent line: across, up or down, across again. It starts
  *  `from` lower than home (higher when negative). */
-function Bend({ at, across, from, children }: Told & { across: [number, number]; from: number }) {
+export function Bend({ at, across, from, children }: Told & { across: [number, number]; from: number }) {
   const style: Vars = { "--at": at, "--first": across[0], "--last": across[1], "--fall": Math.abs(from), "--side": Math.sign(from) };
   return (
     <g className="bend" style={style}>
@@ -328,12 +334,12 @@ function Bend({ at, across, from, children }: Told & { across: [number, number];
 }
 
 /** The dotted plan of what comes at `at`. */
-function Plan({ at, d }: { at: number; d: string }) {
+export function Plan({ at, d }: { at: number; d: string }) {
   return <path className="ill-guide plan" style={{ "--at": at } as Vars} d={d} />;
 }
 
 /** A line of text, as a bar. */
-function Bar({ x, y, width, height = 5, tone = "soft" }: { x: number; y: number; width: number; height?: number; tone?: string }) {
+export function Bar({ x, y, width, height = 5, tone = "soft" }: { x: number; y: number; width: number; height?: number; tone?: string }) {
   return <rect className={`ill-${tone}`} x={x} y={y} width={width} height={height} rx={height / 2} />;
 }
 
@@ -347,22 +353,22 @@ const RESULTS = [
   [104, 164],
 ];
 
-function Result({ y, title, text }: { y: number; title: number; text: number }) {
+function Result({ y, title, text, hatch }: { y: number; title: number; text: number; hatch: string }) {
   return (
     <>
       <rect className="ill-sheet" x="88" y={y} width="432" height="50" rx="8" />
       <circle className="ill-soft" cx="114" cy={y + 25} r="11" />
       <Bar x={138} y={y + 14} width={title} height={7} tone="mid" />
       <Bar x={138} y={y + 31} width={text} />
-      <rect fill="url(#hatch-seo)" x="452" y={y + 9} width="56" height="32" />
+      <rect fill={`url(#${hatch})`} x="452" y={y + 9} width="56" height="32" />
     </>
   );
 }
 
-function Seo() {
+function Seo({ hatch }: { hatch: string }) {
   return (
     <>
-      <Hatch id="hatch-seo" />
+      <Hatch id={hatch} />
       <path className="ill-guide" d="M88 0V72M520 0V72M0 72H640" />
       <rect className="ill-sheet ill-front" x="88" y="72" width="432" height="48" rx="24" />
       <text className="ill-text write" style={{ "--at": 0.1 } as Vars} x="112" y="101" fontSize="15">
@@ -373,13 +379,13 @@ function Seo() {
 
       <Plan at={1} d={[0, 1, 2, 3, 4].map((slot) => `M88 ${136 + slot * RESULT}h432v50h-432Z`).join("")} />
       <Beat at={1.4}>
-        <Result y={136 + 4 * RESULT} title={130} text={180} />
+        <Result y={136 + 4 * RESULT} title={130} text={180} hatch={hatch} />
       </Beat>
       {RESULTS.map(([title, text], index) => (
         <Beat key={title} at={1 + index * 0.1}>
           {/* Down one line, the last one first. */}
           <Move at={4.9 - index * 1.1} from={[0, -RESULT]}>
-            <Result y={136 + (index + 1) * RESULT} title={title} text={text} />
+            <Result y={136 + (index + 1) * RESULT} title={title} text={text} hatch={hatch} />
           </Move>
         </Beat>
       ))}
@@ -394,7 +400,7 @@ function Seo() {
               </g>
               <Bar x={138} y={149} width={168} height={9} tone="light" />
               <Bar x={138} y={167} width={214} tone="mid" />
-              <rect fill="url(#hatch-seo)" x="452" y="145" width="56" height="32" />
+              <rect fill={`url(#${hatch})`} x="452" y="145" width="56" height="32" />
               <rect className="ill-edge" x="452" y="145" width="56" height="32" />
             </Move>
           </Move>
@@ -454,10 +460,10 @@ const CONTACTS = [
   [116, 92],
 ];
 
-function Growth() {
+function Growth({ hatch }: { hatch: string }) {
   return (
     <>
-      <Hatch id="hatch-growth" />
+      <Hatch id={hatch} />
       <path className="ill-guide" d="M88 0V72M288 0V72M352 0V72M608 0V72M0 72H640" />
       <path
         className="ill-guide ill-guide-strong"
@@ -470,7 +476,7 @@ function Growth() {
         Contacts
       </text>
       <path className="ill-line" d={CONTACTS.map((_, index) => `M352 ${contactY(index) + 22}H608`).join("")} />
-      <rect fill="url(#hatch-growth)" x="352" y="380" width="256" height="172" />
+      <rect fill={`url(#${hatch})`} x="352" y="380" width="256" height="172" />
       {CONTACTS.map((bars, index) => {
         const y = contactY(index);
         const at = 0.7 + index * 1.05;
@@ -509,7 +515,7 @@ function Growth() {
                 <rect className="ill-edge ill-edge-strong" x="88" y={y - 40} width="200" height="80" rx="10" />
               </Beat>
             ))}
-            <rect fill="url(#hatch-growth)" x="100" y={y - 20} width="40" height="40" />
+            <rect fill={`url(#${hatch})`} x="100" y={y - 20} width="40" height="40" />
             <rect className="ill-edge" x="100" y={y - 20} width="40" height="40" />
             <circle className="ill-paper" cx="120" cy={y} r="15" />
             <path className="ill-icon" transform={`translate(120 ${y})`} d={CHANNEL_ICONS[index]} />
@@ -538,10 +544,10 @@ const STEP_AT = [1, 3.3, 5.6];
 const STAY = 1.2;
 const OUT_AT = STEP_AT.map((at) => at + STAY);
 
-function Ia() {
+function Ia({ hatch }: { hatch: string }) {
   return (
     <>
-      <Hatch id="hatch-ia" />
+      <Hatch id={hatch} />
       <path className="ill-guide" d="M88 0V72M336 0V72M384 0V72M560 0V72M0 72H640M0 176H200M448 176H640" />
       <path className="ill-guide ill-guide-strong" d="M144 0V72M144 148V214H200M256 252V318H312M560 318H640M336 110H384M216 252V280M464 356V384" />
 
@@ -556,7 +562,7 @@ function Ia() {
       <Plan at={OUT_AT[1] - 0.3} d="M88 480V290a10 10 0 0 1 10-10H222a10 10 0 0 1 10 10V480" />
       <Beat at={OUT_AT[1]} from={[0, -24]}>
         <rect className="ill-sheet" x="88" y="280" width="144" height="260" rx="10" />
-        <rect fill="url(#hatch-ia)" x="102" y="294" width="44" height="44" />
+        <rect fill={`url(#${hatch})`} x="102" y="294" width="44" height="44" />
         <rect className="ill-edge" x="102" y="294" width="44" height="44" />
         <circle className="ill-paper" cx="124" cy="316" r="16" />
         <path className="ill-icon" d="M120 312a4 4 0 0 1 8 0a4 4 0 0 1-8 0ZM116 325a8 7 0 0 1 16 0" />
@@ -597,7 +603,7 @@ function Ia() {
             <Beat at={at} from={[0, 0]}>
               <rect className="ill-edge ill-edge-strong" x={x} y={y} width="248" height="76" rx="10" />
             </Beat>
-            <rect fill="url(#hatch-ia)" x={x + 14} y={y + 16} width="44" height="44" />
+            <rect fill={`url(#${hatch})`} x={x + 14} y={y + 16} width="44" height="44" />
             <rect className="ill-edge" x={x + 14} y={y + 16} width="44" height="44" />
             <circle className="ill-paper" cx={x + 36} cy={y + 38} r="16" />
             <path className="ill-icon" transform={`translate(${x + 36} ${y + 38})`} d={STEP_ICONS[index]} />
@@ -656,7 +662,7 @@ function Done({ x, y }: { x: number; y: number }) {
   );
 }
 
-function Outils() {
+function Outils({ hatch }: { hatch: string }) {
   /** What each block shows once in place, from its corner. */
   const blocks = [
     <Fragment key="progress">
@@ -664,7 +670,7 @@ function Outils() {
       <Done x={233} y={14} />
     </Fragment>,
     <Fragment key="picture">
-      <rect fill="url(#hatch-outils)" x="12" y="28" width="95" height="36" />
+      <rect fill={`url(#${hatch})`} x="12" y="28" width="95" height="36" />
       <rect className="ill-edge" x="12" y="28" width="95" height="36" />
     </Fragment>,
     <Fragment key="list">
@@ -687,7 +693,7 @@ function Outils() {
   ];
   return (
     <>
-      <Hatch id="hatch-outils" />
+      <Hatch id={hatch} />
       <path className="ill-guide" d="M104 0V72M536 0V72M0 72H640M0 370H88M552 370H640" />
 
       {/* The computer, with the app's frame. */}
@@ -747,7 +753,7 @@ function Outils() {
         <Done x={583} y={215} />
         <rect className="ill-sheet" x="468" y="258" width="128" height="76" rx="4" />
         <Bar x={478} y={268} width={32} height={6} tone="light" />
-        <rect fill="url(#hatch-outils)" x="478" y="284" width="108" height="40" />
+        <rect fill={`url(#${hatch})`} x="478" y="284" width="108" height="40" />
         <rect className="ill-edge" x="478" y="284" width="108" height="40" />
         <rect className="ill-sheet" x="468" y="344" width="128" height="80" rx="4" />
         <Bar x={478} y={354} width={32} height={6} tone="light" />
@@ -789,10 +795,10 @@ function Task({ x, y, width }: { x: number; y: number; width: number }) {
   );
 }
 
-function Equipe() {
+function Equipe({ hatch }: { hatch: string }) {
   return (
     <>
-      <Hatch id="hatch-equipe" />
+      <Hatch id={hatch} />
       <path className="ill-guide" d="M88 0V480M600 0V480M0 72H640M0 98H640" />
       {[114, 190].map((x) => (
         <Fragment key={x}>
@@ -828,7 +834,7 @@ function Equipe() {
 
       {/* The board: to do, in progress, done. */}
       <rect className="ill-sheet" x="88" y="168" width="512" height="400" rx="10" />
-      <rect fill="url(#hatch-equipe)" x="430" y="200" width="170" height="368" />
+      <rect fill={`url(#${hatch})`} x="430" y="200" width="170" height="368" />
       <path className="ill-line" d="M88 200H600M259 168V568M430 168V568" />
       {[0, 1, 2].map((column) => (
         <Fragment key={column}>
@@ -878,23 +884,24 @@ function Equipe() {
   );
 }
 
-const ILLUSTRATIONS = {
-  compose: <Compose />,
-  responsive: <Responsive />,
-  pages: <Pages />,
-  seo: <Seo />,
-  growth: <Growth />,
-  ia: <Ia />,
-  outils: <Outils />,
-  equipe: <Equipe />,
-};
+/** Keyed by their class, `ill-…`, in hero-illustrations.css. */
+export const ILLUSTRATIONS = {
+  compose: Compose,
+  responsive: Responsive,
+  pages: Pages,
+  seo: Seo,
+  growth: Growth,
+  ia: Ia,
+  outils: Outils,
+  equipe: Equipe,
+} satisfies Record<string, Drawing>;
 
 export function HeroIllustrations() {
   return (
     <div className="hero-card" aria-hidden="true">
-      {Object.entries(ILLUSTRATIONS).map(([id, drawing]) => (
+      {Object.entries(ILLUSTRATIONS).map(([id, Drawing]) => (
         <svg className={`ill ill-${id}`} key={id} viewBox="0 0 640 480">
-          {drawing}
+          <Drawing hatch={`hatch-${id}`} />
         </svg>
       ))}
     </div>

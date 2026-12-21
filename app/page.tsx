@@ -4,7 +4,6 @@ import {
   ABOUT,
   ANCHORS,
   CLOSING,
-  EXAMPLES,
   FAQ,
   FOOTER,
   FORM,
@@ -18,13 +17,14 @@ import {
   UI,
   type Link,
 } from "./content";
-import { Example } from "./examples";
 import { FaqSchema } from "./faq-schema";
 import { HeroFabric } from "./hero-fabric";
 import { HeroIllustrations } from "./hero-illustrations";
 import { HEART, HEART_FOLD } from "./logos";
 import { MenuToggle } from "./menu-toggle";
+import { PlayOnScreen } from "./play-on-screen";
 import { QualificationForm } from "./qualification-form";
+import { SheetPicture } from "./sheet-illustrations";
 
 /** A link to a page that may not exist yet: no href, no link. */
 function MaybeLink({ link, className }: { link: Link; className?: string }) {
@@ -46,22 +46,24 @@ const sheets = SERVICES.items.filter(({ brand }) => brand);
 const team = SERVICES.items.find(({ id }) => id === "equipe")!;
 const [servicesLead, servicesEnd] = SERVICES.title.split(", ");
 
-/** "Avant" and "Avec nous" in their frame, the link hanging from it. */
+/** "Avant" and "Avec nous" in their frame, the link hanging from it, and the
+ *  drawing of each under it. In the order of the phone, where each drawing
+ *  follows its text; side by side, the grid puts them back in rows. */
 function Lines({ service }: { service: Service }) {
   return (
-    <>
-      <dl className="sheet-lines">
-        <div>
-          <dt>{SERVICES.labels.before}</dt>
-          <dd>{service.before}</dd>
-        </div>
-        <div>
-          <dt>{SERVICES.labels.after}</dt>
-          <dd>{service.after}</dd>
-        </div>
+    <div className="sheet-lines">
+      <dl className="sheet-line">
+        <dt>{SERVICES.labels.before}</dt>
+        <dd>{service.before}</dd>
       </dl>
+      <SheetPicture id={service.id} side="before" />
+      <dl className="sheet-line">
+        <dt>{SERVICES.labels.after}</dt>
+        <dd>{service.after}</dd>
+      </dl>
+      <SheetPicture id={service.id} side="after" />
       <a className="button button-small">{SERVICES.linkLabel}</a>
-    </>
+    </div>
   );
 }
 
@@ -155,6 +157,8 @@ export default function Home() {
             {sheets.map((service, index) => (
               <article id={service.id} key={service.id}>
                 <div className={`sheet on-dark ground-${service.id}`}>
+                  {/* Where the gradient is light, for the header (mode-shift.tsx). */}
+                  <div className="sheet-foot" />
                   <div className="sheet-text">
                     <p className="sheet-number" aria-hidden="true">
                       0{index + 1}
@@ -172,9 +176,6 @@ export default function Home() {
                     </h3>
                     <Lines service={service} />
                   </div>
-                  <div className="sheet-visual">
-                    <Example id={service.id} />
-                  </div>
                 </div>
               </article>
             ))}
@@ -190,16 +191,8 @@ export default function Home() {
               </h3>
               <Lines service={team} />
             </div>
-            <div className="sheet-visual">
-              <ul className="team-pills" aria-hidden="true">
-                {EXAMPLES.team.map((role) => (
-                  <li className="h2" key={role}>
-                    {role}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
+          <PlayOnScreen />
         </div>
 
         {/* 4. Refonte: back to white, rows between rules, the aside and its button
