@@ -9,8 +9,10 @@ import "./logo-switcher.css";
  * Settings menu, in production too, to compare the logos, the hero's layouts,
  * the métier blocks' gradients, the avatars' shape and header 03's drawings:
  * the mirror of Next's own indicator, bottom right, with its sizes, colours and
- * behaviour (measured on Next 16.3.1). Native radios, so the arrows walk
- * through them. Its first choices are the site's own. Delete this file, its
+ * behaviour (measured on Next 16.3.1). Four tabs, their bar at the foot, against
+ * the button, so that it stays put when the height changes. Native radios, so
+ * up and down walk through a group; left and right go from tab to tab. Its first
+ * choices are the site's own. Delete this file, its
  * CSS, the unused entries of logos.ts, and the other layouts, the vivid
  * gradients and the rounded avatars of globals.css once the choices are made;
  * hero-illustrations.tsx and its CSS too, if header 03 is not kept.
@@ -28,16 +30,28 @@ const HEROES = [
   { id: "03", name: "Illustration au-dessus" },
 ];
 
+/** The tabs, in this order; a choice says in which one it is. */
+const TABS = [
+  { id: "logo", name: "Logo" },
+  { id: "hero", name: "Hero" },
+  { id: "metiers", name: "Métiers" },
+  { id: "about", name: "À propos" },
+] as const;
+
+type TabId = (typeof TABS)[number]["id"];
+
 /* Kept like the logo, in a cookie shared by the local sites. */
 const HERO_COOKIE = "iloveagency-hero";
 
 const readHero = () => document.cookie.match(new RegExp(`(?:^|; )${HERO_COOKIE}=(\\d+)`))?.[1] ?? "01";
 
 /** Other choices globals.css draws from an attribute of <html> (`key`), each
- *  kept in its cookie. The first option is the default, the site's own. */
-const CHOICES = [
+ *  kept in its cookie. The first option is the default, the site's own. The
+ *  hero's are only shown with header 03, the one they draw. */
+const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; name: string; note: string }[] }[] = [
   {
     key: "grounds",
+    tab: "metiers",
     label: "Dégradés",
     options: [
       { id: "soft", name: "Dégradés désaturés", note: "Par défaut" },
@@ -46,6 +60,7 @@ const CHOICES = [
   },
   {
     key: "avatars",
+    tab: "about",
     label: "Avatars",
     options: [
       { id: "round", name: "Avatars ronds", note: "Par défaut" },
@@ -54,6 +69,7 @@ const CHOICES = [
   },
   {
     key: "illustration",
+    tab: "hero",
     label: "Illustration",
     options: [
       { id: "compose", name: "Sites web A", note: "La page se compose" },
@@ -68,6 +84,7 @@ const CHOICES = [
   },
   {
     key: "tint",
+    tab: "hero",
     label: "Teintes",
     options: [
       { id: "violet", name: "Teintes violettes", note: "Par défaut" },
@@ -86,8 +103,12 @@ export function LogoSwitcher() {
   const [hero, setHero] = useState("01");
   const [choices, setChoices] = useState<Record<string, string>>(defaults);
   const [open, setOpen] = useState(false);
+  // Kept while the menu is closed: it opens again on the last tab.
+  const [tab, setTab] = useState<TabId>("logo");
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  /** Where the focus goes once the arrows have shown another tab. */
+  const arrowed = useRef<"tab" | "choice" | null>(null);
 
   useEffect(() => {
     setHero(readHero());
@@ -114,9 +135,13 @@ export function LogoSwitcher() {
     setChoices({ ...choices, [key]: id });
   };
 
+  /** The shown tab's checked choice. */
+  const focusChoice = () =>
+    root.current?.querySelector<HTMLInputElement>("[role=tabpanel]:not([hidden]) input:checked")?.focus({ preventScroll: true });
+
   useEffect(() => {
     if (!open) return;
-    root.current?.querySelector<HTMLInputElement>("input:checked")?.focus({ preventScroll: true });
+    focusChoice();
     const onPointerDown = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) setOpen(false);
     };
@@ -133,59 +158,117 @@ export function LogoSwitcher() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (arrowed.current === "tab") document.getElementById(`logo-switch-tab-${tab}`)?.focus();
+    if (arrowed.current === "choice") focusChoice();
+    arrowed.current = null;
+  }, [tab]);
+
+  /** Left and right, from a tab or from a choice, show the next tab: they no
+   *  longer walk the radios, which up and down still do. */
+  const onArrows = (event: React.KeyboardEvent) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const index = TABS.findIndex(({ id }) => id === tab);
+    arrowed.current = (event.target as HTMLElement).getAttribute("role") === "tab" ? "tab" : "choice";
+    setTab(TABS[(index + step + TABS.length) % TABS.length].id);
+  };
+
+  const groups = (id: TabId) =>
+    CHOICES.filter((choice) => choice.tab === id && (id !== "hero" || hero === "03")).map(({ key, label, options }) => (
+      <div className="logo-switch-group" role="radiogroup" aria-label={label} key={key}>
+        {options.map(({ id, name, note }) => (
+          <label className="logo-switch-item" key={id}>
+            <input
+              type="radio"
+              name={`${key}-switch`}
+              checked={id === choices[key]}
+              onChange={() => pick(key, id)}
+              aria-label={`${name}, ${note.toLowerCase()}`}
+            />
+            <span>{name}</span>
+            <span className="logo-switch-value">{note}</span>
+          </label>
+        ))}
+      </div>
+    ));
+
+  const panels: Record<TabId, React.ReactNode> = {
+    logo: GROUPS.map(({ name, ids }) => (
+      <div className="logo-switch-group" key={name} role="radiogroup" aria-label={`Logo ${name}`}>
+        {ids.map((id) => (
+          <label className="logo-switch-item" key={id}>
+            <input
+              type="radio"
+              name="logo-switch"
+              checked={id === current}
+              onChange={() => pickLogo(id)}
+              aria-label={`${name}, ${LOGOS[id].weight}`}
+            />
+            <LogoMark id={id} className="logo-switch-preview" letterColor="currentColor" capitals />
+            <span className="logo-switch-value">{LOGOS[id].weight}</span>
+          </label>
+        ))}
+      </div>
+    )),
+    hero: (
+      <>
+        <div className="logo-switch-group" role="radiogroup" aria-label="Header">
+          {HEROES.map(({ id, name }) => (
+            <label className="logo-switch-item" key={id}>
+              <input
+                type="radio"
+                name="hero-switch"
+                checked={id === hero}
+                onChange={() => pickHero(id)}
+                aria-label={`Header ${id}, ${name}`}
+              />
+              <span>Header {id}</span>
+              <span className="logo-switch-value">{name}</span>
+            </label>
+          ))}
+        </div>
+        {groups("hero")}
+      </>
+    ),
+    metiers: groups("metiers"),
+    about: groups("about"),
+  };
+
   return (
     <div className="logo-switch" ref={root}>
       {open && (
-        <div className="logo-switch-menu" id="logo-switch-menu">
-          {GROUPS.map(({ name, ids }) => (
-            <div className="logo-switch-group" key={name} role="radiogroup" aria-label={`Logo ${name}`}>
-              {ids.map((id) => (
-                <label className="logo-switch-item" key={id}>
-                  <input
-                    type="radio"
-                    name="logo-switch"
-                    checked={id === current}
-                    onChange={() => pickLogo(id)}
-                    aria-label={`${name}, ${LOGOS[id].weight}`}
-                  />
-                  <LogoMark id={id} className="logo-switch-preview" letterColor="currentColor" capitals />
-                  <span className="logo-switch-value">{LOGOS[id].weight}</span>
-                </label>
-              ))}
+        <div className="logo-switch-menu" id="logo-switch-menu" onKeyDown={onArrows}>
+          {TABS.map(({ id }) => (
+            <div
+              className="logo-switch-panel"
+              role="tabpanel"
+              id={`logo-switch-panel-${id}`}
+              aria-labelledby={`logo-switch-tab-${id}`}
+              hidden={id !== tab}
+              key={id}
+            >
+              {panels[id]}
             </div>
           ))}
-          <div className="logo-switch-group" role="radiogroup" aria-label="Header">
-            {HEROES.map(({ id, name }) => (
-              <label className="logo-switch-item" key={id}>
-                <input
-                  type="radio"
-                  name="hero-switch"
-                  checked={id === hero}
-                  onChange={() => pickHero(id)}
-                  aria-label={`Header ${id}, ${name}`}
-                />
-                <span>Header {id}</span>
-                <span className="logo-switch-value">{name}</span>
-              </label>
+          <div className="logo-switch-tabs" role="tablist" aria-label="Réglages">
+            {TABS.map(({ id, name }) => (
+              <button
+                type="button"
+                className="logo-switch-tab"
+                role="tab"
+                id={`logo-switch-tab-${id}`}
+                aria-selected={id === tab}
+                aria-controls={`logo-switch-panel-${id}`}
+                tabIndex={id === tab ? 0 : -1}
+                onClick={() => setTab(id)}
+                key={id}
+              >
+                {name}
+              </button>
             ))}
           </div>
-          {CHOICES.map(({ key, label, options }) => (
-            <div className="logo-switch-group" role="radiogroup" aria-label={label} key={key}>
-              {options.map(({ id, name, note }) => (
-                <label className="logo-switch-item" key={id}>
-                  <input
-                    type="radio"
-                    name={`${key}-switch`}
-                    checked={id === choices[key]}
-                    onChange={() => pick(key, id)}
-                    aria-label={`${name}, ${note.toLowerCase()}`}
-                  />
-                  <span>{name}</span>
-                  <span className="logo-switch-value">{note}</span>
-                </label>
-              ))}
-            </div>
-          ))}
         </div>
       )}
       <button

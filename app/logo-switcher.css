@@ -69,15 +69,19 @@
   translate: 1.8px -1.8px;
 }
 
+/* The tabs' bar at the foot, against the button: only the choices above it
+   change height. */
 .logo-switch-menu {
   position: absolute;
   right: 0;
   bottom: 45px;
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
-  width: 248px;
+  width: min(320px, calc(100vw - 40px));
   /* 12px under the window's top, on a short screen. */
   max-height: calc(100dvh - 77px);
-  overflow-y: auto;
+  overflow: hidden;
   border: 1px solid var(--switch-border);
   border-radius: 12px;
   background: var(--switch-bg);
@@ -139,4 +143,46 @@
 
 .logo-switch-value {
   color: var(--switch-value);
+}
+
+/* Only on a short screen, where the bar stays in sight. */
+.logo-switch-panel {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.logo-switch-tabs {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 6px;
+  border-top: 1px solid var(--switch-line);
+}
+
+.logo-switch-tab {
+  height: 32px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--switch-value);
+  font: inherit;
+  cursor: pointer;
+}
+
+.logo-switch-tab:hover {
+  background: color-mix(in srgb, var(--switch-selected) 50%, transparent);
+  color: var(--switch-label);
+}
+
+.logo-switch-tab[aria-selected="true"] {
+  background: var(--switch-selected);
+  color: var(--switch-label);
+}
+
+.logo-switch-tab:focus-visible {
+  outline: 2px solid #896eff;
+  outline-offset: -2px;
 }

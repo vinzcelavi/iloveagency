@@ -39,3 +39,15 @@
 - [x] **Produits et applications**. (fait en AFK : quatre fichiers deviennent les blocs d’une appli, sur ordinateur puis sur téléphone ; boucle de 13 s)
 - [x] **Renforcer votre équipe tech**. (fait en AFK : quatre places se remplissent, et chaque arrivée termine une tâche ; boucle de 12 s)
 - [x] **La série** : les six côte à côte, corrections, vérifications, `README.md` et journal. (fait en AFK : contrôles verts dans Chromium et WebKit, détail dans [AFK-LOG.md](AFK-LOG.md))
+
+## « Avant » et « Avec nous » illustrés dans les blocs métiers (brief : [AFK-BLOCS-AVANT-APRES.md](AFK-BLOCS-AVANT-APRES.md))
+
+- [x] **Menu de réglages** en onglets. (fait en AFK : quatre onglets, leur barre en bas contre le cœur, 13 lignes au plus, plus aucun défilement à 1280 × 720)
+- [ ] **Structure** : les deux places, les six « Avec nous », les deux rendus, le départ à l'écran.
+- [ ] **Avant : Sites web**.
+- [ ] **Avant : SEO / GEO**.
+- [ ] **Avant : Growth**.
+- [ ] **Avant : IA et automatisation**.
+- [ ] **Avant : Produits et applications**.
+- [ ] **Avant : Équipe tech**.
+- [ ] **La série** : les six paires, corrections, vérifications, `README.md` et journal.

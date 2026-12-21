@@ -586,3 +586,18 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 ### Suite possible
 
 - Choisir la teinte et l'illustration de « Sites web », supprimer les autres, puis faire le carrousel.
+
+## 2026-12-21 : « Avant » et « Avec nous » illustrés dans les blocs métiers
+
+- Branche : `afk/2026-12-21-blocs-avant-apres`, partie du `main` local (`24c04c6`)
+- Début : 16:46
+- Périmètre : les neuf points de `docs/TODO.md`, d'après `docs/AFK-BLOCS-AVANT-APRES.md`. Rien n'est poussé.
+
+### Point 1, le menu en onglets : fait
+
+- Fichiers : `app/logo-switcher.tsx` et `.css`.
+- Quatre onglets, **Logo**, **Hero**, **Métiers** et **À propos**. Leur barre est en bas, contre le cœur : elle reste à la même hauteur d'un onglet à l'autre, seul le haut du panneau bouge. 320 px de large.
+- *Hero* montre la disposition, puis l'illustration et les teintes seulement avec le header 03 : 13 lignes au plus, au lieu de 23. Choisir 01 ou 02 replie le panneau.
+- Clavier : gauche et droite changent d'onglet, depuis la barre comme depuis un choix (le focus suit sur l'onglet, ou sur le choix coché du nouvel onglet). Haut et bas restent ceux des boutons radio natifs, dans leur groupe : Chromium boucle, WebKit s'arrête au bout, comme avant. Échap ferme et rend le focus au cœur ; le menu rouvert revient au dernier onglet (dans la page, pas après un rechargement).
+- Les quatre panneaux sont dans le menu ouvert, les inactifs `hidden`, pour que `aria-controls` pointe toujours sur un élément.
+- Vérifié dans Chromium et WebKit, à 1280 × 720 en clair et en sombre, et à 390 × 844 : aucun défilement, aucune ligne sur deux lignes, d'anciens cookies (header, illustration, teinte, dégradés, avatars, logo) relus tels quels et gardés au rechargement, aucune erreur en console.
