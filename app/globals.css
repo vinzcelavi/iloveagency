@@ -313,8 +313,12 @@ button.button:hover {
   gap: var(--spacing-32);
 }
 
+/* As large as the hero's text, under the section's title, with more air: it
+   runs on for up to four lines. */
 .heading .subtle {
-  max-width: 26rem;
+  max-width: 32rem;
+  font-size: var(--fontSize-h6);
+  line-height: 1.4;
 }
 
 .split .h2 {
@@ -1520,6 +1524,11 @@ button.button:hover {
 /* "À propos": the two of us, in the same cards, a round photo above the name.
    Rounded like the cards instead, picked in the development menu
    (logo-switcher.tsx) to compare. */
+/* The cards' text runs on for several lines: more air than the body's 1.13. */
+.steps .subtle {
+  line-height: 1.5;
+}
+
 .people .avatar {
   margin-bottom: var(--spacing-64);
   border-radius: 50%;
