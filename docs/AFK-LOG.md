@@ -511,3 +511,11 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 
 - Fichier : `app/logo-switcher.tsx`. Le nom de chaque choix s'écrit maintenant en entier, au lieu d'être précédé du nom de son groupe : « Illustration SEO / GEO » n'aurait pas tenu sur une ligne. Les autres lignes se lisent comme avant.
 - Clavier, à 1280 × 720 : le menu défile avec le choix actif, qui reste visible. Le choix survit au rechargement.
+
+### Point 2, SEO / GEO : fait
+
+- Fichiers : `app/hero-illustrations.tsx` et `.css`, `app/logo-switcher.tsx`.
+- **Histoire** : la recherche s'écrit, les résultats arrivent, votre page double trois lignes une à une, puis une réponse se pose à côté et la cite. Boucle de **13 s**, résultat tenu 3 s.
+- **Une horloge par dessin** : `--t`, en secondes, avance sur le SVG, et chaque pièce calcule sa place d'après l'heure où elle arrive (`Beat`, `Move`, `Plan`). Une seule animation CSS par dessin au lieu d'une dizaine de `@keyframes`, comme `--wave` dans C. L'image fixe est un moment de cette horloge.
+- Les deux courbes de `compose` sont approchées par un calcul : 3 % d'écart au plus pour l'arrivée, 5 % pour le déplacement.
+- Essayé puis écarté : des pointillés verticaux sur toute la hauteur, qui doublaient le bord des résultats ; une réponse qui arrivait vide, remplacée par trois points de saisie.

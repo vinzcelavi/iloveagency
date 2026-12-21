@@ -33,7 +33,7 @@
 ## Une illustration par métier dans le hero (brief : [AFK-HERO-ILLUSTRATIONS.md](AFK-HERO-ILLUSTRATIONS.md))
 
 - [x] **Menu** : les noms des illustrations, prêts pour huit choix. (fait en AFK : « Sites web » A, B et C, mêmes cookies)
-- [ ] **SEO / GEO**.
+- [x] **SEO / GEO**. (fait en AFK : votre page monte en tête des résultats, puis une réponse la cite ; boucle de 13 s)
 - [ ] **Growth**.
 - [ ] **IA et automatisation**.
 - [ ] **Produits et applications**.

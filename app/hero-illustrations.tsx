@@ -1,13 +1,14 @@
 import type { CSSProperties, ReactNode } from "react";
+import { EXAMPLES } from "./content";
 import { HEART, HEART_FOLD } from "./logos";
 import "./hero-illustrations.css";
 
 /**
- * Header 03 (development menu): three candidate drawings for the "Sites web"
- * métier, above the title. All three are in the page, the menu shows
- * one (<html data-illustration>). Flat, in the logo's violets only; the CSS
- * moves them, and what is drawn here is the still of reduced motion. Once one
- * is picked, delete the two others here and in hero-illustrations.css.
+ * Header 03 (settings menu): a drawing above the title, one per métier, and
+ * three candidates for "Sites web". All are in the page, the menu shows one
+ * (<html data-illustration>). Flat, in the logo's violets only; the CSS moves
+ * them, and what is drawn here is the still of reduced motion. Once a "Sites
+ * web" is picked, delete the two others here and in hero-illustrations.css.
  */
 
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
@@ -289,7 +290,136 @@ function Pages() {
   );
 }
 
-const ILLUSTRATIONS = { compose: <Compose />, responsive: <Responsive />, pages: <Pages /> };
+/* ---------- The other métiers: each drawing is told by its clock ---------- */
+
+/* `--t`, in seconds, runs on the drawing (hero-illustrations.css); each part
+   knows when it comes, and what is written here is where it ends up. */
+
+type Told = { at: number; children: ReactNode };
+
+/** Comes at `at` from `from` a little further, and goes at `until`: by default
+ *  the drawing's own `--until`. */
+function Beat({ at, until, from = [0, 12], children }: Told & { until?: number; from?: [number, number] }) {
+  return (
+    <g className="beat" style={{ "--at": at, "--until": until, "--dx": from[0], "--dy": from[1] } as Vars}>
+      {children}
+    </g>
+  );
+}
+
+/** Stands `from` away until `at`, then travels home. */
+function Move({ at, from, children }: Told & { from: [number, number] }) {
+  return (
+    <g className="move" style={{ "--at": at, "--dx": from[0], "--dy": from[1] } as Vars}>
+      {children}
+    </g>
+  );
+}
+
+/** The dotted plan of what comes at `at`. */
+function Plan({ at, d }: { at: number; d: string }) {
+  return <path className="ill-guide plan" style={{ "--at": at } as Vars} d={d} />;
+}
+
+/** A line of text, as a bar. */
+function Bar({ x, y, width, height = 5, tone = "soft" }: { x: number; y: number; width: number; height?: number; tone?: string }) {
+  return <rect className={`ill-${tone}`} x={x} y={y} width={width} height={height} rx={height / 2} />;
+}
+
+/* ---------- SEO / GEO. The page climbs, then the answer quotes it ---------- */
+
+const RESULT = 60;
+/** The three it overtakes, from the top: its first bar, its second. */
+const RESULTS = [
+  [120, 176],
+  [148, 190],
+  [104, 164],
+];
+
+function Result({ y, title, text }: { y: number; title: number; text: number }) {
+  return (
+    <>
+      <rect className="ill-sheet" x="88" y={y} width="432" height="50" rx="8" />
+      <circle className="ill-soft" cx="114" cy={y + 25} r="11" />
+      <Bar x={138} y={y + 14} width={title} height={7} tone="mid" />
+      <Bar x={138} y={y + 31} width={text} />
+      <rect fill="url(#hatch-seo)" x="452" y={y + 9} width="56" height="32" />
+    </>
+  );
+}
+
+function Seo() {
+  return (
+    <>
+      <Hatch id="hatch-seo" />
+      <path className="ill-guide" d="M88 0V72M520 0V72M0 72H640" />
+      <rect className="ill-sheet ill-front" x="88" y="72" width="432" height="48" rx="24" />
+      <text className="ill-text write" x="112" y="101" fontSize="15">
+        {EXAMPLES.search.query}
+      </text>
+      <circle className="ill-strong" cx="496" cy="96" r="17" />
+      <path className="ill-icon ill-icon-on-strong" d="M500 100L504 104M501.5 95.5a6 6 0 1 1-12 0a6 6 0 0 1 12 0Z" />
+
+      <Plan at={1} d={[0, 1, 2, 3, 4].map((slot) => `M88 ${136 + slot * RESULT}h432v50h-432Z`).join("")} />
+      <Beat at={1.4}>
+        <Result y={136 + 4 * RESULT} title={130} text={180} />
+      </Beat>
+      {RESULTS.map(([title, text], index) => (
+        <Beat key={title} at={1 + index * 0.1}>
+          {/* Down one line, the last one first. */}
+          <Move at={4.9 - index * 1.1} from={[0, -RESULT]}>
+            <Result y={136 + (index + 1) * RESULT} title={title} text={text} />
+          </Move>
+        </Beat>
+      ))}
+      <Beat at={1.3}>
+        {/* Three lines, one at a time. */}
+        <Move at={2.7} from={[0, RESULT]}>
+          <Move at={3.8} from={[0, RESULT]}>
+            <Move at={4.9} from={[0, RESULT]}>
+              <rect className="ill-sheet ill-front" x="88" y="136" width="432" height="50" rx="8" />
+              <g transform="translate(103 150)">
+                <Heart size={22} />
+              </g>
+              <Bar x={138} y={149} width={168} height={9} tone="light" />
+              <Bar x={138} y={167} width={214} tone="mid" />
+              <rect fill="url(#hatch-seo)" x="452" y="145" width="56" height="32" />
+              <rect className="ill-edge" x="452" y="145" width="56" height="32" />
+            </Move>
+          </Move>
+        </Move>
+      </Beat>
+
+      {/* The answer, over the two lines below, quotes the page. */}
+      <Beat at={6.2} until={11.5} from={[0, -16]}>
+        <path className="ill-guide ill-guide-strong" d="M520 161H568V191" />
+        <path className="ill-sheet ill-front" d="M358 191H594a14 14 0 0 1 14 14V297a14 14 0 0 1-14 14H344V205a14 14 0 0 1 14-14Z" />
+        <Handle x={520} y={161} />
+        <Handle x={568} y={191} />
+        <Beat at={6.4} until={6.9} from={[0, 0]}>
+          {[367, 381, 395].map((x) => (
+            <circle className="ill-light" key={x} cx={x} cy="214" r="3.5" />
+          ))}
+        </Beat>
+        <Beat at={7.1}>
+          <Bar x={362} y={210} width={214} tone="mid" />
+          <Bar x={362} y={223} width={168} tone="mid" />
+        </Beat>
+        <Beat at={7.5}>
+          <rect className="ill-strong" x="358" y="240" width="236" height="30" rx="15" />
+          <text className="ill-text ill-on-strong" x="476" y="259.5" textAnchor="middle" fontSize="13">
+            {EXAMPLES.search.answer}
+          </text>
+        </Beat>
+        <Beat at={7.8}>
+          <Bar x={362} y={284} width={190} tone="mid" />
+        </Beat>
+      </Beat>
+    </>
+  );
+}
+
+const ILLUSTRATIONS = { compose: <Compose />, responsive: <Responsive />, pages: <Pages />, seo: <Seo /> };
 
 export function HeroIllustrations() {
   return (

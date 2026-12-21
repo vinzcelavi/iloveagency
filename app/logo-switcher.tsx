@@ -59,6 +59,7 @@ const CHOICES = [
       { id: "compose", name: "Sites web A", note: "La page se compose" },
       { id: "responsive", name: "Sites web B", note: "Trois écrans" },
       { id: "pages", name: "Sites web C", note: "Page après page" },
+      { id: "seo", name: "SEO / GEO", note: "La page monte" },
     ],
   },
   {
