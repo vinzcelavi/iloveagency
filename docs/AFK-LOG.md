@@ -615,3 +615,13 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - Menu, onglet *Métiers* : « Illustrations sur panneau » (par défaut) et « Illustrations au trait », attribut `data-render`, cookie `iloveagency-render`.
 - Retirés : `Example`, `MOCKUPS`, les styles `.example*`, `.team-pills` et `.sheet-visual`, le mot « Exemple », et les textes d'`EXAMPLES` qui ne servaient qu'aux cartes. `EXAMPLES.redesign.before.text` reste, pour l'« Avant » de Sites web.
 - En attendant les points 3 à 8, la place « Avant » est un panneau vide.
+
+### Point 3, Avant : Sites web : fait
+
+- Fichiers : `app/sheet-illustrations.tsx` et `.css`.
+- **Histoire** : la même page que A, mais plate. Un visiteur arrive, lit le titre, hésite, descend aux blocs, s'arrête sur la place vide de la demande, puis s'en va. Rien n'arrive. Boucle de **10 s** ; l'image fixe est le curseur posé sur la place en pointillés.
+- **Mêmes places que A** : fenêtre, barre, logo, liens, image, trois blocs et place de la demande. Les différences : le titre vague en toutes lettres (`EXAMPLES.redesign.before.text`, sur deux lignes) au lieu des deux barres foncées, un logo sans cœur, une image hachurée sans rien dedans ni poignées, trois blocs identiques en `ill-soft`, aucun bouton, et la demande réduite à sa place en pointillés.
+- Le titre reste en `--violet`, seule couleur qui tienne 4,5:1 sur le panneau ; tout le reste est en `ill-mid`, `ill-soft` et pointillés.
+- `Route` : un trajet à étapes, fait de `Move` imbriqués, pour le curseur (réutilisable par les autres « Avant »).
+- Essayé puis écarté : laisser le curseur disparaître sur place (on ne lisait pas « il s'en va ») ; l'image fixe à la fin de la boucle, sans curseur, qui ne racontait plus la visite.
+- Vérifié dans Chromium et WebKit : planche de douze moments, raccord de boucle sans écart, aucune animation en mouvement réduit, les deux rendus lisibles.

@@ -44,7 +44,7 @@
 
 - [x] **Menu de réglages** en onglets. (fait en AFK : quatre onglets, leur barre en bas contre le cœur, 13 lignes au plus, plus aucun défilement à 1280 × 720)
 - [x] **Structure** : les deux places, les six « Avec nous », les deux rendus, le départ à l'écran. (fait en AFK : un dessin sous chaque colonne du cadre, `panel` et `line`, `data-playing` posé par bloc à l'écran, carte « Exemple » retirée)
-- [ ] **Avant : Sites web**.
+- [x] **Avant : Sites web**. (fait en AFK : la page de A, plate, la place de la demande en pointillés ; un curseur passe, hésite et repart ; boucle de 10 s)
 - [ ] **Avant : SEO / GEO**.
 - [ ] **Avant : Growth**.
 - [ ] **Avant : IA et automatisation**.

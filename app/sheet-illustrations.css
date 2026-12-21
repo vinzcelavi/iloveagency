@@ -49,3 +49,27 @@
   --soft: #9d9d9d;
   mix-blend-mode: hard-light;
 }
+
+/* ---------- "Avant" ---------- */
+
+/* On their clock, `--t`, as the hero's last five (hero-illustrations.css):
+   what is set here is the still, the moment that tells the problem. */
+.ill-before-web {
+  --loop: 10;
+  --t: 7.6;
+  --until: 9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .ill-before-web {
+    animation: told calc(var(--loop) * 1s) linear infinite;
+  }
+}
+
+/* A visitor's pointer: seen, never more than the page. */
+.ill-pointer {
+  fill: var(--color-canvas);
+  stroke: var(--violet-light);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
