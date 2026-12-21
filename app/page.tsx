@@ -116,6 +116,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <p className="label hero-eyebrow">{HERO.eyebrow}</p>
             <h1 className="h1" id="hero-title">
               {HERO.title}
             </h1>

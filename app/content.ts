@@ -59,17 +59,19 @@ export const NAV: Link[] = [
 export const SOCIAL: Link[] = [{ label: "LinkedIn" }, { label: "Instagram" }];
 
 export const HERO = {
+  eyebrow: "Chaque projet est unique, donc tout est fait sur mesure",
   title: "L’agence web qui réunit votre site, vos clients et vos outils.",
   subtitle:
     "On refait votre site et on le rend visible sur Google et dans les IA. On automatise ce qui vous prend du temps et on crée les applications qui vous manquent.",
 };
 
-/** "À propos", before the métiers: Gaël's text and his bio, word for word
+/** "À propos", before the métiers: Gaël's text (its second sentence is now
+ *  hero 04's eyebrow) and his bio, word for word
  *  (his mail of 2026-12-15) but for the last sentence, his own rule (TKNP's
  *  mail of 2026-10-29); then Vincent's, after celavi.fr's about page. */
 export const ABOUT = {
   label: "À propos",
-  title: "iloveagency est une agence basée à Montpellier. Chaque projet est unique, donc tout est fait sur mesure.",
+  title: "iloveagency est une agence basée à Montpellier.",
   text: "On travaille sur place dans l’Hérault et le Gard, et à distance partout en France, en Belgique et en Suisse.",
   people: [
     {

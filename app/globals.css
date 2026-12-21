@@ -1013,6 +1013,15 @@ button.button:hover {
   order: -1;
 }
 
+/* Closer to the title than the métiers are. A deep violet: the brand's own
+   would vanish on the fabric; this one keeps 4.5:1 where it is darkest. */
+[data-hero="04"] .hero-eyebrow {
+  display: block;
+  order: -2;
+  margin-bottom: calc(var(--spacing-12) - var(--spacing-32));
+  color: color-mix(in srgb, var(--violet) 35%, var(--color-ink));
+}
+
 [data-hero="04"] .hero .hero-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1039,6 +1048,11 @@ button.button:hover {
 [data-hero="04"] .hero .hero-tags [aria-hidden] > span {
   display: inline;
   animation: none;
+}
+
+/* Hero 04 only. */
+.hero-eyebrow {
+  display: none;
 }
 
 .hero .h1 {
