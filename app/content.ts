@@ -48,11 +48,11 @@ export const BOOKING = {
 };
 
 export const NAV: Link[] = [
+  { label: "À propos", href: `#${ANCHORS.about}` },
   { label: "Nos métiers", href: `#${ANCHORS.services}` },
   { label: "Refonte de site", href: `#${ANCHORS.redesign}` },
   { label: "Méthode", href: `#${ANCHORS.method}` },
   { label: "Le carnet", href: `#${ANCHORS.journal}` },
-  { label: "À propos", href: `#${ANCHORS.about}` },
 ];
 
 /** Small links of the menu. Their addresses are still missing. */
