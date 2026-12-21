@@ -1188,18 +1188,44 @@ button.button:hover {
 
 
 /* A sheet stays where its last line was read and tilts back while the next one
-   slides over it. Scroll-driven rather than `position: sticky`, which would
-   hide the foot of a sheet taller than the screen. Without support, or with
-   reduced motion, the sheets simply follow one another. */
+   slides over it. The browser holds it (`position: sticky`): moved against the
+   scroll by an animation, it would shake wherever the two are not drawn
+   together, as in Firefox. Without support, or with reduced motion, the sheets
+   simply follow one another. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .sheets {
       overflow-x: clip;
     }
 
+    /* The article keeps its sheet's size and place, for the anchors, the
+       timeline and play-on-screen.tsx: only its track is a screen longer, the
+       way the sheet is held for, under the next article. */
+    .sheets > article {
+      display: flow-root;
+      view-timeline: --sheet;
+    }
+
+    .sheets > :not(:last-child) .sheet-track {
+      margin-bottom: -100svh;
+    }
+
+    .sheets > :not(:last-child) .sheet-track::after {
+      content: "";
+      display: block;
+      height: 100svh;
+    }
+
+    /* Held by its foot, which a sheet taller than the screen must show first.
+       `--height` comes from hold-sheets.tsx; until then, it is not held. */
+    .sheets > :not(:last-child) .sheet {
+      position: sticky;
+      top: calc(100svh - var(--height));
+    }
+
     .sheet {
       animation: sheet-back linear both;
-      animation-timeline: view();
+      animation-timeline: --sheet;
       animation-range: exit;
     }
 
@@ -1213,13 +1239,13 @@ button.button:hover {
    one tilts back in turn. */
 @keyframes sheet-back {
   0% {
-    transform: translateY(0) perspective(3000px) rotateX(0) rotateZ(0) scale(1);
+    transform: perspective(3000px) rotateX(0) rotateZ(0) scale(1);
   }
   99.99% {
     opacity: 1;
   }
   100% {
-    transform: translateY(min(100%, 100vh)) perspective(3000px) rotateX(-12deg) rotateZ(1deg) scale(0.84);
+    transform: perspective(3000px) rotateX(-12deg) rotateZ(1deg) scale(0.84);
     filter: brightness(0.65);
     opacity: 0;
   }

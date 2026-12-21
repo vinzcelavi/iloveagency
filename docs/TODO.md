@@ -55,6 +55,6 @@
 ## Le bloc qui tremble au défilement (brief : [AFK-BLOCS-DEFILEMENT.md](AFK-BLOCS-DEFILEMENT.md))
 
 - [x] **Mesure** : reproduire dans Zen, chiffrer l'état actuel, confirmer la cause. (fait en AFK : jusqu'à 39 px d'aller-retour, dus au `translateY` calculé en retard sur le défilement)
-- [ ] **Tremblement** : le bloc retenu par le navigateur, plus par une animation.
+- [x] **Tremblement** : le bloc retenu par le navigateur, plus par une animation. (fait en AFK : `position: sticky` sur une piste d'un écran de plus, plus aucun aller-retour dans Zen)
 - [ ] **Cadence** : ce qui coûte pendant la bascule, piste par piste.
 - [ ] **Vérifications**, `README.md` et journal.

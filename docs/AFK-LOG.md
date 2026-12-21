@@ -758,3 +758,11 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - **Cause confirmée** : sans le `translateY` de `sheet-back`, un repère posé dans le bloc suit la page à 1 px près (aucun aller-retour) ; avec, il en fait 17, jusqu'à 8,5 px. Firefox fait défiler la page sur un fil et calcule l'animation sur un autre : la compensation arrive avec une ou deux images de retard.
 - **Cadence** : à 2048 px de large, de 22 à 58 images par seconde selon la chaleur de la machine, contre 60 en défilement simple. Ce Mac n'a pas de ventilateur, et la fenêtre Zen de Vincent occupait 55 % du GPU pendant toute la session. Les comparaisons sont donc faites sur une seule page, les variantes en alternance, pour que la chaleur pèse autant sur chacune.
 - Chromium tient 60 partout ; WebKit, 58.
+
+### Point 2, le tremblement : fait
+
+- Fichiers : `app/globals.css`, `app/page.tsx` ; nouveau : `app/hold-sheets.tsx`.
+- **La piste du brief, telle quelle** : le bloc est retenu par `position: sticky`, l'animation ne fait plus que l'incliner, le rétrécir et l'assombrir. Rien d'autre ne bouge : mêmes valeurs, même plage (`exit`), même `sheet-leave` pour le dernier bloc.
+- **La course** : le bloc est enveloppé d'une piste (`.sheet-track`) qui dépasse de l'`<article>` d'un écran (`margin-bottom: -100svh` et un `::after` de `100svh`), recouvert par l'article suivant. L'`<article>` est en `flow-root` et garde exactement la taille et la place de son bloc : ancres, ligne de temps (`view-timeline: --sheet`, nommée sur lui) et `play-on-screen.tsx` n'ont pas bougé. La plage n'a donc pas eu à être recalée.
+- **Le bloc plus haut que l'écran** : `top: calc(100svh - var(--height))`, la hauteur posée par un `ResizeObserver` (`HoldSheets`). Sans JavaScript, la variable manque, `top` retombe à `auto` : le bloc n'est pas retenu, il s'incline en défilant, et tout se lit. Le `min(0px, …)` du brief est inutile : un bloc fait au moins `100svh`.
+- **Mesuré dans Zen**, fenêtre filmée seule, aux cinq bascules : plus aucun aller-retour de plus de 2 px du « 01 », en descente comme en remontée, lentement comme vite, à 1440 × 900 et à 2048 × 982 (contre 39 px au pire sur `main`).
