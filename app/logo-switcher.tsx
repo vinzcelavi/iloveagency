@@ -124,6 +124,16 @@ const readChoice = (key: string, fallback: string) => {
   return CHOICES.find((choice) => choice.key === key)?.options.some((option) => option.id === id) ? id! : fallback;
 };
 
+/** Forgets every pick, the site's own cookies only: the page comes back with
+ *  the defaults. */
+const reset = () => {
+  for (const cookie of document.cookie.split("; ")) {
+    const name = cookie.split("=")[0];
+    if (name.startsWith("iloveagency-")) document.cookie = `${name}=; path=/; max-age=0`;
+  }
+  location.reload();
+};
+
 const defaults = () => Object.fromEntries(CHOICES.map(({ key, options }) => [key, options[0].id]));
 
 export function LogoSwitcher() {
@@ -298,6 +308,9 @@ export function LogoSwitcher() {
               </button>
             ))}
           </div>
+          <button type="button" className="logo-switch-tab logo-switch-reset" onClick={reset}>
+            Réinitialiser les réglages
+          </button>
         </div>
       )}
       <button
