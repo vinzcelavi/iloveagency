@@ -1014,13 +1014,13 @@ button.button:hover {
 }
 
 /* Closer to the title than the métiers are. A deep violet: the brand's own
-   would vanish on the fabric. This one keeps 4.5:1 at 1440px and on a phone,
-   3.8:1 where the fabric is darkest (1024px). */
+   would vanish on the fabric. This one keeps 4.6:1 at 1440px, 4.4:1 on a
+   phone, 3.1:1 where the fabric is darkest (1024px). */
 [data-hero="04"] .hero-eyebrow {
   display: block;
   order: -2;
   margin-bottom: calc(var(--spacing-12) - var(--spacing-32));
-  color: color-mix(in srgb, var(--violet) 45%, var(--color-ink));
+  color: color-mix(in srgb, var(--violet) 55%, var(--color-ink));
 }
 
 [data-hero="04"] .hero .hero-tags {
