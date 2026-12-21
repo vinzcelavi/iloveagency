@@ -847,3 +847,11 @@ Fin : 22:40. Quatre points faits, aucun bloqué. Rien n'a été poussé, déploy
 - Volume : liseré `inset 0 1px 0` blanc 60 % (le haut) sur un anneau `inset 0 0 0 1px` blanc 32 %, assombrissement `inset 0 0 12px 1px` noir 40 %, ombre portée douce en deux couches. Que des couleurs et des ombres : aucune mesure du bouton ne change.
 - Dérive : `--metal-turn` (angle enregistré par `@property`) fait un tour en 10 s ; les centres des deux ellipses en sont tirés par `sin()` et `cos()`, donc aucun raccord. Images clés en valeurs littérales (piège Firefox de `95f803e`). Mouvement réduit : pas d'animation, l'angle reste à 0,15 tour.
 - Texte en `#ffffff` explicite plutôt que `var(--bg)`, pour qu'un changement de mode ne le rende jamais sombre sur le métal.
+
+### Point 2, le reflet qui suit le curseur : fait
+
+- `booking-button.tsx` : un seul ajout, `onPointerMove`, qui pose `--metal-x` (en % de la largeur) en style du lien. Posé sur les quatre boutons, sans effet visible hors du hero (la variable n'y est lue par rien).
+- CSS : au survol (`@media (hover: hover)`, pour qu'un tap ne laisse pas le reflet accroché), `--metal-follow` passe de 0 à 1 ; le centre de la nappe d'acier va de sa place dans la dérive à `--metal-x`, à mi-hauteur, et la morsure s'écarte. Transitions `--metal-follow 0.7s ease` et `--metal-x 0.3s ease` : le retard léger, puis le retour à la dérive à la sortie. Au clavier (`:focus-visible`), le reflet se met au milieu (`--metal-x: 50% !important`, plus fort que le style posé par la souris) ; l'anneau de focus global reste.
+- Hover et focus sont dans `prefers-reduced-motion: no-preference` : en mouvement réduit, aucun suivi.
+- Premier essai avec `var(--easing-base)` (très « ease-out ») : la lumière démarrait d'un coup en entrant. Remplacé par `ease`.
+- Mesure (`captures/outils-cta-metal/motion2.mjs`) : centre de la lumière relevé à chaque image pendant l'entrée, l'aller-retour et la sortie. Vitesse maximale 0,5 px/ms dans WebKit, 0,4 px/ms dans Chromium (8 et 6 px par image à 60 Hz, sur un bouton de 238 px), au milieu des transitions ; aucun pas hors d'une transition. Les images sans écran étaient espacées de 37 à 216 ms, ce qui empêche de chiffrer mieux.

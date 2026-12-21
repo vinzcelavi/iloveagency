@@ -1,6 +1,6 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import type { MouseEvent, PointerEvent } from "react";
 import { useBookingDrawer } from "./booking-drawer";
 import { CTA, CTA_NOTE } from "./content";
 
@@ -21,12 +21,19 @@ export function BookingButton() {
     open();
   }
 
+  /** Where the pointer is, for the hero's metal light (globals.css). */
+  function handlePointerMove(event: PointerEvent<HTMLAnchorElement>) {
+    const box = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--metal-x", `${((event.clientX - box.left) / box.width) * 100}%`);
+  }
+
   return (
     <a
       className="button booking-button"
       href={CTA.href}
       onClick={handleClick}
       onPointerEnter={warm}
+      onPointerMove={handlePointerMove}
       onFocus={warm}
       aria-haspopup="dialog"
     >
