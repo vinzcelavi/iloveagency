@@ -439,7 +439,7 @@ function Seo({ hatch }: { hatch: string }) {
 /* ---------- Growth. Each channel sends contacts to the list ---------- */
 
 /** Line icons, 20 wide, centred on 0: a magnet, an envelope, a message. */
-const CHANNEL_ICONS = [
+export const CHANNEL_ICONS = [
   "M-8 -8V0a8 8 0 0 0 16 0V-8H3V0a3 3 0 0 1-6 0V-8ZM-8 -4H-3M3 -4H8",
   "M-10 -7H10V7H-10ZM-10 -6L0 2L10 -6",
   "M-9 -8H9a1 1 0 0 1 1 1V4a1 1 0 0 1-1 1H-2L-7 9V5H-9a1 1 0 0 1-1-1V-7a1 1 0 0 1 1-1ZM-5 -3.5H5M-5 0.5H1",

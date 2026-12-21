@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { EXAMPLES, type ServiceId } from "./content";
-import { Bar, Beat, Hatch, ILLUSTRATIONS, Move, Result, type Drawing, type Vars } from "./hero-illustrations";
+import { Bar, Beat, Bend, CHANNEL_ICONS, Hatch, ILLUSTRATIONS, Move, Plan, Result, type Drawing, type Vars } from "./hero-illustrations";
 import { HEART, HEART_FOLD } from "./logos";
 import "./sheet-illustrations.css";
 
@@ -206,9 +206,108 @@ function SeoBefore({ hatch }: { hatch: string }) {
   );
 }
 
+/* ---------- Growth. Word of mouth: now and then, a contact comes ---------- */
+
+const rowY = (row: number) => 138 + row * 44;
+/** The contact's face, and a person's, line icons centred on 0. */
+const FACE = "M-3 -3a3 3 0 0 1 6 0a3 3 0 0 1-6 0ZM-6 7a6 5.5 0 0 1 12 0";
+const PERSON = "M-7 -6a7 7 0 0 1 14 0a7 7 0 0 1-14 0ZM-13 17a13 11 0 0 1 26 0";
+/** Three people where the channels are, the last nearest the list. */
+const PEOPLE: [number, number][] = [
+  [128, 128],
+  [128, 304],
+  [248, 216],
+];
+
+/** A speech bubble, its tail on 0 0, pointing down (1) or up (-1). */
+function Bubble({ x, y, side }: { x: number; y: number; side: 1 | -1 }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(1 ${side})`}>
+      <path className="ill-sheet" d="M0 0L2 -8H-12a6 6 0 0 1-6-6V-26a6 6 0 0 1 6-6H24a6 6 0 0 1 6 6V-14a6 6 0 0 1-6 6H10Z" />
+      {[-4, 6, 16].map((dot) => (
+        <circle className="ill-mid" key={dot} cx={dot} cy="-20" r="2.5" />
+      ))}
+    </g>
+  );
+}
+
+/** A contact in the list: its face, its two bars, how it came. */
+function Contact({ row, bars }: { row: number; bars: [number, number] }) {
+  const y = rowY(row);
+  return (
+    <>
+      <circle className="ill-sheet" cx="382" cy={y} r="12" />
+      <path className="ill-icon ill-icon-light" transform={`translate(382 ${y})`} d={FACE} />
+      <Bar x={404} y={y - 10} width={bars[0]} height={7} tone="mid" />
+      <Bar x={404} y={y + 4} width={bars[1]} />
+      <path className="ill-icon ill-icon-light" transform={`translate(584 ${y}) scale(0.8)`} d={CHANNEL_ICONS[2]} />
+    </>
+  );
+}
+
+/** The dotted place of a contact that has not come. */
+const place = (row: number) => {
+  const y = rowY(row);
+  return `M404 ${y - 11}h96v8h-96ZM404 ${y + 4}h124v6h-124ZM370 ${y}a12 12 0 0 1 24 0a12 12 0 0 1-24 0Z`;
+};
+
+function GrowthBefore({ hatch }: { hatch: string }) {
+  const [, , [lastX, lastY]] = PEOPLE;
+  return (
+    <>
+      <Hatch id={hatch} />
+      <path className="ill-guide" d="M88 0V72M288 0V72M352 0V72M608 0V72M0 72H640" />
+
+      {/* The list, nearly empty. */}
+      <rect className="ill-sheet" x="352" y="72" width="256" height="480" rx="10" />
+      {/* Its title on the surface, which carries a white text in either rendering. */}
+      <text className="ill-text" x="370" y="97" fontSize="14">
+        Contacts
+      </text>
+      <path className="ill-line" d={[-1, 0, 1, 2, 3, 4, 5].map((row) => `M352 ${rowY(row) + 22}H608`).join("")} />
+      <rect fill={`url(#${hatch})`} x="352" y="380" width="256" height="172" />
+      <Contact row={0} bars={[92, 124]} />
+      <path className="ill-guide" d={[2, 3, 4, 5].map(place).join("")} />
+
+      {/* Three people who talk, where the channels are. */}
+      <path className="ill-guide" d={`M146 141L230 203M146 291L230 229M${lastX + 24} ${lastY}H316V${rowY(1)}H352`} />
+      <Bubble x={176} y={150} side={1} />
+      <Bubble x={176} y={282} side={-1} />
+      {PEOPLE.map(([x, y]) => (
+        <g key={`${x} ${y}`}>
+          <circle className="ill-sheet" cx={x} cy={y} r="22" />
+          <path className="ill-icon ill-icon-light" transform={`translate(${x} ${y}) scale(0.85)`} d={PERSON} />
+        </g>
+      ))}
+
+      {/* Once in a while, one of them sends someone, who finds the list. */}
+      <g style={{ "--until": 11 } as Vars}>
+        <Plan at={6.6} d={place(1)} />
+        <Beat at={7.1} from={[-16, 0]}>
+          <Bar x={404} y={rowY(1) - 10} width={120} height={7} tone="mid" />
+          <Bar x={404} y={rowY(1) + 4} width={88} />
+          <path className="ill-icon ill-icon-light" transform={`translate(584 ${rowY(1)}) scale(0.8)`} d={CHANNEL_ICONS[2]} />
+        </Beat>
+        {/* Along the first link, past the last person, then the list's line. */}
+        <Beat at={0.8} from={[0, 0]}>
+          <Move at={3} from={[152 - 222, 146 - 198]}>
+            <Move at={4.2} from={[222 - lastX - 36, 198 - lastY]}>
+              <Bend at={5.6} across={[316 - lastX - 36, 382 - 316]} from={lastY - rowY(1)}>
+                <circle className="ill-sheet" cx="382" cy={rowY(1)} r="12" />
+                <path className="ill-icon ill-icon-light" transform={`translate(382 ${rowY(1)})`} d={FACE} />
+              </Bend>
+            </Move>
+          </Move>
+        </Beat>
+      </g>
+    </>
+  );
+}
+
 const BEFORE: Partial<Record<ServiceId, Drawing>> = {
   web: WebBefore,
   seo: SeoBefore,
+  growth: GrowthBefore,
 };
 
 /** The subjects, in the drawings' 640 by 480: texts of 13 are 10px at 1440px.

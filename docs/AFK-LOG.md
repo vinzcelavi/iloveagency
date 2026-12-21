@@ -636,3 +636,13 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - Aucun mot ajouté : la requête est celle d'`EXAMPLES.search.query`.
 - Essayé puis écarté : faire monter un peu votre ligne puis la laisser retomber (on lisait un effort, pas « ne monte pas ») ; une barre à la place du rond dans la pastille (on ne voyait plus que c'était quelqu'un d'autre).
 - Vérifié dans Chromium et WebKit : planche, raccord de boucle sans écart, aucune animation en mouvement réduit, les deux rendus.
+
+### Point 5, Avant : Growth : fait
+
+- Fichiers : `app/sheet-illustrations.tsx` et `.css`, `app/hero-illustrations.tsx` (`CHANNEL_ICONS` exporté).
+- **Histoire** : à la place des trois canaux, trois personnes, reliées par des pointillés et deux bulles. Une fois par boucle, un contact part de la première, suit le lien jusqu'à la dernière, puis prend le chemin de la liste et y trouve sa ligne. Boucle de **12 s** ; l'image fixe montre deux contacts arrivés par le bouche-à-oreille, quatre places en pointillés.
+- Même liste qu'« Avec nous », aux mêmes places : son titre, ses six lignes, son pied hachuré. Au bout de chaque ligne remplie, l'icône du message, comme les canaux d'« Avec nous » y mettent la leur.
+- Le titre de la liste n'a pas son bandeau : sur `ill-soft`, en `line`, son texte blanc tombait sous 3:1. Il est posé sur la surface, séparé par un trait.
+- Mot repris d'« Avec nous », absent de `app/content.ts` : « Contacts ».
+- Essayé puis écarté : le contact qui naissait au centre de la première personne (deux visages l'un sur l'autre) ; un trajet en ligne droite jusqu'à la liste, qui traversait la troisième personne sans s'y arrêter.
+- Vérifié dans Chromium et WebKit : planche, raccord sans écart, aucune animation en mouvement réduit, les deux rendus.
