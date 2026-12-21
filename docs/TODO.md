@@ -50,4 +50,4 @@
 - [x] **Avant : IA et automatisation**. (fait en AFK : trois fenêtres sans lien et des pense-bêtes ; un curseur recopie une ligne à la main, un pense-bête se décolle et tombe ; boucle de 12 s)
 - [x] **Avant : Produits et applications**. (fait en AFK : le même ordinateur, l'écran vide, douze fichiers épars et en tas ; deux fichiers se posent sur le tas ; boucle de 11 s)
 - [x] **Avant : Équipe tech**. (fait en AFK : deux personnes, quatre places en pointillés ; la première colonne déborde, la dernière est vide ; deux tâches s'y ajoutent ; boucle de 11 s)
-- [ ] **La série** : les six paires, corrections, vérifications, `README.md` et journal.
+- [x] **La série** : les six paires, corrections, vérifications, `README.md` et journal. (fait en AFK : IA allégée et recalée, largeur des dessins fixée pour WebKit, en-tête corrigé sur le trait et sur l'équipe ; contrôles verts dans Chromium et WebKit, détail dans [AFK-LOG.md](AFK-LOG.md))

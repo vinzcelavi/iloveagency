@@ -674,3 +674,51 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - Essayé puis écarté : allonger la colonne vers le bas (tout tombait dans le fondu du pied, on ne voyait rien s'ajouter).
 - Vérifié dans Chromium et WebKit : planche, raccord sans écart, aucune animation en mouvement réduit, les deux rendus.
 - Avec ce dessin, les six « Avant » existent : `BEFORE` couvre tous les `ServiceId`, la place n'est plus jamais vide.
+
+### Point 9, la série : fait
+
+- Fichiers : `app/sheet-illustrations.tsx`, `app/globals.css`, `app/mode-shift.tsx`, `README.md`.
+- **Lecture de la série** (planches ci-dessous) : chaque paire se lit comme un avant et un après sans les textes, et l'œil finit à droite partout, sur les aplats foncés en `panel`, sur les aplats blancs en `line`. Même trait et mêmes tons dans les six ; les « Avant » d'IA et de Produits étaient les plus denses.
+- **Corrigé, la paire la plus faible, IA** : son « Avant » était le plus chargé de la série et ses fenêtres ne tombaient pas en face des objets d'« Avec nous ». Trois messages au lieu de quatre, trois pense-bêtes au lieu de quatre ; la boîte de réception face à « Demande reçue », un pense-bête à la place du message, la fiche client face à la fiche, l'agenda descendu sous celui d'en face, et le pense-bête qui tombe posé sur la case de la relance.
+- **Corrigé, WebKit** : à 1920 px, il rétrécissait les dessins (542 px au lieu de 589) pour garder leur rapport sous leur hauteur maximale. Leur largeur est maintenant écrite ; les deux moteurs donnent les mêmes places.
+- **Corrigé, en-tête** : en `line`, le logo et Menu passaient au noir sur les dessins, dont les surfaces sont sombres ; ils restent blancs. Sur le bloc de l'équipe, la classe « clair » mettait les lettres en noir alors que l'en-tête s'y fond encore en `difference` : elles disparaissaient sur le panneau blanc. Ce bloc est laissé à l'inversion, qui marche seule.
+- **Contrôles**, Chromium et WebKit :
+  - Chaque dessin : planche de douze moments relue, raccord de boucle sans aucun écart (0/255), zéro animation en mouvement réduit, les deux rendus.
+  - **Contraste** : les 84 textes des douze dessins, dans les deux rendus, dégradés désaturés et vifs, au pixel le moins favorable : **5,76:1 au pire** (le bleu d'Apps sur le panneau), 6,57:1 au pire en `line`. Identique dans WebKit.
+  - **Blocs** à 1920 × 1080, 1440 × 900, 1024 × 768, 820 × 1180 et 390 × 844 : aucun défilement horizontal, dessins alignés au pixel sur les colonnes du cadre, chaque bloc dans l'écran sur ordinateur (768 px à 1024 × 768).
+  - **Fluidité** pendant la bascule d'un bloc au suivant (1440 × 900, densité 2, après un premier passage) : Chromium, 16,7 ms de médiane dans les deux rendus, une image sur 1 200 au-dessus de 20 ms. WebKit : 17 ms de médiane ; `panel` une image sur 600 au-dessus de 20 ms, `line` 13 sur 593 (41 ms au pire) : le fondu coûte un peu.
+  - **Hors de l'écran** : un ou deux blocs tournent à la fois, jamais un bloc recouvert, rien en haut ni en bas de page. Une entrée repart de 0 alors que les dessins sont encore hors de vue (ou sous le bloc suivant, en remontant) : aucun saut visible.
+  - **Sans JavaScript** : les douze images finales, en `panel`, aucune animation.
+  - **`main` contre la branche**, deux builds : headers 01 et 02, les dix autres sections, A, B, C et les cinq autres dessins du hero à trois moments, identiques au pixel. Deux images fixes du hero différaient dans le script (changement de dessin à la volée) ; `main` contre lui-même montre le même bruit sur IA, et les huit images fixes chargées directement sont identiques au pixel, en densité 2.
+  - **Menu** : choix survivant au rechargement, anciens cookies compris, nouveau rendu choisi au clavier ; aucune erreur en console ni d'hydratation.
+- `tsc` et `pnpm build` passent (copie dans le scratchpad, supprimée ensuite) ; `/` reste statique.
+- **Non testé** : un vrai Safari, un vrai téléphone, Firefox.
+
+#### Captures, dans `captures/blocs-avant-apres/` (hors git)
+
+- La série des six paires : `series-chromium-panel-soft.png`, `-line-soft.png`, `-panel-vivid.png`, `-line-vivid.png`, et `series-webkit-panel-soft.png`, `-line-soft.png`.
+- Par métier (`web`, `seo`, `growth`, `ia`, `outils`, `equipe`), dans Chromium et WebKit : `pair-<moteur>-<métier>-loop.png` (douze moments, « Avec nous » à côté), `-still-panel.png` et `-still-line.png`.
+- Les blocs entiers : `blocks-chromium-panel-1440.png`, `-line-1440.png`, `-panel-390.png`, `-line-390.png`, `blocks-webkit-panel-*.png` (cinq tailles), `full-chromium-*.png` (un bloc entier sur téléphone).
+- L'en-tête au-dessus des dessins : `header-chromium-1440.png`, `header-chromium-390.png`. Sans JavaScript : `nojs.png`. Le menu : `tabs-chromium.png`, `tabs-webkit.png`. Les contrastes mesurés : `contrast-chromium.txt`, `contrast-webkit.txt`.
+
+### Fin de session
+
+17:40. Neuf points faits, aucun bloqué. Rien n'a été poussé, déployé ni fusionné.
+
+### À valider
+
+- **Le rendu** : je garderais **`panel`**. L'« Avant » y est vraiment plus pâle que l'« Avec nous » (en `line`, les deux ont les mêmes surfaces sombres, et la différence ne tient plus qu'aux aplats blancs) ; il prolonge les dessins du hero sur blanc ; il est plus léger pour WebKit. `line` est le plus spectaculaire sur les dégradés vifs, mais demande la petite entorse ci-dessous.
+- **`line` n'est pas le `screen` de l'essai** : le dessin est fondu en `hard-light` sur un gris. Les traits et les blancs sont identiques à `screen`, mais les surfaces assombrissent le dégradé de 40 % : c'est ce qui donne 6,6:1 au pire aux textes blancs, contre 2:1 environ sur le turquoise ou l'orange avec `screen`. On voit donc des cartes en verre fumé là où l'essai n'avait que des contours. Alternative écartée : un voile sombre sous chaque dessin.
+- **La paire la plus forte** : SEO / GEO. Même recherche, votre ligne en bas en pointillés contre en tête, la réponse qui cite un autre contre vous : tout se lit sans un mot. Growth suit.
+- **La plus faible** : IA, même corrigée. L'image fixe dit « désordre » (fenêtres isolées, pense-bêtes), mais la copie à la main ne se comprend qu'en mouvement.
+- **Mots** : « Contacts » (Growth), repris de l'« Avec nous » d'en face, absent de `app/content.ts` ; **« suivi-clients.xlsx »** (Produits), inventé. Le titre vague de Sites web vient de `EXAMPLES.redesign.before.text`.
+- **Poids de la page** (build de production) : HTML de **299 à 484 Ko**, soit de **46 à 65 Ko** compressé. Les douze dessins y sont deux fois, dans le HTML et dans les données de React.
+- **Téléphone** : les textes des dessins font 8,4 px à 390 px (10,5 à 1440, 7,3 à 1024 où le bloc est le plus serré).
+- **Écart au brief** : à 1024 × 768, pour que le bloc tienne dans l'écran, l'écart entre « Voir le détail » et les dessins vaut `min(44px, 4svh)` (36 px à 900 de haut, au lieu des 44 px d'avant).
+- **Changer de rendu dans le menu** ne recolore l'en-tête qu'au prochain passage d'un bloc sous lui (le calcul se fait au défilement).
+- Déjà là avant : le dessin du header 03 tourne même quand le hero est hors de l'écran (inchangé, le brief le demandait).
+
+### Suite possible
+
+- Choisir le rendu, puis supprimer l'autre (`sheet-illustrations.css`, `mode-shift.tsx`) et le choix du menu.
+- Réduire le poids : ne garder dans le hero que le dessin choisi, ou ne plus y mettre de dessin si le header 03 est abandonné.

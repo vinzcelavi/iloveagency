@@ -344,13 +344,14 @@ function Note({ x, y, lean }: { x: number; y: number; lean: number }) {
   );
 }
 
-/** The inbox's four messages: their two bars. */
+/** The inbox's three messages: their two bars. */
 const INBOX = [
   [62, 150],
   [48, 132],
   [70, 160],
-  [54, 118],
 ];
+/** The diary's top, where "Avec nous" has its own. */
+const DIARY = 262;
 /** The line copied, from the third message to the client's empty field. */
 const COPY: [number, number][] = [
   [318, 118],
@@ -366,7 +367,7 @@ function IaBefore({ hatch }: { hatch: string }) {
       <path className="ill-guide" d="M88 0V72M336 0V72M384 0V72M560 0V72M0 72H640M0 176H200M448 176H640" />
 
       {/* The inbox, where the requests come. */}
-      <Window x={88} y={72} width={248} height={136} />
+      <Window x={88} y={72} width={248} height={112} />
       {/* The line picked out to copy. */}
       <Beat at={2.1} until={6.6} from={[0, 0]}>
         <rect className="ill-guide ill-guide-strong" x="94" y="154" width="236" height="22" rx="4" />
@@ -398,16 +399,19 @@ function IaBefore({ hatch }: { hatch: string }) {
       </Write>
 
       {/* The diary, where nothing is set. */}
-      <Window x={312} y={176} width={248} height={176} />
-      <path className="ill-line" d="M312 230H560M312 262H560M312 294H560M312 326H560M361.5 198V352M411 198V352M461 198V352M510.5 198V352" />
-      <Bar x={324} y={208} width={64} tone="mid" />
+      <Window x={312} y={DIARY} width={248} height={176} />
+      <path
+        className="ill-line"
+        d={`${[54, 86, 118, 150].map((row) => `M312 ${DIARY + row}H560`).join("")}${[361.5, 411, 461, 510.5].map((x) => `M${x} ${DIARY + 22}V${DIARY + 176}`).join("")}`}
+      />
+      <Bar x={324} y={DIARY + 32} width={64} tone="mid" />
 
-      <Note x={354} y={88} lean={7} />
-      <Note x={500} y={94} lean={-5} />
-      <Note x={278} y={226} lean={-8} />
+      {/* Notes stuck where things should come: the message, the reminder. */}
+      <Note x={448} y={92} lean={-5} />
+      <Note x={284} y={208} lean={-8} />
       {/* This one comes unstuck, falls, and is stuck back while no one looks. */}
       <g className="fall" style={{ "--at": 7, "--back": 10.6 } as Vars}>
-        <Note x={448} y={318} lean={5} />
+        <Note x={470} y={300} lean={5} />
       </g>
 
       <Beat at={0.4} until={6.6} from={[0, 0]}>

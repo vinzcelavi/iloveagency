@@ -1115,21 +1115,20 @@ button.button:hover {
 }
 
 /* As wide as their column, 12px apart; as tall as the cards they replace. A
-   little closer to the button on a short screen, which the block fits. */
+   little closer to the button on a short screen, which the block fits. Their
+   width is set: from a stretched one, WebKit would narrow them to keep their
+   ratio under the maximum height. */
 .sheet-picture {
   grid-row: 3;
-  justify-self: stretch;
+  justify-self: start;
+  width: calc(100% - 6px);
   aspect-ratio: 552 / 440;
   max-height: 40svh;
   margin-top: min(var(--spacing-44), 4svh);
 }
 
-.sheet-picture-before {
-  margin-right: 6px;
-}
-
 .sheet-picture-after {
-  margin-left: 6px;
+  justify-self: end;
 }
 
 .sheet-lines dt {
@@ -1913,6 +1912,7 @@ button.button:hover {
   }
 
   .sheet-picture {
+    width: 100%;
     max-height: none;
     margin: 0 0 var(--spacing-24);
   }
