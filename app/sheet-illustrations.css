@@ -101,6 +101,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   [data-playing] [class*="ill-before-"] {
+    --t: calc(var(--told) * var(--loop));
     animation: told calc(var(--loop) * 1s) linear infinite;
   }
 }

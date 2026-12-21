@@ -304,6 +304,16 @@
   initial-value: 0;
 }
 
+/* What `told` turns, the share of the loop told, from 0 to 1; `--t` is worked
+   out from it. Firefox does not interpolate a keyframe written with var(): the
+   clock itself, from 0 to var(--loop), would only jump from one end to the
+   other. */
+@property --told {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 .beat {
   --come: clamp(0, (var(--t) - var(--at)) / 0.9, 1);
   --go: clamp(0, (var(--t) - var(--until)) / 0.4, 1);
@@ -366,6 +376,7 @@
    play-on-screen.tsx): from the start at each entry. */
 @media (prefers-reduced-motion: no-preference) {
   :is(.hero-card, [data-playing]) :is(.ill-seo, .ill-growth, .ill-ia, .ill-outils, .ill-equipe) {
+    --t: calc(var(--told) * var(--loop));
     animation: told calc(var(--loop) * 1s) linear infinite;
   }
 
@@ -412,10 +423,10 @@
 
 @keyframes told {
   from {
-    --t: 0;
+    --told: 0;
   }
   to {
-    --t: var(--loop);
+    --told: 1;
   }
 }
 
