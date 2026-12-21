@@ -406,11 +406,75 @@ function IaBefore({ hatch }: { hatch: string }) {
   );
 }
 
+/* ---------- Produits et applications. Files everywhere, on an empty screen ---------- */
+
+/** A file, 68 by 84 as in "Avec nous", from its top left corner, leaning on
+ *  its middle. */
+function File({ x, y, lean }: { x: number; y: number; lean: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${lean} 34 42)`}>
+      <path className="ill-sheet" d="M0 0H54L68 14V84H0Z" />
+      <path className="ill-line" d="M54 0V14H68" />
+      <Bar x={12} y={12} width={32} height={6} tone="mid" />
+      {[30, 42, 54, 66].map((line, row) => (
+        <Bar key={line} x={12} y={line} width={[44, 34, 40, 26][row]} />
+      ))}
+    </g>
+  );
+}
+
+/** Where the files lie, from the bottom of each heap: scattered, then piled. */
+const LYING: [number, number, number][] = [
+  [262, 116, 6],
+  [326, 92, -4],
+  [160, 232, 9],
+  [258, 240, -7],
+  [346, 200, 5],
+  [418, 238, -5],
+  [434, 214, 8],
+  [410, 188, -11],
+  [440, 166, 4],
+];
+/** The two that come on the pile, and when. */
+const COMING: { at: number; place: [number, number, number] }[] = [
+  { at: 1.6, place: [424, 142, -7] },
+  { at: 5.6, place: [446, 118, 10] },
+];
+
+function OutilsBefore() {
+  return (
+    <>
+      <path className="ill-guide" d="M104 0V72M536 0V72M0 72H640M0 370H88M552 370H640" />
+
+      {/* The same computer, with nothing on it to work with. */}
+      <rect className="ill-sheet" x="104" y="72" width="432" height="290" rx="14" />
+      <rect className="ill-sheet" x="114" y="82" width="412" height="270" rx="6" />
+      <path className="ill-sheet" d="M88 356H552V360a12 12 0 0 1-12 12H100a12 12 0 0 1-12-12Z" />
+      <path className="ill-line" d="M284 356a6 6 0 0 0 6 6H350a6 6 0 0 0 6-6" />
+
+      {/* One still has a name. */}
+      <File x={132} y={100} lean={0} />
+      <text className="ill-text" x="124" y="205" fontSize="13">
+        suivi-clients.xlsx
+      </text>
+      {LYING.map(([x, y, lean]) => (
+        <File key={`${x} ${y}`} x={x} y={y} lean={lean} />
+      ))}
+      {COMING.map(({ at, place: [x, y, lean] }) => (
+        <Beat key={at} at={at} from={[0, -36]}>
+          <File x={x} y={y} lean={lean} />
+        </Beat>
+      ))}
+    </>
+  );
+}
+
 const BEFORE: Partial<Record<ServiceId, Drawing>> = {
   web: WebBefore,
   seo: SeoBefore,
   growth: GrowthBefore,
   ia: IaBefore,
+  outils: OutilsBefore,
 };
 
 /** The subjects, in the drawings' 640 by 480: texts of 13 are 10px at 1440px.

@@ -48,6 +48,6 @@
 - [x] **Avant : SEO / GEO**. (fait en AFK : quatre autres en tête, votre ligne en pointillés tout en bas ; la réponse s'écrit et cite le premier ; boucle de 11 s)
 - [x] **Avant : Growth**. (fait en AFK : trois personnes reliées par des bulles, une liste presque vide ; une fois par boucle, un contact passe de l'une à l'autre et arrive ; boucle de 12 s)
 - [x] **Avant : IA et automatisation**. (fait en AFK : trois fenêtres sans lien et des pense-bêtes ; un curseur recopie une ligne à la main, un pense-bête se décolle et tombe ; boucle de 12 s)
-- [ ] **Avant : Produits et applications**.
+- [x] **Avant : Produits et applications**. (fait en AFK : le même ordinateur, l'écran vide, douze fichiers épars et en tas ; deux fichiers se posent sur le tas ; boucle de 11 s)
 - [ ] **Avant : Équipe tech**.
 - [ ] **La série** : les six paires, corrections, vérifications, `README.md` et journal.

@@ -656,3 +656,11 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - Aucun mot : ni les noms des étapes, ni celui des fenêtres.
 - Essayé puis écarté : la ligne sélectionnée sur un aplat `ill-soft`, qui effaçait ses propres barres (un cadre en pointillés la remplace) ; le pense-bête qui revenait d'un coup au début de la boucle.
 - Vérifié dans Chromium et WebKit : planche, raccord sans écart, aucune animation en mouvement réduit, les deux rendus.
+
+### Point 7, Avant : Produits et applications : fait
+
+- Fichiers : `app/sheet-illustrations.tsx` et `.css`.
+- **Histoire** : le même ordinateur, l'écran vide, sans appli ni téléphone. Les fichiers d'« Avec nous » (même taille, même allure) y sont trois fois plus nombreux : épars à gauche, en tas à droite. Un fichier tombe sur le tas, puis un autre, quatre secondes plus tard. Boucle de **11 s** ; l'image fixe montre les douze fichiers.
+- Un seul est rangé, droit, avec un nom : « suivi-clients.xlsx », qui répond à « Espace client » d'en face. **Mot inventé**, à valider ; sans chiffre.
+- Essayé puis écarté : un fichier débordant sur le socle de l'ordinateur (on lisait « il tombe de l'écran », pas « en désordre ») ; un fond derrière le nom, qui dépassait du bord de l'écran en `line`.
+- Vérifié dans Chromium et WebKit : planche, raccord sans écart, aucune animation en mouvement réduit, les deux rendus.
