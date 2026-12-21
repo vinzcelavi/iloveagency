@@ -353,7 +353,7 @@ const RESULTS = [
   [104, 164],
 ];
 
-function Result({ y, title, text, hatch }: { y: number; title: number; text: number; hatch: string }) {
+export function Result({ y, title, text, hatch }: { y: number; title: number; text: number; hatch: string }) {
   return (
     <>
       <rect className="ill-sheet" x="88" y={y} width="432" height="50" rx="8" />

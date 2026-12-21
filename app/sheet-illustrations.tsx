@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { EXAMPLES, type ServiceId } from "./content";
-import { Bar, Beat, Hatch, ILLUSTRATIONS, Move, type Drawing } from "./hero-illustrations";
+import { Bar, Beat, Hatch, ILLUSTRATIONS, Move, Result, type Drawing, type Vars } from "./hero-illustrations";
+import { HEART, HEART_FOLD } from "./logos";
 import "./sheet-illustrations.css";
 
 /**
@@ -122,8 +123,92 @@ function WebBefore({ hatch }: { hatch: string }) {
   );
 }
 
+/* ---------- SEO / GEO. Others first, you last, and the answer quotes another ---------- */
+
+/** The logo's heart, faint: only on your own line. */
+function FaintHeart({ size }: { size: number }) {
+  return (
+    <g transform={`scale(${size / 200})`}>
+      <path className="ill-soft" d={HEART} />
+      <path className="ill-mid" d={HEART_FOLD} />
+    </g>
+  );
+}
+
+/** Written from left to right at `at`, gone at the drawing's `--until`. */
+function Write({ at, children }: { at: number; children: ReactNode }) {
+  return (
+    <g className="write" style={{ "--at": at } as Vars}>
+      {children}
+    </g>
+  );
+}
+
+/** The four results above yours, in the hero's places: their two bars. */
+const AHEAD = [
+  [130, 180],
+  [120, 176],
+  [148, 190],
+  [104, 164],
+];
+
+function SeoBefore({ hatch }: { hatch: string }) {
+  return (
+    <>
+      <Hatch id={hatch} />
+      <path className="ill-guide" d="M88 0V72M520 0V72M0 72H640" />
+      <rect className="ill-sheet" x="88" y="72" width="432" height="48" rx="24" />
+      <text className="ill-text" x="112" y="101" fontSize="15">
+        {EXAMPLES.search.query}
+      </text>
+      <circle className="ill-sheet" cx="496" cy="96" r="17" />
+      <path className="ill-icon ill-icon-light" d="M500 100L504 104M501.5 95.5a6 6 0 1 1-12 0a6 6 0 0 1 12 0Z" />
+
+      {AHEAD.map(([title, text], slot) => (
+        <Result key={slot} y={136 + slot * 60} title={title} text={text} hatch={hatch} />
+      ))}
+      {/* Yours, at the foot, where the fade takes half of it. */}
+      <rect className="ill-paper" x="88" y="376" width="432" height="50" rx="8" />
+      <rect className="ill-guide" x="88" y="376" width="432" height="50" rx="8" />
+      <g transform="translate(103 390)">
+        <FaintHeart size={22} />
+      </g>
+      <Bar x={138} y={389} width={168} height={9} />
+      <Bar x={138} y={407} width={214} />
+
+      {/* The answer, in the same place, writes itself and quotes the first. */}
+      <Beat at={2.6} from={[0, 0]}>
+        <path className="ill-guide" d="M520 161H568V191" />
+        <rect className="ill-mid" x="517" y="158" width="6" height="6" />
+        <rect className="ill-mid" x="565" y="188" width="6" height="6" />
+      </Beat>
+      <path className="ill-sheet" d="M358 191H594a14 14 0 0 1 14 14V297a14 14 0 0 1-14 14H344V205a14 14 0 0 1 14-14Z" />
+      <Beat at={0.5} until={1.5} from={[0, 0]}>
+        {[367, 381, 395].map((x) => (
+          <circle className="ill-mid" key={x} cx={x} cy="214" r="3.5" />
+        ))}
+      </Beat>
+      <Write at={1.5}>
+        <Bar x={362} y={210} width={214} tone="mid" />
+      </Write>
+      <Write at={2}>
+        <Bar x={362} y={223} width={168} tone="mid" />
+      </Write>
+      <Write at={2.6}>
+        <rect className="ill-soft" x="358" y="240" width="236" height="30" rx="15" />
+        <circle className="ill-paper" cx="375" cy="255" r="8" />
+        <Bar x={391} y={252} width={104} height={6} tone="mid" />
+      </Write>
+      <Write at={3.4}>
+        <Bar x={362} y={284} width={190} tone="mid" />
+      </Write>
+    </>
+  );
+}
+
 const BEFORE: Partial<Record<ServiceId, Drawing>> = {
   web: WebBefore,
+  seo: SeoBefore,
 };
 
 /** The subjects, in the drawings' 640 by 480: texts of 13 are 10px at 1440px.

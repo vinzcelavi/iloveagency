@@ -625,3 +625,14 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - `Route` : un trajet à étapes, fait de `Move` imbriqués, pour le curseur (réutilisable par les autres « Avant »).
 - Essayé puis écarté : laisser le curseur disparaître sur place (on ne lisait pas « il s'en va ») ; l'image fixe à la fin de la boucle, sans curseur, qui ne racontait plus la visite.
 - Vérifié dans Chromium et WebKit : planche de douze moments, raccord de boucle sans écart, aucune animation en mouvement réduit, les deux rendus lisibles.
+
+### Point 4, Avant : SEO / GEO : fait
+
+- Fichiers : `app/sheet-illustrations.tsx` et `.css`, `app/hero-illustrations.tsx` (`Result` exporté).
+- **Histoire** : la même recherche, les quatre premières lignes sont à d'autres. La réponse d'IA, à la même place que dans « Avec nous », s'écrit ligne à ligne et cite le premier résultat. Votre ligne reste en bas et ne bouge pas. Boucle de **11 s** ; l'image fixe est la réponse écrite.
+- Votre ligne : en pointillés, sur la place du cinquième résultat, là où le fondu du pied efface déjà la moitié ; le cœur y est en `ill-soft` (son pli en `ill-mid`), comme demandé.
+- La citation : une pastille pâle avec le rond des autres résultats et une barre, sans mot ; les pointillés qui la relient partent du premier résultat, à l'endroit exact où ceux d'« Avec nous » partent de votre page.
+- Le bouton de recherche n'est plus plein : un rond au trait, la loupe en `--violet-light`.
+- Aucun mot ajouté : la requête est celle d'`EXAMPLES.search.query`.
+- Essayé puis écarté : faire monter un peu votre ligne puis la laisser retomber (on lisait un effort, pas « ne monte pas ») ; une barre à la place du rond dans la pastille (on ne voyait plus que c'était quelqu'un d'autre).
+- Vérifié dans Chromium et WebKit : planche, raccord de boucle sans écart, aucune animation en mouvement réduit, les deux rendus.

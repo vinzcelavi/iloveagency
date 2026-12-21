@@ -60,8 +60,14 @@
   --until: 9;
 }
 
+.ill-before-seo {
+  --loop: 11;
+  --t: 8;
+  --until: 10.2;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  [data-playing] .ill-before-web {
+  [data-playing] :is(.ill-before-web, .ill-before-seo) {
     animation: told calc(var(--loop) * 1s) linear infinite;
   }
 }
