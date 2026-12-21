@@ -1,6 +1,7 @@
 import { AgencyLogo } from "./agency-logo";
 import { BookingButton } from "./booking-button";
 import {
+  ABOUT,
   ANCHORS,
   CLOSING,
   EXAMPLES,
@@ -109,6 +110,30 @@ export default function Home() {
           <div className="hero-side">
             <p className="h6">{HERO.subtitle}</p>
             <BookingButton />
+          </div>
+        </section>
+
+        {/* À propos: the agency in a sentence, then the two of us, in the
+            method's cards, a photo in the number's place. */}
+        <section className="section" id={ANCHORS.about} aria-labelledby="about-title">
+          <div className="split">
+            <h2 className="label" id="about-title">
+              {ABOUT.label}
+            </h2>
+            <div>
+              <div className="heading">
+                <p className="h2">{ABOUT.title}</p>
+                <p className="subtle">{ABOUT.text}</p>
+              </div>
+              <ul className="steps people">
+                {ABOUT.people.map(({ name, photo, text }) => (
+                  <li key={name}>
+                    <img className="avatar" src={photo} alt="" width={96} height={96} />
+                    <strong className="h4">{name}</strong> <span className="subtle">{text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 

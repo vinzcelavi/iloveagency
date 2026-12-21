@@ -1513,6 +1513,12 @@ button.button:hover {
     var(--shadow-media-4);
 }
 
+/* "À propos": the two of us, in the same cards, the photo rounded like them. */
+.people .avatar {
+  margin-bottom: var(--spacing-64);
+  border-radius: var(--radius-default);
+}
+
 /* ---------- 7. Form ---------- */
 
 .qf {

@@ -18,6 +18,7 @@ export const ANCHORS = {
   method: "methode",
   form: "formulaire",
   journal: "carnet",
+  about: "a-propos",
 } as const;
 
 /** Gaël's V2 (docs/ACCUEIL-V2.md, block 0), word for word but for the offer. */
@@ -51,7 +52,7 @@ export const NAV: Link[] = [
   { label: "Refonte de site", href: `#${ANCHORS.redesign}` },
   { label: "Méthode", href: `#${ANCHORS.method}` },
   { label: "Le carnet", href: `#${ANCHORS.journal}` },
-  { label: "À propos" },
+  { label: "À propos", href: `#${ANCHORS.about}` },
 ];
 
 /** Small links of the menu. Their addresses are still missing. */
@@ -61,6 +62,27 @@ export const HERO = {
   title: "L’agence web qui relie votre site, vos clients et vos outils.",
   subtitle:
     "On refait votre site et on le rend visible sur Google et dans les IA. On automatise ce qui vous prend du temps et on crée les applications qui vous manquent.",
+};
+
+/** "À propos", before the métiers: Gaël's text and his bio, word for word
+ *  (his mail of 2026-12-15) but for the last sentence, his own rule (TKNP's
+ *  mail of 2026-10-29); then Vincent's, after celavi.fr's about page. */
+export const ABOUT = {
+  label: "À propos",
+  title: "iloveagency est une agence basée à Montpellier. Chaque projet est unique, donc tout est fait sur mesure.",
+  text: "On travaille sur place dans l’Hérault et le Gard, et à distance partout en France, en Belgique et en Suisse.",
+  people: [
+    {
+      name: "Gaël Pons",
+      photo: "/gael.jpg",
+      text: "Fondateur d’iloveagency. Il a monté des SaaS from scratch et mené la growth de scale-ups SaaS. Sa règle : la complexité, c’est notre travail, pas le vôtre.",
+    },
+    {
+      name: "Vincent Bianciotto",
+      photo: "/vincent.jpg",
+      text: "Designer et développeur, du design au code. Six ans chez Axeptio, les premières pages de Swile et un passage chez Teads. Il y a aiguisé son goût pour les interfaces simples et bien pensées.",
+    },
+  ],
 };
 
 /** The six métiers of Gaël's V2 (docs/ACCUEIL-V2.md, block 3). `ia`, `outils`
@@ -474,7 +496,7 @@ export const FOOTER: {
     {
       title: "Agence",
       links: [
-        { label: "À propos" },
+        { label: "À propos", href: `#${ANCHORS.about}` },
         { label: "Méthode", href: `#${ANCHORS.method}` },
         { label: "Le carnet", href: `#${ANCHORS.journal}` },
       ],
