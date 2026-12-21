@@ -640,7 +640,7 @@ function Progress({ x, y, width }: { x: number; y: number; width: number }) {
   return [0, 1, 2, 3].map((index) => (
     <g key={index}>
       <Bar x={x + index * (stage + 5)} y={y} width={stage} height={8} />
-      <g className="write" style={{ "--at": 5.8 + index * 0.9 } as Vars}>
+      <g className="write" style={{ "--at": 5.7 + index * 0.8 } as Vars}>
         <Bar x={x + index * (stage + 5)} y={y} width={stage} height={8} tone="strong" />
       </g>
     </g>
@@ -650,7 +650,7 @@ function Progress({ x, y, width }: { x: number; y: number; width: number }) {
 /** Done, once the four stages are. */
 function Done({ x, y }: { x: number; y: number }) {
   return (
-    <Beat at={9.3} from={[0, 4]}>
+    <Beat at={8.8} from={[0, 4]}>
       <path className="ill-icon" d={`M${x - 5} ${y}l3.5 3.5l6.5 -7`} />
     </Beat>
   );
@@ -736,11 +736,9 @@ function Outils() {
       {/* The same app on the phone, in front. */}
       <Beat at={4.5} until={11.7} from={[0, 40]}>
         <rect className="ill-sheet ill-front" x="456" y="140" width="152" height="400" rx="22" />
-        <Bar x={514} y={151} width={36} tone="mid" />
-        <g transform="translate(470 172)">
-          <Heart size={16} />
-        </g>
-        <text className="ill-text" x="493" y="185" fontSize="13">
+        <path className="ill-strong" d="M456 162a22 22 0 0 1 22-22H586a22 22 0 0 1 22 22V192H456Z" />
+        <Bar x={514} y={150} width={36} tone="paper" />
+        <text className="ill-text ill-on-strong" x="532" y="180" textAnchor="middle" fontSize="14">
           {EXAMPLES.app.screen}
         </text>
         <rect className="ill-sheet" x="468" y="202" width="128" height="46" rx="4" />

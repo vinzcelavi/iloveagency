@@ -515,21 +515,21 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 ### Point 2, SEO / GEO : fait
 
 - Fichiers : `app/hero-illustrations.tsx` et `.css`, `app/logo-switcher.tsx`.
-- **Histoire** : la recherche s'écrit, les résultats arrivent, votre page double trois lignes une à une, puis une réponse se pose à côté et la cite. Boucle de **13 s**, résultat tenu 3 s.
+- **Histoire** : la recherche s'écrit, les résultats arrivent, votre page double trois lignes une à une, puis une réponse se pose à côté et la cite. Boucle de **13 s**, résultat tenu 2,8 s.
 - **Une horloge par dessin** : `--t`, en secondes, avance sur le SVG, et chaque pièce calcule sa place d'après l'heure où elle arrive (`Beat`, `Move`, `Plan`). Une seule animation CSS par dessin au lieu d'une dizaine de `@keyframes`, comme `--wave` dans C. L'image fixe est un moment de cette horloge.
 - Les deux courbes de `compose` sont approchées par un calcul : 3 % d'écart au plus pour l'arrivée, 5 % pour le déplacement.
 - Essayé puis écarté : des pointillés verticaux sur toute la hauteur, qui doublaient le bord des résultats ; une réponse qui arrivait vide, remplacée par trois points de saisie.
 
 ### Point 3, Growth : fait
 
-- **Histoire** : chaque canal envoie à son tour un contact, qui suit les pointillés jusqu'à sa ligne ; à la sixième, la liste est pleine et se coche. Boucle de **12 s**, résultat tenu 3 s.
+- **Histoire** : chaque canal envoie à son tour un contact, qui suit les pointillés jusqu'à sa ligne ; à la sixième, la liste est pleine et se coche. Boucle de **12 s**, résultat tenu 2,3 s.
 - La pastille qui part du canal est celle qui reste dans la liste, et l'icône au bout de la ligne rappelle d'où elle vient.
 - Mot ajouté : « Contacts », le titre de la liste.
 - Essayé puis écarté : un pied de liste vide, qui contredisait « pleine » (des hachures le remplacent) ; des pointillés encore visibles sous les lignes à leur arrivée.
 
 ### Point 4, IA et automatisation : fait
 
-- **Histoire** : une demande entre par le haut, passe sous chaque étape, qui se coche derrière elle et laisse sa trace : le message, la fiche du client, la date de relance. Boucle de **12 s**, résultat tenu 2,5 s.
+- **Histoire** : une demande entre par le haut, passe sous chaque étape, qui se coche derrière elle et laisse sa trace : le message, la fiche du client, la date de relance. Boucle de **12 s**, résultat tenu 2,9 s.
 - Les trois étapes descendent en escalier : c'est la silhouette du dessin.
 - Quatre petits aplats foncés (trois coches et la demande) au lieu d'un ou deux : ils tracent la diagonale que l'œil suit.
 - Essayé puis écarté : l'escalier seul, trop vide à côté de A et arrêté net avant le pied ; des coches au trait, trop discrètes.
@@ -537,7 +537,7 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 
 ### Point 5, Produits et applications : fait
 
-- **Histoire** : quatre fichiers épars rejoignent l'appli et s'étirent pour en devenir les blocs. Le téléphone arrive devant, et les quatre étapes du projet avancent ensemble sur les deux écrans. Boucle de **13 s**, résultat tenu 2,5 s.
+- **Histoire** : quatre fichiers épars rejoignent l'appli et s'étirent pour en devenir les blocs. Le téléphone arrive devant, et les quatre étapes du projet avancent ensemble sur les deux écrans. Boucle de **13 s**, résultat tenu 2 s.
 - Les fichiers penchent de 4 à 8 degrés, dans le plan de l'image : c'est ce qui les fait lire « épars ». Toujours ni perspective, ni ombre.
 - Ici `width` et `height` s'animent, comme dans B : le fichier et le bloc sont le même rectangle.
 - Essayé puis écarté : les fichiers en une seule pile à droite, trop rangés.
@@ -545,9 +545,44 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 
 ### Point 6, Renforcer votre équipe tech : fait
 
-- **Histoire** : quatre places vides se remplissent une à une. Chaque personne qui arrive prend une tâche, marquée d'un cœur, qui passe dans la colonne terminée et se coche. Boucle de **12 s**, résultat tenu 3 s.
+- **Histoire** : quatre places vides se remplissent une à une. Chaque personne qui arrive prend une tâche, marquée d'un cœur, qui passe dans la colonne terminée et se coche. Boucle de **12 s**, résultat tenu 2,4 s.
 - Deux places pour « Développeurs freelances », au pluriel dans les textes : six places en tout, dont deux déjà prises, au trait.
 - Les colonnes n'ont pas de mot : la dernière se lit à son étiquette foncée, à ses hachures et à ses coches.
 - Dans le menu, la ligne s'appelle « Équipe tech » : le nom entier du métier et sa note ne tiennent pas sur une ligne.
 - Essayé puis écarté : les deux premières colonnes vides à la fin, trop creuses. La place de chaque tâche partie reste en pointillés, et raconte le trajet sur l'image fixe.
 - Corrigé : une tâche en route passait sous les emplacements suivants.
+
+### Point 7, la série : fait
+
+- Fichiers : `app/hero-illustrations.tsx`, `README.md`.
+- **Corrigé** : « Produits et applications », le plus faible de la planche, n'avait aucun point d'appui pour l'œil. L'en-tête du téléphone est maintenant plein. Sa progression finit aussi plus tôt : le résultat n'était tenu que 1,5 s.
+- **Contrôles** des cinq dessins, dans Chromium et WebKit : places du brief au pixel, aucun défilement horizontal aux quatre tailles, aucune animation en mouvement réduit, aucune couleur dans la teinte noire, aucune erreur en console ni d'hydratation. Entre la fin et le début de la boucle, 2/255 d'écart au plus.
+- **Fluidité** (Chromium, 1440 × 900 en densité 2, 5 s par dessin) : 16,7 ms de médiane et 16,8 au pire, comme A. WebKit : 60 images par seconde.
+- **Inchangés** : A, B, C et les headers 01 et 02, comparés entre un build de `main` et un build de la branche. Un passage entier donne zéro écart. D'autres montrent quelques pixels différents dans B et C, que `main` montre aussi face à lui-même dans B.
+- `tsc` et `pnpm build` passent, `/` reste statique. Le choix du menu survit au rechargement et le clavier parcourt les huit lignes à 1280 × 720.
+- **Non testé** : un vrai Safari, un vrai téléphone, Firefox.
+
+#### Captures, dans `captures/hero-illustrations/` (hors git)
+
+- La série des six : `series-violet.png`, `series-black.png`.
+- Par dessin (`seo`, `growth`, `ia`, `outils`, `equipe`) : `chromium-*-loop.png` et `webkit-*-loop.png` (douze moments), `chromium-*-still-violet.png` et `-black.png`, `chromium-*-phone.png`.
+
+### Fin de session
+
+14:04. Sept points faits, aucun bloqué. Rien n'a été poussé.
+
+### À valider
+
+- **Avant de pousser : les dessins seraient en ligne.** Le brief dit « en développement seulement », mais le commit `f190f00`, juste avant cette session, affiche le menu et les illustrations en production. Je n'y ai pas touché. Pour la même raison, le contrôle « le HTML ne contient pas `hero-card` » ne peut plus passer.
+- **Le poids** : les huit dessins sont dans la page de tout le monde, même cachés. Son HTML passe de 194 à 299 Ko, soit de 33 à 46 Ko compressé. À régler avant une vraie mise en ligne, en ne gardant que les dessins choisis.
+- **Le plus fort** : SEO / GEO. L'histoire se comprend sans lire, et la citation termine bien. Growth suit de près.
+- **Le plus faible** : Produits et applications, même corrigé. L'image fixe montre l'appli, mais plus les fichiers dont elle vient, et c'est la silhouette la plus proche de A.
+- **La teinte** : je garderais les noires. La hiérarchie est plus nette et les petits textes se lisent mieux ; le violet reste au tissu et au logo. Les violettes sont plus douces, mais les barres claires s'y perdent.
+- **Mot ajouté**, absent de `app/content.ts` : « Contacts » (Growth).
+- **Téléphone** : à 390 px, les textes des dessins tombent à 6 px, comme ceux de A. À revoir avec la version téléphone, hors périmètre ici.
+- **IA** : quatre petits aplats foncés, au lieu d'un ou deux.
+- **Pour le carrousel** : compter une boucle entière par métier, 12 à 13 s. Couper à la fin du résultat, vers 10 à 11 s, marche aussi. En dessous de 9 s, la fin de l'histoire est perdue. Le métier au-dessus du titre tourne toutes les 2,6 s : il faudra le caler sur le dessin.
+
+### Suite possible
+
+- Choisir la teinte et l'illustration de « Sites web », supprimer les autres, puis faire le carrousel.

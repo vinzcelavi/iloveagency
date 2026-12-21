@@ -38,4 +38,4 @@
 - [x] **IA et automatisation**. (fait en AFK : une demande descend trois étapes, qui se cochent et laissent chacune une trace ; boucle de 12 s)
 - [x] **Produits et applications**. (fait en AFK : quatre fichiers deviennent les blocs d’une appli, sur ordinateur puis sur téléphone ; boucle de 13 s)
 - [x] **Renforcer votre équipe tech**. (fait en AFK : quatre places se remplissent, et chaque arrivée termine une tâche ; boucle de 12 s)
-- [ ] **La série** : les six côte à côte, corrections, vérifications, `README.md` et journal.
+- [x] **La série** : les six côte à côte, corrections, vérifications, `README.md` et journal. (fait en AFK : contrôles verts dans Chromium et WebKit, détail dans [AFK-LOG.md](AFK-LOG.md))
