@@ -191,7 +191,13 @@ function weave(box: HTMLElement) {
 
   function resize() {
     const { width, top: start } = hero.getBoundingClientRect();
+    // Header 02 (development menu) puts the list in the middle of the hero:
+    // measured where header 01 has it, the fabric keeps its height.
+    const root = document.documentElement;
+    const layout = root.dataset.hero;
+    if (layout) root.dataset.hero = "01";
     const height = hero.querySelector(".hero-tags")!.getBoundingClientRect().top - start;
+    if (layout) root.dataset.hero = layout;
     ratio = devicePixelRatio;
     const density = devicePixelRatio / Math.ceil(devicePixelRatio / 2);
     canvas.width = Math.ceil(width * density);
