@@ -796,3 +796,40 @@ Zen à chaud : médiane de quatre tours alternés, la fenêtre Zen de Vincent pr
 | WebKit 2048 × 982 | 60,1 | 59,1 | 57,2 | 41,0 |
 
 - **Critère du brief (à 10 % près du défilement simple)** : tenu dans Chromium, dans WebKit (−7 % et −5 %) et dans Zen à 1440 ; à 2048 dans Zen, tenu à froid, **pas à chaud** (−14 %). WebKit perd 2 à 4 img/s avec `sticky`.
+
+### Point 4, vérifications, `README.md` et journal : fait
+
+Sur les builds de production de `main` et de la branche (copies dans le scratchpad), servis côte à côte. `tsc` et `pnpm build` passent ; `/` reste statique.
+
+- **Tremblement**, Zen, fenêtre filmée seule, vrais événements de molette, cinq bascules, en descendant lentement puis en remontant vite, à 1440 × 900 et 2048 × 982 : aucun aller-retour du « 01 » de plus de 2 px, contre 8 à 9 par bascule et jusqu'à 150 px en remontant vite sur `main`. Les films, regardés à côté de ceux d'avant : le bloc s'incline d'un seul mouvement.
+- **Allure**, Chromium, à 0, 25, 50, 75 et 99 % de chaque bascule, 1920 × 1080, 1440 × 900 et 390 × 844, `main` comparé d'abord à lui-même (identique) : à 1920 et 1440, les 60 images sont identiques à `main` à 2 niveaux près. Sur téléphone, seul le lissage des arêtes diffère (22 niveaux au plus, sur les bords) : un bloc y a une hauteur fractionnaire (1 137,23 px), que `main` décale par `translateY` et la branche par `sticky`, chacun arrondi à sa façon. Il faut caler le bloc sur un pixel entier pour comparer : sans ça, `main` diffère de lui-même d'une capture à l'autre selon la position.
+- **Les cinq blocs et le passage à l'équipe**, Chromium et WebKit, en descendant par tiers d'écran puis en remontant, cinq tailles : places des blocs à 0,05 px près, opacités identiques, aucun bloc qui réapparaît. Zen : places à 0,00 px. Film du parcours complet : aucun saut, aucun trou.
+- **Tailles** 1920 × 1080, 1440 × 900, 1024 × 768, 820 × 1180, 390 × 844 : le pied de chaque bloc touche le bas de l'écran avant qu'il bascule (à 1 px près), aucun défilement horizontal, hauteur de page identique à `main`.
+- **En-tête, dessins, ancres**, Chromium, WebKit et Zen : mêmes classes de l'en-tête et mêmes dessins en marche que `main` à chaque position ; les ancres mènent en haut du bloc en venant d'en haut comme d'en bas.
+- **Mouvement réduit** (Chromium, WebKit, Zen) : identique à `main`. **Sans JavaScript** : identique à `main` sur ordinateur ; sur téléphone, un bloc plus haut que l'écran n'est plus retenu (voir « À valider ») ; dans les deux moteurs, le pied de chaque bloc se lit.
+- **Console** : aucune erreur, aucun avertissement d'hydratation (build et serveur de dev, Chromium et WebKit, Zen). Seul message : un avertissement de performance WebGL du tissu du hero dans Chromium sans écran, déjà là.
+- `README.md` : rien de ce qu'il dit de l'effet n'est devenu faux ; inchangé.
+
+#### Captures, dans `captures/blocs-defilement/` (hors git)
+
+- Films de la fenêtre Zen : `avant-zen-1440.mp4`, `apres-zen-1440.mp4`, `apres-zen-2048.mp4`. Planche de la première bascule, avant au-dessus d'après : `planche-avant-apres.png`. Tout le parcours : `parcours-apres-zen-1440.png`.
+- Relevés image par image (`releve-*.txt`), essai de l'hypothèse (`hypothese-*.txt`), cadences (`cadence-*.txt`), comportement et allure (`comportement-chromium-webkit.txt`, `allure-chromium.txt`). Mode d'emploi : `LISEZ-MOI.txt`.
+- Outils dans `captures/outils-blocs-defilement/`. `rec.swift` filme une seule fenêtre par ScreenCaptureKit et mesure chaque image : jamais le reste de l'écran.
+
+### Fin de session
+
+Fin : 22:40. Quatre points faits, aucun bloqué. Rien n'a été poussé, déployé ni fusionné. L'arbre principal n'a pas été touché (toujours sur `main`, changements non commités intacts) ; la branche a été faite dans un worktree du scratchpad, retiré à la fin.
+
+### À valider
+
+- **Cadence dans Zen à 2048 px, machine chaude** : 51,6 img/s contre 60 en défilement simple (−14 %), au lieu des 10 % demandés ; 27,6 sur `main`. Tenu à froid et à 1440. Le reste vient du fondu `hard-light` des dessins : sans lui, 56 img/s à chaud, mais leurs surfaces ne seraient plus assombries de 20 % (contrastes du 21/12). Je n'ai trouvé aucune façon moins chère de garder exactement le même rendu.
+- **Les textures coûtent cher** : avec elles, Zen tombe de 51,6 à 35,2 img/s à 2048 à chaud (de 60 à 53,6 à 1440), WebKit de 57 à 41, Chromium reste à 60 (54,8 à 1440). Le grain et le papier sont des `feTurbulence` en image de fond, redessinés à chaque image avec le bloc incliné. Si elles restent, les mettre en images (PNG ou WebP) devrait effacer l'essentiel du coût. Non mesuré.
+- **Le rognage est réservé à Firefox** par `@supports (-moz-appearance: none)`, un test de moteur déguisé. Partout ailleurs il ne gagnait rien, et dans Chromium il aurait arrêté plus tôt les dessins d'un bloc recouvert. Alternative écartée : le rognage partout, avec ce changement de règle de départ.
+- **Sans JavaScript, sur téléphone**, un bloc plus haut que l'écran n'est plus retenu : il s'incline en défilant au lieu de rester en place, tout se lit. Sur ordinateur, inchangé. Alternative écartée : `top: 0` par défaut, qui cacherait le pied des blocs hauts.
+- **WebKit** perd 2 à 4 img/s avec `sticky` (54,8 contre 59,2 à 1440) : dans les 10 %, mais un peu moins fluide qu'avant.
+- **Pas d'écart d'allure** à signaler : mêmes images que `main` dans Chromium, aux cinq moments de la bascule.
+
+### Non testé
+
+- Un vrai Safari, un vrai téléphone (iOS et sa barre d'adresse qui se replie, avec `100svh`), Firefox sur Windows ou Linux, un trackpad avec inertie (la molette était simulée par WebDriver BiDi, mais passait bien par le fil de défilement de Firefox, puisque `main` tremblait).
+- La cadence sans la fenêtre Zen de Vincent ouverte à côté (55 % du GPU pendant toute la session).
