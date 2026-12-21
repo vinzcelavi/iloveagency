@@ -63,6 +63,7 @@ const CHOICES = [
       { id: "growth", name: "Growth", note: "La liste se remplit" },
       { id: "ia", name: "IA et automatisation", note: "La chaîne" },
       { id: "outils", name: "Produits et applications", note: "L’appli" },
+      { id: "equipe", name: "Équipe tech", note: "Les places vides" },
     ],
   },
   {

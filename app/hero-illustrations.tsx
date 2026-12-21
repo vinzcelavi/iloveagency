@@ -764,6 +764,122 @@ function Outils() {
   );
 }
 
+/* ---------- Renforcer votre équipe tech. Seats fill up, tasks get done ---------- */
+
+/** The empty seats, and when each is taken: the two last ones share a name. */
+const SEATS = [286, 374, 478, 566];
+const JOIN_AT = [0.9, 2.6, 4.3, 6];
+
+const COLUMN = 171;
+const taskAt = (column: number, row: number) => [100 + column * COLUMN, 212 + row * 48];
+/** One task per newcomer: its column and its row before it is done. */
+const TASKS = [
+  [1, 1],
+  [1, 2],
+  [0, 1],
+  [0, 2],
+];
+
+function Task({ x, y, width }: { x: number; y: number; width: number }) {
+  return (
+    <>
+      <rect className="ill-sheet" x={x} y={y} width="147" height="38" rx="6" />
+      <circle className="ill-line" cx={x + 18} cy={y + 19} r="7" />
+      <Bar x={x + 34} y={y + 11} width={width} height={6} tone="mid" />
+      <Bar x={x + 34} y={y + 23} width={width - 22} />
+    </>
+  );
+}
+
+function Equipe() {
+  return (
+    <>
+      <Hatch id="hatch-equipe" />
+      <path className="ill-guide" d="M88 0V480M600 0V480M0 72H640M0 98H640" />
+      {[114, 190].map((x) => (
+        <Fragment key={x}>
+          <circle className="ill-sheet" cx={x} cy="98" r="26" />
+          <path className="ill-icon ill-icon-light" d={`M${x - 7} 92a7 7 0 0 1 14 0a7 7 0 0 1-14 0ZM${x - 13} 115a13 11 0 0 1 26 0`} />
+          <Bar x={x - 18} y={137} width={36} tone="mid" />
+        </Fragment>
+      ))}
+      {SEATS.map((x, index) => (
+        <Fragment key={x}>
+          <circle className="ill-paper" cx={x} cy="98" r="26" />
+          <Plan at={JOIN_AT[index]} d={`M${x - 26} 98a26 26 0 0 1 52 0a26 26 0 0 1-52 0Z`} />
+          <Beat at={JOIN_AT[index]} until={11.1 - index * 0.07} from={[0, -40]}>
+            <circle className="ill-sheet ill-front" cx={x} cy="98" r="26" />
+            <g transform={`translate(${x - 12} 85)`}>
+              <Heart size={25} />
+            </g>
+          </Beat>
+        </Fragment>
+      ))}
+      {EXAMPLES.team.map((role, index) => {
+        const x = [286, 374, 522][index];
+        const width = [32, 32, 156][index];
+        return (
+          <Fragment key={role}>
+            <rect className="ill-paper" x={x - width / 2} y="131" width={width} height="18" />
+            <text className="ill-text" x={x} y="144" textAnchor="middle" fontSize="13">
+              {role}
+            </text>
+          </Fragment>
+        );
+      })}
+
+      {/* The board: to do, in progress, done. */}
+      <rect className="ill-sheet" x="88" y="168" width="512" height="400" rx="10" />
+      <rect fill="url(#hatch-equipe)" x="430" y="200" width="170" height="368" />
+      <path className="ill-line" d="M88 200H600M259 168V568M430 168V568" />
+      {[0, 1, 2].map((column) => (
+        <Fragment key={column}>
+          <Bar x={100 + column * COLUMN} y={175} width={64} height={18} tone={column === 2 ? "strong" : "soft"} />
+          <Bar x={112 + column * COLUMN} y={181.5} width={40} tone={column === 2 ? "paper" : "mid"} />
+        </Fragment>
+      ))}
+      {/* The slots they go to, then the ones they leave behind. */}
+      {TASKS.map(([column, row], index) => {
+        const [x, y] = taskAt(2, index);
+        const [fromX, fromY] = taskAt(column, row);
+        return (
+          <Fragment key={index}>
+            <rect className="ill-guide" x={fromX} y={fromY} width="147" height="38" rx="6" />
+            <rect className="ill-paper" x={x} y={y} width="147" height="38" rx="6" />
+            <Plan at={JOIN_AT[index] + 1.2} d={`M${x} ${y}h147v38h-147Z`} />
+          </Fragment>
+        );
+      })}
+      <Task x={100} y={212} width={84} />
+      <Task x={271} y={212} width={70} />
+      {TASKS.map(([column, row], index) => {
+        const [x, y] = taskAt(2, index);
+        const [fromX, fromY] = taskAt(column, row);
+        const at = JOIN_AT[index];
+        const width = [78, 60, 72, 80][index];
+        return (
+          <Beat key={index} at={0.05 + index * 0.08} from={[0, 8]}>
+            <Move at={at + 0.8} from={[fromX - x, fromY - y]}>
+              <Task x={x} y={y} width={width} />
+              {/* Taken by the newcomer, then done. */}
+              <Beat at={at + 0.4} from={[0, 0]}>
+                <rect className="ill-edge ill-edge-strong" x={x} y={y} width="147" height="38" rx="6" />
+                <g transform={`translate(${x + 126} ${y + 13})`}>
+                  <Heart size={12} />
+                </g>
+              </Beat>
+              <Beat at={at + 1.6} from={[0, 0]}>
+                <circle className="ill-strong" cx={x + 18} cy={y + 19} r="8" />
+                <path className="ill-icon ill-icon-on-strong" d={`M${x + 14.5} ${y + 19.5}l2.5 2.5l4.5 -5`} />
+              </Beat>
+            </Move>
+          </Beat>
+        );
+      })}
+    </>
+  );
+}
+
 const ILLUSTRATIONS = {
   compose: <Compose />,
   responsive: <Responsive />,
@@ -772,6 +888,7 @@ const ILLUSTRATIONS = {
   growth: <Growth />,
   ia: <Ia />,
   outils: <Outils />,
+  equipe: <Equipe />,
 };
 
 export function HeroIllustrations() {

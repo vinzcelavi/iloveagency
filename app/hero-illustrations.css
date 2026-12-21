@@ -145,13 +145,22 @@
   --until: 11.9;
 }
 
+.ill-equipe {
+  --x: -88;
+  --y: -32;
+  --loop: 12;
+  --t: 10;
+  --until: 11.3;
+}
+
 [data-illustration="compose"] .ill-compose,
 [data-illustration="responsive"] .ill-responsive,
 [data-illustration="pages"] .ill-pages,
 [data-illustration="seo"] .ill-seo,
 [data-illustration="growth"] .ill-growth,
 [data-illustration="ia"] .ill-ia,
-[data-illustration="outils"] .ill-outils {
+[data-illustration="outils"] .ill-outils,
+[data-illustration="equipe"] .ill-equipe {
   display: block;
 }
 
@@ -352,7 +361,8 @@
   .ill-seo,
   .ill-growth,
   .ill-ia,
-  .ill-outils {
+  .ill-outils,
+  .ill-equipe {
     animation: told calc(var(--loop) * 1s) linear infinite;
   }
 

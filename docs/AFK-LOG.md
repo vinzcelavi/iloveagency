@@ -542,3 +542,12 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - Ici `width` et `height` s'animent, comme dans B : le fichier et le bloc sont le même rectangle.
 - Essayé puis écarté : les fichiers en une seule pile à droite, trop rangés.
 - Une rangée manquait sur une planche WebKit. C'était l'outil de capture, qui n'attendait pas le décodage des images ; corrigé dans la copie de travail.
+
+### Point 6, Renforcer votre équipe tech : fait
+
+- **Histoire** : quatre places vides se remplissent une à une. Chaque personne qui arrive prend une tâche, marquée d'un cœur, qui passe dans la colonne terminée et se coche. Boucle de **12 s**, résultat tenu 3 s.
+- Deux places pour « Développeurs freelances », au pluriel dans les textes : six places en tout, dont deux déjà prises, au trait.
+- Les colonnes n'ont pas de mot : la dernière se lit à son étiquette foncée, à ses hachures et à ses coches.
+- Dans le menu, la ligne s'appelle « Équipe tech » : le nom entier du métier et sa note ne tiennent pas sur une ligne.
+- Essayé puis écarté : les deux premières colonnes vides à la fin, trop creuses. La place de chaque tâche partie reste en pointillés, et raconte le trajet sur l'image fixe.
+- Corrigé : une tâche en route passait sous les emplacements suivants.
