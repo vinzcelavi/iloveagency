@@ -40,33 +40,33 @@ const CHOICES = [
     key: "grounds",
     label: "Dégradés",
     options: [
-      { id: "soft", name: "désaturés", note: "Par défaut" },
-      { id: "vivid", name: "vifs", note: "D’origine" },
+      { id: "soft", name: "Dégradés désaturés", note: "Par défaut" },
+      { id: "vivid", name: "Dégradés vifs", note: "D’origine" },
     ],
   },
   {
     key: "avatars",
     label: "Avatars",
     options: [
-      { id: "round", name: "ronds", note: "Par défaut" },
-      { id: "rounded", name: "arrondis", note: "Comme les cartes" },
+      { id: "round", name: "Avatars ronds", note: "Par défaut" },
+      { id: "rounded", name: "Avatars arrondis", note: "Comme les cartes" },
     ],
   },
   {
     key: "illustration",
     label: "Illustration",
     options: [
-      { id: "compose", name: "A", note: "La page se compose" },
-      { id: "responsive", name: "B", note: "Trois écrans" },
-      { id: "pages", name: "C", note: "Page après page" },
+      { id: "compose", name: "Sites web A", note: "La page se compose" },
+      { id: "responsive", name: "Sites web B", note: "Trois écrans" },
+      { id: "pages", name: "Sites web C", note: "Page après page" },
     ],
   },
   {
     key: "tint",
     label: "Teintes",
     options: [
-      { id: "violet", name: "violettes", note: "Par défaut" },
-      { id: "black", name: "noires", note: "Illustration" },
+      { id: "violet", name: "Teintes violettes", note: "Par défaut" },
+      { id: "black", name: "Teintes noires", note: "Illustration" },
     ],
   },
 ];
@@ -173,11 +173,9 @@ export function LogoSwitcher() {
                     name={`${key}-switch`}
                     checked={id === choices[key]}
                     onChange={() => pick(key, id)}
-                    aria-label={`${label} ${name}, ${note.toLowerCase()}`}
+                    aria-label={`${name}, ${note.toLowerCase()}`}
                   />
-                  <span>
-                    {label} {name}
-                  </span>
+                  <span>{name}</span>
                   <span className="logo-switch-value">{note}</span>
                 </label>
               ))}

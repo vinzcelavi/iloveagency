@@ -500,3 +500,14 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - **Contrôles**, dans Chromium et WebKit, aux huit tailles plus 1 280 × 715 et 2 560 × 1 360 : blanc pur sous les textes, Menu à 7,25:1 au moins, cœur du logo à 3,66:1 ; sans le tissu, hero identique au pixel à celui de `main` privé de son faisceau ; les neuf autres sections, les ancres, l'en-tête, le menu et le tiroir comme avant.
 - Deux écarts isolés dans Chromium, disparus en refaisant la mesure sans charge : la photo du bouton pas encore décodée, et la section de fin à 3/255 près, que `main` montre aussi face à lui-même.
 - Captures : `captures/hero-tissu/hero-*-coin-large.png` (hors git).
+
+## 2026-12-21 : une illustration par métier dans le hero
+
+- Branche : `afk/2026-12-21-hero-illustrations`, partie du `main` local (`f190f00`)
+- Début : 13:44
+- Périmètre : les sept points de `docs/TODO.md`, d'après `docs/AFK-HERO-ILLUSTRATIONS.md`. Sans carrousel, sans push.
+
+### Point 1, le menu : fait
+
+- Fichier : `app/logo-switcher.tsx`. Le nom de chaque choix s'écrit maintenant en entier, au lieu d'être précédé du nom de son groupe : « Illustration SEO / GEO » n'aurait pas tenu sur une ligne. Les autres lignes se lisent comme avant.
+- Clavier, à 1280 × 720 : le menu défile avec le choix actif, qui reste visible. Le choix survit au rechargement.

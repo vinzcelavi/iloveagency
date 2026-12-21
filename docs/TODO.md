@@ -29,3 +29,13 @@
 - [x] **Mouvement** : l'ondulation et la souris. (fait en AFK : plis à la vitesse de la vidéo, creux amorti sous le curseur, sans saut)
 - [x] **Replis et sobriété** : sans WebGL, sans JavaScript, mouvement réduit, arrêt hors de l'écran. (fait en AFK : repli identique au pixel à `main`, aucun dessin hors de l'écran)
 - [x] **Vérifications**, `README.md` et journal. (fait en AFK : contrôles verts dans Chromium et WebKit, aux huit tailles et dans les deux modes, détail dans [AFK-LOG.md](AFK-LOG.md))
+
+## Une illustration par métier dans le hero (brief : [AFK-HERO-ILLUSTRATIONS.md](AFK-HERO-ILLUSTRATIONS.md))
+
+- [x] **Menu** : les noms des illustrations, prêts pour huit choix. (fait en AFK : « Sites web » A, B et C, mêmes cookies)
+- [ ] **SEO / GEO**.
+- [ ] **Growth**.
+- [ ] **IA et automatisation**.
+- [ ] **Produits et applications**.
+- [ ] **Renforcer votre équipe tech**.
+- [ ] **La série** : les six côte à côte, corrections, vérifications, `README.md` et journal.
