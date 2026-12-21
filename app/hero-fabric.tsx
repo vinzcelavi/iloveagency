@@ -76,12 +76,9 @@ ${FOLDS.map(
   height = height * (1. + .4 * dent) - .9 * dent;
   slope = slope * (1. + .35 * dent) + 1.3 * dent * dot(away, vec2(.438, .899));
 
-  // The cloth moves with its folds, and the ribs with it. Nor are they quite
-  // straight: they wander with the weave and bend across the folds, by a few
-  // px along their normal, little enough to stay over 2.8 px apart.
+  // The cloth moves with its folds, and the ribs with it.
   vec2 q = p + vec2(-2.5, 5.) * height;
-  float bend = 2. * noise(q / 38.) + noise(q / 15. + 9.) + 1.5 * height;
-  float r = .5 + .5 * cos(6.2832 * (q.x + q.y + 1.414 * bend) * density / rib);
+  float r = .5 + .5 * cos(6.2832 * (q.x + q.y) * density / rib);
   // Uneven dye, and creases along the folds.
   vec2 c = vec2(dot(q, vec2(.899, -.438)), dot(q, vec2(.438, .899)));
   float wear = noise(q / vec2(70., 52.)) + noise(c / vec2(95., 17.)) + .6 * noise(q / 5.) - 1.3;
