@@ -51,3 +51,10 @@
 - [x] **Avant : Produits et applications**. (fait en AFK : le même ordinateur, l'écran vide, douze fichiers épars et en tas ; deux fichiers se posent sur le tas ; boucle de 11 s)
 - [x] **Avant : Équipe tech**. (fait en AFK : deux personnes, quatre places en pointillés ; la première colonne déborde, la dernière est vide ; deux tâches s'y ajoutent ; boucle de 11 s)
 - [x] **La série** : les six paires, corrections, vérifications, `README.md` et journal. (fait en AFK : IA allégée et recalée, largeur des dessins fixée pour WebKit, en-tête corrigé sur le trait et sur l'équipe ; contrôles verts dans Chromium et WebKit, détail dans [AFK-LOG.md](AFK-LOG.md))
+
+## Le bloc qui tremble au défilement (brief : [AFK-BLOCS-DEFILEMENT.md](AFK-BLOCS-DEFILEMENT.md))
+
+- [x] **Mesure** : reproduire dans Zen, chiffrer l'état actuel, confirmer la cause. (fait en AFK : jusqu'à 39 px d'aller-retour, dus au `translateY` calculé en retard sur le défilement)
+- [ ] **Tremblement** : le bloc retenu par le navigateur, plus par une animation.
+- [ ] **Cadence** : ce qui coûte pendant la bascule, piste par piste.
+- [ ] **Vérifications**, `README.md` et journal.

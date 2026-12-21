@@ -744,3 +744,17 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - **Corrigé, Firefox (Zen)** : les dessins à horloge restaient figés, « Avant » au début de son histoire et « Avec nous » à sa fin, qui lui ressemble. Firefox n'interpole pas une image-clé écrite avec `var()` sur une propriété enregistrée : `to { --t: var(--loop) }` ne faisait que sauter d'une borne à l'autre. L'animation `told` fait maintenant tourner `--told`, de 0 à 1 en dur, et `--t` vaut `calc(var(--told) * var(--loop))` pendant qu'elle tourne. Vérifié dans Zen 1.27 (moteur Firefox, piloté par `puppeteer-core`), Chrome et WebKit ; raccord de boucle inchangé. Les dessins à horloge du hero (header 03) en profitent aussi. Non vérifié dans Firefox : le dessin B de « Sites web », qui anime `x`, `y`, `width` et `height`.
 - **Un seul rendu** : le trait au fond plus clair devient le style des dessins ; le verre, le trait sombre et le choix du menu sont retirés (avec l'attribut `data-render` ; un ancien cookie `iloveagency-render` est ignoré). Ses surfaces assombrissent le dégradé de 20 % au lieu de 15 % : dans « Avec nous », plus grand depuis le 1/3 – 2/3, « Prospection LinkedIn » tombait à 4,3:1 à 1024 px. Pire contraste mesuré, désaturés et vifs : 4,77:1 à 1024, 5,02 à 1440, 5,64 à 1920. L'en-tête reste blanc au-dessus des dessins ; seul le pied clair du dégradé le passe au noir.
 - **Démarrage à l'apparition** : `data-playing` est maintenant posé sur chaque dessin quand il est lui-même à l'écran, et que son bloc n'est pas recouvert par le suivant (deux observateurs, les dessins et les articles). Avant, un bloc lançait ses dessins dès que son haut apparaissait : en défilant lentement, « Avec nous » avait fini son résultat avant d'être vu. Vérifié dans Chrome et WebKit : quatre secondes après l'apparition du haut de Ranking, ses dessins attendent ; à l'apparition d'« Avec nous », `t` = 10, son résultat ; recouvert, il s'arrête.
+
+## 2026-12-21, suite : le bloc qui tremble au défilement
+
+- Branche : `afk/2026-12-21-blocs-defilement`, partie du `main` local (`0571da9`)
+- Début : 21:28
+- Périmètre : les quatre points « Le bloc qui tremble au défilement » de `docs/TODO.md`, d'après `docs/AFK-BLOCS-DEFILEMENT.md`. Rien n'est poussé.
+- Travail fait dans un worktree du scratchpad : une autre session modifiait `app/` au même moment (`hero-fabric.tsx` à 21:27). L'arbre principal est resté sur `main`, ses changements non commités intacts.
+
+### Point 1, reproduire et mesurer
+
+- **Reproduit** dans Zen 1.27 (moteur Firefox 162), instance à part, fenêtre filmée seule, vrais événements de molette. À 1440 × 900, densité 2, sur l'état actuel de `main` : le « 01 » saute jusqu'à 48 px d'une image à l'autre, 52 allers-retours de plus de 2 px sur quatre bascules (descente et remontée, lentes puis rapides), 39 px au pire.
+- **Cause confirmée** : sans le `translateY` de `sheet-back`, un repère posé dans le bloc suit la page à 1 px près (aucun aller-retour) ; avec, il en fait 17, jusqu'à 8,5 px. Firefox fait défiler la page sur un fil et calcule l'animation sur un autre : la compensation arrive avec une ou deux images de retard.
+- **Cadence** : à 2048 px de large, de 22 à 58 images par seconde selon la chaleur de la machine, contre 60 en défilement simple. Ce Mac n'a pas de ventilateur, et la fenêtre Zen de Vincent occupait 55 % du GPU pendant toute la session. Les comparaisons sont donc faites sur une seule page, les variantes en alternance, pour que la chaleur pèse autant sur chacune.
+- Chromium tient 60 partout ; WebKit, 58.
