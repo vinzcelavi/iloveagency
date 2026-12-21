@@ -782,34 +782,63 @@ button.button:hover {
 
 /* Two neighbouring hues each, over the whole height of the block. The hint is
    where they are half mixed: below the middle, so that white text keeps 4.5:1
-   down to the picture, without a visible stop. */
+   down to the picture, without a visible stop. Each pair is a vivid one (see
+   below) with a fifth of its chroma taken off in oklch, at the same lightness
+   and hue. */
 .ground-web {
-  --from: #9a0101;
+  --from: #8d251c;
   --hint: 57%;
-  --to: #fd7b03;
+  --to: #ed8643;
 }
 
 .ground-seo {
-  --from: #5a16a8;
+  --from: #562c96;
   --hint: 53%;
-  --to: #ff5f9e;
+  --to: #ef719f;
 }
 
 .ground-growth {
-  --from: #084a7d;
+  --from: #1e4a73;
   --hint: 66%;
-  --to: #27d3d0;
+  --to: #5dcecb;
 }
 
 .ground-ia {
-  --from: #b83200;
+  --from: #aa4427;
   --hint: 77%;
-  --to: #ffa51f;
+  --to: #f2ab54;
 }
 
 .ground-outils {
-  --from: #0a5be0;
+  --from: #2861c9;
   --hint: 58%;
+  --to: #ac77eb;
+}
+
+/* The vivid pairs they come from, picked in the development menu
+   (logo-switcher.tsx) to compare. */
+[data-grounds="vivid"] .ground-web {
+  --from: #9a0101;
+  --to: #fd7b03;
+}
+
+[data-grounds="vivid"] .ground-seo {
+  --from: #5a16a8;
+  --to: #ff5f9e;
+}
+
+[data-grounds="vivid"] .ground-growth {
+  --from: #084a7d;
+  --to: #27d3d0;
+}
+
+[data-grounds="vivid"] .ground-ia {
+  --from: #b83200;
+  --to: #ffa51f;
+}
+
+[data-grounds="vivid"] .ground-outils {
+  --from: #0a5be0;
   --to: #b26bff;
 }
 
