@@ -833,3 +833,17 @@ Fin : 22:40. Quatre points faits, aucun bloqué. Rien n'a été poussé, déploy
 
 - Un vrai Safari, un vrai téléphone (iOS et sa barre d'adresse qui se replie, avec `100svh`), Firefox sur Windows ou Linux, un trackpad avec inertie (la molette était simulée par WebDriver BiDi, mais passait bien par le fil de défilement de Firefox, puisque `main` tremblait).
 - La cadence sans la fenêtre Zen de Vincent ouverte à côté (55 % du GPU pendant toute la session).
+
+## Session du 21/12/2026, 23:38 : le bouton du hero en métal
+
+- Branche : `afk/2026-12-21-cta-metal`, créée depuis le `main` local (0f3a99d), dans l'arbre principal : il était propre (le brief était déjà commité, aucun changement d'autrui à préserver, contrairement à ce que prévoyait le brief).
+- Périmètre : la section « Le bouton du hero en métal » de `docs/TODO.md`, brief [AFK-CTA-METAL.md](AFK-CTA-METAL.md).
+- Serveur : le `pnpm dev` de Vincent sur 8817, non arrêté (il sert donc la branche pendant la session).
+- `pnpm lint` n'existe pas (pas de script `lint` ni d'ESLint dans le projet) : seul `tsc --noEmit` tourne à chaque point.
+
+### Point 1, le métal au repos : fait
+
+- Construction (`app/globals.css`, sous `.booking-words`), seulement sous `:root[data-cta="metal"] .hero .booking-button` : fond `#111318` ; une nappe d'acier fumé, `radial-gradient` en ellipse 80 % × 260 % (`#5f6a7a` → `#545e6e` → `#4a5363`), dont le bord porte la frange (`rgb(232 178 120 / 0.22)`) ; une « morsure » graphite, ellipse 75 % × 240 % décalée à l'opposé, qui plie la frontière en S et porte la même frange ; un voile blanc à 7 % sur la moitié haute.
+- Volume : liseré `inset 0 1px 0` blanc 60 % (le haut) sur un anneau `inset 0 0 0 1px` blanc 32 %, assombrissement `inset 0 0 12px 1px` noir 40 %, ombre portée douce en deux couches. Que des couleurs et des ombres : aucune mesure du bouton ne change.
+- Dérive : `--metal-turn` (angle enregistré par `@property`) fait un tour en 10 s ; les centres des deux ellipses en sont tirés par `sin()` et `cos()`, donc aucun raccord. Images clés en valeurs littérales (piège Firefox de `95f803e`). Mouvement réduit : pas d'animation, l'angle reste à 0,15 tour.
+- Texte en `#ffffff` explicite plutôt que `var(--bg)`, pour qu'un changement de mode ne le rende jamais sombre sur le métal.

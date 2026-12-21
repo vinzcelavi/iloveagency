@@ -61,7 +61,7 @@
 
 ## Le bouton du hero en métal (brief : [AFK-CTA-METAL.md](AFK-CTA-METAL.md))
 
-- [ ] **Le métal au repos** : deux nappes, la frontière et sa frange, le volume, la dérive.
+- [x] **Le métal au repos** : deux nappes, la frontière et sa frange, le volume, la dérive. (fait en AFK : trois dégradés empilés sur fond graphite, frange or à 22 %, liseré et ombre en `box-shadow`, boucle de 10 s)
 - [ ] **Le reflet** qui suit le curseur, et son retour à la sortie.
 - [ ] **L'option** « Bouton plat / Bouton métal » dans l'onglet Hero, pour tous les heros.
 - [ ] **Vérifications**, `README.md` et journal.
