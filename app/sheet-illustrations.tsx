@@ -304,10 +304,113 @@ function GrowthBefore({ hatch }: { hatch: string }) {
   );
 }
 
+/* ---------- IA et automatisation. Copied by hand, and the notes fall ---------- */
+
+/** A window: its frame, its bar and three dots. */
+function Window({ x, y, width, height }: { x: number; y: number; width: number; height: number }) {
+  return (
+    <>
+      <rect className="ill-sheet" x={x} y={y} width={width} height={height} rx="8" />
+      <path className="ill-line" d={`M${x} ${y + 22}H${x + width}`} />
+      {[12, 23, 34].map((dot) => (
+        <circle className="ill-line" key={dot} cx={x + dot} cy={y + 11} r="3" />
+      ))}
+    </>
+  );
+}
+
+/** A note stuck on, at a slant: its tape, two scribbled lines. */
+function Note({ x, y, lean }: { x: number; y: number; lean: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${lean})`}>
+      <rect className="ill-soft" width="38" height="38" rx="2" />
+      <rect className="ill-sheet" x="11" y="-5" width="16" height="9" />
+      <Bar x={7} y={15} width={22} height={3} tone="mid" />
+      <Bar x={7} y={23} width={15} height={3} tone="mid" />
+    </g>
+  );
+}
+
+/** The inbox's four messages: their two bars. */
+const INBOX = [
+  [62, 150],
+  [48, 132],
+  [70, 160],
+  [54, 118],
+];
+/** The line copied, from the third message to the client's empty field. */
+const COPY: [number, number][] = [
+  [318, 118],
+  [264, 166],
+  [234, 343],
+  [262, 362],
+];
+
+function IaBefore({ hatch }: { hatch: string }) {
+  return (
+    <>
+      <Hatch id={hatch} />
+      <path className="ill-guide" d="M88 0V72M336 0V72M384 0V72M560 0V72M0 72H640M0 176H200M448 176H640" />
+
+      {/* The inbox, where the requests come. */}
+      <Window x={88} y={72} width={248} height={136} />
+      {/* The line picked out to copy. */}
+      <Beat at={2.1} until={6.6} from={[0, 0]}>
+        <rect className="ill-guide ill-guide-strong" x="94" y="154" width="236" height="22" rx="4" />
+      </Beat>
+      {INBOX.map(([title, text], row) => (
+        <g key={row}>
+          <circle className="ill-soft" cx="106" cy={110 + row * 26} r="7" />
+          <Bar x={120} y={104 + row * 26} width={title} tone="mid" />
+          <Bar x={120 + title + 8} y={104 + row * 26} width={text - title} />
+          <Bar x={120} y={113 + row * 26} width={text} />
+        </g>
+      ))}
+
+      {/* The client's file, filled by hand. */}
+      <Window x={88} y={236} width={176} height={210} />
+      <rect fill={`url(#${hatch})`} x="102" y="270" width="36" height="36" />
+      <rect className="ill-line" x="102" y="270" width="36" height="36" />
+      <Bar x={148} y={278} width={64} height={6} tone="mid" />
+      <Bar x={148} y={292} width={44} />
+      {[320, 342, 364, 386].map((y, row) => (
+        <g key={y}>
+          <Bar x={102} y={y - 2.5} width={36} />
+          <rect className={row === 1 ? "ill-guide" : "ill-line"} x="146" y={y - 8} width="104" height="16" rx="3" />
+          {row !== 1 && <Bar x={152} y={y - 2.5} width={[70, 0, 54, 62][row]} tone="mid" />}
+        </g>
+      ))}
+      <Write at={4.4}>
+        <Bar x={152} y={339.5} width={78} tone="mid" />
+      </Write>
+
+      {/* The diary, where nothing is set. */}
+      <Window x={312} y={176} width={248} height={176} />
+      <path className="ill-line" d="M312 230H560M312 262H560M312 294H560M312 326H560M361.5 198V352M411 198V352M461 198V352M510.5 198V352" />
+      <Bar x={324} y={208} width={64} tone="mid" />
+
+      <Note x={354} y={88} lean={7} />
+      <Note x={500} y={94} lean={-5} />
+      <Note x={278} y={226} lean={-8} />
+      {/* This one comes unstuck, falls, and is stuck back while no one looks. */}
+      <g className="fall" style={{ "--at": 7, "--back": 10.6 } as Vars}>
+        <Note x={448} y={318} lean={5} />
+      </g>
+
+      <Beat at={0.4} until={6.6} from={[0, 0]}>
+        <Route stops={COPY} at={[1, 3, 5.4]}>
+          <Pointer />
+        </Route>
+      </Beat>
+    </>
+  );
+}
+
 const BEFORE: Partial<Record<ServiceId, Drawing>> = {
   web: WebBefore,
   seo: SeoBefore,
   growth: GrowthBefore,
+  ia: IaBefore,
 };
 
 /** The subjects, in the drawings' 640 by 480: texts of 13 are 10px at 1440px.

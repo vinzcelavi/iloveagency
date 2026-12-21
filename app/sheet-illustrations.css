@@ -72,8 +72,14 @@
   --until: 11;
 }
 
+.ill-before-ia {
+  --loop: 12;
+  --t: 6.2;
+  --until: 11;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  [data-playing] :is(.ill-before-web, .ill-before-seo, .ill-before-growth) {
+  [data-playing] :is(.ill-before-web, .ill-before-seo, .ill-before-growth, .ill-before-ia) {
     animation: told calc(var(--loop) * 1s) linear infinite;
   }
 }
@@ -84,4 +90,16 @@
   stroke: var(--violet-light);
   stroke-width: 1.25;
   stroke-linejoin: round;
+}
+
+/* IA: a note comes unstuck at `--at`, turning on its tape, then falls and fades;
+   at `--back` it is stuck again, and shows. */
+.fall {
+  --on: clamp(0, (var(--back) - var(--t)) * 100, 1);
+  --peel: clamp(0, (var(--t) - var(--at)) / 0.8, 1) * var(--on);
+  --drop: clamp(0, (var(--t) - var(--at) - 0.7) / 1.2, 1) * var(--on);
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: translateY(calc(var(--drop) * var(--drop) * 160px)) rotate(calc(var(--peel) * 12deg + var(--drop) * 30deg));
+  opacity: calc(var(--on) * (1 - var(--drop)) + (1 - var(--on)) * clamp(0, (var(--t) - var(--back)) / 0.6, 1));
 }

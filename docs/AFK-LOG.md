@@ -646,3 +646,13 @@ Remplace, dans la section précédente, tout ce qui concerne `BEAM_ONLY` et le m
 - Mot repris d'« Avec nous », absent de `app/content.ts` : « Contacts ».
 - Essayé puis écarté : le contact qui naissait au centre de la première personne (deux visages l'un sur l'autre) ; un trajet en ligne droite jusqu'à la liste, qui traversait la troisième personne sans s'y arrêter.
 - Vérifié dans Chromium et WebKit : planche, raccord sans écart, aucune animation en mouvement réduit, les deux rendus.
+
+### Point 6, Avant : IA et automatisation : fait
+
+- Fichiers : `app/sheet-illustrations.tsx` et `.css`.
+- **Histoire** : trois fenêtres sans lien entre elles (la boîte de réception, une fiche client, un agenda vide) et quatre pense-bêtes collés autour. Un curseur choisit un message, l'emporte jusqu'à la fiche et y recopie la ligne. Plus tard, un pense-bête se décolle sur son adhésif, tombe et s'efface ; il est recollé, en fondu, avant la fin de la boucle. Boucle de **12 s** ; l'image fixe est la copie faite, la ligne encore sélectionnée, le curseur à côté.
+- Mêmes objets qu'« Avec nous » : le message en haut à gauche, la fiche client en bas à gauche, l'agenda (le même quadrillage, sans case réservée) ; aucune étape, aucun pointillé de liaison, aucune coche.
+- `.fall` (CSS) : la chute d'un objet sur l'horloge `--t`, qui se décolle de `--at`, tombe, et revient à `--back`.
+- Aucun mot : ni les noms des étapes, ni celui des fenêtres.
+- Essayé puis écarté : la ligne sélectionnée sur un aplat `ill-soft`, qui effaçait ses propres barres (un cadre en pointillés la remplace) ; le pense-bête qui revenait d'un coup au début de la boucle.
+- Vérifié dans Chromium et WebKit : planche, raccord sans écart, aucune animation en mouvement réduit, les deux rendus.
