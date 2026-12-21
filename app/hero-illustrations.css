@@ -42,6 +42,17 @@
   mask: radial-gradient(closest-side, #000 25%, transparent);
 }
 
+/* The drawing and its grid in blacks: they only know these two colours. */
+[data-tint="black"] .hero-card {
+  --violet: var(--color-ink);
+  --violet-light: var(--color-tone-subtle);
+}
+
+/* As light to the eye as the violet one. */
+[data-tint="black"] .hero-card::before {
+  --grid: color-mix(in srgb, var(--violet-light) 16%, transparent);
+}
+
 [data-hero="03"] .hero-words {
   grid-area: 2 / 1;
 }

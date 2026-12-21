@@ -60,6 +60,14 @@ const CHOICES = [
       { id: "pages", name: "C", note: "Page après page" },
     ],
   },
+  {
+    key: "tint",
+    label: "Teintes",
+    options: [
+      { id: "violet", name: "violettes", note: "Par défaut" },
+      { id: "black", name: "noires", note: "Illustration" },
+    ],
+  },
 ];
 
 const readChoice = (key: string, fallback: string) =>

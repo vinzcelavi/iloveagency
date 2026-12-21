@@ -75,6 +75,9 @@
   bottom: 45px;
   box-sizing: border-box;
   width: 248px;
+  /* 12px under the window's top, on a short screen. */
+  max-height: calc(100dvh - 77px);
+  overflow-y: auto;
   border: 1px solid var(--switch-border);
   border-radius: 12px;
   background: var(--switch-bg);
