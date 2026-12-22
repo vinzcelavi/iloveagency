@@ -833,7 +833,9 @@ function Equipe({ hatch }: { hatch: string }) {
           <Plan at={JOIN_AT[index]} d={`M${x - 26} 98a26 26 0 0 1 52 0a26 26 0 0 1-52 0Z`} />
           <Beat at={JOIN_AT[index]} until={11.1 - index * 0.07} from={[0, -40]}>
             <circle className="ill-sheet ill-front" cx={x} cy="98" r="26" />
-            <g transform={`translate(${x - 12} 85)`}>
+            {/* Centred on the smallest circle around it, not on its box: that
+                circle's centre is 6.8% of the heart left of and below the box's. */}
+            <g transform={`translate(${x - 10.8} 83.8)`}>
               <Heart size={25} />
             </g>
           </Beat>

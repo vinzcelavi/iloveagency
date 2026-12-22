@@ -60,13 +60,13 @@
   background: rgba(255, 255, 255, 0.106);
 }
 
-/* The heart alone, with the optical centring of its Figma card: 5% of the
-   ground to the right and up. */
+/* The heart alone, centred on the smallest circle around it, not on its box:
+   that circle's centre is 6.8% of the heart left of and below the box's. */
 .logo-switch-button svg {
   position: relative;
   width: 16px;
   height: 16px;
-  translate: 1.8px -1.8px;
+  translate: 6.8% -6.8%;
 }
 
 /* The tabs' bar at the foot, against the button: only the choices above it
