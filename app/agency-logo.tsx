@@ -33,7 +33,7 @@ type LogoProps = {
 
 /** One given logo. The paths' order matters: 2 and 3 are the heart. */
 export function LogoMark({ id, className, title, letterColor = "#020108", capitals }: LogoProps & { id: LogoId }) {
-  const { width, height, top, letterI, word, heartX, registeredX } = LOGOS[id];
+  const { width, height, top, xHeight, letterI, word, heartX, registeredX } = LOGOS[id];
   return (
     <svg
       className={className}
@@ -49,7 +49,8 @@ export function LogoMark({ id, className, title, letterColor = "#020108", capita
       <path d={HEART} transform={`translate(${heartX} 0)`} fill="#896EFF" />
       <path d={HEART_FOLD} transform={`translate(${heartX} 0)`} fill="#AC9AFE" />
       <path d={word} fill={letterColor} fillRule="evenodd" clipRule="evenodd" />
-      <path d={REGISTERED} transform={`translate(${registeredX} 0)`} fill={letterColor} />
+      {/* 60 units tall: down to the x-height. */}
+      <path d={REGISTERED} transform={`translate(${registeredX} 0) scale(${xHeight / 60})`} fill={letterColor} />
     </svg>
   );
 }

@@ -73,6 +73,8 @@ for k, n in enumerate(names):
 registeredX = right + 10
 out["serif"] = {
     "letterI": letterI, "word": " ".join(parts), "heartX": round(heartX, 2), "registeredX": round(registeredX, 2),
-    "width": round(registeredX + 61.16, 2), "height": round(200 - min(lows) * s, 2), "top": round(min(0, 200 - iymax * s), 2),
+    # The ®, 61.16 by 60, scaled down to the x-height: the top of the y.
+    "xHeight": round(200 - bounds(gs, cmap[ord("y")])[3] * s, 2),
+    "width": round(registeredX + 61.16 * (200 - bounds(gs, cmap[ord("y")])[3] * s) / 60, 2), "height": round(200 - min(lows) * s, 2), "top": round(min(0, 200 - iymax * s), 2),
 }
 print(json.dumps(out))

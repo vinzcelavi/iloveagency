@@ -4,39 +4,19 @@ import { useRef, type PointerEvent } from "react";
 import { AgencyLogo, useLogo } from "./agency-logo";
 import { LOGOS, type LogoId } from "./logos";
 
-/** The grid's step: an eighth of the capitals, so that the heart's square is
- *  eight cells wide and its lines fall on the grid. */
-const STEP = 25;
+/** The grid's step: a sixteenth of the capitals, so that the heart's square is
+ *  sixteen cells wide and its lines fall on the grid. */
+const STEP = 12.5;
 
-/** What the construction lines are set on, in the units of logos.ts, whose
- *  outlines they are measured from (the browser gave each subpath's box).
- *  `dot`: the i's; `bowls`: e and c, their left, top and bottom extremes. */
-const MEASURES: Record<LogoId, { xHeight: number; dot: { left: number; right: number; bottom: number }; bowls: [number, number, number][] }> = {
-  sans: {
-    xHeight: 42.48,
-    dot: { left: 0.96, right: 38.61, bottom: 24.71 },
-    bowls: [
-      [758.94, 37.99, 204.31],
-      [1101.88, 37.99, 204.31],
-    ],
-  },
-  serif: {
-    xHeight: 50.7,
-    dot: { left: 19.15, right: 50.7, bottom: 29.01 },
-    bowls: [
-      [760.28, 47.32, 203.38],
-      [1075.49, 46.48, 203.1],
-    ],
-  },
-};
+/** The bottom of the i's dot, in the units of logos.ts, measured on its outline. */
+const DOT_BOTTOM: Record<LogoId, number> = { sans: 24.71, serif: 29.01 };
 
-/** The grid, then how the logo was drawn: its four heights, the i's dot, the
- *  heart's square with its axis and the line of its two facing cuts, both at 45
- *  degrees, and a circle in the bowls of e and c. All go past the logo. */
+/** The grid, then how the logo was drawn: its four heights, the bottom of the
+ *  i's dot, the heart's square with its axis and the line of its two facing
+ *  cuts, both at 45 degrees. All go past the logo. */
 function Construction({ id }: { id: LogoId }) {
-  const { width, height, top, heartX } = LOGOS[id];
-  const { xHeight, dot, bowls } = MEASURES[id];
-  const start = (heartX % STEP) - 12 * STEP;
+  const { width, height, top, heartX, xHeight } = LOGOS[id];
+  const start = (heartX % STEP) - 300;
   /** Every other line, or the ones between them, which a phone leaves out. */
   const grid = (offset: number) => {
     let d = "";
@@ -53,11 +33,8 @@ function Construction({ id }: { id: LogoId }) {
         {[0, xHeight, 200, height].map((y) => (
           <path key={y} d={`M-300 ${y}H${width + 300}`} />
         ))}
-        <path d={`M${dot.left} -50V250M${dot.right} -50V250M-50 ${dot.bottom}H100`} />
+        <path d={`M-50 ${DOT_BOTTOM[id]}H100`} />
         <path d={`M${x(0)} -50V250M${x(200)} -50V250M${x(-50)} 250L${x(250)} -50M${x(26.92)} -50L${x(276.92)} 200`} />
-        {bowls.map(([left, from, to]) => (
-          <circle key={left} cx={left + (to - from) / 2} cy={(from + to) / 2} r={(to - from) / 2} />
-        ))}
       </g>
     </svg>
   );
