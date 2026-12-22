@@ -831,9 +831,10 @@ button.button:hover {
 
 /* ---------- The violet ground ---------- */
 
-/* A fold of light, where Altum has its amber photos: the violet rises slowly,
-   then falls at a sharp edge. The closing section sets its place (--fold, --turn),
-   what it rises from (--ground) and the veil that clears the text side. */
+/* A mesh of violets, where Altum has its amber photos: soft pools of light,
+   brightest in the top left corner, that sink into the dark towards the bottom
+   right. The closing section sets what they sink into (--ground) and the veil
+   that clears the text side. */
 .violet {
   position: relative;
   isolation: isolate;
@@ -850,19 +851,14 @@ button.button:hover {
 }
 
 .violet::before {
-  inset: -30%;
-  background: conic-gradient(
-    var(--fold),
-    var(--ground) 0deg,
-    color-mix(in srgb, var(--violet) 20%, var(--ground)) 28deg,
-    var(--violet) 52deg,
-    var(--violet-light) 60deg,
-    color-mix(in srgb, var(--violet) 40%, var(--ground)) 66deg,
-    color-mix(in srgb, var(--violet) 14%, var(--ground)) 84deg,
-    var(--ground) 110deg
-  );
-  filter: blur(28px);
-  rotate: var(--turn);
+  inset: 0;
+  background:
+    /* Sized on the screen, not the section: round pools on a phone too. */
+    radial-gradient(60vmax 60vmax at 12% 8%, color-mix(in srgb, var(--violet) 80%, var(--ground)), transparent 72%),
+    radial-gradient(45vmax 45vmax at 58% 22%, color-mix(in srgb, var(--violet-light) 38%, var(--ground)), transparent 70%),
+    radial-gradient(55vmax 50vmax at 26% 74%, color-mix(in srgb, var(--violet) 42%, var(--ground)), transparent 72%),
+    radial-gradient(55vmax 55vmax at 92% 96%, var(--color-ink), transparent 75%),
+    var(--ground);
 }
 
 .violet::after {
@@ -1934,8 +1930,6 @@ button.button:hover {
   display: grid;
   place-content: center;
   justify-items: center;
-  --fold: from 300deg at 34% 108%;
-  --turn: 22deg;
   --ground: color-mix(in srgb, var(--violet) 30%, var(--color-ink));
   --veil:
     linear-gradient(90deg, rgba(0, 0, 0, 0.32), transparent 24%),
@@ -1951,7 +1945,7 @@ button.button:hover {
   max-width: 14em;
 }
 
-/* The cloth (closing-fabric.tsx), over the fold of light and under the veil,
+/* The cloth (closing-fabric.tsx), over the mesh and under the veil,
    which is painted last. It fades out by itself, before this box's edges. */
 .closing-fabric {
   position: absolute;
