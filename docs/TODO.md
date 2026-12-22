@@ -65,3 +65,11 @@
 - [x] **Le reflet** qui suit le curseur, et son retour à la sortie. (fait en AFK : `--metal-x` posé au `pointermove`, `--metal-follow` de 0 à 1 au survol, transitions de 0,3 et 0,7 s, centre au clavier)
 - [x] **L'option** « Bouton plat / Bouton métal » dans l'onglet Hero, pour tous les heros. (fait en AFK : choix `cta` dans `CHOICES`, lu du cookie par un script de `<head>` avant la peinture)
 - [x] **Vérifications**, `README.md` et journal. (fait en AFK : contrôles verts dans Chromium, WebKit et Zen, contraste 4,61:1 au pire, détail dans [AFK-LOG.md](AFK-LOG.md))
+
+## Retouches de l'accueil (brief : [AFK-RETOUCHES-ACCUEIL.md](AFK-RETOUCHES-ACCUEIL.md))
+
+- [x] **À propos** au-dessus de « Qui fait le travail », et l'ordre du menu. (fait en AFK : section déplacée après « Refonte », menu dans l'ordre de la page, écarts de 320 px comme ailleurs)
+- [x] **Nos métiers** : le `padding-bottom` d'avant `eb79b3a`, et la bascule en noir plus tôt pour la première étendue seulement. (fait en AFK : `max(160px, 28svh)` rendu ; la section du titre compte comme le début de l'étendue, la page passe au noir quand elle atteint le milieu de l'écran ; sortie et seconde étendue identiques à `main`)
+- [x] **Le gris** très foncé à la place du noir pur : trois candidats comparés, un retenu. (fait en AFK : `#111016`, le gris de `#111` teinté du violet du cœur, dans `--color-ink` et ses deux copies écrites en dur ; contraste au pire 5,70:1)
+- [x] **La FAQ en onglets**, en CSS seul, toutes les questions dans le HTML. (fait en AFK : quatre radios habillées en pastilles du formulaire, un groupe affiché par `:has(:checked)`, 19 questions et JSON-LD intacts dans le HTML servi)
+- [x] **Vérifications**, `README.md` et journal. (fait en AFK : contrôles verts dans Chromium et WebKit aux huit tailles, avec et sans JavaScript, bascule et gris vérifiés dans Zen, `pnpm build` vert ; une ligne au `README.md` sur l'encre, détail dans [AFK-LOG.md](AFK-LOG.md))

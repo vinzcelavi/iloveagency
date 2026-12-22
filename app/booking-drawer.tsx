@@ -32,7 +32,7 @@ function warm() {
   warmed = true;
   void getCalApi({ namespace: CAL_NAMESPACE }).then((cal) => {
     const brand = {
-      "cal-brand": "#000000",
+      "cal-brand": "#111016", // --color-ink
       "cal-brand-emphasis": "#1f1f1f",
       "cal-brand-text": "#ffffff",
     };

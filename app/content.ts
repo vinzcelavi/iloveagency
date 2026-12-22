@@ -48,9 +48,9 @@ export const BOOKING = {
 };
 
 export const NAV: Link[] = [
-  { label: "À propos", href: `#${ANCHORS.about}` },
   { label: "Nos métiers", href: `#${ANCHORS.services}` },
   { label: "Refonte de site", href: `#${ANCHORS.redesign}` },
+  { label: "À propos", href: `#${ANCHORS.about}` },
   { label: "Méthode", href: `#${ANCHORS.method}` },
   { label: "Le carnet", href: `#${ANCHORS.journal}` },
 ];
@@ -68,7 +68,7 @@ export const HERO = {
   host: "Gaël",
 };
 
-/** "À propos", before the métiers: Gaël's text (its second sentence is now
+/** "À propos", over "Qui fait le travail": Gaël's text (its second sentence is now
  *  hero 04's eyebrow) and his bio, word for word
  *  (his mail of 2026-12-15) but for the last sentence, his own rule (TKNP's
  *  mail of 2026-10-29); then Vincent's, after celavi.fr's about page. */
@@ -342,7 +342,7 @@ export const JOURNAL: {
 
 /**
  * Gaël's V2 FAQ (docs/ACCUEIL-V2.md, block 9): 19 questions in four groups,
- * word for word, all folded so that the page stays short.
+ * word for word, folded and one group at a time, so that the page stays short.
  */
 export const FAQ: {
   label: string;
@@ -517,7 +517,7 @@ export const FOOTER: {
 };
 
 /** Interface words of the root site (app/fabrik-copy.ts), plus those
- *  this version needs (closeMenu, pausePledges). */
+ *  this version needs (closeMenu, pausePledges, faqTopics). */
 export const UI = {
   navLabel: "Navigation principale",
   footerNavLabel: "Plan du site",
@@ -526,6 +526,7 @@ export const UI = {
   logoLabel: "iloveagency, retour en haut",
   closeMenu: "Fermer le menu",
   pausePledges: "Arrêter le défilement des engagements",
+  faqTopics: "Thèmes de la FAQ",
 };
 
 /** Section labels, written for this version (docs/TEXTES-ACCUEIL.md marks them

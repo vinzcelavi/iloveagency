@@ -28,7 +28,7 @@
 @property --fg {
   syntax: "<color>";
   inherits: true;
-  initial-value: #000000;
+  initial-value: #111016; /* --color-ink, which cannot be read here */
 }
 
 /* How far the menu is open, from the capsule (0) to the panel (1): two numbers,
@@ -1253,9 +1253,11 @@ button.button:hover {
 
 /* ---------- 3. Services ---------- */
 
-/* 160px from the title to the first block, with the dark stretch's own 100px. */
+/* The title stands well above the first block, with the dark stretch's own
+   100px under this. The page goes black as soon as this section reaches
+   mid-screen (mode-shift.tsx), so that room is already black. */
 .services {
-  padding: 200px 0 calc(160px - var(--spacing-100));
+  padding: 200px 0 max(160px, 28svh);
 }
 
 .dark-stretch {
@@ -1922,12 +1924,30 @@ button.button:hover {
   gap: var(--spacing-16);
 }
 
-.faq-group .label {
-  padding: var(--spacing-64) var(--margin) var(--spacing-16) var(--row);
+/* The form's pills (.qf-option), a tab per group. */
+.faq-tabs {
+  padding: var(--row) var(--margin) var(--row) var(--row);
 }
 
-.faq-group:first-child .label {
-  padding-top: var(--row);
+/* WebKit never focuses a radio on a click, and does not count the arrows'
+   focus as visible: there, a focused tab always comes from the keyboard. The
+   test only passes in WebKit, Safari's system font. */
+@supports (font: -apple-system-body) {
+  .faq-tabs .qf-option:has(input:focus) {
+    outline: var(--borderWidth-thick) solid var(--fg);
+    outline-offset: 3px;
+  }
+}
+
+/* One group at a time, the one whose tab is checked; all of them without :has().
+   shortcut: a line per group, four today; add one for a fifth.
+   shortcut: the browser's find (Cmd+F) skips the hidden groups; there is no
+   CSS-only way to reveal them on a match (hidden="until-found" needs JS). */
+.faq-groups:has(.faq-tabs > :nth-child(1) :checked) .faq-group:not(:nth-child(1 of .faq-group)),
+.faq-groups:has(.faq-tabs > :nth-child(2) :checked) .faq-group:not(:nth-child(2 of .faq-group)),
+.faq-groups:has(.faq-tabs > :nth-child(3) :checked) .faq-group:not(:nth-child(3 of .faq-group)),
+.faq-groups:has(.faq-tabs > :nth-child(4) :checked) .faq-group:not(:nth-child(4 of .faq-group)) {
+  display: none;
 }
 
 .faq-item {
@@ -1940,10 +1960,6 @@ button.button:hover {
 
 .faq-item[open] {
   background: var(--color-ink);
-}
-
-.faq-group:not(:last-child) {
-  border-bottom: var(--borderWidth-default) solid var(--fill-faint);
 }
 
 .faq-item summary {
@@ -2423,7 +2439,7 @@ button.button:hover {
     min-height: 0;
   }
 
-  .faq-group .label,
+  .faq-tabs,
   .faq-item summary {
     padding-left: var(--margin);
   }

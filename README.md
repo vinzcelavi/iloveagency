@@ -26,7 +26,7 @@ met le site en ligne, un push sur une autre branche crée un aperçu.
 
 - `app/content.ts` : tous les textes de la page.
 - `app/sheet-illustrations.tsx` et `.css` : les deux dessins de chaque bloc métier, chacun dans sa colonne du cadre, sous son texte ; « Voir le détail » est à droite du titre. Sous « Avec nous », sur deux tiers, le dessin du hero (A pour « Sites web ») ; sous « Avant », sur un tiers (deux cinquièmes sous 1200 px), un dessin du problème, aux mêmes places, éteint. Tous deux sont au trait, en blanc sur le dégradé, que leurs surfaces assombrissent de 20 % (`mix-blend-mode: hard-light`). Chacun ne bouge que lorsqu'il est lui-même à l'écran, et son bloc pas recouvert par le suivant : `app/play-on-screen.tsx` pose alors `data-playing` sur le dessin. À chaque apparition, « Avant » repart du début et « Avec nous » de son résultat. Sans JavaScript ou en mouvement réduit, ils montrent leur image finale.
-- `app/globals.css` et `app/tokens.css` : les styles et les jetons d'Altum.
+- `app/globals.css` et `app/tokens.css` : les styles et les jetons d'Altum. Une exception : l'encre (`--color-ink`) est un gris très foncé teinté du violet du cœur, `#111016`, au lieu du noir pur d'Altum ; la valeur est recopiée dans `@property --fg` et dans `cal-brand` (`app/booking-drawer.tsx`).
 - `design/DESIGN.md` et `design/tokens.json` : le système de design d'Altum, qui fait autorité sur le style.
 - `app/booking-drawer.tsx` : le tiroir de réservation cal.com (Silk). L'événement est `CAL_LINK`, dans `app/content.ts`.
 - `app/booking-button.tsx` : le bouton « Parlons de votre site », avec la photo de Gaël (`public/gael.jpg`). Il ouvre le tiroir ; sans JavaScript, il mène au formulaire.

@@ -149,30 +149,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* À propos: the agency in a sentence, then the two of us, in the
-            method's cards, a photo in the number's place. */}
-        <section className="section" id={ANCHORS.about} aria-labelledby="about-title">
-          <div className="split">
-            <h2 className="label" id="about-title">
-              {ABOUT.label}
-            </h2>
-            <div>
-              <div className="heading">
-                <p className="h2">{ABOUT.title}</p>
-                <p className="subtle">{ABOUT.text}</p>
-              </div>
-              <ul className="steps people">
-                {ABOUT.people.map(({ name, photo, text }) => (
-                  <li key={name}>
-                    <img className="avatar" src={photo} alt="" width={96} height={96} />
-                    <strong className="h4">{name}</strong> <span className="subtle">{text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
         {/* 3. Métiers: the title in light mode, then the page goes black. */}
         <section className="services" id={ANCHORS.services} aria-labelledby="services-title">
           <div className="split services-head">
@@ -245,6 +221,30 @@ export default function Home() {
               <a className="button" href={REDESIGN.action.href}>
                 {REDESIGN.action.label}
               </a>
+            </div>
+          </div>
+        </section>
+
+        {/* À propos, over "Qui fait le travail": the agency in a sentence, then
+            the two of us, in the method's cards, a photo in the number's place. */}
+        <section className="section" id={ANCHORS.about} aria-labelledby="about-title">
+          <div className="split">
+            <h2 className="label" id="about-title">
+              {ABOUT.label}
+            </h2>
+            <div>
+              <div className="heading">
+                <p className="h2">{ABOUT.title}</p>
+                <p className="subtle">{ABOUT.text}</p>
+              </div>
+              <ul className="steps people">
+                {ABOUT.people.map(({ name, photo, text }) => (
+                  <li key={name}>
+                    <img className="avatar" src={photo} alt="" width={96} height={96} />
+                    <strong className="h4">{name}</strong> <span className="subtle">{text}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
@@ -359,7 +359,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 9. FAQ: rows between rules, an open one turns black. */}
+        {/* 9. FAQ: a group at a time, picked by radios dressed as the form's
+            pills, rows between rules, an open one turns black. No JavaScript:
+            every answer is in the HTML. */}
         <section className="section" aria-labelledby="faq-title">
           <p className="label faq-label">{FAQ.label}</p>
           <div className="frame">
@@ -374,10 +376,18 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div>
+            <div className="faq-groups">
+              <div className="qf-options faq-tabs" role="radiogroup" aria-label={UI.faqTopics}>
+                {FAQ.groups.map(({ title }, index) => (
+                  <label className="qf-option" key={title}>
+                    <input type="radio" name="faq-group" defaultChecked={index === 0} />
+                    <span>{title}</span>
+                  </label>
+                ))}
+              </div>
               {FAQ.groups.map(({ title, items }) => (
                 <div className="faq-group" key={title}>
-                  <h3 className="label">{title}</h3>
+                  <h3 className="visually-hidden">{title}</h3>
                   {items.map(({ question, answer }) => (
                     <details className="faq-item" key={question}>
                       <summary>
