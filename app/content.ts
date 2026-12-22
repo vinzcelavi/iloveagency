@@ -48,9 +48,9 @@ export const BOOKING = {
 };
 
 export const NAV: Link[] = [
-  { label: "À propos", href: `#${ANCHORS.about}` },
   { label: "Nos métiers", href: `#${ANCHORS.services}` },
   { label: "Refonte de site", href: `#${ANCHORS.redesign}` },
+  { label: "À propos", href: `#${ANCHORS.about}` },
   { label: "Méthode", href: `#${ANCHORS.method}` },
   { label: "Le carnet", href: `#${ANCHORS.journal}` },
 ];
@@ -68,7 +68,7 @@ export const HERO = {
   host: "Gaël",
 };
 
-/** "À propos", before the métiers: Gaël's text (its second sentence is now
+/** "À propos", over "Qui fait le travail": Gaël's text (its second sentence is now
  *  hero 04's eyebrow) and his bio, word for word
  *  (his mail of 2026-12-15) but for the last sentence, his own rule (TKNP's
  *  mail of 2026-10-29); then Vincent's, after celavi.fr's about page. */

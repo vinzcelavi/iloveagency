@@ -909,3 +909,19 @@ Fin : 23:58 (heure de la machine). Quatre points faits, aucun bloqué. Rien n'a 
 - Un vrai Safari, un vrai téléphone (le survol y est coupé par `hover: hover`, seule la dérive reste), Firefox sous Windows ou Linux.
 - La fluidité dans Chromium et WebKit : sans écran, leurs images sont trop espacées (37 à 216 ms) pour conclure ; mesurée dans Zen seulement.
 - `pnpm lint` : pas de script ni d'ESLint dans le projet.
+
+## Session du 22/12/2026, 10:45 : retouches de l'accueil
+
+- Branche : `afk/2026-12-22-apropos-faq-gris`, partie du `main` local (`a9249d0`).
+- Périmètre : la section « Retouches de l'accueil » de `docs/TODO.md`, brief [AFK-RETOUCHES-ACCUEIL.md](AFK-RETOUCHES-ACCUEIL.md). Cinq points.
+- État de départ : arbre propre, hors le brief et la section de la TODO (à moi, ajoutés au premier commit). Un `pnpm dev` tourne sur 8817 depuis ce dossier : je m'en sers sans l'arrêter.
+
+### Point 1 : « À propos » au-dessus de « Qui fait le travail » (fait)
+
+- `app/page.tsx` : la section `#a-propos` passe entre « Refonte » et l'étendue noire de « Qui fait le travail ». Le commentaire dit maintenant où elle est.
+- `app/content.ts` : `NAV` dans l'ordre de la page (Nos métiers, Refonte de site, À propos, Méthode, Le carnet) ; commentaire de `ABOUT` mis à jour. Pied de page inchangé.
+- Espacements, mesurés (`order.mjs`, Chromium et WebKit, 1440 × 900 et 390 × 844) : du bas de « Refonte » au titre d'« À propos », 320 px ; du bas d'« À propos » au titre de « Qui fait le travail », 320 px. C'est l'écart des autres sections blanches. Du hero au titre des métiers : 200 px, le `padding-top` de `.services`, qui était déjà celui de la première version de la page, où les métiers suivaient le hero. Rien corrigé.
+- Chaque lien `#…` du menu et du pied de page pose son titre à 200 px du haut (120 à 188 px sur téléphone), comme sur `main`. Aucune erreur en console.
+- L'onglet « À propos » du menu de réglages vise `.people .avatar`, qui ne dépend pas de la place du bloc.
+- Captures : `captures/retouches-accueil/ordre-{main,branche}-{cr,wk}-{1440,390}.png`.
+
