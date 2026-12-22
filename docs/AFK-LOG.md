@@ -1034,3 +1034,95 @@ Changements qui ne sont pas de moi, apparus dans l'arbre pendant la session, lai
 - Regarder la bascule sur un vrai écran et décider si elle doit attendre le titre.
 - Valider le gris sur l'écran de Vincent : l'écart avec le noir dépend de l'écran.
 - Corriger le débordement des blocs métiers sur téléphone.
+
+## Session du 22/12/2026, 11:35 : la page contact et la fin de page
+
+`main`, sans commit : tout reste dans l'arbre de travail, Vincent commitera par feature. Début : 11:35 (heure de la machine). Brief : [AFK-CONTACT-FIN-DE-PAGE.md](AFK-CONTACT-FIN-DE-PAGE.md). Périmètre : la section « La page contact et la fin de page » de la TODO, cinq points, trois features.
+
+État de départ : `docs/TODO.md` modifié et le brief non suivi, à Vincent. Son `pnpm dev` tourne sur 8817 : utilisé, pas arrêté. Le témoin « avant » est une copie de `HEAD` dans le scratchpad, servie sur 8951.
+
+Pour commiter par feature sans trier à la main : trois patchs, à poser dans l'ordre sur l'index seul. Vérifiés un par un sur une copie de `HEAD` : chacun s'applique, `tsc` est vert à chaque palier, et les trois ensemble donnent exactement l'arbre de travail (`app/` et `README.md`). Si un fichier est retouché après coup, la retouche reste dans l'arbre, à ajouter au commit voulu.
+
+```bash
+git apply --cached captures/contact-fin-de-page/feature-a-page-contact.patch && git commit
+git apply --cached captures/contact-fin-de-page/feature-b-pied-de-page.patch && git commit
+git apply --cached captures/contact-fin-de-page/feature-c-fin-de-page.patch && git commit
+```
+
+### Points 1 et 2, feature A : la page `/contact` et les transitions (fait)
+
+Message proposé : `feat: move the form to a /contact page, its steps sliding into one another`
+
+- Nouveaux : `app/contact/page.tsx`, `app/contact/contact.css`, `app/site-header.tsx`, `app/site-footer.tsx`, `app/maybe-link.tsx` (repris de `page.tsx`).
+- `app/page.tsx` : en-tête, pied de page et section du formulaire retirés, commentaires renumérotés. `app/globals.css` : la section « 7. Form » ne garde que les pastilles, partagées avec la FAQ ; sections suivantes renumérotées (« 9. Closing », « 10. Footer ») ; deux règles du téléphone.
+- `app/content.ts` : `CONTACT`, `UI.logoHome`, ancres en `/#…`, `CTA.href` et `REDESIGN.action` vers `/contact`, `ANCHORS.form` et `LABELS.form` retirés. `app/booking-button.tsx` : commentaire. `README.md`.
+- `app/mode-shift.tsx` : une page sans hero retire la classe `header-hero` du `body`. Sur `/contact`, l'en-tête s'inverse donc tout seul, noir sur le blanc, blanc sur le pied de page.
+- `app/qualification-form.tsx` : l'étape qui sort reste rendue, inerte, par-dessus la nouvelle, 300 ms. Seule la hauteur passe par un `element.animate` ; le reste est en CSS. Pas de View Transitions.
+- Pendant une transition, un second clic est ignoré : un double clic n'avance que d'une étape, et le focus revient au titre.
+- Ajout : sur petit écran, le titre de la nouvelle question est ramené à l'écran s'il en était sorti (`scrollIntoView`, `nearest`).
+- Écart entre « Méthode » et « Le carnet » : 320 px, celui des autres sections blanches (148 sur téléphone).
+- **FAQ** : tous les styles calculés et toutes les boîtes visibles sont identiques à `main` (`faq-same.mjs`). Ne changent que des positions d'éléments masqués, décalées de la hauteur du formulaire.
+
+### Point 3, feature B : le pied de page (fait)
+
+Message proposé : `feat: draw the footer's logo dark, on its grid, lit by the pointer`
+
+- Nouveau : `app/footer-logo.tsx`. `app/site-footer.tsx` : l'utilise. `app/globals.css` : `.footer-logo` et la suite dans « 10. Footer », `uncover` supprimé, une règle du téléphone. `README.md`.
+- Mesures par le navigateur (`measure-logo.mjs`) sur les tracés de `logos.ts`, pas dans la police : `brotli` manque à Python, et le navigateur donne les mêmes contours.
+
+### Point 4, feature C : la fin de page (fait)
+
+Message proposé : `feat: bring the hero's cloth and booking row to the closing section`
+
+- Nouveau : `app/closing-fabric.tsx`. `app/button-fabric.tsx` : `weave` prend désormais une étoffe (`Cloth` : échelle, teinte, transparence), pour le bouton graphite, le bouton nacré et la fin de page. `app/booking-button.tsx` : la prop `hero` devient `cloth` (`graphite` ou `pearl`). `app/page.tsx` : `BookingRow`, partagée par le hero et la fin de page. `app/globals.css` : règles `[data-cta="fabric"]` étendues à `.closing`, bloc de la section « 9. Closing ». `README.md`.
+
+### Point 5 : vérifications (fait)
+
+Outils dans `captures/outils-contact-fin-de-page/`, captures et planches dans `captures/contact-fin-de-page/` (hors git).
+
+- Huit tailles, Chromium et WebKit, deux pages : aucun débordement, aucune erreur ni avertissement d'hydratation.
+- Liens : menu, pied de page et logo depuis `/contact` ; sur l'accueil, les ancres défilent sans recharger et le menu se ferme ; aucune ancre morte ; sans JavaScript, le bouton mène à `/contact`.
+- Formulaire, deux moteurs : planches de 12 images par étape, aller et retour (`film-*.png`), erreurs, `aria-invalid` et `aria-describedby`, doubles clics, clavier seul de bout en bout, mouvement réduit (fondu sur place). Tiroir prérempli avec prénom, e-mail et les trois réponses.
+- Pied de page : planche au repos et à quatre positions, dans les deux directions artistiques (`pied-*.png`) ; rien ne dépasse à 320 px.
+- Fin de page sans WebGL, sans JavaScript et en mouvement réduit : fond identique à `main`, 0 d'écart, à 1440 et 1024 px. Hors de l'écran, aucun canvas ne dessine.
+- Contraste au plus bas, deux moteurs, huit tailles, mesuré sur les pixels à quatre moments du tissu : titre 5,38:1 (4,91 sur `main`), cartouche 5,13:1, bouton nacré 12,42:1. Formulaire et page : 5,70:1.
+- Zen : tissu, bouton, halo, étapes et erreurs, sans erreur en console.
+- `tsc` vert, `pnpm build` vert dans une copie du scratchpad : `/` et `/contact` statiques.
+
+### À valider
+
+- **Textes de `CONTACT`**, mot pour mot :
+  - titre de la page : « Contacter iloveagency, agence web à Montpellier » ;
+  - description : « Dites-nous ce que vous voulez faire, puis choisissez un créneau. Premier échange offert, en visio et sans engagement. » ;
+  - « Contact » ; « Vous écrivez à Gaël. » ; « Fondateur d’iloveagency. » ;
+  - « L’agence » : « À Montpellier, et sur place dans l’Hérault et le Gard » ; « Les clients » : « France, Belgique et Suisse à distance » ;
+  - « Étape 1 sur 4 » ; « À : Gaël » ;
+  - « Indiquez votre prénom. » ; « Indiquez un e-mail valide. » ;
+  - lecteurs d'écran : « iloveagency, accueil » (le logo sur `/contact`).
+
+  Le paragraphe est celui du hero : « Un échange en visio avec Gaël. On vous dit par où commencer. »
+- **« · 1 min »** reste affiché, à côté de « Étape 1 sur 4 ».
+- **Le nom des étapes** n'est pas sous la barre : « Pour vous envoyer le rendez-vous » n'y tient pas.
+- **Le bouton final** : « Réserver » avec un calendrier. Pas de rond ni de spinner, puisque le tiroir s'ouvre sans attendre ; pas d'« Envoyé ».
+- **La carte du formulaire** : blanche sur la page blanche, avec l'ombre des cartes de « Méthode ». Écarté : une page grise comme la capture.
+- **Le cœur assombri** : violet à 18 % et 32 % dans l'encre, contours dans ses deux violets.
+- **La grille** : un pas de 25 unités, un huitième des capitales ; le carré du cœur fait huit cases. Deux huitièmes sur téléphone. **Tracés** : capitales, minuscules, ligne de base, descente ; le point du i ; le carré du cœur, son axe et la droite de ses deux coupes en vis-à-vis ; un cercle dans e et dans c.
+- **Le halo** : 280 px, lettres en blanc, tracés en violet clair.
+- **Le tissu de la fin de page** : du violet à 24 % au violet à 84 % dans l'encre. Il recouvre le haut du faisceau, qui en ressort plus bas.
+- **Pas de bloc violet sur `/contact`**, et **aucun lien vers `/contact`** dans le menu ni le pied de page : on y arrive par « Montrez-nous votre site ».
+
+### Non testé
+
+- Un vrai Safari, un vrai téléphone, VoiceOver, le remplissage automatique des champs.
+- Le calendrier cal.com affiché dans WebKit (voir ci-dessous) : seule l'adresse préremplie y est vérifiée. Dans Chromium, il s'affiche.
+
+### À signaler, hors périmètre
+
+- **WebKit de test** : la page se fige environ cinq secondes après son chargement, quand l'embed cal.com est préchargé. **Même chose sur `main`** (`wk-cal.mjs`). Peut-être propre à ce WebKit piloté : à vérifier dans Safari.
+- Si l'accueil est ouvert avec un paramètre (`/?utm_source=…`), un lien `/#ancre` recharge la page une fois.
+
+### Fin de session
+
+Fin : 11:56 (heure de la machine). Cinq points faits, aucun bloqué. Rien commité, indexé, poussé ni déployé. Le `pnpm dev` de Vincent (8817) n'a pas été arrêté ; mon serveur (8951) et mes copies du scratchpad sont supprimés.
+
+Prochaines étapes suggérées : ouvrir le tiroir dans Safari, relire les textes de `CONTACT`, puis commiter avec les trois patchs.

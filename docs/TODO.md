@@ -73,3 +73,11 @@
 - [x] **Le gris** très foncé à la place du noir pur : trois candidats comparés, un retenu. (fait en AFK : `#111016`, le gris de `#111` teinté du violet du cœur, dans `--color-ink` et ses deux copies écrites en dur ; contraste au pire 5,70:1)
 - [x] **La FAQ en onglets**, en CSS seul, toutes les questions dans le HTML. (fait en AFK : quatre radios habillées en pastilles du formulaire, un groupe affiché par `:has(:checked)`, 19 questions et JSON-LD intacts dans le HTML servi)
 - [x] **Vérifications**, `README.md` et journal. (fait en AFK : contrôles verts dans Chromium et WebKit aux huit tailles, avec et sans JavaScript, bascule et gris vérifiés dans Zen, `pnpm build` vert ; une ligne au `README.md` sur l'encre, détail dans [AFK-LOG.md](AFK-LOG.md))
+
+## La page contact et la fin de page (brief : [AFK-CONTACT-FIN-DE-PAGE.md](AFK-CONTACT-FIN-DE-PAGE.md))
+
+- [x] **Page `/contact`** : le formulaire quitte l'accueil pour une page à deux colonnes, d'après la capture ; liens, en-tête et pied de page partagés. (fait en AFK : `app/contact/`, en-tête et pied de page partagés, plus aucun lien vers `#formulaire`, FAQ inchangée)
+- [x] **Transitions du formulaire** : changement d'étape, champs soulignés à libellé flottant, erreurs en ligne, bouton final ; d'après la vidéo. (fait en AFK : 300 ms, dans les deux sens, clavier et doubles clics compris ; « Réserver » sans spinner, rien ne le justifie)
+- [x] **Pied de page** : sans effet de défilement ; le grand logo sombre sur sa mini-grille, ses tracés de construction qui s'allument au survol. (fait en AFK : grille d'un huitième de capitale, tracés mesurés dans les deux DA, halo de 280 px)
+- [x] **Fin de page violette** : le tissu en haut à gauche, la cartouche de Gaël et le bouton blanc en tissu, négatif de celui du hero. (fait en AFK : replis identiques à `main`, contraste au pire 5,13:1)
+- [x] **Vérifications**, `README.md` et journal. (fait en AFK : Chromium, WebKit et Zen, build vert ; un patch par feature et détail dans [AFK-LOG.md](AFK-LOG.md))
