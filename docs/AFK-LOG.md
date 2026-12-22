@@ -912,7 +912,7 @@ Fin : 23:58 (heure de la machine). Quatre points faits, aucun bloqué. Rien n'a 
 
 ## Session du 22/12/2026, 10:45 : retouches de l'accueil
 
-- Branche : `afk/2026-12-22-apropos-faq-gris`, partie du `main` local (`a9249d0`).
+- Branche : `afk/2026-12-22-apropos-faq-gris`, partie du `main` local (`e876921`).
 - Périmètre : la section « Retouches de l'accueil » de `docs/TODO.md`, brief [AFK-RETOUCHES-ACCUEIL.md](AFK-RETOUCHES-ACCUEIL.md). Cinq points.
 - État de départ : arbre propre, hors le brief et la section de la TODO (à moi, ajoutés au premier commit). Un `pnpm dev` tourne sur 8817 depuis ce dossier : je m'en sers sans l'arrêter.
 
@@ -987,3 +987,50 @@ Fin : 23:58 (heure de la machine). Quatre points faits, aucun bloqué. Rien n'a 
 - Captures : `captures/retouches-accueil/faq-{cr,wk}-{1440,390,320}-1.png` (au chargement), `-3.png` (troisième onglet), `-clavier.png` (anneau au clavier).
 - **À signaler, hors périmètre** : à 390 et 320 px, la page déborde de 27 px sur la droite, sur `main` aussi. C'est le texte des blocs métiers (`.sheet-text`, jusqu'à 417 px de large à 390 px) ; pas touché.
 
+### Point 5 : vérifications, `README.md` et journal (fait)
+
+Outils dans `captures/outils-retouches-accueil/` (hors git), captures dans `captures/retouches-accueil/`. `main` servi depuis un worktree du scratchpad, sur 8951 ; la branche par le `pnpm dev` de Vincent, sur 8817.
+
+- **Ordre** : point 1 (`order.mjs`).
+- **Bascule des métiers** : point 2 (`shift.mjs`, planches avant et après). Dans **Zen** (`zen.mjs`, instance à part, profil jetable, cal.com bloqué) : quatre bascules, aux mêmes endroits que dans Chromium et WebKit, à 6 px près (pas de 8 px). La première se fait quand la section des métiers atteint le milieu de l'écran.
+- **Gris** : point 3. Dans Zen, après la transition, le fond de la page vaut `rgb(17, 16, 22)` : l'`@property --fg` et la transition des couleurs marchent dans Firefox.
+- **FAQ** : point 4 (`faq.mjs`, huit tailles, deux moteurs). Dans Zen : un seul groupe au chargement, le clic et les flèches changent de groupe, pas d'anneau après un clic.
+- **Contraste** : point 3 (`contrast.mjs`), au moins 5,70:1 partout.
+- **Huit tailles** (1920 × 1080, 1440 × 900, 1024 × 768, 992 × 768, 820 × 1180, 390 × 844, 320 × 640, 844 × 390), Chromium et WebKit (`final.mjs`) :
+  - la page parcourue de haut en bas : `mode-dark`, `header-hero`, `header-metiers` et `header-closing` passent tous ;
+  - aucune erreur en console ni avertissement d'hydratation ;
+  - sans JavaScript : jamais de `mode-dark`, fond blanc partout, et les onglets de la FAQ marchent quand même (le deuxième affiche le deuxième groupe).
+- **Mouvement réduit** : rien de ce qui a changé n'anime autre chose que la transition des couleurs, déjà là. Les mesures de bascule ont été faites en mouvement réduit.
+- `pnpm exec tsc --noEmit` vert à chaque point. `pnpm lint` : pas de script ni d'ESLint dans le projet. `pnpm build` vert, dans un worktree du scratchpad, à `0e2c105` : page statique ; le HTML prérendu contient les 19 questions, les 4 radios et le JSON-LD, et le CSS contient `#111016`.
+- `README.md` : une ligne sur l'encre, à la ligne des jetons d'Altum, puisqu'il dit que `design/` fait autorité. Il ne décrit pas la FAQ : rien ajouté pour elle.
+
+### Fin de session
+
+Fin : 11:25 (heure de la machine). Cinq points faits, aucun bloqué. Rien n'a été poussé, déployé ni fusionné. L'arbre principal reste sur `afk/2026-12-22-apropos-faq-gris`. Le `pnpm dev` de Vincent (8817) n'a pas été arrêté ; mon serveur de `main` (8951) est arrêté, mes worktrees et l'outil Zen du scratchpad supprimés.
+
+Changements qui ne sont pas de moi, apparus dans l'arbre pendant la session, laissés tels quels et hors de mes commits : `app/apple-icon.png`, `app/favicon.ico`, `app/icon0.svg`, `app/icon1.png`, `public/web-app-manifest-192x192.png`, `public/web-app-manifest-512x512.png`.
+
+### À valider
+
+- **Le moment de la bascule** : la page passe au noir quand le haut de la section des métiers atteint le milieu de l'écran. Le haut du titre « Six métiers… » est alors à 648 px sur 900 (608 sur 844 au téléphone), contre 292 px sur `main`. Le noir est donc en place avant que le titre n'arrive au milieu. Le bas du hero, blanc, se détache franchement sur le noir qui monte. Alternative écartée : basculer plus tard, quand le titre lui-même passe le milieu ; il faudrait un élément de plus à observer, posé du titre au bas de la section.
+- **Le gris** : `#111016` (violet). Écartés : `#111111` (neutre) et `#0f1012` (froid, proche du graphite du bouton). Planche : `captures/retouches-accueil/gris-candidats-cr.png`. Changer d'avis : trois endroits, cités au `README.md`.
+- **Le logo en `difference`** : sur le gris, ses lettres blanches deviennent `#eeefe9`, l'inverse du gris ; sur le blanc, il reste en noir pur. À peine visible. Corriger demanderait de ne plus le mélanger sur ces fonds : non fait.
+- **Le gris secondaire sur blanc** (`.subtle`, `.label`, 64 % de l'encre) passe de 6,71:1 à 5,70:1. Toujours au-dessus de 4,5:1, mais un peu plus pâle.
+- **L'allure des onglets** : les pastilles du formulaire de qualification, telles quelles (gris clair, l'onglet actif plein). Alternative écartée : l'onglet actif plein, les autres en contour comme `.button-small`, une forme de plus dans la page. Ils passent à la ligne sous 1440 px : deux lignes de 390 à 1024 px, trois à 320 px.
+- **L'anneau de focus dans WebKit** suit `:focus` au lieu de `:focus-visible`, sous un `@supports` que seul WebKit passe. Sans lui, l'anneau disparaissait dès la première flèche.
+- **La recherche du navigateur** (Cmd+F) ne trouve pas les questions des onglets fermés. Il faudrait `hidden="until-found"` et un peu de JavaScript pour changer d'onglet à la découverte.
+
+### Non testé
+
+- **Zen** : l'anneau de focus au clavier. Dans l'instance pilotée, la fenêtre n'a pas le focus du système, et rien n'y est `:focus`, pas même un lien focalisé par script (`zen-focus.mjs`). Le changement d'onglet aux flèches, lui, marche.
+- Un vrai Safari, un vrai téléphone, un lecteur d'écran (VoiceOver) sur le groupe de radios.
+
+### À signaler, hors périmètre
+
+- À 390 et 320 px, la page déborde de 27 px sur la droite, sur `main` aussi : le texte des blocs métiers (`.sheet-text`). Pas touché.
+
+### Prochaines étapes suggérées
+
+- Regarder la bascule sur un vrai écran et décider si elle doit attendre le titre.
+- Valider le gris sur l'écran de Vincent : l'écart avec le noir dépend de l'écran.
+- Corriger le débordement des blocs métiers sur téléphone.
