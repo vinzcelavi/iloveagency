@@ -63,7 +63,8 @@ if (typeof document !== "undefined" && !document.cookie.split("; ").includes(DEF
 
 /** Other choices globals.css draws from an attribute of <html> (`key`), each
  *  kept in its cookie. The first option is the default, the site's own. The
- *  hero's are only shown with hero 03, the one they draw. */
+ *  hero's are only shown with hero 03, the one they draw, but for the button's,
+ *  which every hero has. */
 const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; name: string; note: string }[] }[] = [
   {
     key: "grounds",
@@ -90,6 +91,15 @@ const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; 
     options: [
       { id: "serif", name: "Titres en Geist Serif", note: "Par défaut" },
       { id: "sans", name: "Titres en Inter Tight", note: "Comme le texte" },
+    ],
+  },
+  {
+    key: "cta",
+    tab: "hero",
+    label: "Bouton",
+    options: [
+      { id: "flat", name: "Bouton plat", note: "Par défaut" },
+      { id: "fabric", name: "Bouton tissu", note: "Plis et souris" },
     ],
   },
   {
@@ -139,7 +149,9 @@ const defaults = () => Object.fromEntries(CHOICES.map(({ key, options }) => [key
 export function LogoSwitcher() {
   const current = useLogo();
   const [hero, setHero] = useState(DEFAULT_HERO);
-  const [choices, setChoices] = useState<Record<string, string>>(defaults);
+  // Null until the cookies are read: <html> keeps what layout.tsx gave it
+  // before the first paint, instead of the defaults for a moment.
+  const [choices, setChoices] = useState<Record<string, string> | null>(null);
   const [open, setOpen] = useState(false);
   // Kept while the menu is closed: it opens again on the last tab.
   const [tab, setTab] = useState<TabId>("logo");
@@ -165,7 +177,7 @@ export function LogoSwitcher() {
   };
 
   useEffect(() => {
-    Object.assign(document.documentElement.dataset, choices);
+    if (choices) Object.assign(document.documentElement.dataset, choices);
   }, [choices]);
 
   const pick = (key: string, id: string) => {
@@ -214,14 +226,14 @@ export function LogoSwitcher() {
   };
 
   const groups = (id: TabId) =>
-    CHOICES.filter((choice) => choice.tab === id && (id !== "hero" || hero === "03")).map(({ key, label, options }) => (
+    CHOICES.filter((choice) => choice.tab === id && (id !== "hero" || hero === "03" || choice.key === "cta")).map(({ key, label, options }) => (
       <div className="logo-switch-group" role="radiogroup" aria-label={label} key={key}>
         {options.map(({ id, name, note }) => (
           <label className="logo-switch-item" key={id}>
             <input
               type="radio"
               name={`${key}-switch`}
-              checked={id === choices[key]}
+              checked={id === choices?.[key]}
               onChange={() => pick(key, id)}
               aria-label={`${name}, ${note.toLowerCase()}`}
             />

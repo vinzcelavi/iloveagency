@@ -13,7 +13,7 @@ const SHOW_HEART = false;
 /** The folds: each is a wave across the cloth. `length` is the distance between
  *  two crests and `speed` how fast they come down, in px and px/s; `lean` tilts
  *  them away from one another, so that no two folds are parallel. */
-const FOLDS = [
+export const FOLDS = [
   { length: 156, speed: 16.5, height: 1, lean: 0.0014 },
   { length: 262, speed: 18, height: 0.8, lean: -0.002 },
   { length: 99, speed: 14, height: 0.36, lean: 0.0038 },
@@ -21,7 +21,7 @@ const FOLDS = [
 ];
 
 /** How fast the folds bend sideways, in radians per second. */
-const BENDS = [0.13, -0.19];
+export const BENDS = [0.13, -0.19];
 
 const VERTEX = `
 attribute vec2 corner;
@@ -138,7 +138,7 @@ function drawHeart() {
 
 /** Moves `value` to `target` without ever jumping, nor passing it: a critically
  *  damped spring, exact whatever the step. */
-function spring(value: { at: number; speed: number }, target: number, stiffness: number, step: number) {
+export function spring(value: { at: number; speed: number }, target: number, stiffness: number, step: number) {
   const gap = value.at - target;
   const push = (value.speed + stiffness * gap) * step;
   const left = Math.exp(-stiffness * step);

@@ -2,14 +2,16 @@
 
 import type { MouseEvent } from "react";
 import { useBookingDrawer } from "./booking-drawer";
+import { ButtonFabric } from "./button-fabric";
 import { CTA, CTA_NOTE } from "./content";
 
 /**
  * The booking button: Gaël's photo, then the label over its note. It opens the
  * cal.com drawer; without JavaScript, or in a new tab, its link leads to the
- * form.
+ * form. `hero`: the hero's, the label alone (the photo and the note are on the
+ * card beside it), which can wear the graphite cloth (settings menu).
  */
-export function BookingButton() {
+export function BookingButton({ hero = false }: { hero?: boolean }) {
   const { open, warm } = useBookingDrawer();
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -30,10 +32,11 @@ export function BookingButton() {
       onFocus={warm}
       aria-haspopup="dialog"
     >
-      <img src="/gael.jpg" alt="" width={40} height={40} />
+      {hero && <ButtonFabric />}
+      {!hero && <img src="/gael.jpg" alt="" width={40} height={40} />}
       <span className="booking-words">
         {CTA.label}
-        <span className="button-note">{CTA_NOTE}</span>
+        {!hero && <span className="button-note">{CTA_NOTE}</span>}
       </span>
     </a>
   );

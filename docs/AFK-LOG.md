@@ -833,3 +833,79 @@ Fin : 22:40. Quatre points faits, aucun bloqué. Rien n'a été poussé, déploy
 
 - Un vrai Safari, un vrai téléphone (iOS et sa barre d'adresse qui se replie, avec `100svh`), Firefox sur Windows ou Linux, un trackpad avec inertie (la molette était simulée par WebDriver BiDi, mais passait bien par le fil de défilement de Firefox, puisque `main` tremblait).
 - La cadence sans la fenêtre Zen de Vincent ouverte à côté (55 % du GPU pendant toute la session).
+
+## Session du 21/12/2026, 23:38 : le bouton du hero en métal
+
+- Branche : `afk/2026-12-21-cta-metal`, créée depuis le `main` local (0f3a99d), dans l'arbre principal : il était propre (le brief était déjà commité, aucun changement d'autrui à préserver, contrairement à ce que prévoyait le brief).
+- Périmètre : la section « Le bouton du hero en métal » de `docs/TODO.md`, brief [AFK-CTA-METAL.md](AFK-CTA-METAL.md).
+- Serveur : le `pnpm dev` de Vincent sur 8817, non arrêté (il sert donc la branche pendant la session).
+- `pnpm lint` n'existe pas (pas de script `lint` ni d'ESLint dans le projet) : seul `tsc --noEmit` tourne à chaque point.
+
+### Point 1, le métal au repos : fait
+
+- Construction (`app/globals.css`, sous `.booking-words`), seulement sous `:root[data-cta="metal"] .hero .booking-button` : fond `#111318` ; une nappe d'acier fumé, `radial-gradient` en ellipse 80 % × 260 % (`#5f6a7a` → `#545e6e` → `#4a5363`), dont le bord porte la frange (`rgb(232 178 120 / 0.22)`) ; une « morsure » graphite, ellipse 75 % × 240 % décalée à l'opposé, qui plie la frontière en S et porte la même frange ; un voile blanc à 7 % sur la moitié haute.
+- Volume : liseré `inset 0 1px 0` blanc 60 % (le haut) sur un anneau `inset 0 0 0 1px` blanc 32 %, assombrissement `inset 0 0 12px 1px` noir 40 %, ombre portée douce en deux couches. Que des couleurs et des ombres : aucune mesure du bouton ne change.
+- Dérive : `--metal-turn` (angle enregistré par `@property`) fait un tour en 10 s ; les centres des deux ellipses en sont tirés par `sin()` et `cos()`, donc aucun raccord. Images clés en valeurs littérales (piège Firefox de `95f803e`). Mouvement réduit : pas d'animation, l'angle reste à 0,15 tour.
+- Texte en `#ffffff` explicite plutôt que `var(--bg)`, pour qu'un changement de mode ne le rende jamais sombre sur le métal.
+
+### Point 2, le reflet qui suit le curseur : fait
+
+- `booking-button.tsx` : un seul ajout, `onPointerMove`, qui pose `--metal-x` (en % de la largeur) en style du lien. Posé sur les quatre boutons, sans effet visible hors du hero (la variable n'y est lue par rien).
+- CSS : au survol (`@media (hover: hover)`, pour qu'un tap ne laisse pas le reflet accroché), `--metal-follow` passe de 0 à 1 ; le centre de la nappe d'acier va de sa place dans la dérive à `--metal-x`, à mi-hauteur, et la morsure s'écarte. Transitions `--metal-follow 0.7s ease` et `--metal-x 0.3s ease` : le retard léger, puis le retour à la dérive à la sortie. Au clavier (`:focus-visible`), le reflet se met au milieu (`--metal-x: 50% !important`, plus fort que le style posé par la souris) ; l'anneau de focus global reste.
+- Hover et focus sont dans `prefers-reduced-motion: no-preference` : en mouvement réduit, aucun suivi.
+- Premier essai avec `var(--easing-base)` (très « ease-out ») : la lumière démarrait d'un coup en entrant. Remplacé par `ease`.
+- Mesure (`captures/outils-cta-metal/motion2.mjs`) : centre de la lumière relevé à chaque image pendant l'entrée, l'aller-retour et la sortie. Vitesse maximale 0,5 px/ms dans WebKit, 0,4 px/ms dans Chromium (8 et 6 px par image à 60 Hz, sur un bouton de 238 px), au milieu des transitions ; aucun pas hors d'une transition. Les images sans écran étaient espacées de 37 à 216 ms, ce qui empêche de chiffrer mieux.
+
+### Point 3, l'option dans le menu de réglages : fait
+
+- `logo-switcher.tsx` : choix `cta` (« Bouton plat », par défaut ; « Bouton métal », « Reflet mobile ») dans l'onglet Hero, avant les illustrations. Le filtre des choix de cet onglet garde sa règle (hero 03 seulement) sauf pour celui-ci, montré avec les quatre heros. Cookie `iloveagency-cta`, comme les autres.
+- **Premier rendu** : `layout.tsx` ne posait que des valeurs par défaut ; un cookie différent ne s'appliquait qu'après l'hydratation. Filmé : le bouton s'affichait plat puis passait au métal. Corrigé comme le guide de Next 16 (`preventing-flash-before-hydration.md`, « Storing the theme in a cookie ») : `data-cta="flat"` sur `<html>`, un petit script dans `<head>` qui lit le cookie (seules valeurs acceptées : `flat`, `metal`) et `suppressHydrationWarning` sur `<html>`. La page reste statique.
+- Le menu remettait aussi les valeurs par défaut sur `<html>` au montage, avant de lire les cookies : son état `choices` vaut maintenant `null` jusqu'à la lecture, et rien n'est écrit avant. Effet de bord voulu : plus de passage par les défauts pour les autres choix non plus.
+- Vérifié dans Chromium et WebKit (`menu.mjs`, `motion2.mjs`) : `flat` par défaut ; les deux choix affichés sous les heros 01 à 04 ; « Bouton métal » pose l'attribut et le garde après rechargement ; avec le cookie, `<html>` vaut `metal` dès la première image (21 à 83 images relevées dès le chargement) ; aucune erreur ni avertissement d'hydratation.
+
+### Point 4, vérifications, `README.md` et journal : fait
+
+Sur les builds de production de `main` et de la branche (deux worktrees détachés dans le scratchpad, servis sur 8961 et 8962, retirés ensuite). `tsc --noEmit` et `pnpm build` passent ; `/` reste statique. Scripts dans `captures/outils-cta-metal/`.
+
+- **Allure** (`look.mjs`) : trois instants de la dérive (0 ; 3,3 ; 6,6 s) et le survol à gauche, au centre, à droite, dans Chromium et dans Zen. Côte à côte avec `repos.png` et `survol.png` de la référence : `captures/cta-metal/comparaison-reference.png`. Ça se lit comme une capsule sombre au reflet d'acier, frontière courbe et frange chaude, plus que comme un dégradé ; le liseré est plus discret que celui de la référence (voir « À valider »).
+- **Mouvement** (`motion2.mjs`) : planches de 12 images de l'entrée à la sortie, `planche-survol-chromium.png` et `planche-survol-webkit.png`. Centre de la lumière relevé à chaque image : vitesse maximale 0,4 à 0,5 px/ms, au milieu des transitions, aucun saut. Zen : à la sortie, `--metal-follow` redescend 1,00 → 0,78 → 0,38 → 0,15 → 0,05 → 0,01 → 0 (une valeur toutes les 120 ms).
+- **Contraste** (`contrast.mjs` + `contrast.py`) : textes rendus transparents, point le plus clair sous le libellé et sous la note, sur 40 instants de la dérive et 21 positions du curseur. Pire cas : libellé 4,68:1 (Chromium), 4,61:1 (WebKit), 4,68:1 (Zen) ; note 5,02 / 4,96 / 4,98:1. Le point le plus clair est la frange chaude quand elle croise l'acier, `rgb(120 116 117)`, à 6 s environ de la boucle.
+- **Heros 01 à 04 × 1920 × 1080, 1440 × 900, 1024 × 768, 820 × 1180, 390 × 844**, Chromium et WebKit, mouvement réduit (`same.mjs` + `same.py`, 120 pages) : boîte du bouton identique à 0,01 px entre `main`, plat et métal ; hors du bouton et de son ombre, métal = `main` au pixel, sauf dans Chromium au hero 04 à 1440 et 1024 : l'ombre portée atteint le haut du bouton rond du menu de réglages, juste dessous (zone de 32 × 10 px). `main` comparé à lui-même : identique.
+- **« Bouton plat » = `main`** au pixel près, sur les 40 combinaisons, dans les deux moteurs.
+- **Les trois autres boutons** (menu, FAQ, fin), avec le métal choisi : mêmes pixels que `main`, au repos et survolés, dans les deux moteurs ; aucun dégradé posé dessus.
+- **Clic et clavier** (`other.mjs`) : le clic ouvre le tiroir ; Tab (Alt+Tab dans WebKit, comme Safari) atteint le bouton, `:focus-visible` vrai, anneau plein de 2 px, reflet au milieu (`--metal-x` 50 %) ; Entrée ouvre le tiroir. Captures `chromium-focus.png`, `webkit-focus.png`.
+- **Mouvement réduit** : aucune animation, deux captures à 1,5 s d'écart identiques, curseur à gauche puis à droite : identiques (`*-reduit.png`).
+- **Sans JavaScript** : la page dit `flat` (le cookie ne peut pas être lu, la page est statique). Avec `data-cta="metal"` forcé dans le HTML et JavaScript coupé, le métal s'affiche et dérive (`*-sansjs-1.png` et `-2.png` différents).
+- **Zen** (moteur Firefox, instance à part, profil jetable dans le scratchpad, cal.com bloqué ; `zen.mjs`) : métal affiché, même boîte que le plat, `--metal-turn` qui avance (le piège de `95f803e` est évité), survol qui suit à 0,2 % près, sortie en douceur, aucune erreur. Captures `zen-*.png`.
+- **Console** : aucune erreur ni avertissement d'hydratation, dans les trois navigateurs, avec et sans le cookie. Seul message après un clic dans Chromium : « Permissions policy violation: unload », identique sur `main` (l'intégration cal.com bloquée).
+- **Fluidité** (`fps.mjs`, Zen, curseur qui balaie le bouton pendant 3 s, tissu en marche, deux fois chacun) : plat 60,0 img/s, métal 60,0 img/s ; 95e centile de l'image : 16,7 ms dans les deux cas.
+- **Menu à 1280 × 720 avec le hero 03** : l'onglet Hero a maintenant 16 lignes ; son panneau défile de 65 px (sans le choix du bouton, il tenait tout juste). Avec les heros 01, 02 et 04 : 6 lignes, rien ne défile.
+- `README.md` : une ligne sur l'option dans la liste du menu de réglages, et le choix à faire avant la mise en ligne.
+
+#### Captures, dans `captures/cta-metal/` (hors git)
+
+- `comparaison-reference.png` (référence à gauche, puis trois instants au repos ; puis survol gauche, centre, droite), `final-*.png` (Chromium), `zen-*.png`.
+- `planche-survol-chromium.png`, `planche-survol-webkit.png` : 12 images, de l'entrée à la sortie.
+- `menu-chromium.png`, `menu-webkit.png`, `*-focus.png`, `*-reduit.png`, `*-sansjs-*.png`.
+- `essai-survol-chromium-flash.mp4` : le premier film, où l'on voit le bouton plat devenir métal après l'hydratation (le défaut corrigé au point 3).
+
+### Fin de session
+
+Fin : 23:58 (heure de la machine). Quatre points faits, aucun bloqué. Rien n'a été poussé, déployé ni fusionné. L'arbre principal reste sur la branche `afk/2026-12-21-cta-metal`, propre ; le `pnpm dev` de Vincent (8817) n'a pas été arrêté. Mes deux serveurs de production (8961, 8962) sont arrêtés, les worktrees et builds du scratchpad supprimés.
+
+### À valider
+
+- **Teintes** : graphite `#111318`, acier `#5f6a7a` → `#545e6e` → `#4a5363`, frange `rgb(232 178 120 / 0.22)`, voile blanc 7 % en haut. L'acier ne peut guère s'éclaircir : le contraste du texte blanc est déjà à 4,61:1 au pire. Pour un métal plus lumineux, il faudrait des reflets qui évitent le texte (ex. seulement sur les bords) ou un texte plus gros.
+- **Liseré** : blanc 60 % en haut, 32 % autour, plus discret que celui de la référence. Le monter vers 45–50 % le rendrait plus « verre », sans toucher au contraste. Pas fait sans voir le rendu avec Vincent.
+- **Vitesse de la dérive** : un tour en 10 s. Transitions du survol : 0,7 s pour l'entrée et la sortie, 0,3 s pour le suivi.
+- **Le flash au premier rendu** : corrigé par un script dans `<head>` (`layout.tsx`) pour ce seul choix. Les autres choix (hero, titres, logo…) passent toujours par leurs valeurs par défaut avant l'hydratation, comme avant ; le même script pourrait les couvrir tous. Alternative écartée : lire le cookie côté serveur, qui rendrait la page dynamique.
+- **Sans JavaScript**, le choix ne peut pas être lu (page statique) : on voit le bouton plat, celui par défaut. Le métal lui-même n'a besoin d'aucun JavaScript (vérifié en forçant l'attribut).
+- **Le menu avec le hero 03** défile de 65 px à 1280 × 720 (16 lignes dans l'onglet Hero). Alternatives écartées : ne pas montrer le choix du bouton avec le hero 03 (contraire au brief), ou le déplacer dans un autre onglet.
+- **`onPointerMove` est sur les quatre boutons** (le composant est partagé) : sans effet visible ailleurs que dans le hero. Alternative écartée : une prop réservée au hero, plus de code pour rien de visible.
+- **Passer les autres boutons au métal** : non fait (hors périmètre). Le CSS est écrit pour `.hero .booking-button` ; l'étendre tient en un sélecteur, mais le tiroir, le menu et le bloc de fin ont d'autres fonds (sombres pour le bloc de fin), à regarder un par un.
+
+### Non testé
+
+- Un vrai Safari, un vrai téléphone (le survol y est coupé par `hover: hover`, seule la dérive reste), Firefox sous Windows ou Linux.
+- La fluidité dans Chromium et WebKit : sans écran, leurs images sont trop espacées (37 à 216 ms) pour conclure ; mesurée dans Zen seulement.
+- `pnpm lint` : pas de script ni d'ESLint dans le projet.

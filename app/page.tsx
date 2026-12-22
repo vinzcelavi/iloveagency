@@ -4,6 +4,7 @@ import {
   ABOUT,
   ANCHORS,
   CLOSING,
+  CTA_NOTE,
   FAQ,
   FOOTER,
   FORM,
@@ -124,7 +125,19 @@ export default function Home() {
           </div>
           <div className="hero-side">
             <p className="h6">{HERO.subtitle}</p>
-            <BookingButton />
+            <div className="hero-booking">
+              <p className="subtle">{HERO.booking}</p>
+              <div className="hero-booking-row">
+                <div className="hero-host">
+                  <img src="/gael.jpg" alt="" width={40} height={40} />
+                  <p>
+                    {HERO.host}
+                    <span className="label">{CTA_NOTE}</span>
+                  </p>
+                </div>
+                <BookingButton hero />
+              </div>
+            </div>
           </div>
         </section>
 

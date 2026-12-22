@@ -63,6 +63,9 @@ export const HERO = {
   title: "L’agence web qui réunit votre site, vos clients et vos outils.",
   subtitle:
     "On refait votre site et on le rend visible sur Google et dans les IA. On automatise ce qui vous prend du temps et on crée les applications qui vous manquent.",
+  /** Over the booking button and Gaël's card, beside it, which carries CTA_NOTE. */
+  booking: "Un échange en visio avec Gaël. On vous dit par où commencer.",
+  host: "Gaël",
 };
 
 /** "À propos", before the métiers: Gaël's text (its second sentence is now
