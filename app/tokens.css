@@ -1,10 +1,13 @@
 /* Generated from design/tokens.json: same names, values untouched.
    Left out: the mobile sizes of h1, h2, h4 and button, which DESIGN.md says
    are wrong (the measured ones are in globals.css).
-   Font families point at the next/font variable of app/layout.tsx. */
+   Font families point at the next/font variable of app/layout.tsx.
+   Except ink: a very dark grey tinted with the heart's violet (oklch 0.178
+   0.012 288) instead of Altum's pure black, also written out in globals.css
+   (@property --fg) and booking-drawer.tsx (cal-brand). */
 :root {
   --color-canvas: #ffffff;
-  --color-ink: #000000;
+  --color-ink: #111016;
   --color-tone-medium: #1f1f1f;
   --color-tone-subtle: #5c5c5c;
   --color-tone-faint: #adadad;

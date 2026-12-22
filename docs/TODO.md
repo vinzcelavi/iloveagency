@@ -70,6 +70,6 @@
 
 - [x] **À propos** au-dessus de « Qui fait le travail », et l'ordre du menu. (fait en AFK : section déplacée après « Refonte », menu dans l'ordre de la page, écarts de 320 px comme ailleurs)
 - [x] **Nos métiers** : le `padding-bottom` d'avant `eb79b3a`, et la bascule en noir plus tôt pour la première étendue seulement. (fait en AFK : `max(160px, 28svh)` rendu ; la section du titre compte comme le début de l'étendue, la page passe au noir quand elle atteint le milieu de l'écran ; sortie et seconde étendue identiques à `main`)
-- [ ] **Le gris** très foncé à la place du noir pur : trois candidats comparés, un retenu.
+- [x] **Le gris** très foncé à la place du noir pur : trois candidats comparés, un retenu. (fait en AFK : `#111016`, le gris de `#111` teinté du violet du cœur, dans `--color-ink` et ses deux copies écrites en dur ; contraste au pire 5,70:1)
 - [ ] **La FAQ en onglets**, en CSS seul, toutes les questions dans le HTML.
 - [ ] **Vérifications**, `README.md` et journal.

@@ -28,7 +28,7 @@
 @property --fg {
   syntax: "<color>";
   inherits: true;
-  initial-value: #000000;
+  initial-value: #111016; /* --color-ink, which cannot be read here */
 }
 
 /* How far the menu is open, from the capsule (0) to the panel (1): two numbers,

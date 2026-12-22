@@ -937,3 +937,30 @@ Fin : 23:58 (heure de la machine). Quatre points faits, aucun bloqué. Rien n'a 
 - Sans JavaScript, rien ne pose `mode-dark` : la page reste blanche, comme avant.
 - Planches de 12 images, du bas du hero au premier bloc : `captures/retouches-accueil/bascule-{main,branche}-{cr,wk}-{1440,390}.png`. Pendant la bascule, le bas du hero, qui a son propre fond blanc (`.on-light`), se détache franchement sur le noir qui monte.
 
+### Point 3 : le gris très foncé à la place du noir (fait)
+
+- Retenu : **`#111016`**, soit `oklch(0.178 0.012 288)` : la clarté de `#111111`, avec un soupçon du violet du cœur (teinte 288, celle de `#896eff`). Il se lit encore comme le noir du site. Il rejoint aussi le cœur et le fond de la fin de page, qui mélange déjà le violet à l'encre.
+- Écartés (planche `captures/retouches-accueil/gris-candidats-{cr,wk}.png`, avec le noir actuel en première colonne) :
+  - neutre `#111111` : le plus sage, sans lien avec le violet ;
+  - froid `#0f1012` : proche du graphite du bouton du hero, un peu bleu à côté du cœur.
+
+  Les trois se distinguent à peine à l'écran ; c'est voulu.
+- Fichiers :
+  - `app/tokens.css` : `--color-ink: #111016`, et le commentaire d'en-tête dit que `ink` s'écarte d'Altum, et où la valeur est recopiée ;
+  - `app/globals.css` : `initial-value` de `@property --fg` (une variable n'y est pas permise) ;
+  - `app/booking-drawer.tsx` : `cal-brand` du calendrier. `cal-brand-emphasis` (`#1f1f1f`, le survol) reste plus clair que la nouvelle encre : inchangé.
+  - `design/` : pas touché.
+- Restent en `#000` : les masques seulement (`grep`). Les ombres, le voile de la fin de page et le fond du tiroir restent en `rgba(0, 0, 0, …)`, comme le brief le demande. Le menu de réglages (`logo-switcher.css`), outil de travail, aussi.
+- `--color-tone-medium` et `--color-fill-faint-inverse` ne sont utilisés nulle part hors de `tokens.css` : pas touchés.
+- Ce qui avait été calculé pour du noir pur, revu :
+  - **dessins des blocs métiers** (`sheet-illustrations.css`) : leurs valeurs « sur noir » décrivent un calcul de `screen`, pas le fond de la page ; ils sont posés sur les dégradés. Rien à changer. Sur le bloc de l'équipe, qui est sur l'encre, la planche ne montre aucune différence ;
+  - **teintes noires du hero** (`[data-tint="black"]`) : elles suivent l'encre, donc le gris. Cohérent ;
+  - **logo en `difference`** : sur le gris, le blanc inversé donne `#eeefe9` au lieu de `#ffffff` (mesuré dans WebKit) ; sur le blanc, il reste en noir pur `#000`. Écart à peine visible, laissé tel quel (voir « À valider ») ;
+  - **fin de page** : `--ground` et `--veil` suivent l'encre ; le bas du voile rejoint toujours le pied de page sans raccord ;
+  - **bouton du hero** : sur le hero blanc, rien ne change autour de lui.
+- Contraste (`contrast.mjs`, couleurs calculées, Chromium et WebKit, 1440 × 900) :
+  - sur blanc : texte principal 18,93:1, gris secondaire (`.subtle`, `.label`, 12 px compris) **5,70:1**, contre 6,71:1 avec le noir pur ;
+  - sur le gris : texte 18,93:1, gris secondaire 8,07:1 (8,34:1 avant), pied de page compris.
+
+  Partout au-dessus de 4,5:1.
+
