@@ -206,7 +206,8 @@ function weave(box: HTMLElement) {
     const layout = root.dataset.hero;
     const centred = layout === "04";
     if (layout && !centred) root.dataset.hero = "01";
-    const title = hero.querySelector(".h1")!.getBoundingClientRect();
+    // On a phone the title is high up, over the cloth, which goes on down to the text.
+    const end = hero.querySelector(matchMedia("(max-width: 767px)").matches ? ".hero-side > p" : ".h1")!.getBoundingClientRect();
     const height = centred ? hero.offsetHeight : hero.querySelector(".hero-tags")!.getBoundingClientRect().top - start;
     if (layout && !centred) root.dataset.hero = layout;
     ratio = devicePixelRatio;
@@ -230,7 +231,7 @@ function weave(box: HTMLElement) {
     gl!.uniform3f(at("heart"), left - margin, top - margin, side + 2 * margin);
     // The V: its tip, then how fast its sides part going up, at most 40% of the
     // screen on each side at the top, and their blur.
-    const tip = title.bottom - start;
+    const tip = end.bottom - start;
     gl!.uniform4f(at("tip"), width / 2, tip, centred ? Math.min(0.85, (width * 0.4) / tip) : 0, Math.max(36, width * 0.06));
     draw();
   }

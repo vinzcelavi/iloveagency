@@ -1085,32 +1085,57 @@ button.button:hover {
   color: color-mix(in srgb, var(--violet) 65%, var(--color-ink));
 }
 
-[data-hero="04"] .hero .hero-tags {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--spacing-8) var(--spacing-24);
-  font-size: var(--fontSize-h6);
-  line-height: var(--lineHeight-h6);
+/* Still, but on a phone, where they take turns (below) unless motion is reduced. */
+@media (min-width: 768px), (prefers-reduced-motion: reduce) {
+  [data-hero="04"] .hero .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-8) var(--spacing-24);
+    font-size: var(--fontSize-h6);
+    line-height: var(--lineHeight-h6);
+  }
+
+  /* shortcut: the last métier, "Renforcer votre équipe tech", by its place;
+     give the items an id if the list's order changes. */
+  [data-hero="04"] .hero-tags li:last-child {
+    display: none;
+  }
+
+  [data-hero="04"] .hero .hero-tags::before {
+    content: none;
+  }
+
+  [data-hero="04"] .hero .hero-tags li::before {
+    content: "";
+  }
+
+  [data-hero="04"] .hero .hero-tags [aria-hidden] > span {
+    display: inline;
+    animation: none;
+  }
 }
 
-/* shortcut: the last métier, "Renforcer votre équipe tech", by its place;
-   give the items an id if the list's order changes. */
-[data-hero="04"] .hero-tags li:last-child {
-  display: none;
-}
+/* Taking turns under a centred title: each métier is centred too, its bullet
+   popping in with it, as its first letter. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  [data-hero="04"] .hero .hero-tags {
+    grid-template-columns: auto;
+  }
 
-[data-hero="04"] .hero .hero-tags::before {
-  content: none;
-}
+  [data-hero="04"] .hero .hero-tags::before {
+    content: none;
+  }
 
-[data-hero="04"] .hero .hero-tags li::before {
-  content: "";
-}
+  [data-hero="04"] .hero .hero-tags li {
+    grid-area: 1 / 1;
+    justify-self: center;
+  }
 
-[data-hero="04"] .hero .hero-tags [aria-hidden] > span {
-  display: inline;
-  animation: none;
+  [data-hero="04"] .hero .hero-tags li::before {
+    content: "";
+    animation: hero-letter 15.6s ease-in-out calc(var(--i) * 2.6s) infinite backwards;
+  }
 }
 
 /* Hero 04 only. */
@@ -2356,6 +2381,52 @@ button.button:hover {
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-8) var(--spacing-16);
+  }
+
+  /* The words go up, over the fabric, and the rest follows, centred. */
+  [data-hero="04"] .hero {
+    grid-template-rows: auto auto;
+    align-content: center;
+  }
+
+  [data-hero="04"] .hero-words {
+    grid-row: 1;
+    margin-bottom: 0;
+  }
+
+  [data-hero="04"] .hero-side {
+    grid-row: 2;
+    justify-self: center;
+    justify-items: center;
+    text-align: center;
+  }
+
+  /* Nearly ink: it sits where the cloth is darkest, and keeps 4.5:1 there. */
+  [data-hero="04"] .hero-eyebrow {
+    color: color-mix(in srgb, var(--violet) 25%, var(--color-ink));
+  }
+
+  .hero .h1 {
+    font-size: clamp(2rem, 1rem + 5vw, 3rem);
+  }
+
+  .hero-side > p {
+    font-size: var(--fontSize-h6-mobile);
+    text-wrap: balance;
+  }
+
+  .hero-booking > .subtle {
+    display: none;
+  }
+
+  /* Gaël's card over the button, as wide as each other. */
+  .hero .hero-booking-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-host {
+    text-align: left;
   }
 
   .services {
