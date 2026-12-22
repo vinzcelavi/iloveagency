@@ -18,7 +18,7 @@ export function PlayOnScreen() {
     const blocks = new Set<Element>();
     const pictures = new Set<Element>();
     const update = (picture: Element) =>
-      picture.toggleAttribute("data-playing", pictures.has(picture) && blocks.has(picture.closest(".sheets > article, .apart")!));
+      picture.toggleAttribute("data-playing", pictures.has(picture) && blocks.has(picture.closest(".sheets > article")!));
 
     const blockObserver = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
@@ -34,7 +34,7 @@ export function PlayOnScreen() {
         update(target);
       }
     });
-    document.querySelectorAll(".sheets > article, .apart").forEach((block) => blockObserver.observe(block));
+    document.querySelectorAll(".sheets > article").forEach((block) => blockObserver.observe(block));
     document.querySelectorAll(".sheet-picture").forEach((picture) => pictureObserver.observe(picture));
     return () => {
       blockObserver.disconnect();

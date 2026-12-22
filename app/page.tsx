@@ -44,8 +44,6 @@ function Placeholder({ ratio }: { ratio: string }) {
 
 type Service = (typeof SERVICES.items)[number];
 
-const sheets = SERVICES.items.filter(({ brand }) => brand);
-const team = SERVICES.items.find(({ id }) => id === "equipe")!;
 const [servicesLead, servicesEnd] = SERVICES.title.split(", ");
 
 /** The link, level with the title; then "Avant" and "Avec nous" in their
@@ -188,7 +186,7 @@ export default function Home() {
         <div className="dark-stretch">
           <div className="sheets">
             {/* The anchor is on the article, which stays put while its sheet moves. */}
-            {sheets.map((service, index) => (
+            {SERVICES.items.map((service, index) => (
               <article id={service.id} key={service.id}>
                 <div className="sheet-track">
                   <div className={`sheet on-dark ground-${service.id}`}>
@@ -217,17 +215,6 @@ export default function Home() {
             ))}
           </div>
 
-          {/* The team, in the same thirds on the page's black, a label in the
-              number's place. */}
-          <div className="apart" id={team.id}>
-            <div className="sheet-text">
-              <p className="label">{SERVICES.apart.label}</p>
-              <h3>
-                <span className="h1">{SERVICES.apart.title}</span> <span className="h6">{team.title}</span>
-              </h3>
-              <Lines service={team} />
-            </div>
-          </div>
           <HoldSheets />
           <PlayOnScreen />
         </div>

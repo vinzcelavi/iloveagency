@@ -95,12 +95,12 @@ export const ABOUT = {
  *  debug menu's drawings do not change. */
 export type ServiceId = "web" | "seo" | "growth" | "ia" | "outils" | "equipe";
 
-/** `brand`: the word after the heart, "i ♥ Design". The team has none.
+/** `brand`: the word after the heart, "i ♥ Design".
  *  `subtitle`: the line under it, when the title would repeat the brand. */
 type Service = {
   id: ServiceId;
   title: string;
-  brand?: string;
+  brand: string;
   subtitle?: string;
   before: string;
   after: string;
@@ -110,10 +110,9 @@ export const SERVICES: {
   title: string;
   linkLabel: string;
   labels: { before: string; after: string };
-  /** The métiers in Gaël's order: also the order of the hero tags and the footer. */
+  /** The métiers in Gaël's order, a block each: also the order of the hero
+   *  tags and the footer. */
   items: Service[];
-  /** Gaël's intertitle over the team, the one métier without a block: its label, its title. */
-  apart: { label: string; title: string };
 } = {
   title: "Six métiers, un seul interlocuteur.",
   linkLabel: "Voir le détail",
@@ -158,11 +157,11 @@ export const SERVICES: {
     {
       id: "equipe",
       title: "Renforcer votre équipe tech",
+      brand: "Staff",
       before: "L’équipe est sous l’eau et le projet n’attend pas.",
       after: "Des PM, des PO et des développeurs freelances de notre réseau.",
     },
   ],
-  apart: { label: "À part", title: "Votre équipe" },
 };
 
 /** The words the drawings show (hero-illustrations.tsx and

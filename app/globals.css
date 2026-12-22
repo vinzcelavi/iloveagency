@@ -894,6 +894,13 @@ button.button:hover {
   --to: #ac77eb;
 }
 
+/* The team's block, the sixth, stays on the page's black. */
+.ground-equipe {
+  --from: var(--color-ink);
+  --hint: 50%;
+  --to: var(--color-ink);
+}
+
 /* The vivid pairs they come from, picked in the development menu
    (logo-switcher.tsx) to compare. */
 [data-grounds="vivid"] .ground-web {
@@ -1262,8 +1269,7 @@ button.button:hover {
 
 /* A métier fills the screen, in Altum's thirds: the number in the first one, the
    texts, then their drawings, in the other two. */
-.sheet,
-.apart {
+.sheet {
   position: relative;
   display: grid;
   min-height: 100svh;
@@ -1332,7 +1338,7 @@ button.button:hover {
 }
 
 /* The title on the left, the link on the right, level with its first line. */
-.sheet-text > :is(.sheet-number, .label) {
+.sheet-text > .sheet-number {
   grid-area: 1 / 1;
 }
 
@@ -1518,10 +1524,6 @@ button.button:hover {
     transform: perspective(3000px) rotateX(-12deg) rotateZ(-1deg) scale(0.84);
     filter: brightness(0.65);
   }
-}
-
-.apart {
-  margin-top: var(--spacing-100);
 }
 
 /* ---------- 4. Redesign ---------- */
@@ -2337,13 +2339,11 @@ button.button:hover {
     padding-top: var(--spacing-80);
   }
 
-  .sheet-number,
-  .apart .label {
+  .sheet-number {
     margin: 0 0 var(--spacing-24);
   }
 
-  /* Small, like the team's label in its place, but white: grey would sink
-     into the gradients. */
+  /* Small, like the labels, but white: grey would sink into the gradients. */
   .sheet-number {
     font-size: var(--fontSize-label);
     font-weight: var(--fontWeight-label);
@@ -2352,7 +2352,7 @@ button.button:hover {
   }
 
   /* The link under the title. */
-  .sheet-text > :is(*, .sheet-number, .label) {
+  .sheet-text > * {
     grid-area: auto;
   }
 
