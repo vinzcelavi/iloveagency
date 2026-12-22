@@ -264,14 +264,15 @@ button.button:hover {
 }
 
 /* The hero's button in graphite cloth, when the settings menu picks it: the
-   hero's fabric, smaller and dark, drawn by button-fabric.tsx under the photo
-   and the words. Until it runs, or without WebGL, plain graphite. Colours and
-   shadows only: the button keeps the flat one's size and place. */
+   hero's fabric, smaller and dark, drawn by button-fabric.tsx under the words.
+   The closing section's is its negative, in pearl. Until it runs, or without
+   WebGL, plain graphite or pearl. Colours and shadows only: the button keeps
+   the flat one's size and place. */
 .button-fabric {
   display: none;
 }
 
-:root[data-cta="fabric"] .hero .booking-button {
+:root[data-cta="fabric"] :is(.hero, .closing) .booking-button {
   position: relative;
   isolation: isolate;
   color: #ffffff;
@@ -281,7 +282,12 @@ button.button:hover {
     0 10px 24px -8px rgb(17 19 24 / 0.5);
 }
 
-:root[data-cta="fabric"] .hero .button-fabric {
+:root[data-cta="fabric"] .closing .booking-button {
+  color: var(--color-ink);
+  background: #f0eff4;
+}
+
+:root[data-cta="fabric"] :is(.hero, .closing) .button-fabric {
   display: block;
   position: absolute;
   inset: 0;
@@ -291,7 +297,7 @@ button.button:hover {
 }
 
 /* The rim, over the cloth: brighter at the top, a little shade inside. */
-:root[data-cta="fabric"] .hero .booking-button::after {
+:root[data-cta="fabric"] :is(.hero, .closing) .booking-button::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -301,6 +307,13 @@ button.button:hover {
     inset 0 0 0 1px rgb(255 255 255 / 0.16),
     inset 0 0 10px rgb(0 0 0 / 0.35);
   pointer-events: none;
+}
+
+:root[data-cta="fabric"] .closing .booking-button::after {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    inset 0 -4px 10px rgb(17 16 22 / 0.12);
 }
 
 .button-small {
@@ -1245,7 +1258,7 @@ button.button:hover {
   line-height: var(--lineHeight-button);
 }
 
-.hero .booking-button {
+:is(.hero, .closing) .booking-button {
   min-width: 0;
   /* 20px: 24 would push the card under the button in the 453px column at 1440. */
   padding-inline: 20px;
@@ -1936,6 +1949,40 @@ button.button:hover {
 
 .closing .h2 {
   max-width: 14em;
+}
+
+/* The cloth (closing-fabric.tsx), over the fold of light and under the veil,
+   which is painted last. It fades out by itself, before this box's edges. */
+.closing-fabric {
+  position: absolute;
+  inset: 0 34% 30% 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.closing-fabric canvas {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing-fabric {
+    display: none;
+  }
+}
+
+/* The hero's row, centred, its card in light on dark. */
+.closing .hero-booking-row {
+  justify-content: center;
+}
+
+.closing .hero-host {
+  background: rgb(255 255 255 / 0.1);
+  text-align: left;
+}
+
+.closing .hero-host .label {
+  color: var(--tone-medium);
 }
 
 /* ---------- 10. Footer ---------- */

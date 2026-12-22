@@ -8,10 +8,11 @@ import { CTA, CTA_NOTE } from "./content";
 /**
  * The booking button: Gaël's photo, then the label over its note. It opens the
  * cal.com drawer; without JavaScript, or in a new tab, its link leads to
- * /contact. `hero`: the hero's, the label alone (the photo and the note are on the
- * card beside it), which can wear the graphite cloth (settings menu).
+ * /contact. `cloth`: the hero's and the closing section's, the label alone (the
+ * photo and the note are on the card beside it), which can wear that cloth
+ * (settings menu).
  */
-export function BookingButton({ hero = false }: { hero?: boolean }) {
+export function BookingButton({ cloth }: { cloth?: "graphite" | "pearl" }) {
   const { open, warm } = useBookingDrawer();
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -32,11 +33,11 @@ export function BookingButton({ hero = false }: { hero?: boolean }) {
       onFocus={warm}
       aria-haspopup="dialog"
     >
-      {hero && <ButtonFabric />}
-      {!hero && <img src="/gael.jpg" alt="" width={40} height={40} />}
+      {cloth && <ButtonFabric cloth={cloth} />}
+      {!cloth && <img src="/gael.jpg" alt="" width={40} height={40} />}
       <span className="booking-words">
         {CTA.label}
-        {!hero && <span className="button-note">{CTA_NOTE}</span>}
+        {!cloth && <span className="button-note">{CTA_NOTE}</span>}
       </span>
     </a>
   );

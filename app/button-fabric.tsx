@@ -3,17 +3,36 @@
 import { useEffect, useRef } from "react";
 import { BENDS, FOLDS, spring } from "./hero-fabric";
 
-/** How big the hero's folds are here: half their size, at their pace. */
-const SCALE = 0.5;
+/** A cloth cut out of the hero's: `scale`, how big its folds are, at their pace;
+ *  `dye`, the GLSL that turns `light` into gl_FragColor; `see`: it is
+ *  see-through in places; `sharp`: drawn at the screen's full density. */
+export type Cloth = { scale: number; dye: string; see?: boolean; sharp?: boolean };
+
+/** From dark to light, DEEP to PALE then HIGH. */
+const button = (deep: string, pale: string, high: string): Cloth => ({
+  scale: 0.5,
+  sharp: true,
+  dye: `
+  vec3 color = mix(vec3(${deep}), vec3(${pale}), smoothstep(-.1, .5, light));
+  gl_FragColor = vec4(mix(color, vec3(${high}), smoothstep(.5, 1.1, light)), 1.);`,
+});
+
+const BUTTONS = {
+  // #1d2230, #37445c, #455677: the lightest it gets, white text on it stays
+  // above 4.5:1.
+  graphite: button(".114, .133, .188", ".216, .267, .361", ".271, .337, .467"),
+  // Its negative, for the closing section: #d2d0da, #f0eff4, white, under ink.
+  pearl: button(".824, .816, .855", ".941, .937, .957", "1., 1., 1."),
+};
 
 const VERTEX = `
 attribute vec2 corner;
 void main() { gl_Position = vec4(corner, 0., 1.); }`;
 
-/* The hero's cloth (hero-fabric.tsx), without its heart nor its white, in
-   graphite. Its folds and dye are worked out in cloth units, CSS pixels over
-   SCALE; its ribs keep their size in pixels. */
-const FRAGMENT = `
+/* The hero's cloth (hero-fabric.tsx), without its heart nor its white. Its folds
+   and dye are worked out in cloth units, CSS pixels over `scale`; its ribs keep
+   their size in pixels. */
+const fragment = ({ scale, dye }: Cloth) => `
 precision highp float;
 uniform vec2 size;
 uniform float density;
@@ -21,11 +40,7 @@ uniform float rib;
 uniform float folds[${FOLDS.length}];
 uniform float bends[${BENDS.length}];
 uniform vec3 cursor;
-
-const vec3 DEEP = vec3(.114, .133, .188);  // #1d2230
-const vec3 PALE = vec3(.216, .267, .361);  // #37445c
-// The lightest the cloth gets: white text on it stays above 4.5:1.
-const vec3 HIGH = vec3(.271, .337, .467);  // #455677
+uniform vec3 violet;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.55); }
 
@@ -36,7 +51,7 @@ float noise(vec2 p) {
 }
 
 void main() {
-  vec2 p = vec2(gl_FragCoord.x, size.y * density - gl_FragCoord.y) / density / ${SCALE.toFixed(2)};
+  vec2 p = vec2(gl_FragCoord.x, size.y * density - gl_FragCoord.y) / density / ${scale.toFixed(2)};
 
   vec2 away = (p - cursor.xy) / 130.;
   float dent = cursor.z * exp(-dot(away, away));
@@ -56,7 +71,7 @@ ${FOLDS.map(
   slope = slope * (1. + .35 * dent) + 1.3 * dent * dot(away, vec2(.438, .899));
 
   vec2 q = p + vec2(-2.5, 5.) * height;
-  float r = .5 + .5 * cos(6.2832 * (q.x + q.y) * ${SCALE.toFixed(2)} * density / rib);
+  float r = .5 + .5 * cos(6.2832 * (q.x + q.y) * ${scale.toFixed(2)} * density / rib);
   vec2 c = vec2(dot(q, vec2(.899, -.438)), dot(q, vec2(.438, .899)));
   float wear = noise(q / vec2(70., 52.)) + noise(c / vec2(95., 17.)) + .6 * noise(q / 5.) - 1.3;
 
@@ -64,19 +79,17 @@ ${FOLDS.map(
   float light = .45 + .38 * slope + .12 * height + .1 * wear;
   // Unlike the hero's, the ribs grow on the crests: the light shows the weave.
   light += (r * r - .375) * (.16 + .16 * smoothstep(.35, .9, light));
-
-  vec3 color = mix(DEEP, PALE, smoothstep(-.1, .5, light));
-  color = mix(color, HIGH, smoothstep(.5, 1.1, light));
-  gl_FragColor = vec4(color, 1.);
+${dye}
 }`;
 
-/** The cloth of the hero's button, in `box`. Wherever this does not run, the
- *  button is plain graphite (globals.css). */
-function weave(box: HTMLElement) {
-  const button = box.parentElement!;
+/** A cloth that fills `box` and gives under the pointer over its parent.
+ *  Wherever this does not run, globals.css has a plain colour there. */
+export function weave(box: HTMLElement, cloth: Cloth) {
+  const { scale } = cloth;
+  const parent = box.parentElement!;
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl", {
-    alpha: false,
+    alpha: Boolean(cloth.see),
     antialias: false,
     depth: false,
     powerPreference: "low-power",
@@ -85,7 +98,7 @@ function weave(box: HTMLElement) {
   if (!gl) return;
 
   const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, fragment(cloth)]] as const) {
     const shader = gl.createShader(type)!;
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
@@ -108,21 +121,24 @@ function weave(box: HTMLElement) {
   let visible = false;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const fine = matchMedia("(pointer: fine)");
-  /** The pointer, over the button, and the dent that follows it, in cloth units. */
+  /** The pointer, over the parent, and the dent that follows it, in cloth units. */
   let pointer: PointerEvent | null = null;
   const dent = { x: { at: 0, speed: 0 }, y: { at: 0, speed: 0 }, depth: { at: 0, speed: 0 } };
 
   function resize() {
-    // Small enough to be drawn at the screen's full density, ribs included.
-    const density = devicePixelRatio;
-    canvas.width = Math.ceil(button.offsetWidth * density);
-    canvas.height = Math.ceil(button.offsetHeight * density);
+    // A button is small enough for the screen's full density, ribs included.
+    const density = devicePixelRatio / (cloth.sharp ? 1 : Math.ceil(devicePixelRatio / 2));
+    canvas.width = Math.ceil(box.offsetWidth * density);
+    canvas.height = Math.ceil(box.offsetHeight * density);
     canvas.style.width = `${canvas.width / density}px`;
     canvas.style.height = `${canvas.height / density}px`;
     gl!.viewport(0, 0, canvas.width, canvas.height);
     gl!.uniform2f(at("size"), canvas.width / density, canvas.height / density);
     gl!.uniform1f(at("density"), density);
     gl!.uniform1f(at("rib"), Math.round(5.7 * density));
+    // For the closing section's dye: its violet is dimmed on narrow screens.
+    const violet = parseInt(getComputedStyle(box).getPropertyValue("--violet").trim().slice(1), 16);
+    gl!.uniform3f(at("violet"), (violet >> 16) / 255, ((violet >> 8) & 255) / 255, (violet & 255) / 255);
     draw();
   }
 
@@ -140,8 +156,8 @@ function weave(box: HTMLElement) {
     let depth = 0;
     if (pointer) {
       const corner = canvas.getBoundingClientRect();
-      const x = (pointer.clientX - corner.left) / SCALE;
-      const y = (pointer.clientY - corner.top) / SCALE;
+      const x = (pointer.clientX - corner.left) / scale;
+      const y = (pointer.clientY - corner.top) / scale;
       if (dent.depth.at < 0.01) Object.assign(dent, { x: { at: x, speed: 0 }, y: { at: y, speed: 0 } });
       const right = x - dent.x.at;
       const down = y - dent.y.at;
@@ -162,7 +178,7 @@ function weave(box: HTMLElement) {
     draw();
   }
 
-  /** Runs while the button is on screen. With reduced motion, one still image. */
+  /** Runs while the cloth is on screen. With reduced motion, one still image. */
   function play() {
     cancelAnimationFrame(frame);
     if (reduced.matches) {
@@ -189,8 +205,8 @@ function weave(box: HTMLElement) {
     sizes.disconnect();
     screen.disconnect();
     reduced.removeEventListener("change", play);
-    button.removeEventListener("pointermove", move);
-    button.removeEventListener("pointerleave", leave);
+    parent.removeEventListener("pointermove", move);
+    parent.removeEventListener("pointerleave", leave);
     window.removeEventListener("resize", resize);
     canvas.removeEventListener("webglcontextlost", stop);
     canvas.remove();
@@ -199,27 +215,27 @@ function weave(box: HTMLElement) {
 
   box.append(canvas);
   resize();
-  sizes.observe(button);
+  sizes.observe(box);
   screen.observe(canvas);
   reduced.addEventListener("change", play);
-  button.addEventListener("pointermove", move, { passive: true });
-  button.addEventListener("pointerleave", leave);
+  parent.addEventListener("pointermove", move, { passive: true });
+  parent.addEventListener("pointerleave", leave);
   // A new screen density changes no size.
   window.addEventListener("resize", resize);
   canvas.addEventListener("webglcontextlost", stop);
   return stop;
 }
 
-/** The hero button's cloth: woven while <html data-cta="fabric">, after the page
+/** A booking button's cloth: woven while <html data-cta="fabric">, after the page
  *  has loaded, and taken down when the settings menu picks another button. */
-export function ButtonFabric() {
+export function ButtonFabric({ cloth }: { cloth: keyof typeof BUTTONS }) {
   const box = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const root = document.documentElement;
     let stop: (() => void) | undefined;
     const update = () => {
       const on = root.dataset.cta === "fabric";
-      if (on && !stop && document.readyState === "complete") stop = weave(box.current!);
+      if (on && !stop && document.readyState === "complete") stop = weave(box.current!, BUTTONS[cloth]);
       else if (!on && stop) {
         stop();
         stop = undefined;
@@ -234,6 +250,6 @@ export function ButtonFabric() {
       window.removeEventListener("load", update);
       stop?.();
     };
-  }, []);
+  }, [cloth]);
   return <span className="button-fabric" ref={box} aria-hidden="true" />;
 }

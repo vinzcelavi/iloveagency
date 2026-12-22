@@ -1,4 +1,5 @@
 import { BookingButton } from "./booking-button";
+import { ClosingFabric } from "./closing-fabric";
 import {
   ABOUT,
   ANCHORS,
@@ -28,6 +29,23 @@ import { SiteHeader } from "./site-header";
 /** Grey stand-in for a missing picture: never a generated or found image. */
 function Placeholder({ ratio }: { ratio: string }) {
   return <div className="placeholder" style={{ aspectRatio: ratio }} aria-hidden="true" />;
+}
+
+/** Gaël's card, then the booking button beside it: the hero's and, in negative,
+ *  the closing section's. */
+function BookingRow({ cloth }: { cloth: "graphite" | "pearl" }) {
+  return (
+    <div className="hero-booking-row">
+      <div className="hero-host">
+        <img src="/gael.jpg" alt="" width={40} height={40} />
+        <p>
+          {HERO.host}
+          <span className="label">{CTA_NOTE}</span>
+        </p>
+      </div>
+      <BookingButton cloth={cloth} />
+    </div>
+  );
 }
 
 type Service = (typeof SERVICES.items)[number];
@@ -113,16 +131,7 @@ export default function Home() {
             <p className="h6">{HERO.subtitle}</p>
             <div className="hero-booking">
               <p className="subtle">{HERO.booking}</p>
-              <div className="hero-booking-row">
-                <div className="hero-host">
-                  <img src="/gael.jpg" alt="" width={40} height={40} />
-                  <p>
-                    {HERO.host}
-                    <span className="label">{CTA_NOTE}</span>
-                  </p>
-                </div>
-                <BookingButton hero />
-              </div>
+              <BookingRow cloth="graphite" />
             </div>
           </div>
         </section>
@@ -369,12 +378,14 @@ export default function Home() {
           <FaqSchema />
         </section>
 
-        {/* 9. Fin de page: the violet comes back, full screen. */}
+        {/* 9. Fin de page: the violet comes back, full screen, the hero's cloth
+            in its corner. */}
         <section className="closing violet on-dark" aria-labelledby="closing-title">
+          <ClosingFabric />
           <h2 className="h2" id="closing-title">
             {CLOSING.title}
           </h2>
-          <BookingButton />
+          <BookingRow cloth="pearl" />
         </section>
       </main>
 
