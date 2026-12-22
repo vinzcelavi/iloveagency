@@ -1986,32 +1986,108 @@ button.button:hover {
   color: var(--tone-subtle);
 }
 
-/* The logo, as wide as the page, the tails of g and y on its bottom edge. */
+/* The logo, as wide as the page, the tails of g and y on its bottom edge: hardly
+   lighter than the ground, on the grid it was drawn on (footer-logo.tsx), which
+   goes past it and fades towards the edges. */
 .footer-logo {
-  margin: var(--spacing-132) var(--margin) 0;
+  --fade:
+    linear-gradient(90deg, transparent, #000 5% 95%, transparent),
+    linear-gradient(transparent, #000 var(--spacing-132));
+  position: relative;
+  padding: var(--spacing-132) var(--margin) 0;
 }
 
 .footer-logo svg {
   display: block;
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 
-/* The footer is uncovered by the closing picture rather than pushed by it. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .footer-inner {
-      animation: uncover linear both;
-      animation-timeline: view();
-      animation-range: entry;
-    }
+.footer-logo :is(path, circle) {
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Over agency-logo.tsx's colours; paths 2 and 3 are the heart. */
+.footer-logo > svg path {
+  fill: color-mix(in srgb, #fff 5%, var(--color-ink));
+  stroke: color-mix(in srgb, #fff 13%, var(--color-ink));
+}
+
+.footer-logo > svg {
+  position: relative;
+}
+
+.footer-logo > svg path:nth-of-type(2) {
+  fill: color-mix(in srgb, var(--violet) 18%, var(--color-ink));
+  stroke: color-mix(in srgb, var(--violet) 55%, var(--color-ink));
+}
+
+.footer-logo > svg path:nth-of-type(3) {
+  fill: color-mix(in srgb, var(--violet) 32%, var(--color-ink));
+  stroke: color-mix(in srgb, var(--violet-light) 55%, var(--color-ink));
+}
+
+.footer-lines {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  padding: inherit;
+  mask: var(--fade);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+.footer-lines svg {
+  grid-area: 1 / 1;
+}
+
+.footer-grid {
+  stroke: rgb(255 255 255 / 0.045);
+}
+
+.footer-guides {
+  stroke: rgb(255 255 255 / 0.11);
+}
+
+/* The bright copy, through a halo that follows the mouse; out of sight until it
+   has moved. */
+.footer-glow {
+  mask:
+    radial-gradient(140px at var(--x, -140px) var(--y, 0), #000, rgb(0 0 0 / 0.55) 45%, transparent),
+    var(--fade);
+  mask-composite: intersect;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-in);
+}
+
+@media (hover: hover) {
+  .footer-logo:hover .footer-glow {
+    opacity: 1;
+    transition-duration: var(--duration-base);
   }
 }
 
-@keyframes uncover {
-  from {
-    transform: translateY(-50%);
-  }
+.footer-glow .footer-grid {
+  stroke: rgb(255 255 255 / 0.16);
+}
+
+.footer-glow .footer-guides {
+  stroke: color-mix(in srgb, var(--violet-light) 70%, transparent);
+}
+
+.footer-glow svg + svg path {
+  fill: none;
+  stroke: #fff;
+}
+
+.footer-glow svg + svg path:nth-of-type(2) {
+  stroke: var(--violet);
+}
+
+.footer-glow svg + svg path:nth-of-type(3) {
+  stroke: var(--violet-light);
 }
 
 /* ---------- 11. Booking drawer ---------- */
@@ -2355,6 +2431,11 @@ button.button:hover {
   }
 
   .footer-logo {
-    margin-top: var(--spacing-80);
+    padding-top: var(--spacing-80);
+  }
+
+  /* A step of two cells: one would be 5px at 320px. */
+  .footer-grid-fine {
+    display: none;
   }
 }

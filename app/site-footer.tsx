@@ -1,5 +1,5 @@
-import { AgencyLogo } from "./agency-logo";
 import { FOOTER, UI } from "./content";
+import { FooterLogo } from "./footer-logo";
 import { MaybeLink } from "./maybe-link";
 
 /** The footer of every page. */
@@ -32,9 +32,7 @@ export function SiteFooter() {
             </div>
           </div>
         </div>
-        <div className="footer-logo">
-          <AgencyLogo letterColor="#ffffff" />
-        </div>
+        <FooterLogo />
       </div>
     </footer>
   );
