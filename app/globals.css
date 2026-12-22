@@ -478,9 +478,14 @@ button.button:hover {
   --fg: var(--color-ink);
 }
 
-/* The violets sink into the métiers' gradients. */
+/* The violets sink into the métiers' gradients: white instead, in two tones,
+   the fold solid over a see-through heart. */
 .header-metiers .header-heart path {
   fill: currentColor;
+}
+
+.header-metiers .header-heart path:nth-of-type(2) {
+  fill-opacity: 0.6;
 }
 
 /* Without JavaScript the body would keep this class down the whole page. */
