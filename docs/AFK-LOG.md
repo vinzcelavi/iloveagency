@@ -925,3 +925,15 @@ Fin : 23:58 (heure de la machine). Quatre points faits, aucun bloqué. Rien n'a 
 - L'onglet « À propos » du menu de réglages vise `.people .avatar`, qui ne dépend pas de la place du bloc.
 - Captures : `captures/retouches-accueil/ordre-{main,branche}-{cr,wk}-{1440,390}.png`.
 
+### Point 2 : « Nos métiers », l'espace sous le titre et le noir plus tôt (fait)
+
+- `app/globals.css` : `.services` retrouve `padding-bottom: max(160px, 28svh)`, la valeur d'avant `eb79b3a` (352 px du titre au premier bloc à 1440 × 900, avec les 100 px de l'étendue). Le commentaire d'alors (« assez profond pour lire le titre en clair quand le menu y arrive ») n'est plus vrai avec la nouvelle bascule : réécrit au lieu d'être restauré.
+- `app/mode-shift.tsx` : la bascule observe `.services, .dark-stretch` au lieu de `.dark-stretch`, au même point (le milieu de l'écran). La section du titre des métiers touche la première étendue, donc la zone noire commence simplement plus haut. Un seul observateur, une seule classe : la sortie de l'étendue et la seconde étendue ne peuvent pas bouger. Pas de JavaScript ajouté.
+- Mesures (`shift.mjs`, défilement par pas de 4 px, vers le bas puis vers le haut, Chromium et WebKit, 1440 × 900 et 390 × 844) :
+  - entrée : sur `main`, le noir arrive quand le haut du titre « Six métiers… » est à 292 px du haut de l'écran (280 px sur téléphone) ; ici à 648 px (608 px), quand le haut de la section des métiers atteint le milieu ;
+  - sortie de la première étendue (haut de « Refonte » au milieu de l'écran), entrée et sortie de la seconde : mêmes positions que sur `main`, à 2 px près ;
+  - en remontant, chaque bascule revient au même endroit, à 4 px près (le pas de mesure). Pas de clignotement.
+- Arrivée par le lien « Nos métiers » du menu : la section est en haut de l'écran, donc au milieu : la page est déjà noire.
+- Sans JavaScript, rien ne pose `mode-dark` : la page reste blanche, comme avant.
+- Planches de 12 images, du bas du hero au premier bloc : `captures/retouches-accueil/bascule-{main,branche}-{cr,wk}-{1440,390}.png`. Pendant la bascule, le bas du hero, qui a son propre fond blanc (`.on-light`), se détache franchement sur le noir qui monte.
+

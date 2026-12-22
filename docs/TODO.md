@@ -69,7 +69,7 @@
 ## Retouches de l'accueil (brief : [AFK-RETOUCHES-ACCUEIL.md](AFK-RETOUCHES-ACCUEIL.md))
 
 - [x] **À propos** au-dessus de « Qui fait le travail », et l'ordre du menu. (fait en AFK : section déplacée après « Refonte », menu dans l'ordre de la page, écarts de 320 px comme ailleurs)
-- [ ] **Nos métiers** : le `padding-bottom` d'avant `eb79b3a`, et la bascule en noir plus tôt pour la première étendue seulement.
+- [x] **Nos métiers** : le `padding-bottom` d'avant `eb79b3a`, et la bascule en noir plus tôt pour la première étendue seulement. (fait en AFK : `max(160px, 28svh)` rendu ; la section du titre compte comme le début de l'étendue, la page passe au noir quand elle atteint le milieu de l'écran ; sortie et seconde étendue identiques à `main`)
 - [ ] **Le gris** très foncé à la place du noir pur : trois candidats comparés, un retenu.
 - [ ] **La FAQ en onglets**, en CSS seul, toutes les questions dans le HTML.
 - [ ] **Vérifications**, `README.md` et journal.

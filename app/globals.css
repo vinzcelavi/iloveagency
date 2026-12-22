@@ -1253,9 +1253,11 @@ button.button:hover {
 
 /* ---------- 3. Services ---------- */
 
-/* 160px from the title to the first block, with the dark stretch's own 100px. */
+/* The title stands well above the first block, with the dark stretch's own
+   100px under this. The page goes black as soon as this section reaches
+   mid-screen (mode-shift.tsx), so that room is already black. */
 .services {
-  padding: 200px 0 calc(160px - var(--spacing-100));
+  padding: 200px 0 max(160px, 28svh);
 }
 
 .dark-stretch {
