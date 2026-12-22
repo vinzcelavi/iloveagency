@@ -964,3 +964,26 @@ Fin : 23:58 (heure de la machine). Quatre points faits, aucun bloqué. Rien n'a 
 
   Partout au-dessus de 4,5:1.
 
+### Point 4 : la FAQ en onglets (fait)
+
+- Construction (`app/page.tsx`, section 9) :
+  - au-dessus des questions, un `div.qf-options.faq-tabs` en `role="radiogroup"`, nommé « Thèmes de la FAQ » (`UI.faqTopics`). Il contient une radio par groupe, de `name="faq-group"`, dans un `label.qf-option`. Ce sont les pastilles des options du formulaire de qualification, reprises telles quelles : la radio masquée, le fond plein quand elle est cochée, l'anneau au focus. La première est cochée dans le HTML (`defaultChecked`) ;
+  - chaque groupe garde son `h3`, devenu `visually-hidden` puisque l'onglet porte le même titre.
+- `app/globals.css` :
+  - un groupe affiché à la fois : les autres sont masqués par `.faq-groups:has(.faq-tabs > :nth-child(n) :checked) .faq-group:not(:nth-child(n of .faq-group))`, une ligne par groupe. Sans `:has()`, tout s'affiche ;
+  - deux `shortcut:` en commentaire : un cinquième groupe demande une ligne de plus ; la recherche du navigateur (Cmd+F) ne trouve pas les groupes masqués ;
+  - `.faq-group .label` est remplacé par `.faq-tabs`, mobile compris. Le filet entre deux groupes (`.faq-group:not(:last-child)`) est retiré : un seul groupe est visible, et il aurait doublé le filet du cadre.
+- **WebKit** : il ne donne jamais le focus à une radio au clic (`document.activeElement` reste `body`). Après une flèche, il pose `:focus` mais pas `:focus-visible` : l'anneau disparaissait dès la première flèche. Dans WebKit, un onglet focalisé vient donc toujours du clavier : l'anneau y suit `:focus`, dans `@supports (font: -apple-system-body)`, test que seul WebKit passe. Chromium garde `:focus-visible`, et n'a pas d'anneau après un clic (vérifié).
+- `app/content.ts` : `UI.faqTopics`, et le commentaire de `FAQ` (« folded and one group at a time »).
+- Vérifications (`faq.mjs`, Chromium et WebKit, aux huit tailles) :
+  - au chargement, seul le premier groupe est affiché ;
+  - à la souris, le troisième onglet affiche le troisième groupe ;
+  - au clavier : Tab depuis le bouton de la FAQ (Alt+Tab dans WebKit) arrive sur l'onglet coché, les flèches changent de groupe, et l'onglet porte l'anneau de 2 px ;
+  - une question s'ouvre dans un autre onglet ;
+  - sans CSS (feuilles retirées), les 19 questions sont visibles ;
+  - le côté collant ne bouge pas d'un pixel au changement d'onglet (200 px du haut ; 201 px dans WebKit) ;
+  - rien de la FAQ ne déborde. Les onglets tiennent sur une ligne dès 1440 px, sur deux de 390 à 1024 px, sur trois à 320 px.
+- HTML servi (`curl`) : 19 `<summary>`, 19 réponses, 4 radios dont une `checked`. Le JSON-LD `FAQPage` est identique à celui de `main` (19 questions). Le brief disait 20 : il y en a 19.
+- Captures : `captures/retouches-accueil/faq-{cr,wk}-{1440,390,320}-1.png` (au chargement), `-3.png` (troisième onglet), `-clavier.png` (anneau au clavier).
+- **À signaler, hors périmètre** : à 390 et 320 px, la page déborde de 27 px sur la droite, sur `main` aussi. C'est le texte des blocs métiers (`.sheet-text`, jusqu'à 417 px de large à 390 px) ; pas touché.
+

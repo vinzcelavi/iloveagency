@@ -359,7 +359,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 9. FAQ: rows between rules, an open one turns black. */}
+        {/* 9. FAQ: a group at a time, picked by radios dressed as the form's
+            pills, rows between rules, an open one turns black. No JavaScript:
+            every answer is in the HTML. */}
         <section className="section" aria-labelledby="faq-title">
           <p className="label faq-label">{FAQ.label}</p>
           <div className="frame">
@@ -374,10 +376,18 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div>
+            <div className="faq-groups">
+              <div className="qf-options faq-tabs" role="radiogroup" aria-label={UI.faqTopics}>
+                {FAQ.groups.map(({ title }, index) => (
+                  <label className="qf-option" key={title}>
+                    <input type="radio" name="faq-group" defaultChecked={index === 0} />
+                    <span>{title}</span>
+                  </label>
+                ))}
+              </div>
               {FAQ.groups.map(({ title, items }) => (
                 <div className="faq-group" key={title}>
-                  <h3 className="label">{title}</h3>
+                  <h3 className="visually-hidden">{title}</h3>
                   {items.map(({ question, answer }) => (
                     <details className="faq-item" key={question}>
                       <summary>

@@ -342,7 +342,7 @@ export const JOURNAL: {
 
 /**
  * Gaël's V2 FAQ (docs/ACCUEIL-V2.md, block 9): 19 questions in four groups,
- * word for word, all folded so that the page stays short.
+ * word for word, folded and one group at a time, so that the page stays short.
  */
 export const FAQ: {
   label: string;
@@ -517,7 +517,7 @@ export const FOOTER: {
 };
 
 /** Interface words of the root site (app/fabrik-copy.ts), plus those
- *  this version needs (closeMenu, pausePledges). */
+ *  this version needs (closeMenu, pausePledges, faqTopics). */
 export const UI = {
   navLabel: "Navigation principale",
   footerNavLabel: "Plan du site",
@@ -526,6 +526,7 @@ export const UI = {
   logoLabel: "iloveagency, retour en haut",
   closeMenu: "Fermer le menu",
   pausePledges: "Arrêter le défilement des engagements",
+  faqTopics: "Thèmes de la FAQ",
 };
 
 /** Section labels, written for this version (docs/TEXTES-ACCUEIL.md marks them
