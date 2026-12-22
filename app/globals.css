@@ -1,13 +1,12 @@
 @import "./tokens.css";
 
 /*
- * Altum's system (design/DESIGN.md), applied to iloveagency's home. Colours,
- * sizes, weights, tracking, spacing, radii, shadows and durations come from
+ * iloveagency's system (design/DESIGN.md), built on Altum's. Colours, sizes,
+ * weights, tracking, spacing, radii, shadows and durations come from
  * tokens.css. Raw values, each from DESIGN.md: the section rhythm (320px,
- * 200px, 160px) and, measured by hand under "Uncertainties", the mobile text
- * sizes and paddings, the 0.0625em label tracking, the button heights (67px,
- * 48px, 36px), the 320px cards and the 400px pictures. Ours: the numbers of
- * the métier blocks, 5rem.
+ * 200px, 160px) and, measured by hand on Altum, the mobile text sizes and
+ * paddings, the 0.0625em label tracking, the button heights (67px, 48px,
+ * 36px), the 320px cards and the 400px pictures.
  * Colour is ours too. Violet (the logo's heart) stands for Altum's amber
  * photos: a pale fabric in the hero, a deep `.violet` ground in the closing
  * section. Between them, each métier block has its gradient ("The five
@@ -1935,7 +1934,7 @@ button.button:hover {
     linear-gradient(90deg, rgba(0, 0, 0, 0.32), transparent 24%),
     linear-gradient(transparent 62%, var(--color-ink));
   gap: var(--spacing-44);
-  min-height: 120svh;
+  min-height: 100svh;
   margin-top: var(--section-space);
   padding: var(--spacing-132) var(--margin);
   text-align: center;
@@ -1999,6 +1998,8 @@ button.button:hover {
 
 .footer-body > .h4 {
   max-width: 20em;
+  /* Two lines or more: the h4's line height of 1 sets them tight. */
+  line-height: 1.2;
 }
 
 .footer-columns {
@@ -2243,7 +2244,7 @@ button.button:hover {
 
 /* ---------- Below 1400px, then 992px ---------- */
 
-/* Where the text runs over the fold, the violet is dimmed: white on the full
+/* Where the text runs over the mesh, the violet is dimmed: white on the full
    one is only 3.7:1. */
 @media (max-width: 1399px) {
   .closing {
@@ -2308,7 +2309,7 @@ button.button:hover {
 /* ---------- Phone ---------- */
 
 @media (max-width: 767px) {
-  /* Measured by hand at 390px (design/DESIGN.md, "Uncertainties"). */
+  /* Measured by hand on Altum at 390px (design/DESIGN.md, "Typographie"). */
   :root {
     --margin: var(--spacing-16);
     --row: 26px;
@@ -2463,7 +2464,6 @@ button.button:hover {
   }
 
   .closing {
-    min-height: 100svh;
     margin-top: var(--section-space);
   }
 
