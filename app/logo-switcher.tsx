@@ -46,11 +46,11 @@ const DEFAULT_HERO = "04";
 const readHero = () => document.cookie.match(new RegExp(`(?:^|; )${HERO_COOKIE}=(\\d+)`))?.[1] ?? DEFAULT_HERO;
 
 /* Bump when the defaults change: a browser that kept other picks drops its
-   art direction and hero once, before the page is drawn, and gets the new
+   art direction, hero and button once, before the page is drawn, and gets the new
    defaults. */
-const DEFAULTS = "iloveagency-defaults=3";
+const DEFAULTS = "iloveagency-defaults=4";
 if (typeof document !== "undefined" && !document.cookie.split("; ").includes(DEFAULTS)) {
-  for (const key of ["da", "hero"]) document.cookie = `iloveagency-${key}=; path=/; max-age=0`;
+  for (const key of ["da", "hero", "cta"]) document.cookie = `iloveagency-${key}=; path=/; max-age=0`;
   document.cookie = `${DEFAULTS}; path=/; max-age=31536000; samesite=lax`;
 }
 
@@ -92,8 +92,8 @@ const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; 
     tab: "hero",
     label: "Bouton",
     options: [
-      { id: "flat", name: "Bouton plat", note: "Par défaut" },
-      { id: "fabric", name: "Bouton tissu", note: "Plis et souris" },
+      { id: "fabric", name: "Bouton tissu", note: "Par défaut" },
+      { id: "flat", name: "Bouton plat", note: "Noir uni" },
     ],
   },
   {

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${interTight.variable} ${GeistSerifRegular.variable}`} data-hero="04" data-da="serif" data-cta="flat" suppressHydrationWarning>
+    <html lang="fr" className={`${interTight.variable} ${GeistSerifRegular.variable}`} data-hero="04" data-da="serif" data-cta="fabric" suppressHydrationWarning>
       <head>
         {/* The art direction's and the hero button's picks, from their cookies,
             before the first paint (Next's "preventing flash" guide); the
