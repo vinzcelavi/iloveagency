@@ -54,7 +54,17 @@ const [servicesLead, servicesEnd] = SERVICES.title.split(", ");
 function Lines({ service }: { service: Service }) {
   return (
     <>
-      <a className="button button-small sheet-link">{SERVICES.linkLabel}</a>
+      <a className="sheet-link">
+        {SERVICES.linkLabel}
+        {/* The arrow alone, cut out of its 46 by 28 box, thinned to the
+            letters' stems: shaft 1.7 thick instead of 3, head likewise. */}
+        <svg viewBox="3.14 7.22 38.86 13.56" aria-hidden="true">
+          <path
+            d="M31.92 20.78C32.41 19.66 32.91 18.67 33.43 17.81C33.96 16.91 34.48 16.15 35 14.85H3.14V13.15H35C34.48 11.85 33.96 11.09 33.43 10.19C32.91 9.3 32.41 8.31 31.92 7.22H33.55C36.2 10.15 39.05 12.2 42 13.58V14.42C39.05 15.8 36.2 17.85 33.55 20.78H31.92Z"
+            fill="currentColor"
+          />
+        </svg>
+      </a>
       <div className="sheet-lines">
         <dl className="sheet-line sheet-line-before">
           <dt>{SERVICES.labels.before}</dt>

@@ -1288,9 +1288,19 @@ button.button:hover {
 /* The line box is cut down to the digits, level with the title's capitals. */
 .sheet-number {
   margin-top: calc(0.137 * var(--fontSize-h1));
-  font-size: 5rem;
+  /* The size of the title beside it. */
+  font-size: var(--fontSize-h1);
   line-height: 0.727;
   letter-spacing: var(--letterSpacing-h1);
+}
+
+/* Serif: in Geist Serif too, as large. Its digits are 0.722em tall, its line
+   box sits 0.355em lower: this line height keeps them level with the title. */
+@media (min-width: 768px) {
+  [data-da="serif"] .sheet-number {
+    font-family: var(--font-geist-serif-regular);
+    line-height: 0.734;
+  }
 }
 
 .sheet-text h3 .h6 {
@@ -1307,6 +1317,20 @@ button.button:hover {
   height: 0.727em;
 }
 
+/* Serif: the header's logo, letter for letter. No tracking, the heart as tall
+   as Geist Serif's capitals (0.71em), and the logo's gaps around it: 0.36 of a
+   capital after the i's ink, 0.34 before the word's. The spaces stay for
+   screen readers; the margins take back what they and the side bearings add
+   (i: 0.018em, space: 0.25em, most capitals: 0.02em). */
+[data-da="serif"] .sheet-brand {
+  letter-spacing: 0;
+}
+
+[data-da="serif"] .sheet-brand svg {
+  height: 0.71em;
+  margin: 0 -0.0286em 0 -0.0124em;
+}
+
 /* The title on the left, the link on the right, level with its first line. */
 .sheet-text > :is(.sheet-number, .label) {
   grid-area: 1 / 1;
@@ -1317,10 +1341,25 @@ button.button:hover {
   grid-area: 1 / 2;
 }
 
+/* Plain white text and its arrow, level with the middle of the title's first
+   line. */
 .sheet-link {
   align-self: start;
   justify-self: end;
-  margin-top: calc((var(--fontSize-h1) * var(--lineHeight-h1) - 48px) / 2);
+  margin-top: calc((var(--fontSize-h1) * var(--lineHeight-h1) - 1lh) / 2);
+  color: #ffffff;
+  font-size: var(--fontSize-button);
+  font-weight: var(--fontWeight-button);
+  line-height: var(--lineHeight-button);
+  white-space: nowrap;
+}
+
+/* Its arrow, as tall as the lowercase letters and centred on them. */
+.sheet-link svg {
+  display: inline-block;
+  height: 0.55em;
+  margin-left: var(--spacing-8);
+  vertical-align: 0.01em;
 }
 
 /* The frame, open at the foot: a column each for "Avant" and "Avec nous", the
@@ -2301,6 +2340,15 @@ button.button:hover {
   .sheet-number,
   .apart .label {
     margin: 0 0 var(--spacing-24);
+  }
+
+  /* Small, like the team's label in its place, but white: grey would sink
+     into the gradients. */
+  .sheet-number {
+    font-size: var(--fontSize-label);
+    font-weight: var(--fontWeight-label);
+    line-height: var(--lineHeight-label);
+    letter-spacing: 0.0625em;
   }
 
   /* The link under the title. */
