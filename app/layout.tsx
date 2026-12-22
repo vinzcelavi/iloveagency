@@ -26,13 +26,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${interTight.variable} ${GeistSerifRegular.variable}`} data-hero="04" data-titles="serif" data-cta="flat" suppressHydrationWarning>
+    <html lang="fr" className={`${interTight.variable} ${GeistSerifRegular.variable}`} data-hero="04" data-da="serif" data-cta="flat" suppressHydrationWarning>
       <head>
-        {/* The hero button's pick, from its cookie, before the first paint (Next's
-            "preventing flash" guide); the switcher reads the same cookie. */}
+        {/* The art direction's and the hero button's picks, from their cookies,
+            before the first paint (Next's "preventing flash" guide); the
+            switcher reads the same cookies. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var m=document.cookie.match(/(?:^|; )iloveagency-cta=(flat|fabric)(?:;|$)/);if(m)document.documentElement.dataset.cta=m[1]})()`,
+            __html: `(function(){var r=document.documentElement.dataset,c=document.cookie,m=c.match(/(?:^|; )iloveagency-cta=(flat|fabric)(?:;|$)/),d=c.match(/(?:^|; )iloveagency-da=(serif|sans)(?:;|$)/);if(m)r.cta=m[1];if(d)r.da=d[1]})()`,
           }}
         />
       </head>

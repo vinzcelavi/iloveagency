@@ -155,14 +155,15 @@ dd,
   letter-spacing: var(--letterSpacing-h1);
 }
 
-/* The titles in Geist Serif, its only weight: the default, also on <html> in
-   layout.tsx for the first paint; Inter Tight stays in the settings menu. */
-[data-titles="serif"] :is(.h1, .h2) {
+/* The titles in Geist Serif, its only weight, with the serif art direction:
+   the default, also on <html> in layout.tsx for the first paint; the sans one
+   (settings menu) keeps Inter Tight. */
+[data-da="serif"] :is(.h1, .h2) {
   font-family: var(--font-geist-serif-regular);
 }
 
 /* Wider than Inter Tight: the hero's title needs 12.5em to keep to two lines. */
-[data-titles="serif"] .hero .h1 {
+[data-da="serif"] .hero .h1 {
   max-width: 12.75em;
 }
 

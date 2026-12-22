@@ -1,29 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LogoMark, pickLogo, useLogo } from "./agency-logo";
-import { HEART, HEART_FOLD, LOGOS, type LogoId } from "./logos";
+import { HEART, HEART_FOLD } from "./logos";
 import "./logo-switcher.css";
 
 /**
- * Settings menu, in production too, to compare the logos, the hero's layouts,
- * the métier blocks' gradients and drawings, the avatars' shape and hero 03's
- * drawings, and the titles' typeface: the mirror of Next's own indicator, bottom
- * right, with its sizes, colours and behaviour (measured on Next 16.3.1). Five
- * tabs, their bar at the
+ * Settings menu, in production too, to compare the art directions (logo and
+ * titles together), the hero's layouts and button, the métier blocks' gradients
+ * and drawings, the avatars' shape and hero 03's drawings: the mirror of Next's
+ * own indicator, bottom right, with its sizes, colours and behaviour (measured
+ * on Next 16.3.1). Four tabs, their bar at the
  * foot, against the button, so that it stays put when the height changes.
  * Native radios, so up and down walk through a group; left and right go from
  * tab to tab. Its first choices are the site's own. Delete this file, its CSS,
- * the unused entries of logos.ts, and the other layouts, the vivid gradients,
+ * the logo of logos.ts not kept, and the other layouts, the vivid gradients,
  * and the rounded avatars once the choices are
  * made; hero-illustrations.tsx and its CSS too, if hero 03 is not kept, but
  * for the drawings the blocks reuse.
  */
-
-const GROUPS: { name: string; ids: LogoId[] }[] = [
-  { name: "AGENCY", ids: ["caps-600", "caps-800"] },
-  { name: "Agency", ids: ["lower-500", "lower-600", "lower-700", "lower-800"] },
-];
 
 /** The hero's layouts: globals.css draws them from <html data-hero>. */
 const HEROES = [
@@ -35,11 +29,10 @@ const HEROES = [
 
 /** The tabs, in this order; a choice says in which one it is. */
 const TABS = [
-  { id: "logo", name: "Logo" },
+  { id: "da", name: "DA" },
   { id: "hero", name: "Hero" },
   { id: "metiers", name: "Métiers" },
   { id: "about", name: "À propos" },
-  { id: "titles", name: "Titres" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -53,11 +46,11 @@ const DEFAULT_HERO = "04";
 const readHero = () => document.cookie.match(new RegExp(`(?:^|; )${HERO_COOKIE}=(\\d+)`))?.[1] ?? DEFAULT_HERO;
 
 /* Bump when the defaults change: a browser that kept other picks drops its
-   logo, hero and titles once, before the page is drawn, and gets the new
+   art direction and hero once, before the page is drawn, and gets the new
    defaults. */
 const DEFAULTS = "iloveagency-defaults=3";
 if (typeof document !== "undefined" && !document.cookie.split("; ").includes(DEFAULTS)) {
-  for (const key of ["logo", "hero", "titles"]) document.cookie = `iloveagency-${key}=; path=/; max-age=0`;
+  for (const key of ["da", "hero"]) document.cookie = `iloveagency-${key}=; path=/; max-age=0`;
   document.cookie = `${DEFAULTS}; path=/; max-age=31536000; samesite=lax`;
 }
 
@@ -85,12 +78,13 @@ const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; 
     ],
   },
   {
-    key: "titles",
-    tab: "titles",
-    label: "Titres",
+    // The logo (agency-logo.tsx) and the titles (globals.css) follow it.
+    key: "da",
+    tab: "da",
+    label: "Direction artistique",
     options: [
-      { id: "serif", name: "Titres en Geist Serif", note: "Par défaut" },
-      { id: "sans", name: "Titres en Inter Tight", note: "Comme le texte" },
+      { id: "serif", name: "Serif", note: "Logo et titres en Geist Serif" },
+      { id: "sans", name: "Sans", note: "Logo Switzer, titres Inter Tight" },
     ],
   },
   {
@@ -147,14 +141,13 @@ const reset = () => {
 const defaults = () => Object.fromEntries(CHOICES.map(({ key, options }) => [key, options[0].id]));
 
 export function LogoSwitcher() {
-  const current = useLogo();
   const [hero, setHero] = useState(DEFAULT_HERO);
   // Null until the cookies are read: <html> keeps what layout.tsx gave it
   // before the first paint, instead of the defaults for a moment.
   const [choices, setChoices] = useState<Record<string, string> | null>(null);
   const [open, setOpen] = useState(false);
   // Kept while the menu is closed: it opens again on the last tab.
-  const [tab, setTab] = useState<TabId>("logo");
+  const [tab, setTab] = useState<TabId>("da");
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   /** Where the focus goes once the arrows have shown another tab. */
@@ -245,23 +238,7 @@ export function LogoSwitcher() {
     ));
 
   const panels: Record<TabId, React.ReactNode> = {
-    logo: GROUPS.map(({ name, ids }) => (
-      <div className="logo-switch-group" key={name} role="radiogroup" aria-label={`Logo ${name}`}>
-        {ids.map((id) => (
-          <label className="logo-switch-item" key={id}>
-            <input
-              type="radio"
-              name="logo-switch"
-              checked={id === current}
-              onChange={() => pickLogo(id)}
-              aria-label={`${name}, ${LOGOS[id].weight}`}
-            />
-            <LogoMark id={id} className="logo-switch-preview" letterColor="currentColor" capitals />
-            <span className="logo-switch-value">{LOGOS[id].weight}</span>
-          </label>
-        ))}
-      </div>
-    )),
+    da: groups("da"),
     hero: (
       <>
         <div className="logo-switch-group" role="radiogroup" aria-label="Hero">
@@ -284,7 +261,6 @@ export function LogoSwitcher() {
     ),
     metiers: groups("metiers"),
     about: groups("about"),
-    titles: groups("titles"),
   };
 
   return (

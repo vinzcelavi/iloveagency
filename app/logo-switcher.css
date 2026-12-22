@@ -134,13 +134,6 @@
   cursor: inherit;
 }
 
-.logo-switch-preview {
-  display: block;
-  width: auto;
-  height: 14px;
-  overflow: visible;
-}
-
 .logo-switch-value {
   color: var(--switch-value);
 }
