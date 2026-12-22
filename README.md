@@ -37,7 +37,7 @@ met le site en ligne, un push sur une autre branche crée un aperçu.
 - Le même menu propose, dans *Métiers*, les dégradés des blocs : désaturés (par défaut) ou vifs, ceux d'origine, gardés pour comparer (règles `[data-grounds="vivid"]` de `app/globals.css`, cookie `iloveagency-grounds`). Dans *À propos*, la forme des avatars : ronds (par défaut) ou à coins arrondis comme les cartes (`[data-avatars="rounded"]`, cookie `iloveagency-avatars`).
 - Dans *Hero*, le hero 03 (POC) : le hero 01 avec une illustration au-dessus du titre, à égale distance du logo et des textes. Huit dessins au choix : trois pour « Sites web », A (la page se compose), B (trois écrans) et C (page après page), et un pour chacun des cinq autres métiers (`seo`, `growth`, `ia`, `outils`, `equipe`). SVG et CSS, sans JavaScript, dans `app/hero-illustrations.tsx` et `.css` (`[data-hero="03"]`, `[data-illustration]`, cookie `iloveagency-illustration`). Les cinq derniers suivent une horloge, `--t`, en secondes : chaque pièce y lit quand arriver. Leurs teintes sont violettes (par défaut) ou noires (`[data-tint="black"]`, cookie `iloveagency-tint`). L'illustration et les teintes ne s'affichent dans le menu qu'avec le hero 03. Les blocs métiers réutilisent ces dessins : les garder même si le hero 03 est abandonné.
 - Dans *Hero* encore, le hero 04 : le hero 02 avec le titre au milieu de l'écran, un eyebrow au-dessus (`HERO.eyebrow` dans `app/content.ts`) et les métiers dessous, fixes, chacun avec sa puce ; le bouton contre la marge de droite. Le tissu y quitte le coin : il descend du haut en V, aux bords irréguliers, sa pointe arrondie derrière le titre (`[data-hero="04"]` dans `app/globals.css`, uniforme `tip` dans `app/hero-fabric.tsx`).
-- Dans *Hero* toujours, avec tous les heros : le bouton de prise de rendez-vous du hero plat (par défaut) ou en métal sombre, au reflet qui dérive et suit le curseur (`[data-cta="metal"]` dans `app/globals.css`, cookie `iloveagency-cta`, lu avant la peinture par le script de `<head>` de `app/layout.tsx`). Les trois autres boutons ne changent pas.
+- Dans *Hero* toujours, avec tous les heros : le bouton de prise de rendez-vous du hero plat (par défaut) ou en tissu graphite, le tissu du hero en petit, avec ses plis, ses côtes et le creux sous la souris (`app/button-fabric.tsx`, `[data-cta="fabric"]` dans `app/globals.css`, cookie `iloveagency-cta`, lu avant la peinture par le script de `<head>` de `app/layout.tsx`). Sans WebGL, graphite uni. Les trois autres boutons ne changent pas.
 - `app/favicon.ico`, `icon0.svg`, `icon1.png`, `apple-icon.png`, `manifest.json` et `public/` : l'icône, par RealFaviconGenerator.
 
 ## Version précédente
@@ -57,7 +57,7 @@ du site en français.
 - Choisir le logo, puis retirer le menu et les cinq autres.
 - Retirer les dégradés vifs (`[data-grounds="vivid"]`) si les désaturés sont gardés, et la forme d'avatar écartée.
 - Alléger la page : les dessins du hero et des blocs pèsent dans le HTML de tout le monde (484 Ko, 65 Ko compressé).
-- Garder le bouton plat ou le bouton métal, et retirer l'autre (et le script de `<head>` avec le choix).
+- Garder le bouton plat ou le bouton tissu, et retirer l'autre (et le script de `<head>` avec le choix).
 - Garder ou non le hero 03. Si oui, choisir l’illustration de « Sites web » (A, B ou C) et supprimer les deux autres.
 - Retirer le menu de réglages (`<LogoSwitcher />` dans `app/layout.tsx`) une fois tous les choix faits.
 - Remplacer les carrés gris restants (refonte et carnet) par les visuels.

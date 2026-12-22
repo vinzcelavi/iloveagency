@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             "preventing flash" guide); the switcher reads the same cookie. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var m=document.cookie.match(/(?:^|; )iloveagency-cta=(flat|metal)(?:;|$)/);if(m)document.documentElement.dataset.cta=m[1]})()`,
+            __html: `(function(){var m=document.cookie.match(/(?:^|; )iloveagency-cta=(flat|fabric)(?:;|$)/);if(m)document.documentElement.dataset.cta=m[1]})()`,
           }}
         />
       </head>

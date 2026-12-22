@@ -262,83 +262,44 @@ button.button:hover {
   gap: var(--spacing-4);
 }
 
-/* The hero's button in dark metal, when the settings menu picks it: a graphite
-   ground, a smoked-steel sheet whose curved edge carries a thin warm fringe, a
-   graphite bite that bends that edge into an S, a rim and a drop shadow. Only
-   colours and shadows: its size and place stay the flat button's. The sheet
-   drifts on a loop (--metal-turn) and, under the pointer, slides under it
-   (--metal-x, set by booking-button.tsx; --metal-follow, from 0 to 1). */
-@property --metal-turn {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0.15turn;
+/* The hero's button in graphite cloth, when the settings menu picks it: the
+   hero's fabric, smaller and dark, drawn by button-fabric.tsx under the photo
+   and the words. Until it runs, or without WebGL, plain graphite. Colours and
+   shadows only: the button keeps the flat one's size and place. */
+.button-fabric {
+  display: none;
 }
 
-@property --metal-x {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 50%;
-}
-
-@property --metal-follow {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-:root[data-cta="metal"] .hero .booking-button {
-  --metal-lx: calc((50% + 40% * sin(var(--metal-turn))) * (1 - var(--metal-follow)) + var(--metal-x) * var(--metal-follow));
-  --metal-ly: calc((50% + 95% * cos(var(--metal-turn))) * (1 - var(--metal-follow)) + 50% * var(--metal-follow));
-  --metal-fringe: rgb(232 178 120 / 0.22);
+:root[data-cta="fabric"] .hero .booking-button {
+  position: relative;
+  isolation: isolate;
   color: #ffffff;
-  background:
-    linear-gradient(to bottom, rgb(255 255 255 / 0.07), transparent 55%),
-    radial-gradient(
-      ellipse 75% 240% at calc(var(--metal-lx) + 70% + 60% * var(--metal-follow)) calc(100% - var(--metal-ly)),
-      #111318 51%, var(--metal-fringe) 58%, transparent 62%
-    ),
-    radial-gradient(
-      ellipse 80% 260% at var(--metal-lx) var(--metal-ly),
-      #5f6a7a 0%, #545e6e 28%, #4a5363 49%, var(--metal-fringe) 55%, transparent 59%
-    ),
-    #111318;
+  background: #1a1d23;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.6),
-    inset 0 0 0 1px rgb(255 255 255 / 0.32),
-    inset 0 0 12px 1px rgb(0 0 0 / 0.4),
     0 1px 2px rgb(17 19 24 / 0.25),
     0 10px 24px -8px rgb(17 19 24 / 0.5);
-  transition:
-    --metal-follow 0.7s ease,
-    --metal-x 0.3s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-cta="metal"] .hero .booking-button {
-    animation: metal-drift 10s linear infinite;
-  }
-
-  @media (hover: hover) {
-    :root[data-cta="metal"] .hero .booking-button:hover {
-      --metal-follow: 1;
-    }
-  }
-
-  /* From the keyboard, the light in the middle, whatever the pointer left. */
-  :root[data-cta="metal"] .hero .booking-button:focus-visible {
-    --metal-follow: 1;
-    --metal-x: 50% !important;
-  }
+:root[data-cta="fabric"] .hero .button-fabric {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
 }
 
-/* Literal values: Firefox does not interpolate a keyframe written with var(). */
-@keyframes metal-drift {
-  from {
-    --metal-turn: 0.15turn;
-  }
-  to {
-    --metal-turn: 1.15turn;
-  }
+/* The rim, over the cloth: brighter at the top, a little shade inside. */
+:root[data-cta="fabric"] .hero .booking-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    inset 0 0 10px rgb(0 0 0 / 0.35);
+  pointer-events: none;
 }
 
 .button-small {
@@ -1061,21 +1022,22 @@ button.button:hover {
     display: contents;
   }
 
-  :is([data-hero="02"], [data-hero="04"]) .hero-side p {
+  :is([data-hero="02"], [data-hero="04"]) .hero-side > p {
     grid-area: 3 / 1;
     align-self: end;
     max-width: 36rem;
   }
 
-  :is([data-hero="02"], [data-hero="04"]) .hero .booking-button {
+  :is([data-hero="02"], [data-hero="04"]) .hero-booking {
     grid-area: 3 / 2;
     align-self: end;
     justify-self: start;
   }
 
-  /* Hero 04: against the right margin. */
-  [data-hero="04"] .hero .booking-button {
+  /* Hero 04: against the right margin, its text too. */
+  [data-hero="04"] .hero-booking {
     justify-self: end;
+    justify-items: end;
   }
 }
 
@@ -1231,6 +1193,49 @@ button.button:hover {
   display: grid;
   justify-items: start;
   gap: var(--spacing-24);
+}
+
+/* The booking button's own text over it, then Gaël's card beside it, after
+   the reference of 2026-12-22: the button keeps the label alone. */
+.hero-booking {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-16);
+}
+
+.hero-booking-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.hero-host {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  min-height: 67px;
+  padding: var(--spacing-12) var(--spacing-16) var(--spacing-12) var(--spacing-12);
+  border-radius: var(--radius-default);
+  background: var(--color-fill-faint);
+}
+
+.hero-host img {
+  flex: none;
+  border-radius: 50%;
+}
+
+.hero-host p {
+  display: grid;
+  gap: var(--spacing-4);
+  font-size: var(--fontSize-button);
+  line-height: var(--lineHeight-button);
+}
+
+.hero .booking-button {
+  min-width: 0;
+  /* 20px: 24 would push the card under the button in the 453px column at 1440. */
+  padding-inline: 20px;
 }
 
 /* ---------- 3. Services ---------- */

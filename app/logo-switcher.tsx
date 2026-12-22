@@ -99,7 +99,7 @@ const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; 
     label: "Bouton",
     options: [
       { id: "flat", name: "Bouton plat", note: "Par défaut" },
-      { id: "metal", name: "Bouton métal", note: "Reflet mobile" },
+      { id: "fabric", name: "Bouton tissu", note: "Plis et souris" },
     ],
   },
   {
