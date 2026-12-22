@@ -16,6 +16,8 @@ function middle(selector: string): Point {
  *  the last still visible, then counts. */
 function watchPoint([x, y]: Point, className: string, selector: string, among = selector) {
   const elements = [...document.querySelectorAll(among)];
+  // A page without any (/contact has no hero) drops the class the body starts with.
+  if (!elements.length) document.body.classList.remove(className);
   const there = new Set<Element>();
   const observer = new IntersectionObserver(
     (entries) => {

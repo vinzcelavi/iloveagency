@@ -1,8 +1,8 @@
 # iloveagency
 
 Le site d'iloveagency, l'agence web qui réunit votre site, vos clients et vos
-outils. Pour l'instant, la page d'accueil seule : un projet Next 16, page
-statique, sans Tailwind, dans le système de design d'Altum.
+outils. Pour l'instant, l'accueil et la page `/contact` : un projet Next 16,
+pages statiques, sans Tailwind, dans le système de design d'Altum.
 
 En ligne : https://www.iloveagency.fr et https://iloveagency.vercel.app
 
@@ -11,7 +11,7 @@ En ligne : https://www.iloveagency.fr et https://iloveagency.vercel.app
 ```bash
 pnpm install
 pnpm dev     # http://localhost:8817
-pnpm build   # attendu : ○ / (statique)
+pnpm build   # attendu : ○ / et ○ /contact (statiques)
 pnpm start   # sert le build, même port
 ```
 
@@ -24,13 +24,15 @@ met le site en ligne, un push sur une autre branche crée un aperçu.
 
 ## Où sont les choses
 
-- `app/content.ts` : tous les textes de la page.
+- `app/content.ts` : tous les textes du site.
+- `app/site-header.tsx` et `app/site-footer.tsx` : l'en-tête et le pied de page, communs aux deux pages.
+- `app/contact/` : la page `/contact` et ses styles, formulaire compris. Seules ses pastilles (`.qf-options`, `.qf-option`) restent dans `app/globals.css` : la FAQ les partage.
 - `app/sheet-illustrations.tsx` et `.css` : les deux dessins de chaque bloc métier, chacun dans sa colonne du cadre, sous son texte ; « Voir le détail » est à droite du titre. Sous « Avec nous », sur deux tiers, le dessin du hero (A pour « Sites web ») ; sous « Avant », sur un tiers (deux cinquièmes sous 1200 px), un dessin du problème, aux mêmes places, éteint. Tous deux sont au trait, en blanc sur le dégradé, que leurs surfaces assombrissent de 20 % (`mix-blend-mode: hard-light`). Chacun ne bouge que lorsqu'il est lui-même à l'écran, et son bloc pas recouvert par le suivant : `app/play-on-screen.tsx` pose alors `data-playing` sur le dessin. À chaque apparition, « Avant » repart du début et « Avec nous » de son résultat. Sans JavaScript ou en mouvement réduit, ils montrent leur image finale.
 - `app/globals.css` et `app/tokens.css` : les styles et les jetons d'Altum. Une exception : l'encre (`--color-ink`) est un gris très foncé teinté du violet du cœur, `#111016`, au lieu du noir pur d'Altum ; la valeur est recopiée dans `@property --fg` et dans `cal-brand` (`app/booking-drawer.tsx`).
 - `design/DESIGN.md` et `design/tokens.json` : le système de design d'Altum, qui fait autorité sur le style.
 - `app/booking-drawer.tsx` : le tiroir de réservation cal.com (Silk). L'événement est `CAL_LINK`, dans `app/content.ts`.
-- `app/booking-button.tsx` : le bouton « Parlons de votre site », avec la photo de Gaël (`public/gael.jpg`). Il ouvre le tiroir ; sans JavaScript, il mène au formulaire.
-- `app/qualification-form.tsx` : le formulaire, quatre écrans ; « Réserver » ouvre le tiroir avec le prénom, l'e-mail et les réponses déjà remplis.
+- `app/booking-button.tsx` : le bouton « Parlons de votre site », avec la photo de Gaël (`public/gael.jpg`). Il ouvre le tiroir ; sans JavaScript, il mène à `/contact`.
+- `app/qualification-form.tsx` : le formulaire de `/contact`, quatre écrans qui glissent l'un vers l'autre (`SLIDE`, 300 ms) ; « Réserver » ouvre le tiroir avec le prénom, l'e-mail et les réponses déjà remplis.
 - `app/menu-toggle.tsx` : le bouton du menu et son panneau.
 - `app/hero-fabric.tsx` : le tissu violet du hero, en WebGL sans dépendance. Deux réglages en tête du fichier : `CORNER_ONLY` le limite au coin en haut à droite (`true`) ou l'étend sur toute la largeur (`false`) ; `SHOW_HEART` affiche ou cache le cœur du logo dans la trame. Sans WebGL ou sans JavaScript, le fond reste blanc.
 - `app/logos.ts` : les deux logos du site, i♥Agency en lettres Switzer Semibold (i minuscule) et en Geist Serif, tracés par `design/logo-glyphs.py` depuis les polices. `app/logo-switcher.tsx` : le menu de réglages, en bas à droite, en production comme en développement, en quatre onglets : **DA**, **Hero**, **Métiers** et **À propos** (flèches gauche et droite d'un onglet à l'autre). Dans *DA*, la direction artistique : **Serif** (par défaut), logo et titres (`.h1`, `.h2`) en Geist Serif, du paquet `geist` de Vercel ; ou **Sans**, logo Switzer et titres en Inter Tight, comme le texte (`[data-da]`, cookie `iloveagency-da`, lu avant la peinture par le script de `<head>` de `app/layout.tsx`). Sans choix, le hero est le 04. Quand ces défauts changent, augmenter `DEFAULTS` dans `app/logo-switcher.tsx` : chaque navigateur oublie une fois sa DA, son hero et son bouton. En bas du menu, « Réinitialiser les réglages » efface tous ses cookies et recharge la page, qui revient aux défauts.

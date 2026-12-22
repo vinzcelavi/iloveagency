@@ -7,8 +7,8 @@ import { CTA, CTA_NOTE } from "./content";
 
 /**
  * The booking button: Gaël's photo, then the label over its note. It opens the
- * cal.com drawer; without JavaScript, or in a new tab, its link leads to the
- * form. `hero`: the hero's, the label alone (the photo and the note are on the
+ * cal.com drawer; without JavaScript, or in a new tab, its link leads to
+ * /contact. `hero`: the hero's, the label alone (the photo and the note are on the
  * card beside it), which can wear the graphite cloth (settings menu).
  */
 export function BookingButton({ hero = false }: { hero?: boolean }) {

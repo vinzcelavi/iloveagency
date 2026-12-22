@@ -1,4 +1,3 @@
-import { AgencyLogo } from "./agency-logo";
 import { BookingButton } from "./booking-button";
 import {
   ABOUT,
@@ -6,8 +5,6 @@ import {
   CLOSING,
   CTA_NOTE,
   FAQ,
-  FOOTER,
-  FORM,
   HERO,
   JOURNAL,
   LABELS,
@@ -16,26 +13,17 @@ import {
   SERVICES,
   TEAM,
   UI,
-  type Link,
 } from "./content";
 import { FaqSchema } from "./faq-schema";
 import { HeroFabric } from "./hero-fabric";
 import { HeroIllustrations } from "./hero-illustrations";
 import { HoldSheets } from "./hold-sheets";
 import { HEART, HEART_FOLD } from "./logos";
-import { MenuToggle } from "./menu-toggle";
+import { MaybeLink } from "./maybe-link";
 import { PlayOnScreen } from "./play-on-screen";
-import { QualificationForm } from "./qualification-form";
 import { SheetPicture } from "./sheet-illustrations";
-
-/** A link to a page that may not exist yet: no href, no link. */
-function MaybeLink({ link, className }: { link: Link; className?: string }) {
-  return (
-    <a className={className} href={link.href}>
-      {link.label}
-    </a>
-  );
-}
+import { SiteFooter } from "./site-footer";
+import { SiteHeader } from "./site-header";
 
 /** Grey stand-in for a missing picture: never a generated or found image. */
 function Placeholder({ ratio }: { ratio: string }) {
@@ -89,18 +77,8 @@ function Lines({ service }: { service: Service }) {
 export default function Home() {
   return (
     <>
-      {/* 1. The header floats over everything. The logo is drawn in two layers:
-          the letters are blended, so they invert by themselves; the heart sits
-          apart and keeps its violets. */}
-      <header className="header">
-        <a className="header-logo" href={`#${ANCHORS.top}`} aria-label={UI.logoLabel}>
-          <AgencyLogo className="logo logo-letters" letterColor="currentColor" capitals />
-        </a>
-        <div className="header-logo header-heart" aria-hidden="true">
-          <AgencyLogo className="logo logo-heart" capitals />
-        </div>
-        <MenuToggle />
-      </header>
+      {/* 1. */}
+      <SiteHeader home />
 
       <main id={ANCHORS.top}>
         {/* 2. First screen: everything at the bottom, under the light. */}
@@ -314,20 +292,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 7. Formulaire */}
-        <section className="section" id={ANCHORS.form} aria-labelledby="form-title">
-          <div className="split">
-            <p className="label">{LABELS.form}</p>
-            <div>
-              <h2 className="h2" id="form-title">
-                {FORM.title}
-              </h2>
-              <QualificationForm />
-            </div>
-          </div>
-        </section>
-
-        {/* 8. Le carnet: the client stories, a sheet per article. */}
+        {/* 7. Le carnet: the client stories, a sheet per article. */}
         <section className="section" id={ANCHORS.journal} aria-labelledby="journal-title">
           <div className="split">
             <h2 className="label" id="journal-title">
@@ -359,7 +324,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 9. FAQ: a group at a time, picked by radios dressed as the form's
+        {/* 8. FAQ: a group at a time, picked by radios dressed as the form's
             pills, rows between rules, an open one turns black. No JavaScript:
             every answer is in the HTML. */}
         <section className="section" aria-labelledby="faq-title">
@@ -404,7 +369,7 @@ export default function Home() {
           <FaqSchema />
         </section>
 
-        {/* 10. Fin de page: the violet comes back, full screen. */}
+        {/* 9. Fin de page: the violet comes back, full screen. */}
         <section className="closing violet on-dark" aria-labelledby="closing-title">
           <h2 className="h2" id="closing-title">
             {CLOSING.title}
@@ -413,39 +378,8 @@ export default function Home() {
         </section>
       </main>
 
-      {/* 11. Pied de page */}
-      <footer className="footer on-dark">
-        <div className="footer-inner">
-          <div className="split">
-            <div className="footer-body">
-              <p className="h4">{FOOTER.tagline}</p>
-              <nav className="footer-columns" aria-label={UI.footerNavLabel}>
-                {FOOTER.columns.map(({ title, links }) => (
-                  <div key={title}>
-                    <p className="h6">{title}</p>
-                    <ul>
-                      {links.map((link) => (
-                        <li key={link.label}>
-                          <MaybeLink link={link} />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </nav>
-              <div className="footer-legal">
-                <span>{FOOTER.copyright}</span>
-                {FOOTER.legal.map((link) => (
-                  <MaybeLink link={link} key={link.label} />
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="footer-logo">
-            <AgencyLogo letterColor="#ffffff" />
-          </div>
-        </div>
-      </footer>
+      {/* 10. */}
+      <SiteFooter />
     </>
   );
 }

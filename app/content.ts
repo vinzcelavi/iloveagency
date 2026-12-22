@@ -1,5 +1,5 @@
 /**
- * Home page copy, copied from the root site's app/content.ts and
+ * The site's copy, copied from the root site's app/content.ts and
  * app/fabrik-copy.ts (docs/TEXTES-ACCUEIL.md is generated from them), so that
  * every string matches word for word. Only the interface words at the end of
  * this file were written for this version.
@@ -10,13 +10,12 @@
 
 export type Link = { label: string; href?: string };
 
-/** Section ids every version must expose: the links below point at them. */
+/** Section ids of the home: the links below point at them, from any page. */
 export const ANCHORS = {
   top: "accueil",
   services: "services",
   redesign: "refonte",
   method: "methode",
-  form: "formulaire",
   journal: "carnet",
   about: "a-propos",
 } as const;
@@ -30,7 +29,7 @@ export const META = {
 
 export const CTA: Link = {
   label: "Parlons de votre site",
-  href: `#${ANCHORS.form}`,
+  href: "/contact",
 };
 
 /** Second line of the booking button. */
@@ -48,11 +47,11 @@ export const BOOKING = {
 };
 
 export const NAV: Link[] = [
-  { label: "Nos métiers", href: `#${ANCHORS.services}` },
-  { label: "Refonte de site", href: `#${ANCHORS.redesign}` },
-  { label: "À propos", href: `#${ANCHORS.about}` },
-  { label: "Méthode", href: `#${ANCHORS.method}` },
-  { label: "Le carnet", href: `#${ANCHORS.journal}` },
+  { label: "Nos métiers", href: `/#${ANCHORS.services}` },
+  { label: "Refonte de site", href: `/#${ANCHORS.redesign}` },
+  { label: "À propos", href: `/#${ANCHORS.about}` },
+  { label: "Méthode", href: `/#${ANCHORS.method}` },
+  { label: "Le carnet", href: `/#${ANCHORS.journal}` },
 ];
 
 /** Small links of the menu. Their addresses are still missing. */
@@ -200,8 +199,8 @@ export const REDESIGN = {
     },
   ],
   aside: "Votre site vous convient déjà ? On peut travailler uniquement le SEO et le GEO.",
-  /** Down to the form, which asks for the site's address. */
-  action: { label: "Montrez-nous votre site", href: `#${ANCHORS.form}` } satisfies Link,
+  /** To the form, which asks for the site's address. */
+  action: { label: "Montrez-nous votre site", href: "/contact" } satisfies Link,
 };
 
 /** "Qui fait le travail", Gaël's new block (block 5): no names, no photos.
@@ -288,6 +287,28 @@ export const FORM = {
     email: "E-mail",
     confirm: "Réserver",
   },
+};
+
+/** The /contact page, around FORM: its interface words, written for it. The
+ *  title is FORM's, the paragraph the hero's; the two facts come from ABOUT and
+ *  FOOTER. */
+export const CONTACT = {
+  meta: {
+    title: "Contacter iloveagency, agence web à Montpellier",
+    description:
+      "Dites-nous ce que vous voulez faire, puis choisissez un créneau. Premier échange offert, en visio et sans engagement.",
+  },
+  label: "Contact",
+  text: HERO.booking,
+  host: "Vous écrivez à Gaël.",
+  hostNote: "Fondateur d’iloveagency.",
+  facts: [
+    { label: "L’agence", text: "À Montpellier, et sur place dans l’Hérault et le Gard" },
+    { label: "Les clients", text: "France, Belgique et Suisse à distance" },
+  ],
+  step: (step: number, count: number) => `Étape ${step} sur ${count}`,
+  to: "À : Gaël",
+  errors: { firstName: "Indiquez votre prénom.", email: "Indiquez un e-mail valide." },
 };
 
 export const JOURNAL: {
@@ -491,9 +512,9 @@ export const FOOTER: {
     {
       title: "Agence",
       links: [
-        { label: "À propos", href: `#${ANCHORS.about}` },
-        { label: "Méthode", href: `#${ANCHORS.method}` },
-        { label: "Le carnet", href: `#${ANCHORS.journal}` },
+        { label: "À propos", href: `/#${ANCHORS.about}` },
+        { label: "Méthode", href: `/#${ANCHORS.method}` },
+        { label: "Le carnet", href: `/#${ANCHORS.journal}` },
       ],
     },
     {
@@ -517,13 +538,14 @@ export const FOOTER: {
 };
 
 /** Interface words of the root site (app/fabrik-copy.ts), plus those
- *  this version needs (closeMenu, pausePledges, faqTopics). */
+ *  this version needs (logoHome, closeMenu, pausePledges, faqTopics). */
 export const UI = {
   navLabel: "Navigation principale",
   footerNavLabel: "Plan du site",
   menu: "Menu",
   close: "Fermer",
   logoLabel: "iloveagency, retour en haut",
+  logoHome: "iloveagency, accueil",
   closeMenu: "Fermer le menu",
   pausePledges: "Arrêter le défilement des engagements",
   faqTopics: "Thèmes de la FAQ",
@@ -535,5 +557,4 @@ export const LABELS = {
   services: "Nos métiers",
   redesign: "Refonte de site",
   method: "Méthode",
-  form: "Formulaire",
 };

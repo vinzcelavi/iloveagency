@@ -1,0 +1,387 @@
+/* The /contact page: who reads the form on the left, the form in its card on
+   the right. Same tokens and rules as globals.css; the pills (.qf-option) are
+   there, shared with the FAQ. */
+
+.contact {
+  display: grid;
+  gap: var(--spacing-64) var(--spacing-100);
+  align-items: start;
+  padding: 148px var(--margin) var(--spacing-132);
+}
+
+.contact-side {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-32);
+}
+
+.contact-side .h2 {
+  max-width: 12em;
+}
+
+.contact-side .label + .h2 {
+  margin-top: calc(var(--spacing-16) - var(--spacing-32));
+}
+
+.contact-side .h6 {
+  max-width: 24rem;
+  line-height: 1.4;
+}
+
+/* Under a rule, as wide as the column. */
+.contact-host {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+  width: 100%;
+  margin-top: var(--spacing-12);
+  padding-top: var(--spacing-44);
+  border-top: var(--borderWidth-default) solid var(--tone-faint);
+}
+
+.contact-host img {
+  flex: none;
+  border-radius: 50%;
+}
+
+.contact-host p {
+  display: grid;
+  gap: var(--spacing-4);
+}
+
+.contact-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  width: 100%;
+}
+
+.contact-facts dd {
+  max-width: 16rem;
+  margin-top: var(--spacing-8);
+  line-height: 1.4;
+}
+
+/* ---------- The form ---------- */
+
+/* The card of the method's steps. */
+.qf {
+  min-width: 0;
+  padding: var(--spacing-32) var(--spacing-44) var(--spacing-44);
+  border-radius: var(--radius-default);
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px var(--fill-faint),
+    var(--shadow-media-2),
+    var(--shadow-media-3),
+    var(--shadow-media-4);
+}
+
+.qf-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-16) var(--spacing-8);
+}
+
+.qf-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-8);
+  width: 100%;
+}
+
+.qf-bar span {
+  height: var(--spacing-4);
+  border-radius: var(--radius-bullet);
+  overflow: clip;
+  background: var(--fill-faint);
+}
+
+.qf-bar span::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--violet);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--easing-base);
+}
+
+.qf-bar [data-done]::before {
+  transform: none;
+}
+
+/* The step that leaves lies over the new one, which gives the stage its height
+   (qualification-form.tsx animates it). Cut below, never on the sides: they
+   slide over the card's padding. */
+.qf-stage {
+  position: relative;
+  margin-top: var(--spacing-44);
+}
+
+.qf-stage[data-moving] {
+  overflow-x: visible;
+  overflow-y: clip;
+}
+
+.qf-panel {
+  display: grid;
+  gap: var(--spacing-16);
+}
+
+.qf-panel[data-move] {
+  --shift: 16px;
+  animation: qf-in var(--slide) var(--easing-base) both;
+}
+
+.qf-panel[data-move="out"] {
+  position: absolute;
+  inset: 0 0 auto;
+  animation-name: qf-out;
+}
+
+.qf[data-back] .qf-panel {
+  --shift: -16px;
+}
+
+@keyframes qf-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--shift));
+  }
+}
+
+@keyframes qf-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--shift)));
+  }
+}
+
+/* A short fade, in place. */
+@media (prefers-reduced-motion: reduce) {
+  .qf-panel[data-move] {
+    --shift: 0px !important;
+    animation-duration: 150ms;
+    animation-timing-function: linear;
+  }
+
+  .qf-bar span::before {
+    transition: none;
+  }
+}
+
+/* Clear of the header, with the progress bar in view. */
+.qf-title {
+  scroll-margin-top: 180px;
+}
+
+/* Focus is moved there by script, after a step: nothing to outline. */
+.qf-title:focus {
+  outline: none;
+}
+
+.qf-panel > :nth-child(3) {
+  margin-top: var(--spacing-16);
+}
+
+/* ---------- Fields ---------- */
+
+.qf-input {
+  width: 100%;
+  height: var(--spacing-64);
+  padding: 0;
+  border: 0;
+  border-bottom: var(--borderWidth-default) solid var(--tone-subtle);
+  border-radius: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--fontSize-h6);
+  transition:
+    border-color var(--duration-base) var(--easing-in),
+    box-shadow var(--duration-base) var(--easing-in);
+}
+
+/* The line is the focus ring: black, and twice as thick. */
+.qf-input:focus {
+  outline: none;
+  border-color: var(--fg);
+  box-shadow: 0 1px var(--fg);
+}
+
+.qf-input::placeholder {
+  color: var(--tone-subtle);
+  opacity: 1;
+}
+
+.qf-fields {
+  display: grid;
+  gap: var(--spacing-16);
+}
+
+.qf-field {
+  position: relative;
+}
+
+.qf-field .qf-input {
+  height: 72px;
+  padding-top: var(--spacing-24);
+}
+
+/* In the field, on its text's line, then small above it. */
+.qf-field label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  height: 72px;
+  padding-top: var(--spacing-24);
+  color: var(--tone-subtle);
+  font-size: var(--fontSize-h6);
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform 200ms var(--easing-base);
+}
+
+.qf-field .qf-input:is(:focus, :not(:placeholder-shown), :autofill) + label {
+  transform: translateY(-14px) scale(0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qf-field label {
+    transition: none;
+  }
+}
+
+/* Unfolds under its field. Hidden rather than removed, so that it can fold. */
+.qf-error {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 200ms var(--easing-base),
+    opacity 200ms var(--easing-in),
+    visibility 200ms;
+}
+
+.qf-error[data-shown] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.qf-error p {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-height: 0;
+  overflow: hidden;
+  font-size: var(--fontSize-button-small);
+  /* Its room, rather than a padding, which would keep the row from closing. */
+  line-height: 2.25rem;
+}
+
+.qf-error p::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qf-error {
+    transition: none;
+  }
+}
+
+/* ---------- The buttons ---------- */
+
+.qf-end {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-24);
+  margin-top: var(--spacing-44);
+}
+
+.qf-back,
+.qf-leave {
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tone-subtle);
+  font: inherit;
+  cursor: pointer;
+}
+
+.qf-back {
+  margin-right: auto;
+}
+
+:is(.qf-back, .qf-leave):hover {
+  color: var(--fg);
+}
+
+.qf-leave {
+  --shift: 0px;
+  animation: qf-in var(--slide) var(--easing-in);
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.qf-next {
+  flex-direction: row;
+  gap: var(--spacing-12);
+  min-width: 160px;
+}
+
+/* No "Retour" on the first step, no button on the third: they fade, and the row
+   keeps its height. */
+:is(.qf-back, .qf-next) {
+  transition:
+    opacity var(--duration-base) var(--easing-in),
+    visibility var(--duration-base);
+}
+
+:is(.qf-back, .qf-next)[data-hidden] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (min-width: 992px) {
+  .contact {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .contact {
+    padding-block: 120px var(--spacing-80);
+  }
+
+  .qf {
+    padding: var(--spacing-24);
+  }
+
+  .qf-next {
+    min-width: 0;
+  }
+
+  /* "Je n'en ai pas encore" does not fit between the two: a row of its own. */
+  .qf-end {
+    flex-wrap: wrap;
+    gap: var(--spacing-8) var(--spacing-24);
+  }
+
+  .qf-leave {
+    order: -1;
+    width: 100%;
+    text-align: right;
+  }
+}
