@@ -56,6 +56,28 @@ export default function Applications() {
           </div>
         </section>
 
+        {/* 5. Étude de cas: on the page's black, the pictures in the shapes they
+            will have, computers and phones at the same height. */}
+        <div className="dark-stretch">
+          <section className="section" aria-labelledby="story-title">
+            <SectionHead id="story-title" label={APPS.story.label} title={APPS.story.title} />
+            <ol className="story">
+              {APPS.story.steps.map(({ title, device }, index) => (
+                <li className={`story-${device}`} key={title}>
+                  <div className="placeholder" aria-hidden="true" />
+                  <h3 className="h4">
+                    <span className="label" aria-hidden="true">
+                      0{index + 1}
+                    </span>
+                    {title}
+                  </h3>
+                  <p className="subtle">{APPS.story.text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+
         {/* 12. */}
         <Closing title={APPS.closing} cta={APPS.cta} />
       </main>

@@ -1240,3 +1240,9 @@ Enchaînée sur la session précédente, à la demande de Vincent : il n'a donc 
 
 - Quatre cartes, deux par deux sous 1200 px, une par ligne au téléphone. Chacune dit à qui le produit sert et ce qu'il remplace.
 - Quatre points entre filets, sans image : la suite de la page en a beaucoup.
+
+### Point 3 : l'étude de cas (fait)
+
+- Une liste ordonnée, entière à l'écran, sans JavaScript : ordinateur et téléphone, téléphone et ordinateur, puis un ordinateur seul sur toute la largeur. Dans une même rangée, les deux images ont la même hauteur.
+- Sous 992 px, les deux téléphones se suivent côte à côte, entre les ordinateurs.
+- Les carrés sont à 14 % de blanc sur le noir de la page : ceux des sections claires s'y perdaient.

@@ -715,6 +715,20 @@ export const APPS = {
       },
     ],
   },
+  /** Waiting words, until a project can be told. `device`: the shape of the
+   *  picture to come. */
+  story: {
+    label: "Étude de cas",
+    title: PROOF.works.name,
+    text: "À raconter, en deux phrases.",
+    steps: [
+      { title: "L’idée", device: "computer" },
+      { title: "Les utilisateurs", device: "phone" },
+      { title: "Les écrans", device: "phone" },
+      { title: "Le développement", device: "computer" },
+      { title: "La mise en ligne", device: "computer" },
+    ],
+  },
   closing: "Un outil vous manque ? On vous dit par où commencer.",
 };
 

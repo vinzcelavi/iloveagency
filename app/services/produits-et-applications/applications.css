@@ -28,11 +28,70 @@
   line-height: 1.4;
 }
 
+/* ---------- 5. Étude de cas ---------- */
+
+/* A computer beside a phone, then a phone beside a computer, then a computer
+   alone. The outer columns are a phone's width, 9:19.5, at the height that a
+   16:10 screen has over the two others. */
+.story {
+  display: grid;
+  grid-template-columns: 19fr 46fr 19fr;
+  gap: var(--spacing-100) var(--gutter);
+  margin: var(--spacing-132) var(--margin) 0;
+}
+
+.story li {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: var(--spacing-12);
+}
+
+.story-computer {
+  grid-column: span 2;
+}
+
+.story-computer:last-child {
+  grid-column: 1 / -1;
+}
+
+/* Lighter than the other stand-ins, which sink into the black. */
+.story .placeholder {
+  margin-bottom: var(--spacing-12);
+  background: color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+.story-computer .placeholder {
+  aspect-ratio: 16 / 10;
+}
+
+.story h3 {
+  display: grid;
+  gap: var(--spacing-12);
+}
+
 /* ---------- Below 1200px ---------- */
 
 @media (max-width: 1199px) {
   .products .steps {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Below 992px ---------- */
+
+/* The two phones side by side, between the computers. */
+@media (max-width: 991px) {
+  .story {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--spacing-64);
+  }
+
+  .story-computer:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .story-phone .placeholder {
+    aspect-ratio: 9 / 19.5;
   }
 }
 
@@ -48,6 +107,10 @@
   }
 
   .needs {
+    margin-top: var(--spacing-64);
+  }
+
+  .story {
     margin-top: var(--spacing-64);
   }
 }
