@@ -1336,12 +1336,13 @@ button.button:hover {
    the end of the hero, a violet halo that whitens against it, a clear-cut edge.
    At the other end, the same one upside down. It only grows and shrinks
    (`scaleY`) from the stretch's edge, with the scroll: flat, it is out of sight.
-   Without support, or with reduced motion, the edges are straight. */
+   Without support, without JavaScript (the header could not follow) or with
+   reduced motion, the edges are straight. */
 .horizon {
   display: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   @supports (animation-timeline: view()) {
     .night {
       view-timeline: --night;
