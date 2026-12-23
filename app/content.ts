@@ -616,6 +616,36 @@ export const WEBSITES = {
       ...REDESIGN.points.slice(2),
     ],
   },
+  /** Waiting words, as long as the clients' are missing. */
+  voices: {
+    label: "Témoignages",
+    title: "Ce qu’en disent nos clients.",
+    quote: "Citation à venir.",
+    name: "Nom",
+    role: "Rôle, entreprise",
+  },
+  works: {
+    label: "Réalisations",
+    title: "Quelques sites qu’on a faits.",
+    name: "Nom du projet",
+    text: "Ce qu’on a fait, en une ligne.",
+  },
+  /** The home's first group, then two questions answered by TEAM. */
+  faq: {
+    title: [`${FAQ.groups[0].title} :`, FAQ.title[1]],
+    items: [
+      ...FAQ.groups[0].items,
+      {
+        question: "Qui va travailler sur notre site ?",
+        answer:
+          "Ceux que vous rencontrez au premier rendez-vous, sans commercial entre vous et nous. Une personne s’occupe du design et du développement, une autre de votre message, de vos pages et de votre visibilité. Notre réseau nous rejoint quand le projet demande d’autres compétences.",
+      },
+      {
+        question: "À qui appartiendra le site ?",
+        answer: "À vous. Le code et les données sont à votre nom.",
+      },
+    ],
+  },
 };
 
 export const FOOTER: {

@@ -182,6 +182,54 @@
   height: var(--spacing-44);
 }
 
+/* ---------- 8. Témoignages ---------- */
+
+.voices .avatar {
+  width: 96px;
+  height: 96px;
+}
+
+.voices li > :last-child {
+  display: grid;
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-24);
+}
+
+/* ---------- 9. Réalisations ---------- */
+
+.works {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-64) var(--gutter);
+  margin: var(--spacing-100) var(--margin) 0;
+}
+
+.works li {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: var(--spacing-12);
+}
+
+/* As tall as the two others together. */
+.works li:first-child {
+  grid-row: span 2;
+}
+
+.works .placeholder {
+  margin-bottom: var(--spacing-12);
+}
+
+.works li:not(:first-child) .placeholder {
+  aspect-ratio: 4 / 3;
+}
+
+/* ---------- 10. FAQ ---------- */
+
+/* The frame has its own rule above. */
+.faq-list > :first-child {
+  border-top: 0;
+}
+
 /* ---------- Phone ---------- */
 
 @media (max-width: 767px) {
@@ -248,5 +296,14 @@
 
   .tools li {
     padding-block: var(--spacing-16);
+  }
+
+  .works {
+    grid-template-columns: 1fr;
+    margin-top: var(--spacing-64);
+  }
+
+  .works li:first-child .placeholder {
+    aspect-ratio: 4 / 3;
   }
 }

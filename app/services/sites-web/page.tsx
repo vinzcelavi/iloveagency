@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { BookingButton } from "../../booking-button";
 import { BookingRow } from "../../booking-row";
 import { Closing } from "../../closing";
-import { SERVICES, WEBSITES } from "../../content";
+import { FAQ, SERVICES, WEBSITES } from "../../content";
+import { FaqItem } from "../../faq-item";
 import { HEART, HEART_FOLD } from "../../logos";
 import { Placeholder } from "../../placeholder";
 import { SiteFooter } from "../../site-footer";
@@ -26,6 +28,9 @@ function SectionHead({ id, label, title }: { id: string; label: string; title: s
 
 /** The clients' logos to come: their widths, in units of their height. */
 const LOGOS = [3.4, 4.6, 2.8, 5.2, 3.8, 4.2];
+
+/** How many grey cards wait for a testimonial, and for a project. */
+const WAITING = [1, 2, 3];
 
 /** /services/sites-web: the first métier, on its own page. Every picture is still
  *  a grey stand-in. */
@@ -156,6 +161,68 @@ export default function Websites() {
             </ul>
             <div className="redesign-side">
               <Placeholder ratio="4 / 5" />
+            </div>
+          </div>
+        </section>
+
+        {/* 8. Témoignages: the cards of "À propos", all grey. */}
+        <section className="section" aria-labelledby="voices-title">
+          <div className="split">
+            <p className="label">{WEBSITES.voices.label}</p>
+            <div>
+              <h2 className="h2" id="voices-title">
+                {WEBSITES.voices.title}
+              </h2>
+              <ul className="steps people voices">
+                {WAITING.map((n) => (
+                  <li key={n}>
+                    <span className="placeholder avatar" aria-hidden="true" />
+                    <p className="h4">{WEBSITES.voices.quote}</p>
+                    <p>
+                      {WEBSITES.voices.name}
+                      <span className="subtle">{WEBSITES.voices.role}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 9. Réalisations: a large one, two small ones, without frames. */}
+        <section className="section" aria-labelledby="works-title">
+          <SectionHead id="works-title" label={WEBSITES.works.label} title={WEBSITES.works.title} />
+          <ul className="works">
+            {WAITING.map((n) => (
+              <li key={n}>
+                <div className="placeholder" aria-hidden="true" />
+                <h3 className="h4">{WEBSITES.works.name}</h3>
+                <p className="subtle">{WEBSITES.works.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* 10. FAQ: a single group, so no tabs; no schema either, the home's has
+            these answers. */}
+        <section className="section" aria-labelledby="faq-title">
+          <p className="label faq-label">{FAQ.label}</p>
+          <div className="frame">
+            <div className="frame-side">
+              <div className="faq-side">
+                <h2 className="h2" id="faq-title">
+                  <span className="unit">{WEBSITES.faq.title[0]}</span> {WEBSITES.faq.title[1]}
+                </h2>
+                <div className="faq-more">
+                  <p>{FAQ.more}</p>
+                  <BookingButton />
+                </div>
+              </div>
+            </div>
+            <div className="faq-list">
+              {WEBSITES.faq.items.map((item) => (
+                <FaqItem {...item} key={item.question} />
+              ))}
             </div>
           </div>
         </section>

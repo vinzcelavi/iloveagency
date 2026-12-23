@@ -1154,3 +1154,9 @@ Branche `afk/2026-12-23-page-sites-web`, créée depuis le `main` local (`8a83ac
 - Déroulé : une liste ordonnée, une ligne par étape, dans les tiers de la page : l'étape, « De notre côté », « De votre côté ». Le cœur et la puce vide des blocs métiers les distinguent, avec la place et le ton. Au téléphone, l'un sous l'autre.
 - Outils : six noms en deux colonnes. Développement : quatre points, dont deux par référence à `REDESIGN`, et un carré gris en hauteur.
 - Un cinquième point, « Le suivi », a été écrit puis retiré : il répétait le déroulé.
+
+### Point 4 : témoignages, réalisations, FAQ, fin de page (fait)
+
+- Témoignages : les cartes d'« À propos », un rond gris et des textes d'attente. Réalisations : une grande image et deux petites, sans cadre ni lien.
+- FAQ : les sept questions du groupe « Refaire son site », par référence, et deux nouvelles dont la réponse est dans `TEAM`. Ni onglets, ni `FaqSchema`.
+- Fin de page : `app/closing.tsx`, sans variante.

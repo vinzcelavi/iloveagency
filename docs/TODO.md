@@ -87,7 +87,7 @@
 - [x] **Route, morceaux partagés et hero** : `/services/sites-web`, ses deux liens d'entrée, le haut de page dans le dégradé du métier. (fait en AFK : quatre morceaux sortis de l’accueil, resté identique ; en-tête blanc dès le HTML)
 - [x] **Logos clients, types de sites, ce qui est compris**. (fait en AFK : une bande de six, trois cartes, trois listes entre filets)
 - [x] **Déroulé du projet, outils, développement**. (fait en AFK : cinq étapes en trois colonnes sur fond sombre, six outils entre filets, quatre points et un grand carré)
-- [ ] **Témoignages, réalisations, FAQ, fin de page**.
+- [x] **Témoignages, réalisations, FAQ, fin de page**. (fait en AFK : trois cartes, une grande image et deux petites, neuf questions, la fin de page de l’accueil)
 - [ ] **Vérifications**, `README.md`, `design/DESIGN.md` et journal.
 
 ## La page Produits et applications (brief : [AFK-PAGE-APPLICATIONS.md](AFK-PAGE-APPLICATIONS.md))
