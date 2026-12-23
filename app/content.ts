@@ -583,25 +583,33 @@ export const WEBSITES = {
       },
     ],
   },
-  /** METHOD's three steps, told in five: what we do, then the client's part. */
+  /** METHOD's three steps, told in five: what we do, then the client's part. No
+   *  weeks: the quote has the schedule, as the FAQ says. */
   process: {
     label: "Déroulé du projet",
     title: METHOD.title,
     us: "De notre côté",
     you: "De votre côté",
+    approve: "Vous validez",
+    facts: [CTA_NOTE, "Calendrier écrit dans le devis"],
     steps: [
       {
         title: "Premier échange",
+        lane: "On fait le point",
         us: "On regarde votre site et vos outils, et on vous dit par où commencer.",
         you: "Vous nous parlez de vos clients et de vos objectifs. En visio, sans engagement.",
       },
       {
         title: "Devis",
+        lane: "On chiffre",
+        approval: "le devis",
         us: "On chiffre le projet, avec ce qui est compris et le calendrier.",
         you: "Vous recevez un devis détaillé avant de vous engager.",
       },
       {
         title: "Textes et design",
+        lane: "On construit",
+        approval: "les textes et le design",
         us: "On travaille votre message et on dessine vos pages, sur téléphone comme sur ordinateur.",
         you: "Vous validez les textes et le design avant le développement.",
       },
@@ -612,6 +620,7 @@ export const WEBSITES = {
       },
       {
         title: "Mise en ligne et suivi",
+        lane: "On suit",
         us: "On met le site en ligne, puis on regarde ce qui fonctionne et on corrige.",
         you: "Vos équipes sont formées pour modifier le site.",
       },
@@ -753,12 +762,15 @@ export const APPS = {
     steps: [
       {
         title: "Premier échange",
+        lane: WEBSITES.process.steps[0].lane,
         us: "On regarde les outils et les fichiers que vous utilisez, et on vous dit par où commencer.",
         you: WEBSITES.process.steps[0].you,
       },
       WEBSITES.process.steps[1],
       {
         title: "Cadrage et design",
+        lane: WEBSITES.process.steps[2].lane,
+        approval: "le design",
         us: "On cadre le besoin, puis on dessine les écrans.",
         you: "Vous validez le design avant le développement.",
       },
@@ -769,6 +781,7 @@ export const APPS = {
       },
       {
         title: "Mise en ligne et suivi",
+        lane: WEBSITES.process.steps[4].lane,
         us: "On met l’application en ligne, puis on regarde ce qui fonctionne et on corrige.",
         you: "Vous nous dites ce qui manque et ce qui gêne, à l’usage.",
       },

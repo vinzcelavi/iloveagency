@@ -1865,7 +1865,8 @@ ol.fading .subtle {
   cursor: pointer;
 }
 
-.qf-option input {
+.qf-option input,
+.timeline-bar input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
@@ -1877,7 +1878,8 @@ ol.fading .subtle {
   color: var(--bg);
 }
 
-.qf-option:has(input:focus-visible) {
+.qf-option:has(input:focus-visible),
+.timeline-bar:has(input:focus-visible) {
   outline: var(--borderWidth-thick) solid var(--fg);
   outline-offset: 3px;
 }
@@ -1950,7 +1952,8 @@ ol.fading .subtle {
    focus as visible: there, a focused tab always comes from the keyboard. The
    test only passes in WebKit, Safari's system font. */
 @supports (font: -apple-system-body) {
-  .faq-tabs .qf-option:has(input:focus) {
+  .faq-tabs .qf-option:has(input:focus),
+  .timeline-bar:has(input:focus) {
     outline: var(--borderWidth-thick) solid var(--fg);
     outline-offset: 3px;
   }
