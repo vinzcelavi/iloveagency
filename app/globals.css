@@ -1592,7 +1592,7 @@ button.button:hover {
   max-width: 20rem;
 }
 
-.rows li {
+.rows > li {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: baseline;
@@ -1601,7 +1601,7 @@ button.button:hover {
   border-top: var(--borderWidth-default) solid var(--tone-faint);
 }
 
-.rows li:last-child {
+.rows > li:last-child {
   border-bottom: var(--borderWidth-default) solid var(--tone-faint);
 }
 
@@ -2477,7 +2477,7 @@ button.button:hover {
     margin-top: var(--spacing-32);
   }
 
-  .rows li {
+  .rows > li {
     grid-template-columns: 1fr;
   }
 
@@ -2498,7 +2498,7 @@ button.button:hover {
     padding-right: 0;
   }
 
-  .rows li {
+  .rows > li {
     gap: var(--spacing-12);
   }
 

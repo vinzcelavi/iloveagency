@@ -49,6 +49,59 @@
   background: var(--color-fill-faint);
 }
 
+/* ---------- 2. Logos ---------- */
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-32) var(--spacing-44);
+  padding: var(--spacing-80) var(--margin) 0;
+}
+
+.logos .placeholder {
+  width: auto;
+  height: var(--spacing-32);
+  border-radius: var(--spacing-4);
+}
+
+/* ---------- 3. Types de sites ---------- */
+
+/* Close enough to the logos to follow from the hero. */
+.kinds {
+  --section-space: 200px;
+}
+
+.kinds .steps {
+  margin-inline: var(--margin);
+}
+
+.kinds .steps .placeholder {
+  margin-bottom: var(--spacing-24);
+}
+
+/* ---------- 4. Ce qui est compris ---------- */
+
+.included {
+  margin-top: var(--spacing-100);
+}
+
+.included .bullets {
+  display: grid;
+  gap: var(--spacing-12);
+  line-height: 1.4;
+}
+
+/* Level with the first line, however many there are. */
+.included .bullets li {
+  align-items: baseline;
+  text-wrap: pretty;
+}
+
+.included .bullets li::before {
+  translate: 0 -1px;
+}
+
 /* ---------- Phone ---------- */
 
 @media (max-width: 767px) {
@@ -67,5 +120,26 @@
   .service-hero-picture {
     margin-top: var(--spacing-64);
     aspect-ratio: 3 / 4;
+  }
+
+  /* Two rows of three. */
+  .logos {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-items: center;
+    gap: var(--spacing-24);
+    padding-top: var(--spacing-64);
+  }
+
+  .logos .placeholder {
+    height: 20px;
+  }
+
+  .kinds {
+    --section-space: 120px;
+  }
+
+  .included {
+    margin-top: var(--spacing-64);
   }
 }

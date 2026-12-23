@@ -1142,3 +1142,9 @@ Branche `afk/2026-12-23-page-sites-web`, créée depuis le `main` local (`8a83ac
 - Sans JavaScript, l'en-tête de cette page reste en haut, sur le hero, au lieu de suivre le défilement : rien ne pourrait changer sa couleur.
 - La carte de Gaël est plus sombre que le dégradé (encre à 20 %), comme les dessins des blocs : en blanc à 10 %, comme en fin de page, son texte perdait en contraste.
 - Vérifié : accueil et `/contact` identiques à `main` (HTML, styles calculés, pixels), dans Chromium et WebKit, hors les deux liens.
+
+### Point 2 : logos clients, types de sites, ce qui est compris (fait)
+
+- Logos : six rectangles fixes, de largeurs différentes ; deux rangs de trois au téléphone.
+- Types de sites : les cartes de la méthode, un carré gris à la place du numéro. Ce qui est compris : trois lignes entre filets, une liste à puces dans chacune.
+- `app/globals.css` : `.rows li` devient `.rows > li`, pour qu'une liste puisse tenir dans une ligne. L'accueil ne change pas.

@@ -516,6 +516,56 @@ export const WEBSITES = {
     title: "Un site clair, à votre image, qui\u00a0mène à la prise de contact.",
     text: "On refait votre site en une fois : le message, le design, la technique et le référencement. Et si vous n’en avez pas encore, on construit les premières pages.",
   },
+  /** The three kinds of clients of the FAQ and of the form. */
+  kinds: {
+    label: "Types de sites",
+    title: "Pour les entreprises qui comptent sur leur site pour trouver des clients.",
+    items: [
+      {
+        title: "PME",
+        text: "Le site existe, mais il amène peu de demandes. On clarifie votre offre, et le parcours mène à la prise de contact.",
+      },
+      {
+        title: "Start-up ou éditeur SaaS",
+        text: "On comprend en quelques secondes ce que fait votre produit, et pour qui. On a monté des SaaS de A à Z, et on applique les mêmes méthodes.",
+      },
+      {
+        title: "Cabinet ou société de services",
+        text: "Vos services, expliqués dans des pages qui répondent aux vraies recherches de vos clients.",
+      },
+    ],
+  },
+  included: {
+    label: "Ce qui est compris",
+    title: "Le site en entier, SEO et GEO compris.",
+    lists: [
+      {
+        title: "Message et contenus",
+        items: [
+          "Ce que vous vendez, et à qui, compris en quelques secondes",
+          "Les textes, réécrits quand il le faut",
+          "Les contenus utiles de votre site actuel, conservés",
+        ],
+      },
+      {
+        title: "Design",
+        items: [
+          "Dessiné pour vous, à votre image",
+          "Sur téléphone comme sur ordinateur",
+          "Un parcours qui mène à la prise de contact",
+        ],
+      },
+      {
+        title: "Développement et mise en ligne",
+        items: [
+          "Des pages rapides, que Google et les IA peuvent lire",
+          "Chaque ancienne adresse redirigée vers la nouvelle",
+          "Votre site actuel en ligne jusqu’à la bascule",
+          "L’indexation et les positions, surveillées ensuite",
+        ],
+      },
+    ],
+  },
 };
 
 export const FOOTER: {

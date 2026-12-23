@@ -85,7 +85,7 @@
 ## La page Sites web (brief : [AFK-PAGE-SITES-WEB.md](AFK-PAGE-SITES-WEB.md))
 
 - [x] **Route, morceaux partagés et hero** : `/services/sites-web`, ses deux liens d'entrée, le haut de page dans le dégradé du métier. (fait en AFK : quatre morceaux sortis de l’accueil, resté identique ; en-tête blanc dès le HTML)
-- [ ] **Logos clients, types de sites, ce qui est compris**.
+- [x] **Logos clients, types de sites, ce qui est compris**. (fait en AFK : une bande de six, trois cartes, trois listes entre filets)
 - [ ] **Déroulé du projet, outils, développement**.
 - [ ] **Témoignages, réalisations, FAQ, fin de page**.
 - [ ] **Vérifications**, `README.md`, `design/DESIGN.md` et journal.
