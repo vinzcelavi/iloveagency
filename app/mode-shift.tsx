@@ -52,6 +52,8 @@ const PARTS = ".sheet, .sheet-foot, .sheet-picture, .service-hero .booking-butto
    the header is white over them, as over the métiers. */
 const TILES = ':root:not([data-cards="flat"], [data-cards="steps"]) .tiles li';
 
+const LIGHT_GROUND = ".hero, .service-hero, .horizon";
+
 /**
  * Altum's signature, on the métier pages: the whole page goes black while a dark
  * stretch fills the middle of the screen, then white again. Only the body class
@@ -72,7 +74,9 @@ export function ModeShift() {
     const logo = middle(".header-logo");
     const stops = [
       watchPoint([50, 50], "mode-dark", ".dark-stretch"),
-      watchPoint(logo, "header-hero", ".hero, .service-hero"),
+      // The horizon's halo is as light as the hero it covers, its planet is not.
+      watchPoint(logo, "header-hero", LIGHT_GROUND, `${LIGHT_GROUND}, .horizon-dark`),
+      watchPoint(logo, "header-violet", ".horizon-violet"),
       watchPoint(logo, "header-metiers", `.sheets, ${TILES}`, ".sheets, .tiles li"),
       watchPoint(logo, "logo-bright", LIGHT, PARTS),
       watchPoint(middle(".menu-pill"), "menu-bright", LIGHT, PARTS),

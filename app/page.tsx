@@ -72,9 +72,15 @@ function Lines({ service }: { service: Service }) {
 }
 
 /** The arc and its halo, over an edge of the dark stretch; the scroll moves it
- *  (globals.css). */
+ *  (globals.css). Inside, what the header has to know (mode-shift.tsx): where the
+ *  violets are, and where the ground is dark. */
 function Horizon({ side }: { side: "rise" | "set" }) {
-  return <div className={`horizon horizon-${side}`} aria-hidden="true" />;
+  return (
+    <div className={`horizon horizon-${side}`} aria-hidden="true">
+      <div className="horizon-violet" />
+      <div className="horizon-dark" />
+    </div>
+  );
 }
 
 export default function Home() {

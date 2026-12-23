@@ -1365,3 +1365,9 @@ Prochaines étapes : relire les textes des deux pages, puis fusionner cette bran
 - Le même élément, retourné par `scale: 1 -1` sous le bord bas, 65 % de l'écran de haut, joué à l'envers et régulièrement.
 - Il ne finit de s'aplatir que 30 % d'écran après être sorti par le haut : plat, son halo s'éteindrait avant d'atteindre l'en-tête.
 - L'espace au-dessus de « Qui fait le travail » passe à la moitié de l'écran au moins (`max(320px, 50svh)`, 148 px au téléphone sans horizon). Le halo reste à 19 px au moins du libellé (320 × 640), 26 à 1440 × 900.
+
+### Point 4, l'en-tête sur les deux horizons : fait
+
+- Fichiers : `app/mode-shift.tsx`, `app/globals.css`, `app/page.tsx`. Toujours `watchPoint`, avec deux repères invisibles dans l'horizon, qui grandissent avec lui : `.horizon-dark` (jusqu'au bord de la planète, à l'aplomb du logo) et `.horizon-violet` (du halo à l'encre pure).
+- Encre sur le halo, blanc sur la planète, sans `difference` tant qu'il reste du violet sous le logo ou « Menu ». Une première version la reprenait trop tôt : le « i » virait à l'olive au téléphone.
+- Le cœur, violet sur violet, prend la couleur des lettres, en deux tons, comme sur les blocs métiers.
