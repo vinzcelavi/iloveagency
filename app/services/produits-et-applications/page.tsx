@@ -144,7 +144,7 @@ export default function Applications() {
         <ServiceFaq {...APPS.faq} cta={APPS.cta} />
 
         {/* 12. */}
-        <Closing title={APPS.closing} cta={APPS.cta} />
+        <Closing {...APPS.closing} cta={APPS.cta} />
       </main>
 
       <SiteFooter />

@@ -498,9 +498,11 @@ export const FAQ: {
   ],
 };
 
-/** Gaël's V2 (block 10): the headline, then the booking pill. */
+/** Gaël's V2 (block 10): the headline, what the FAQ says of the first call, then
+ *  the booking pill. */
 export const CLOSING = {
   title: "Votre site peut faire mieux. On vous montre comment.",
+  text: "On ouvre votre site ensemble, en\u00a0visio, et on vous dit par où commencer.",
 };
 
 /** The métiers' pages' waiting words, as long as the clients' are missing. */
@@ -834,7 +836,10 @@ export const APPS = {
       FAQ.groups[3].items[2],
     ],
   },
-  closing: "Un outil vous manque ? On vous dit par où commencer.",
+  closing: {
+    title: "Un outil vous manque ? On vous dit par où commencer.",
+    text: "On regarde ensemble, en\u00a0visio, les outils et les fichiers que vous utilisez.",
+  },
 };
 
 export const FOOTER: {

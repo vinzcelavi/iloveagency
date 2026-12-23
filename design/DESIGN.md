@@ -153,7 +153,7 @@ SVG et CSS, sans image ni JavaScript (`app/hero-illustrations.tsx`, `app/sheet-i
 
 ### Bloc de fin
 
-Plein écran (`100svh`), sur un **dégradé maillé violet** : des nappes douces de violet, les plus claires en haut à gauche, qui s'enfoncent dans le foncé en bas à droite, dimensionnées sur l'écran pour rester rondes sur téléphone. Un tissu violet foncé (`app/closing-fabric.tsx`) tient le coin haut gauche ; un voile assombrit le bord gauche et le bas. Au centre : le titre en `h2` blanc (7,9:1 au moins), la carte de Gaël en clair sur sombre et le bouton tissu nacré.
+Plein écran (`100svh`), sur un **dégradé maillé violet** : des nappes douces de violet, les plus claires en haut à gauche, qui s'enfoncent dans le foncé en bas à droite, dimensionnées sur l'écran pour rester rondes sur téléphone. Un tissu violet foncé (`app/closing-fabric.tsx`) tient le coin haut gauche ; un voile assombrit le bord gauche et le bas. Au centre : le titre en `h2` blanc (7,1:1 au moins), à l'interligne `1.1` ; une phrase en `h6`, à 88 % de `--fg` (6,5:1 au moins) ; la carte de Gaël en clair sur sombre et le bouton tissu nacré.
 
 ### Pied de page
 
@@ -204,4 +204,4 @@ En bas à droite, en production aussi, le temps de faire les choix : quatre ongl
 
 - **Altum** (altum-template.webflow.io, gabarit Webflow de BYQ) a donné les jetons (`design/tokens.json`), les tailles, les espacements, la grille en tiers, le basculement de mode, les blocs qui basculent au défilement et le défilant. Ses photos, ses textes et son logo n'ont pas été repris. La première version de ce fichier décrivait Altum seul : elle est dans l'historique git (`f20e739`).
 - **Mesuré à la main sur Altum**, à 390 px : les tailles mobiles ci-dessus ; l'interlettrage des libellés (`0.0625em`, pas `0.0833em`) ; la hauteur des boutons (67 px, 48 px, 36 px sur téléphone).
-- **Contrastes mesurés** sur le site, au point le plus clair sous le texte : bouton tissu 5,6:1, titre du bloc de fin 7,9:1, eyebrow du hero 04 3,7:1 à 1 440 px (2,5:1 là où le tissu est le plus sombre, à 1 024 px).
+- **Contrastes mesurés** sur le site, au point le plus clair sous le texte : bouton tissu 5,6:1, titre du bloc de fin 7,1:1, eyebrow du hero 04 3,7:1 à 1 440 px (2,5:1 là où le tissu est le plus sombre, à 1 024 px).

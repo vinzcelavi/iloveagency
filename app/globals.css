@@ -2053,8 +2053,21 @@ ol.fading .subtle {
   text-align: center;
 }
 
+.closing .heading {
+  justify-items: center;
+  gap: var(--spacing-24);
+}
+
 .closing .h2 {
   max-width: 14em;
+  /* The h2's line height of 1 sets these two lines tight. */
+  line-height: 1.1;
+}
+
+/* Lighter than elsewhere: on the violet, the grey sinks. */
+.closing .subtle {
+  color: var(--tone-medium);
+  text-wrap: balance;
 }
 
 /* The cloth (closing-fabric.tsx), over the mesh and under the veil,
