@@ -1745,6 +1745,56 @@ button.button:hover {
   background: var(--bg);
 }
 
+/* On the home page the grey fades out before the words, as in the products' steps
+   (applications.css). */
+.steps.fading li {
+  background: linear-gradient(var(--fill-faint), transparent calc(100% - 96px));
+}
+
+/* The method's three steps do climb: each one higher than the last, its lead and
+   its number at the top, its text at the foot. */
+ol.fading {
+  grid-template-rows: auto;
+  align-items: end;
+}
+
+ol.fading li {
+  --step: 0;
+  grid-row: auto;
+  grid-template: auto 1fr / 1fr auto;
+  gap: var(--spacing-32) var(--spacing-8);
+  align-items: start;
+  min-height: calc(var(--first, 300px) + var(--step) * 88px);
+}
+
+/* Its columns are narrow: the first text takes more lines. */
+@media (max-width: 1199px) {
+  ol.fading {
+    --first: 412px;
+  }
+}
+
+ol.fading li:nth-child(2) {
+  --step: 1;
+}
+
+ol.fading li:nth-child(3) {
+  --step: 2;
+}
+
+ol.fading .label {
+  grid-area: 1 / 2;
+}
+
+ol.fading .h4 {
+  grid-area: 1 / 1;
+}
+
+ol.fading .subtle {
+  grid-area: 2 / 1 / auto / span 2;
+  align-self: end;
+}
+
 /* "À propos": the two of us, in the same cards, a round photo above the name.
    Rounded like the cards instead, picked in the development menu
    (logo-switcher.tsx) to compare. */
@@ -2331,6 +2381,12 @@ button.button:hover {
     grid-row: auto;
     grid-template-rows: 1fr auto auto;
     gap: var(--spacing-12);
+    min-height: 240px;
+  }
+
+  /* One under the other: level. */
+  ol.fading li:nth-child(n) {
+    --step: 0;
     min-height: 240px;
   }
 

@@ -145,9 +145,9 @@ SVG et CSS, sans image ni JavaScript (`app/hero-illustrations.tsx`, `app/sheet-i
 ### Sections claires et sombres
 
 - **Refonte** : des lignes entre filets, deux colonnes, l'encart et son bouton à gauche.
-- **À propos** : Gaël et Vincent dans les cartes de la méthode, photo ronde au-dessus du nom.
+- **À propos** : Gaël et Vincent dans deux cartes dont le gris s'estompe avant le texte, photo ronde au-dessus du nom.
 - **Qui fait le travail** : sur sombre, les engagements défilent verticalement entre des filets (le défilant d'Altum), avec un bouton pause.
-- **Méthode** : trois cartes numérotées.
+- **Méthode** : trois marches numérotées, chacune plus haute que la précédente, dont le gris s'estompe avant le texte ; à la même hauteur quand elles s'empilent (sous 992 px).
 - **Le carnet** : les histoires clients, une feuille par article.
 - **FAQ** : le titre et le bouton à gauche, qui suivent les questions ; les questions en `h4` entre filets, par groupe. Le groupe se choisit par des onglets en pilules (les mêmes que le formulaire), en CSS seul, toutes les réponses dans le HTML. Une question ouverte s'inverse en `color.ink`.
 

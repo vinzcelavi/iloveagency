@@ -203,7 +203,7 @@ export default function Home() {
                 <p className="h2">{ABOUT.title}</p>
                 <p className="subtle">{ABOUT.text}</p>
               </div>
-              <ul className="steps people">
+              <ul className="steps people fading">
                 {ABOUT.people.map(({ name, photo, text }) => (
                   <li key={name}>
                     <img className="avatar" src={photo} alt="" width={96} height={96} />
@@ -266,7 +266,7 @@ export default function Home() {
               <h2 className="h2" id="method-title">
                 {METHOD.title}
               </h2>
-              <ol className="steps">
+              <ol className="steps fading">
                 {METHOD.steps.map(({ lead, text }, index) => (
                   <li key={lead}>
                     <span className="label" aria-hidden="true">
