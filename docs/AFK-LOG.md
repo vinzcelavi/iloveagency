@@ -1350,3 +1350,12 @@ Prochaines étapes : relire les textes des deux pages, puis fusionner cette bran
 - Une enveloppe `.night.on-dark`, du titre des métiers à « À propos ». Son fond est dans le HTML servi : sans JavaScript, l'étendue est sombre aussi.
 - Écarts identiques à `main` à 1440 px, titre par titre. Au téléphone, l'écart après les blocs métiers et celui avant « Méthode » passent de 360 à 188 px : ils étaient doublés pour le changement de fond, qui n'existe plus. C'est l'écart de toutes les autres sections.
 - « Refonte » : image d'attente à 14 % du blanc, comme l'étude de cas de la page « Produits et applications ».
+
+### Point 2, l'horizon de l'entrée : fait
+
+- Fichiers : `app/page.tsx` (`Horizon`), `app/globals.css` (`.horizon`).
+- Un élément décoratif sur le bord haut de `.night`, 75 % de l'écran de haut, deux `radial-gradient` : la planète (encre, violet profond, bord net), puis son halo (blanc au ras du bord, violet pâle, violet du logo, transparent). Comme dans la vidéo 1, le halo blanchit contre la planète.
+- Tout le mouvement tient dans `scaleY`, de 0 à 1, pendant que l'enveloppe monte de 80 % de l'écran, en `cubic-bezier(0.6, 0, 0.6, 1)` : départ lent, pour laisser le bouton, puis plus vite que la page.
+- Le centre des dégradés est 40 % sous le bord : centrée sur le bord, l'ellipse épaississait trop le violet sur les côtés, et n'y finissait pas en encre pure.
+- Au repos, identique au pixel à `main` aux huit tailles, dans Chromium et WebKit (tissus masqués).
+- Bouton du hero intact jusqu'à 0,26 écran de défilement à 1440 × 900 et 0,36 à 390 × 844 ; 0,22 au pire (820 × 1180). Il reste cliquable ensuite : l'horizon ne prend pas la souris.

@@ -71,6 +71,12 @@ function Lines({ service }: { service: Service }) {
   );
 }
 
+/** The arc and its halo, over an edge of the dark stretch; the scroll moves it
+ *  (globals.css). */
+function Horizon() {
+  return <div className="horizon" aria-hidden="true" />;
+}
+
 export default function Home() {
   return (
     <>
@@ -117,6 +123,8 @@ export default function Home() {
 
         {/* The dark stretch: from the métiers' title to "À propos". */}
         <div className="night on-dark">
+          <Horizon />
+
           {/* 3. Métiers. */}
           <section className="services" id={ANCHORS.services} aria-labelledby="services-title">
             <div className="split services-head">
@@ -213,6 +221,7 @@ export default function Home() {
               </div>
             </div>
           </section>
+
         </div>
 
         {/* 5. Qui fait le travail: white again, down to the closing section; the

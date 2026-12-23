@@ -103,7 +103,7 @@
 ## L'horizon (brief : [AFK-HORIZON.md](AFK-HORIZON.md))
 
 - [x] **Étendue sombre** : du titre des métiers à « À propos » inclus, en fond réel ; « Qui fait le travail » repasse en clair, puis plus de changement. (fait en AFK : enveloppe `.night` dans le HTML, `mode-dark` jamais posé sur l'accueil, écarts d'ordinateur inchangés)
-- [ ] **Horizon de l'entrée** : l'arc au halo violet qui monte sur le hero au défilement, invisible au repos.
+- [x] **Horizon de l'entrée** : l'arc au halo violet qui monte sur le hero au défilement, invisible au repos. (fait en AFK : une planète d'encre et son halo violet, en deux dégradés, animés par un seul `scaleY` ; bouton du hero intact pendant au moins 0,22 écran)
 - [ ] **Horizon de la sortie** : le même, inversé, entre « À propos » et « Qui fait le travail ».
 - [ ] **En-tête** : le logo et « Menu » lisibles sur les deux passages.
 - [ ] **Vérifications**, `design/DESIGN.md` et journal.

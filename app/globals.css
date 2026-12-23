@@ -1331,6 +1331,65 @@ button.button:hover {
   color: var(--fg);
 }
 
+/* The dark stretch comes up as a planet's horizon: an arc from edge to edge over
+   the end of the hero, a violet halo that whitens against it, a clear-cut edge.
+   It only grows (`scaleY`) from the stretch's edge, with the scroll: flat, it is out of sight.
+   Without support, or with reduced motion, the edges are straight. */
+.horizon {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .night {
+      view-timeline: --night;
+    }
+
+    .horizon {
+      display: block;
+      position: absolute;
+      inset-inline: 0;
+      /* Over the stretch by a pixel, for the seam. */
+      bottom: calc(100% - 1px);
+      height: 75svh;
+      /* The planet, then its halo. Their centre is 40% past the stretch's edge,
+         for a rim nearly as thick at the sides as in the middle. */
+      background:
+        radial-gradient(
+          80vw 98% at 50% 140%,
+          var(--color-ink) 84%,
+          #1a1236 90%,
+          #34218f 96%,
+          #5a3fe0 99.6%,
+          transparent
+        ),
+        radial-gradient(
+          88vw 140% at 50% 140%,
+          #ffffff 70%,
+          #e6e0ff 75%,
+          #bcadff 81%,
+          #9882ff 87%,
+          var(--violet) 90%,
+          rgb(137 110 255 / 0.8) 92.5%,
+          rgb(137 110 255 / 0.25) 97%,
+          rgb(137 110 255 / 0)
+        );
+      transform-origin: bottom;
+      pointer-events: none;
+      animation: horizon cubic-bezier(0.6, 0, 0.6, 1) both;
+      animation-timeline: --night;
+      animation-range: entry 0% entry 80svh;
+    }
+
+  }
+}
+
+@keyframes horizon {
+  from {
+    transform: scaleY(0);
+  }
+}
+
 /* The title stands well above the first block. */
 .services {
   padding: 200px 0 calc(max(160px, 28svh) + var(--spacing-100));
