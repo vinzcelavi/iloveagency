@@ -10,9 +10,9 @@ import { CTA, CTA_NOTE } from "./content";
  * cal.com drawer; without JavaScript, or in a new tab, its link leads to
  * /contact. `cloth`: the hero's and the closing section's, the label alone (the
  * photo and the note are on the card beside it), which can wear that cloth
- * (settings menu).
+ * (settings menu). `label`: other words than the site's, also the drawer's title.
  */
-export function BookingButton({ cloth }: { cloth?: "graphite" | "pearl" }) {
+export function BookingButton({ cloth, label = CTA.label }: { cloth?: "graphite" | "pearl"; label?: string }) {
   const { open, warm } = useBookingDrawer();
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -21,7 +21,7 @@ export function BookingButton({ cloth }: { cloth?: "graphite" | "pearl" }) {
     // Safari does not focus a clicked link, and the drawer gives the focus back
     // to the element that had it.
     event.currentTarget.focus({ preventScroll: true });
-    open();
+    open({}, label);
   }
 
   return (
@@ -36,7 +36,7 @@ export function BookingButton({ cloth }: { cloth?: "graphite" | "pearl" }) {
       {cloth && <ButtonFabric cloth={cloth} />}
       {!cloth && <img src="/gael.jpg" alt="" width={40} height={40} />}
       <span className="booking-words">
-        {CTA.label}
+        {label}
         {!cloth && <span className="button-note">{CTA_NOTE}</span>}
       </span>
     </a>

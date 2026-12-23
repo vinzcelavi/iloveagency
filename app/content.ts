@@ -155,6 +155,7 @@ export const SERVICES: {
       brand: "Apps",
       before: "Des fichiers partout, et aucun logiciel qui colle à votre métier.",
       after: "Votre outil interne, votre espace client, votre SaaS ou votre app iOS.",
+      href: "/services/produits-et-applications",
     },
     {
       id: "equipe",
@@ -502,6 +503,22 @@ export const CLOSING = {
   title: "Votre site peut faire mieux. On vous montre comment.",
 };
 
+/** The métiers' pages' waiting words, as long as the clients' are missing. */
+export const PROOF = {
+  voices: {
+    label: "Témoignages",
+    title: "Ce qu’en disent nos clients.",
+    quote: "Citation à venir.",
+    name: "Nom",
+    role: "Rôle, entreprise",
+  },
+  works: {
+    label: "Réalisations",
+    name: "Nom du projet",
+    text: "Ce qu’on a fait, en une ligne.",
+  },
+};
+
 /** The "Sites web" page (/services/sites-web), written for it after Gaël's copy:
  *  every claim is already made above, in SERVICES, REDESIGN, TEAM, METHOD or
  *  the FAQ. What is used word for word is referenced, not copied. */
@@ -616,20 +633,7 @@ export const WEBSITES = {
       ...REDESIGN.points.slice(2),
     ],
   },
-  /** Waiting words, as long as the clients' are missing. */
-  voices: {
-    label: "Témoignages",
-    title: "Ce qu’en disent nos clients.",
-    quote: "Citation à venir.",
-    name: "Nom",
-    role: "Rôle, entreprise",
-  },
-  works: {
-    label: "Réalisations",
-    title: "Quelques sites qu’on a faits.",
-    name: "Nom du projet",
-    text: "Ce qu’on a fait, en une ligne.",
-  },
+  works: { title: "Quelques sites qu’on a faits." },
   /** The home's first group, then two questions answered by TEAM. */
   faq: {
     title: [`${FAQ.groups[0].title} :`, FAQ.title[1]],
@@ -646,6 +650,25 @@ export const WEBSITES = {
       },
     ],
   },
+};
+
+/** The "Produits et applications" page (/services/produits-et-applications),
+ *  written for it after Gaël's copy. What the agency does, promises or uses is
+ *  already said above; only `products` and `needs` also say what is true of any
+ *  application. What is used word for word is referenced, not copied. */
+export const APPS = {
+  meta: {
+    title: "Création d’application sur mesure à Montpellier",
+    description:
+      "Outil interne, espace client, SaaS ou app iOS : on cadre le besoin, puis on construit par étapes. Agence à Montpellier, premier échange offert.",
+  },
+  /** The booking button's words, on this page only. */
+  cta: "Parlons de votre application",
+  hero: {
+    title: "On crée l’application qui\u00a0manque à votre entreprise.",
+    text: "Des fichiers partout, et aucun logiciel qui colle à votre métier ? On construit votre outil interne, votre espace client, votre SaaS ou votre app iOS, étape par étape.",
+  },
+  closing: "Un outil vous manque ? On vous dit par où commencer.",
 };
 
 export const FOOTER: {

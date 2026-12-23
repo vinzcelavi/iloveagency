@@ -1,69 +1,4 @@
-/* The "Sites web" page. Same tokens and rules as globals.css, which also has
-   what the hero shares with the header, the métier blocks and the button. */
-
-/* ---------- 1. Hero ---------- */
-
-/* Not `.hero`, which carries the home's four layouts. */
-.service-hero {
-  position: relative;
-  padding: 180px 0 var(--margin);
-  color: var(--fg);
-}
-
-/* White on the gradient: any grey would sink below 4.5:1. */
-.service-hero .split > .label {
-  color: var(--fg);
-}
-
-.service-hero-words {
-  display: grid;
-  justify-items: start;
-  gap: var(--spacing-32);
-}
-
-.service-hero .h1 {
-  max-width: 14em;
-  text-wrap: balance;
-}
-
-.service-hero .h6 {
-  max-width: 36rem;
-  line-height: 1.4;
-}
-
-.service-hero .hero-booking-row {
-  margin-top: var(--spacing-12);
-}
-
-/* Darker than the gradient, as the drawings' surfaces in the métier blocks. */
-.service-hero .hero-host {
-  background: rgb(17 16 22 / 0.2);
-}
-
-/* A plain grey: the stand-ins' own is see-through, and would turn orange. */
-.service-hero-picture {
-  position: relative;
-  margin: var(--spacing-100) var(--margin) 0;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-default);
-  background: var(--color-fill-faint);
-}
-
-/* ---------- 2. Logos ---------- */
-
-.logos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--spacing-32) var(--spacing-44);
-  padding: var(--spacing-80) var(--margin) 0;
-}
-
-.logos .placeholder {
-  width: auto;
-  height: var(--spacing-32);
-  border-radius: var(--spacing-4);
-}
+/* The "Sites web" page's own sections; the others are in ../services.css. */
 
 /* ---------- 3. Types de sites ---------- */
 
@@ -102,67 +37,6 @@
   translate: 0 -1px;
 }
 
-/* ---------- 5. Déroulé ---------- */
-
-.process {
-  margin: var(--spacing-132) var(--margin) 0;
-}
-
-.process > li {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gutter);
-  padding-block: var(--row);
-  border-top: var(--borderWidth-default) solid var(--tone-faint);
-}
-
-.process > li:last-child {
-  border-bottom: var(--borderWidth-default) solid var(--tone-faint);
-}
-
-.process h3 {
-  display: flex;
-  align-items: baseline;
-  gap: var(--spacing-24);
-}
-
-/* The titles start at the same place. */
-.process h3 .label {
-  font-variant-numeric: tabular-nums;
-}
-
-.process dl {
-  display: grid;
-  align-content: start;
-  gap: var(--spacing-12);
-}
-
-.process dt {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-8);
-}
-
-.process dd {
-  max-width: 24rem;
-  font-size: var(--fontSize-h6);
-  line-height: 1.4;
-}
-
-/* The client's side steps back, an empty bullet for the heart: "Avant" and
-   "Avec nous" of the métier blocks. */
-.process-you {
-  color: var(--tone-subtle);
-}
-
-.process-you dt::before {
-  content: "";
-  width: var(--spacing-8);
-  height: var(--spacing-8);
-  border-radius: var(--radius-bullet);
-  box-shadow: inset 0 0 0 var(--borderWidth-default) currentColor;
-}
-
 /* ---------- 6. Outils ---------- */
 
 .tools {
@@ -187,127 +61,15 @@
   height: var(--spacing-44);
 }
 
-/* ---------- 8. Témoignages ---------- */
-
-.voices .avatar {
-  width: 96px;
-  height: 96px;
-}
-
-.voices li > :last-child {
-  display: grid;
-  gap: var(--spacing-4);
-  margin-top: var(--spacing-24);
-}
-
-/* ---------- 9. Réalisations ---------- */
-
-.works {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: var(--spacing-64) var(--gutter);
-  margin: var(--spacing-100) var(--margin) 0;
-}
-
-.works li {
-  display: grid;
-  grid-template-rows: 1fr auto auto;
-  gap: var(--spacing-12);
-}
-
-/* As tall as the two others together. */
-.works li:first-child {
-  grid-row: span 2;
-}
-
-.works .placeholder {
-  margin-bottom: var(--spacing-12);
-}
-
-.works li:not(:first-child) .placeholder {
-  aspect-ratio: 4 / 3;
-}
-
-/* ---------- 10. FAQ ---------- */
-
-/* The frame has its own rule above. */
-.faq-list > :first-child {
-  border-top: 0;
-}
-
-/* ---------- Below 992px ---------- */
-
-@media (max-width: 991px) {
-  /* Two rows of three. */
-  .logos {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-items: center;
-  }
-
-  /* The step over its two sides: in a third, the longest one would be cut. */
-  .process > li {
-    grid-template-columns: 1fr 1fr;
-    row-gap: var(--spacing-24);
-  }
-
-  .process h3 {
-    grid-column: 1 / -1;
-  }
-}
-
 /* ---------- Phone ---------- */
 
 @media (max-width: 767px) {
-  .service-hero {
-    padding-top: 120px;
-  }
-
-  .service-hero-words {
-    gap: var(--spacing-24);
-  }
-
-  .service-hero .hero-booking-row {
-    width: 100%;
-  }
-
-  .service-hero-picture {
-    margin-top: var(--spacing-64);
-    aspect-ratio: 3 / 4;
-  }
-
-  .logos {
-    gap: var(--spacing-24);
-    padding-top: var(--spacing-64);
-  }
-
-  .logos .placeholder {
-    height: min(20px, 5vw);
-  }
-
   .kinds {
     --section-space: 120px;
   }
 
   .included {
     margin-top: var(--spacing-64);
-  }
-
-  .process {
-    margin-top: var(--spacing-64);
-  }
-
-  .process > li {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-24);
-  }
-
-  .process h3 {
-    gap: var(--spacing-16);
-  }
-
-  .process dd {
-    font-size: var(--fontSize-body);
   }
 
   .tools {
@@ -318,14 +80,5 @@
 
   .tools li {
     padding-block: var(--spacing-16);
-  }
-
-  .works {
-    grid-template-columns: 1fr;
-    margin-top: var(--spacing-64);
-  }
-
-  .works li:first-child .placeholder {
-    aspect-ratio: 4 / 3;
   }
 }

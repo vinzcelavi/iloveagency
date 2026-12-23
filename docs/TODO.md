@@ -94,7 +94,7 @@
 
 À lancer après la page Sites web, dont elle reprend les morceaux.
 
-- [ ] **Route, morceaux communs et hero** : `/services/produits-et-applications`, ses deux liens d'entrée, le bouton « Parlons de votre application ».
+- [x] **Route, morceaux communs et hero** : `/services/produits-et-applications`, ses deux liens d'entrée, le bouton « Parlons de votre application ». (fait en AFK : sept morceaux mis en commun, « Sites web » identique ; libellé du bouton passé jusqu’au tiroir)
 - [ ] **Logos clients, quatre produits, ce qu'une bonne application doit réussir**.
 - [ ] **Étude de cas** en cinq étapes, en gris, sur fond sombre.
 - [ ] **De « Ce qu'on prend en charge » à la fin de page**, FAQ comprise.

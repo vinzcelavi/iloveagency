@@ -46,8 +46,9 @@ function warm() {
 type BookingPrefill = { notes?: string; name?: string; email?: string };
 
 type BookingDrawer = {
-  /** `prefill` comes from the form; the buttons open an empty booking. */
-  open: (prefill?: BookingPrefill) => void;
+  /** `prefill` comes from the form; the buttons open an empty booking, under
+   *  their own words. */
+  open: (prefill?: BookingPrefill, title?: string) => void;
   /** Starts loading the embed: on hover and focus of every trigger. */
   warm: () => void;
 };
@@ -66,6 +67,7 @@ export function BookingDrawerProvider({ children }: { children: ReactNode }) {
   );
   const [presented, setPresented] = useState(false);
   const [prefill, setPrefill] = useState<BookingPrefill>({});
+  const [title, setTitle] = useState(BOOKING.title);
 
   // For the visitors hover never reaches: once the page is loaded and idle, so
   // that the third party never competes with it.
@@ -82,7 +84,7 @@ export function BookingDrawerProvider({ children }: { children: ReactNode }) {
   const drawer = useMemo<BookingDrawer>(
     () => ({
       warm,
-      open(next = {}) {
+      open(next = {}, words = BOOKING.title) {
         warm();
         // The menu is in the top layer: left open, it would cover the drawer.
         // Its button takes the focus, which the drawer gives back on closing.
@@ -92,6 +94,7 @@ export function BookingDrawerProvider({ children }: { children: ReactNode }) {
           document.querySelector<HTMLElement>(`[popovertarget="${menu.id}"]`)?.focus({ preventScroll: true });
         }
         setPrefill(next);
+        setTitle(words);
         setPresented(true);
       },
     }),
@@ -121,7 +124,7 @@ export function BookingDrawerProvider({ children }: { children: ReactNode }) {
                 {!isDesktop && <Sheet.Handle action="dismiss" className="booking-handle" />}
                 <div className="booking-head">
                   <div>
-                    <Sheet.Title className="h6">{BOOKING.title}</Sheet.Title>
+                    <Sheet.Title className="h6">{title}</Sheet.Title>
                     <Sheet.Description className="subtle">{BOOKING.description}</Sheet.Description>
                   </div>
                   <button

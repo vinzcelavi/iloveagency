@@ -1221,3 +1221,17 @@ Entre parenthèses, d'où vient l'affirmation. Les textes repris par référence
 ### Fin de session
 
 Fin : 08:29 (heure de la machine). Cinq points faits, aucun bloqué. Rien n'a été poussé, déployé ni fusionné. Le `pnpm dev` de Vincent (8817) n'a pas été arrêté.
+
+## Session du 23/12/2026, 08:30 : la page « Produits et applications »
+
+Branche `afk/2026-12-23-page-applications`, créée depuis `afk/2026-12-23-page-sites-web` (`e25f93e`), dont les cinq points sont cochés : la page « Sites web » n'est pas encore sur `main`. Fusionner celle-ci apporte donc les deux pages. Début : 08:30 (heure de la machine). Brief : [AFK-PAGE-APPLICATIONS.md](AFK-PAGE-APPLICATIONS.md). Périmètre : la section « La page Produits et applications » de la TODO, cinq points.
+
+Enchaînée sur la session précédente, à la demande de Vincent : il n'a donc pas retouché « Sites web » entre les deux. Le témoin (8951) est passé à l'état de la branche de départ.
+
+### Point 1 : la route, les morceaux communs, le hero (fait)
+
+- Mis en commun dans `app/services/`, avec leurs styles dans `services.css` : `service-hero.tsx`, `client-logos.tsx`, `project-steps.tsx` (déroulé), `testimonials.tsx`, `works.tsx`, `service-faq.tsx`, `section-head.tsx`. Restent dans `sites-web/` : les types de sites, ce qui est compris, les outils, le développement.
+- `app/content.ts` : `APPS`, le `href` du métier `outils`, et `PROOF`, les textes d'attente communs.
+- Le bouton : `label` facultatif sur `BookingButton`, `BookingRow` et `Closing`, passé au tiroir par `open(prefill, title)`.
+- L'en-tête, sur le pied violet : noir, comme sur « Sites web », alors qu'il reste blanc sur le bloc de l'accueil. Mesuré sur le dégradé : à partir de 57 % de la hauteur, l'encre l'emporte (5,9:1 en bas, contre 3,2:1 pour le blanc). Au point de croisement, aucun des deux ne dépasse 4,4:1, sur quelques pixels de défilement.
+- Vérifié : accueil et « Sites web » identiques à avant (HTML, styles, pixels), dans Chromium et WebKit, hors les deux nouveaux liens.
