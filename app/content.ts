@@ -668,6 +668,53 @@ export const APPS = {
     title: "On crée l’application qui\u00a0manque à votre entreprise.",
     text: "Des fichiers partout, et aucun logiciel qui colle à votre métier ? On construit votre outil interne, votre espace client, votre SaaS ou votre app iOS, étape par étape.",
   },
+  /** For each one: whom it serves, and what it takes the place of. */
+  products: {
+    label: "Quatre produits",
+    title: "Ce qu’on construit, et pour qui.",
+    items: [
+      {
+        title: "Outil interne",
+        text: "Pour votre équipe. Il remplace les fichiers éparpillés et les demandes recopiées à la main.",
+      },
+      {
+        title: "Espace client",
+        text: "Pour vos clients. Ils voient où en est leur dossier, au lieu de vous écrire pour le savoir.",
+      },
+      {
+        title: "SaaS",
+        text: "Pour les entreprises de votre secteur. Un logiciel en ligne, à la place des fichiers que chacune tient de son côté.",
+      },
+      {
+        title: "App iOS",
+        text: "Pour ceux qui travaillent avec leur iPhone. Une app qui s’ouvre d’un geste, au lieu d’un site à retrouver.",
+      },
+    ],
+  },
+  /** True of any application, but for the third point: SERVICES' `ia` and the
+   *  FAQ, "outils reliés" and "vos outils actuels". */
+  needs: {
+    label: "Ce qu’elle doit réussir",
+    title: "Une bonne application sert des gens pressés.",
+    points: [
+      {
+        lead: "Le besoin avant les écrans.",
+        text: "Qui s’en sert, pour faire quoi, et à quel moment de la journée. Les écrans viennent après.",
+      },
+      {
+        lead: "Les écrans qu’on oublie.",
+        text: "L’inscription, la liste encore vide, l’erreur, le réseau lent : ils se dessinent aussi.",
+      },
+      {
+        lead: "Le lien avec vos outils.",
+        text: "Une application isolée oblige à tout saisir deux fois. On part de vos outils actuels.",
+      },
+      {
+        lead: "La mise en ligne, dès le départ.",
+        text: "Apple examine chaque app avant de la publier. Ça se prépare dès les premiers écrans.",
+      },
+    ],
+  },
   closing: "Un outil vous manque ? On vous dit par où commencer.",
 };
 

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { Closing } from "../../closing";
 import { APPS, SERVICES } from "../../content";
+import { Placeholder } from "../../placeholder";
 import { SiteFooter } from "../../site-footer";
 import { SiteHeader } from "../../site-header";
+import { ClientLogos } from "../client-logos";
+import { SectionHead } from "../section-head";
 import { ServiceHero } from "../service-hero";
 import "../services.css";
 import "./applications.css";
@@ -21,6 +24,37 @@ export default function Applications() {
       <main>
         {/* 1. */}
         <ServiceHero service={service} {...APPS.hero} cta={APPS.cta} />
+
+        {/* 2. */}
+        <ClientLogos />
+
+        {/* 3. Quatre produits: the method's cards, a picture in the number's place. */}
+        <section className="section products" aria-labelledby="products-title">
+          <SectionHead id="products-title" label={APPS.products.label} title={APPS.products.title} />
+          <ul className="steps">
+            {APPS.products.items.map(({ title, text }) => (
+              <li key={title}>
+                <Placeholder ratio="4 / 3" />
+                <h3 className="h4">{title}</h3>
+                <p className="subtle">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* 4. Ce qu'une bonne application doit réussir: rows between rules. */}
+        <section className="section" aria-labelledby="needs-title">
+          <SectionHead id="needs-title" label={APPS.needs.label} title={APPS.needs.title} />
+          <div className="split needs">
+            <ul className="rows">
+              {APPS.needs.points.map(({ lead, text }) => (
+                <li key={lead}>
+                  <strong className="h4">{lead}</strong> <span className="subtle">{text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {/* 12. */}
         <Closing title={APPS.closing} cta={APPS.cta} />

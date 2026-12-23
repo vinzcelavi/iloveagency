@@ -1235,3 +1235,8 @@ Enchaînée sur la session précédente, à la demande de Vincent : il n'a donc 
 - Le bouton : `label` facultatif sur `BookingButton`, `BookingRow` et `Closing`, passé au tiroir par `open(prefill, title)`.
 - L'en-tête, sur le pied violet : noir, comme sur « Sites web », alors qu'il reste blanc sur le bloc de l'accueil. Mesuré sur le dégradé : à partir de 57 % de la hauteur, l'encre l'emporte (5,9:1 en bas, contre 3,2:1 pour le blanc). Au point de croisement, aucun des deux ne dépasse 4,4:1, sur quelques pixels de défilement.
 - Vérifié : accueil et « Sites web » identiques à avant (HTML, styles, pixels), dans Chromium et WebKit, hors les deux nouveaux liens.
+
+### Point 2 : logos, quatre produits, ce qu'une bonne application doit réussir (fait)
+
+- Quatre cartes, deux par deux sous 1200 px, une par ligne au téléphone. Chacune dit à qui le produit sert et ce qu'il remplace.
+- Quatre points entre filets, sans image : la suite de la page en a beaucoup.
