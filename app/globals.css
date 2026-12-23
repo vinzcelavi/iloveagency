@@ -44,6 +44,19 @@
   initial-value: 0;
 }
 
+/* The cloth button's hover, one ahead of the other. */
+@property --lead {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --trail {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 body {
   transition:
     --bg var(--duration-fast) var(--easing-base),
@@ -275,15 +288,11 @@ button.button:hover {
   position: relative;
   isolation: isolate;
   color: #ffffff;
-  background: #1a1d23;
-  box-shadow:
-    0 1px 2px rgb(17 19 24 / 0.25),
-    0 10px 24px -8px rgb(17 19 24 / 0.5);
+  background: none;
 }
 
 :root[data-cta="fabric"] :is(.closing, .service-hero) .booking-button {
   color: var(--color-ink);
-  background: #f0eff4;
 }
 
 :root[data-cta="fabric"] :is(.hero, .closing, .service-hero) .button-fabric {
@@ -293,10 +302,23 @@ button.button:hover {
   z-index: -1;
   overflow: hidden;
   border-radius: inherit;
+  background: #1a1d23;
+  box-shadow:
+    0 1px 2px rgb(17 19 24 / 0.25),
+    0 10px 24px -8px rgb(17 19 24 / 0.5);
+  /* The arrow pushes out the end it leaves by: the right one while --lead is
+     ahead of --trail, the left one on the way back. */
+  --push: calc(var(--lead) - var(--trail));
+  translate: calc(var(--push) * 5%) 0;
+  scale: calc(1 + 0.1 * max(var(--push), -1 * var(--push))) 1;
+}
+
+:root[data-cta="fabric"] :is(.closing, .service-hero) .button-fabric {
+  background: #f0eff4;
 }
 
 /* The rim, over the cloth: brighter at the top, a little shade inside. */
-:root[data-cta="fabric"] :is(.hero, .closing, .service-hero) .booking-button::after {
+:root[data-cta="fabric"] :is(.hero, .closing, .service-hero) .button-fabric::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -308,7 +330,7 @@ button.button:hover {
   pointer-events: none;
 }
 
-:root[data-cta="fabric"] :is(.closing, .service-hero) .booking-button::after {
+:root[data-cta="fabric"] :is(.closing, .service-hero) .button-fabric::after {
   box-shadow:
     inset 0 1px 0 #ffffff,
     inset 0 0 0 1px rgb(255 255 255 / 0.5),
@@ -1315,8 +1337,67 @@ button.button:hover {
 
 :is(.hero, .closing, .service-hero) .booking-button {
   min-width: 0;
-  /* 20px: 24 would push the card under the button in the 453px column at 1440. */
-  padding-inline: 20px;
+  min-height: 56px;
+  padding-inline: 28px;
+}
+
+/* The label and its arrow. On hover the arrow leaves by the right, then the
+   label makes room for the one that comes in by the left; the other way round
+   when the pointer leaves. */
+.booking-slide {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  font-weight: 500;
+}
+
+.booking-slide svg {
+  flex: none;
+  width: 0.8125em;
+}
+
+.booking-slide svg:first-child {
+  --in: min(var(--lead), var(--trail));
+  position: absolute;
+  left: 0;
+  translate: calc((var(--in) - 1) * 36px) 0;
+  opacity: calc(3.2 * var(--in) - 0.6);
+}
+
+.booking-slide span {
+  translate: calc(var(--trail) * (0.8125em + var(--spacing-8))) 0;
+}
+
+.booking-slide svg:last-child {
+  --out: max(var(--lead), var(--trail));
+  translate: calc(var(--out) * 36px) 0;
+  /* Gone by the time it reaches the button's edge. */
+  opacity: calc(2.6 - 3.2 * var(--out));
+}
+
+/* From 768px: under it the button can be as wide as the page, which its stretch
+   would overflow. */
+@media (hover: hover) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  /* --trail starts late by its curve, not by a delay, as the menu's height. */
+  :is(.hero, .closing, .service-hero) .booking-button {
+    transition:
+      --lead 160ms cubic-bezier(0.4, 0, 0.7, 0.8),
+      --trail 300ms cubic-bezier(0.6, 0, 0.3, 1);
+  }
+
+  :is(.hero, .closing, .service-hero) .booking-button:hover {
+    --lead: 1;
+    --trail: 1;
+  }
+}
+
+/* The card and the button side by side: wider together than the hero's column
+   at 1440, which grows for them. */
+@media (min-width: 1400px) {
+  .hero-booking-row {
+    width: max-content;
+  }
 }
 
 /* ---------- 3. Services ---------- */

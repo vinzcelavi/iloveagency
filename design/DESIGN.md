@@ -60,7 +60,7 @@ Deux familles, et deux directions artistiques (DA) au choix dans le menu de rég
 | **Serif** (par défaut) | i♥Agency en Geist Serif Regular | Geist Serif Regular | Inter Tight |
 | **Sans** | i♥Agency en Switzer Semibold, i minuscule | Inter Tight | Inter Tight |
 
-- **Inter Tight** (Google Fonts, `400`, `500`, `600`, `700`) fait tout le reste : `400` pour le texte et les titres, `500` pour les libellés, `700` pour les boutons. Les titres ne sont jamais gras.
+- **Inter Tight** (Google Fonts, `400`, `500`, `600`, `700`) fait tout le reste : `400` pour le texte et les titres, `500` pour les libellés et les boutons tissu, `700` pour les autres boutons. Les titres ne sont jamais gras.
 - **Geist Serif** (paquet `geist`) n'existe qu'en Regular. Plus large qu'Inter Tight : le titre du hero a besoin de `12.75em` pour tenir sur deux lignes.
 
 | Jeton | Taille | Graisse | Interligne | Interlettrage | Usage |
@@ -120,11 +120,13 @@ Hero 04 par défaut (les heros 01 à 03 restent dans le menu de réglages). Fond
 
 ### Bouton de rendez-vous
 
-Une pilule `radius.pill`, `button`, 67 px de haut. Trois formes :
+Une pilule `radius.pill`, `button`, 67 px de haut, 56 à côté de la carte de Gaël, qui en garde 67. Trois formes :
 
-- **Dans le hero et le bloc de fin** : le libellé seul, à côté de la **carte de Gaël** (`fill-faint`, `radius.default`, photo ronde de 40 px, « Gaël » puis « PREMIER ÉCHANGE OFFERT » en `label`), sous une phrase en `--tone-subtle`.
+- **Dans le hero et le bloc de fin** : le libellé en `500` et une flèche droite à tête ouverte, de l'épaisseur des lettres, à côté de la **carte de Gaël** (`fill-faint`, `radius.default`, photo ronde de 40 px, « Gaël » puis « PREMIER ÉCHANGE OFFERT » en `label`), sous une phrase en `--tone-subtle`.
 - **Bouton tissu** (par défaut, `data-cta="fabric"`) : le tissu du hero, à moitié de sa taille, dans son propre petit canvas (`app/button-fabric.tsx`). En graphite bleuté dans le hero (`#1d2230` → `#37445c` → `#455677`), texte blanc à 5,6:1 au moins ; en nacre dans le bloc de fin. Liseré clair plus vif en haut, ombre portée douce. Sans WebGL : graphite (`#1a1d23`) ou nacre (`#f0eff4`) unis.
 - **Ailleurs** (menu, FAQ) : la photo de Gaël, le libellé et la note dans le bouton, rempli de la couleur du texte (`--fg`).
+
+**Survol des deux premiers** (souris, à partir de 768 px) : la flèche sort à droite en poussant le bout de la pilule, qui s'étire de 4 % puis revient, sans rebond ; le libellé glisse et une autre flèche entre à gauche. L'inverse à la sortie. 300 ms, en CSS seul (`--lead`, `--trail`) ; rien ne bouge en mouvement réduit.
 
 Tous ouvrent le même tiroir cal.com (`app/booking-drawer.tsx`) : un panneau blanc à droite à partir de 768 px, en bas en dessous.
 
@@ -189,7 +191,7 @@ En bas à droite, en production aussi, le temps de faire les choix : quatre ongl
 
 1. Une seule couleur : le violet du cœur, dans le logo, les tissus, les dégradés et les fonds. Jamais pour du texte courant ni pour des filets.
 2. Basculer le mode pour toute la page à la fois, jamais bloc par bloc.
-3. Des titres en `400`, jamais gras ; seuls les boutons et le lien des blocs sont en `700`.
+3. Des titres en `400`, jamais gras ; seuls les boutons et le lien des blocs sont en `700`, les boutons tissu en `500`.
 4. Tout le texte courant en `body` : la hiérarchie se fait par les tons atténués, pas par des tailles intermédiaires.
 5. Des gris en alpha de `--fg`, pour suivre le mode et les fonds colorés.
 6. Le premier tiers d'une section pour un libellé, un numéro ou rien.
