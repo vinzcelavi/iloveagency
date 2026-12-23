@@ -1246,3 +1246,10 @@ Enchaînée sur la session précédente, à la demande de Vincent : il n'a donc 
 - Une liste ordonnée, entière à l'écran, sans JavaScript : ordinateur et téléphone, téléphone et ordinateur, puis un ordinateur seul sur toute la largeur. Dans une même rangée, les deux images ont la même hauteur.
 - Sous 992 px, les deux téléphones se suivent côte à côte, entre les ordinateurs.
 - Les carrés sont à 14 % de blanc sur le noir de la page : ceux des sections claires s'y perdaient.
+
+### Point 4 : de « Ce qu'on prend en charge » à la fin de page (fait)
+
+- Six points en trois colonnes entre filets, puis le déroulé partagé avec « Sites web », en clair, avec ses propres étapes.
+- « Travailler ensemble » reprend le cadre de l'accueil, ses engagements arrêtés au lieu de défiler.
+- FAQ : sept questions, dont trois par référence. Leurs réponses ne sont pas balisées (`FaqSchema`).
+- Corrigé en route : à 320 px, un des deux téléphones de l'étude de cas s'étirait de 13 px hors de sa colonne ; à 820 px, « Créer une application : » touchait le filet de la FAQ, d'où « Créer son app : ».

@@ -729,7 +729,95 @@ export const APPS = {
       { title: "La mise en ligne", device: "computer" },
     ],
   },
-  closing: "Un outil vous manque ? On vous dit par où commencer.",
+  scope: {
+    label: "Ce qu’on prend en charge",
+    title: "Du besoin à la mise en ligne, et après.",
+    items: [
+      // The FAQ's "On cadre d’abord le besoin, puis on construit par étapes."
+      { title: "Le cadrage", text: "On met le besoin au clair avec vous, avant de dessiner quoi que ce soit." },
+      { title: "Le design", text: REDESIGN.points[1].text },
+      { title: "Le développement", text: "On construit par étapes, une fois le design validé." },
+      // SERVICES' `ia`, then the FAQ's "Que peut-on automatiser…"
+      { title: "Les outils reliés", text: "Ce qui est saisi d’un côté arrive de l’autre, sans rien recopier." },
+      { title: "L’automatisation", text: "Créer la fiche client, prévenir la bonne personne, relancer : ça peut se faire tout seul." },
+      // METHOD's last step.
+      { title: "Le suivi", text: "Après la mise en ligne, on regarde ce qui fonctionne et on corrige." },
+    ],
+  },
+  process: {
+    ...WEBSITES.process,
+    steps: [
+      {
+        title: "Premier échange",
+        us: "On regarde les outils et les fichiers que vous utilisez, et on vous dit par où commencer.",
+        you: WEBSITES.process.steps[0].you,
+      },
+      WEBSITES.process.steps[1],
+      {
+        title: "Cadrage et design",
+        us: "On cadre le besoin, puis on dessine les écrans.",
+        you: "Vous validez le design avant le développement.",
+      },
+      {
+        title: "Développement",
+        us: "La personne qui a dessiné votre application la construit, étape par étape.",
+        you: "Le code et les données sont à votre nom.",
+      },
+      {
+        title: "Mise en ligne et suivi",
+        us: "On met l’application en ligne, puis on regarde ce qui fonctionne et on corrige.",
+        you: "Vous nous dites ce qui manque et ce qui gêne, à l’usage.",
+      },
+    ],
+  },
+  /** TEAM, for an application; Gaël's line is from ABOUT. The two new pledges
+   *  are METHOD's and the FAQ's. */
+  team: {
+    label: "Travailler ensemble",
+    title: "Vous parlez à ceux qui font votre application.",
+    points: [
+      { lead: TEAM.points[0].lead, text: "La même personne dessine votre application et la construit." },
+      { lead: "Produit.", text: "Gaël a monté des SaaS from scratch et mené la growth de scale-ups SaaS." },
+      TEAM.points[2],
+    ],
+    pledges: [
+      TEAM.pledges[0].text,
+      "Devis avant de vous engager",
+      "Design validé avant le code",
+      TEAM.pledges[3].text,
+    ],
+  },
+  works: { title: "Quelques applications qu’on a faites." },
+  faq: {
+    title: ["Créer son app :", FAQ.title[1]],
+    items: [
+      // "Vous développez aussi des applications ?"
+      FAQ.groups[2].items[2],
+      {
+        question: "Combien coûte une application ?",
+        answer:
+          "Le prix d’une application dépend du nombre d’écrans, du design et des fonctions à développer. On le chiffre après un premier échange, offert. Vous recevez un devis détaillé avant de vous engager.",
+      },
+      {
+        question: "Combien de temps faut-il pour créer une application ?",
+        answer:
+          "La durée dépend surtout du nombre d’écrans et de la vitesse de validation. Le calendrier est écrit dans le devis.",
+      },
+      {
+        question: "À qui appartiendra l’application ?",
+        answer: "À vous. Le code et les données sont à votre nom.",
+      },
+      {
+        question: "On a déjà une équipe tech. Peut-elle travailler avec vous ?",
+        answer:
+          "Oui. Et si elle est sous l’eau, des PM, des PO et des développeurs freelances de notre réseau peuvent la renforcer.",
+      },
+      // "Avec quelles entreprises travaillez-vous ?" and "Avec qui signe-t-on le contrat ?"
+      FAQ.groups[3].items[0],
+      FAQ.groups[3].items[2],
+    ],
+  },
+  closing: "Un outil vous manque ? On vous dit par où commencer.",
 };
 
 export const FOOTER: {

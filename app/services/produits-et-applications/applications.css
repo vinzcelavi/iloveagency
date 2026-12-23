@@ -69,6 +69,47 @@
   gap: var(--spacing-12);
 }
 
+/* ---------- 6. Ce qu'on prend en charge ---------- */
+
+.scope {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--gutter);
+  margin: var(--spacing-100) var(--margin) 0;
+}
+
+.scope li {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-12);
+  padding-block: var(--spacing-32) var(--spacing-64);
+  border-top: var(--borderWidth-default) solid var(--tone-faint);
+}
+
+.scope p {
+  max-width: 24rem;
+  line-height: 1.4;
+}
+
+/* ---------- 9. Travailler ensemble ---------- */
+
+/* The marquee's lines, still: a rule between each. */
+.pledges {
+  display: grid;
+  grid-auto-rows: 1fr;
+  padding: 0 var(--margin) 0 var(--row);
+}
+
+.pledges li {
+  display: flex;
+  align-items: center;
+  min-height: 137px;
+}
+
+.pledges li + li {
+  border-top: var(--borderWidth-default) solid var(--tone-faint);
+}
+
 /* ---------- Below 1200px ---------- */
 
 @media (max-width: 1199px) {
@@ -90,8 +131,18 @@
     grid-column: 1 / -1;
   }
 
+  /* Same height for both, however many lines their titles take. */
+  .story li {
+    grid-template-rows: auto;
+    align-content: start;
+  }
+
   .story-phone .placeholder {
     aspect-ratio: 9 / 19.5;
+  }
+
+  .scope {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -112,5 +163,23 @@
 
   .story {
     margin-top: var(--spacing-64);
+  }
+
+  .scope {
+    grid-template-columns: 1fr;
+    margin-top: var(--spacing-64);
+  }
+
+  .scope li {
+    padding-block: var(--spacing-24) var(--spacing-32);
+  }
+
+  .pledges {
+    padding-left: var(--margin);
+  }
+
+  .pledges li {
+    min-height: 0;
+    padding-block: var(--spacing-24);
   }
 }
