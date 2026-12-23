@@ -1336,3 +1336,17 @@ Fin : 08:43 (heure de la machine). Cinq points faits, aucun bloqué. Rien n'a é
 Fichiers touchés : `app/services/` (nouveaux morceaux communs, `services.css`, les deux pages), `app/content.ts`, `app/booking-button.tsx`, `app/booking-row.tsx`, `app/booking-drawer.tsx`, `app/closing.tsx`, `README.md`, `design/DESIGN.md`, `docs/TODO.md` et ce journal.
 
 Prochaines étapes : relire les textes des deux pages, puis fusionner cette branche dans `main` (elle contient aussi « Sites web »), et réunir les images et les preuves qui manquent.
+
+## Session du 23/12/2026, 16:08 : l'horizon de l'accueil
+
+- Branche : `afk/2026-12-23-horizon`, partie de `main` (`59c85ac`)
+- Début : 16:08
+- Périmètre : la section « L'horizon » de `docs/TODO.md`, d'après `docs/AFK-HORIZON.md`
+- **Worktree à part** : au démarrage, la session « Bouton stylé avec tissu » écrivait dans `app/globals.css`, dans le dossier du projet. Je lui ai rendu `main` aussitôt et j'ai travaillé dans un worktree, dans le scratchpad. Aucun de ses changements n'est dans mes commits. Les mesures comparent donc à `main` commité, pas à son bouton en cours.
+
+### Point 1, l'étendue sombre : fait
+
+- Fichiers : `app/page.tsx`, `app/globals.css`, `app/mode-shift.tsx`.
+- Une enveloppe `.night.on-dark`, du titre des métiers à « À propos ». Son fond est dans le HTML servi : sans JavaScript, l'étendue est sombre aussi.
+- Écarts identiques à `main` à 1440 px, titre par titre. Au téléphone, l'écart après les blocs métiers et celui avant « Méthode » passent de 360 à 188 px : ils étaient doublés pour le changement de fond, qui n'existe plus. C'est l'écart de toutes les autres sections.
+- « Refonte » : image d'attente à 14 % du blanc, comme l'étude de cas de la page « Produits et applications ».

@@ -115,17 +115,18 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3. Métiers: the title in light mode, then the page goes black. */}
-        <section className="services" id={ANCHORS.services} aria-labelledby="services-title">
-          <div className="split services-head">
-            <p className="label">{LABELS.services}</p>
-            <h2 className="h2" id="services-title">
-              {servicesLead}, <span className="unit">{servicesEnd}</span>
-            </h2>
-          </div>
-        </section>
+        {/* The dark stretch: from the métiers' title to "À propos". */}
+        <div className="night on-dark">
+          {/* 3. Métiers. */}
+          <section className="services" id={ANCHORS.services} aria-labelledby="services-title">
+            <div className="split services-head">
+              <p className="label">{LABELS.services}</p>
+              <h2 className="h2" id="services-title">
+                {servicesLead}, <span className="unit">{servicesEnd}</span>
+              </h2>
+            </div>
+          </section>
 
-        <div className="dark-stretch">
           <div className="sheets">
             {/* The anchor is on the article, which stays put while its sheet moves. */}
             {SERVICES.items.map((service, index) => (
@@ -159,107 +160,104 @@ export default function Home() {
 
           <HoldSheets />
           <PlayOnScreen />
-        </div>
 
-        {/* 4. Refonte: back to white, rows between rules, the aside and its button
-            beside. */}
-        <section className="section section-after-dark" id={ANCHORS.redesign} aria-labelledby="redesign-title">
-          <div className="split">
-            <p className="label">{LABELS.redesign}</p>
-            <div className="heading">
-              <h2 className="h2" id="redesign-title">
-                {REDESIGN.title}
-              </h2>
-              <p className="subtle">{REDESIGN.text}</p>
-            </div>
-          </div>
-          <div className="split redesign">
-            <ul className="rows">
-              {REDESIGN.points.map(({ lead, text }) => (
-                <li key={lead}>
-                  <strong className="h4">{lead}</strong> <span className="subtle">{text}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="redesign-side">
-              <Placeholder ratio="4 / 3" />
-              <p>{REDESIGN.aside}</p>
-              <a className="button" href={REDESIGN.action.href}>
-                {REDESIGN.action.label}
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* À propos, over "Qui fait le travail": the agency in a sentence, then
-            the two of us, in the method's cards, a photo in the number's place. */}
-        <section className="section" id={ANCHORS.about} aria-labelledby="about-title">
-          <div className="split">
-            <h2 className="label" id="about-title">
-              {ABOUT.label}
-            </h2>
-            <div>
-              <div className="heading">
-                <p className="h2">{ABOUT.title}</p>
-                <p className="subtle">{ABOUT.text}</p>
-              </div>
-              <ul className="steps people fading">
-                {ABOUT.people.map(({ name, photo, text }) => (
-                  <li key={name}>
-                    <img className="avatar" src={photo} alt="" width={96} height={96} />
-                    <strong className="h4">{name}</strong> <span className="subtle">{text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. Qui fait le travail: black again, the pledges are Altum's marquee
-            block. */}
-        <div className="dark-stretch">
-          <section className="section" aria-labelledby="team-title">
+          {/* 4. Refonte: rows between rules, the aside and its button beside. */}
+          <section className="section" id={ANCHORS.redesign} aria-labelledby="redesign-title">
             <div className="split">
-              <p className="label">{TEAM.label}</p>
+              <p className="label">{LABELS.redesign}</p>
               <div className="heading">
-                <h2 className="h2" id="team-title">
-                  {TEAM.title}
+                <h2 className="h2" id="redesign-title">
+                  {REDESIGN.title}
                 </h2>
-                <p className="subtle">{TEAM.text}</p>
+                <p className="subtle">{REDESIGN.text}</p>
               </div>
             </div>
-            <div className="frame team-frame">
-              <ul className="frame-side team-points">
-                {TEAM.points.map(({ lead, text }) => (
+            <div className="split redesign">
+              <ul className="rows">
+                {REDESIGN.points.map(({ lead, text }) => (
                   <li key={lead}>
                     <strong className="h4">{lead}</strong> <span className="subtle">{text}</span>
                   </li>
                 ))}
               </ul>
-              <div className="marquee">
-                <div className="marquee-window">
-                  <div className="marquee-track">
-                    {[false, true].map((copy) => (
-                      <ul key={String(copy)} aria-hidden={copy || undefined}>
-                        {TEAM.pledges.map(({ text }) => (
-                          <li className="h2" key={text}>
-                            {text}
-                          </li>
-                        ))}
-                      </ul>
-                    ))}
-                  </div>
+              <div className="redesign-side">
+                <Placeholder ratio="4 / 3" />
+                <p>{REDESIGN.aside}</p>
+                <a className="button" href={REDESIGN.action.href}>
+                  {REDESIGN.action.label}
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* À propos, over "Qui fait le travail": the agency in a sentence, then
+              the two of us, in the method's cards, a photo in the number's place. */}
+          <section className="section" id={ANCHORS.about} aria-labelledby="about-title">
+            <div className="split">
+              <h2 className="label" id="about-title">
+                {ABOUT.label}
+              </h2>
+              <div>
+                <div className="heading">
+                  <p className="h2">{ABOUT.title}</p>
+                  <p className="subtle">{ABOUT.text}</p>
                 </div>
-                <label className="marquee-pause">
-                  <input type="checkbox" aria-label={UI.pausePledges} />
-                </label>
+                <ul className="steps people fading">
+                  {ABOUT.people.map(({ name, photo, text }) => (
+                    <li key={name}>
+                      <img className="avatar" src={photo} alt="" width={96} height={96} />
+                      <strong className="h4">{name}</strong> <span className="subtle">{text}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </section>
         </div>
 
-        {/* 6. Méthode: back to white, the three numbered cards. */}
-        <section className="section section-after-dark" id={ANCHORS.method} aria-labelledby="method-title">
+        {/* 5. Qui fait le travail: white again, down to the closing section; the
+            pledges are Altum's marquee block. */}
+        <section className="section" aria-labelledby="team-title">
+          <div className="split">
+            <p className="label">{TEAM.label}</p>
+            <div className="heading">
+              <h2 className="h2" id="team-title">
+                {TEAM.title}
+              </h2>
+              <p className="subtle">{TEAM.text}</p>
+            </div>
+          </div>
+          <div className="frame team-frame">
+            <ul className="frame-side team-points">
+              {TEAM.points.map(({ lead, text }) => (
+                <li key={lead}>
+                  <strong className="h4">{lead}</strong> <span className="subtle">{text}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="marquee">
+              <div className="marquee-window">
+                <div className="marquee-track">
+                  {[false, true].map((copy) => (
+                    <ul key={String(copy)} aria-hidden={copy || undefined}>
+                      {TEAM.pledges.map(({ text }) => (
+                        <li className="h2" key={text}>
+                          {text}
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              </div>
+              <label className="marquee-pause">
+                <input type="checkbox" aria-label={UI.pausePledges} />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Méthode: the three numbered cards. */}
+        <section className="section" id={ANCHORS.method} aria-labelledby="method-title">
           <div className="split">
             <p className="label">{LABELS.method}</p>
             <div>

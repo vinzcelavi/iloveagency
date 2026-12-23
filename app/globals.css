@@ -1321,13 +1321,22 @@ button.button:hover {
 
 /* ---------- 3. Services ---------- */
 
-/* The title stands well above the first block, with the dark stretch's own
-   100px under this. The page goes black as soon as this section reaches
-   mid-screen (mode-shift.tsx), so that room is already black. */
-.services {
-  padding: 200px 0 max(160px, 28svh);
+/* The home page's dark stretch, from the métiers' title to "À propos": a ground
+   of its own, in the HTML. It never clips, which would let go of the sheets
+   (`position: sticky`). */
+.night {
+  position: relative;
+  padding-bottom: var(--spacing-100);
+  background: var(--bg);
+  color: var(--fg);
 }
 
+/* The title stands well above the first block. */
+.services {
+  padding: 200px 0 calc(max(160px, 28svh) + var(--spacing-100));
+}
+
+/* A métier page's, which the whole page turns black for (mode-shift.tsx). */
 .dark-stretch {
   padding-block: var(--spacing-100) 160px;
 }
@@ -1617,6 +1626,11 @@ button.button:hover {
 
 .redesign-side p {
   max-width: 20rem;
+}
+
+/* Lighter than the other stand-ins, which sink into the black. */
+.redesign .placeholder {
+  background: color-mix(in srgb, var(--fg) 14%, transparent);
 }
 
 .rows > li {

@@ -53,11 +53,11 @@ const PARTS = ".sheet, .sheet-foot, .sheet-picture, .service-hero .booking-butto
 const TILES = ':root:not([data-cards="flat"], [data-cards="steps"]) .tiles li';
 
 /**
- * Altum's signature: the whole page goes black while a dark stretch fills the
- * middle of the screen, then white again. The métiers' title counts as the
- * first stretch's start, so the page turns black before their first block. Only the body class changes
- * here; the colours move in globals.css. Without JavaScript the page stays
- * white.
+ * Altum's signature, on the métier pages: the whole page goes black while a dark
+ * stretch fills the middle of the screen, then white again. Only the body class
+ * changes here; the colours move in globals.css. Without JavaScript the page
+ * stays white. The home page never turns: its dark stretch has its own ground
+ * (`.night`).
  *
  * The logo and the menu's button invert themselves against black and white
  * (blend mode), but over the violet they would turn olive, and blue over the
@@ -71,7 +71,7 @@ export function ModeShift() {
   useEffect(() => {
     const logo = middle(".header-logo");
     const stops = [
-      watchPoint([50, 50], "mode-dark", ".services, .dark-stretch"),
+      watchPoint([50, 50], "mode-dark", ".dark-stretch"),
       watchPoint(logo, "header-hero", ".hero, .service-hero"),
       watchPoint(logo, "header-metiers", `.sheets, ${TILES}`, ".sheets, .tiles li"),
       watchPoint(logo, "logo-bright", LIGHT, PARTS),

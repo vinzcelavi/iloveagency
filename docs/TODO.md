@@ -99,3 +99,11 @@
 - [x] **Étude de cas** en cinq étapes, en gris, sur fond sombre. (fait en AFK : trois formats d’ordinateur et deux de téléphone, sans JavaScript)
 - [x] **De « Ce qu'on prend en charge » à la fin de page**, FAQ comprise. (fait en AFK : sept questions, titre de fin et bouton propres à la page)
 - [x] **Vérifications**, `README.md`, `design/DESIGN.md` et journal. (fait en AFK : contrôles verts dans Chromium, WebKit et Zen, textes à valider dans [AFK-LOG.md](AFK-LOG.md))
+
+## L'horizon (brief : [AFK-HORIZON.md](AFK-HORIZON.md))
+
+- [x] **Étendue sombre** : du titre des métiers à « À propos » inclus, en fond réel ; « Qui fait le travail » repasse en clair, puis plus de changement. (fait en AFK : enveloppe `.night` dans le HTML, `mode-dark` jamais posé sur l'accueil, écarts d'ordinateur inchangés)
+- [ ] **Horizon de l'entrée** : l'arc au halo violet qui monte sur le hero au défilement, invisible au repos.
+- [ ] **Horizon de la sortie** : le même, inversé, entre « À propos » et « Qui fait le travail ».
+- [ ] **En-tête** : le logo et « Menu » lisibles sur les deux passages.
+- [ ] **Vérifications**, `design/DESIGN.md` et journal.
