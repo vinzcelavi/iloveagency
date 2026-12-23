@@ -40,10 +40,12 @@ function watchPoint([x, y]: Point, className: string, selector: string, among = 
 /* What is too light for a white header: the blocks' feet, except the violet one
    and the team's, black.
    Their drawings, in white on the gradient, darken it under their surfaces: the
-   header stays white over them. The parts, in the page's order, are also the
-   order in which they are painted. */
-const LIGHT = ".sheet:not(.ground-outils, .ground-equipe) > .sheet-foot";
-const PARTS = ".sheet, .sheet-foot, .sheet-picture";
+   header stays white over them. On a métier page, the hero's foot too, its button,
+   as wide as a phone, and its grey picture. The parts, in the page's order, are
+   also the order in which they are painted. */
+const HERO_LIGHT = ".service-hero .booking-button, .service-hero-picture";
+const LIGHT = `.sheet:not(.ground-outils, .ground-equipe) > .sheet-foot, .service-hero > .sheet-foot, ${HERO_LIGHT}`;
+const PARTS = `.sheet, .sheet-foot, .sheet-picture, ${HERO_LIGHT}`;
 
 /**
  * Altum's signature: the whole page goes black while a dark stretch fills the
@@ -57,14 +59,14 @@ const PARTS = ".sheet, .sheet-foot, .sheet-picture";
  * métiers' oranges: there they stop blending, black on the light hero, white on
  * the closing section and on the métiers, heart included, then black on their
  * bright feet and white panels, each for itself. The body starts with the
- * hero's class.
+ * hero's class, which a métier page's hero keeps, in white (globals.css).
  */
 export function ModeShift() {
   useEffect(() => {
     const logo = middle(".header-logo");
     const stops = [
       watchPoint([50, 50], "mode-dark", ".services, .dark-stretch"),
-      watchPoint(logo, "header-hero", ".hero"),
+      watchPoint(logo, "header-hero", ".hero, .service-hero"),
       watchPoint(logo, "header-metiers", ".sheets"),
       watchPoint(logo, "logo-bright", LIGHT, PARTS),
       watchPoint(middle(".menu-pill"), "menu-bright", LIGHT, PARTS),

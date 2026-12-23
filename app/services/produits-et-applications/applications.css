@@ -1,0 +1,185 @@
+/* The "Produits et applications" page's own sections; the others are in
+   ../services.css. */
+
+/* ---------- 3. Quatre produits ---------- */
+
+/* Close enough to the logos to follow from the hero. */
+.products {
+  --section-space: 200px;
+}
+
+.products .steps {
+  grid-template-columns: repeat(4, 1fr);
+  margin-inline: var(--margin);
+}
+
+.products .placeholder {
+  margin-bottom: var(--spacing-24);
+}
+
+/* ---------- 4. Ce qu'elle doit réussir ---------- */
+
+.needs {
+  margin-top: var(--spacing-100);
+}
+
+/* The leads run on for two lines: more air than the body's 1.13. */
+.needs .subtle {
+  line-height: 1.4;
+}
+
+/* ---------- 5. Étude de cas ---------- */
+
+/* A computer beside a phone, then a phone beside a computer, then a computer
+   alone. The outer columns are a phone's width, 9:19.5, at the height that a
+   16:10 screen has over the two others. */
+.story {
+  display: grid;
+  grid-template-columns: 19fr 46fr 19fr;
+  gap: var(--spacing-100) var(--gutter);
+  margin: var(--spacing-132) var(--margin) 0;
+}
+
+.story li {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: var(--spacing-12);
+}
+
+.story-computer {
+  grid-column: span 2;
+}
+
+.story-computer:last-child {
+  grid-column: 1 / -1;
+}
+
+/* Lighter than the other stand-ins, which sink into the black. */
+.story .placeholder {
+  margin-bottom: var(--spacing-12);
+  background: color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+.story-computer .placeholder {
+  aspect-ratio: 16 / 10;
+}
+
+.story h3 {
+  display: grid;
+  gap: var(--spacing-12);
+}
+
+/* ---------- 6. Ce qu'on prend en charge ---------- */
+
+.scope {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--gutter);
+  margin: var(--spacing-100) var(--margin) 0;
+}
+
+.scope li {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-12);
+  padding-block: var(--spacing-32) var(--spacing-64);
+  border-top: var(--borderWidth-default) solid var(--tone-faint);
+}
+
+.scope p {
+  max-width: 24rem;
+  line-height: 1.4;
+}
+
+/* ---------- 9. Travailler ensemble ---------- */
+
+/* The marquee's lines, still: a rule between each. */
+.pledges {
+  display: grid;
+  grid-auto-rows: 1fr;
+  padding: 0 var(--margin) 0 var(--row);
+}
+
+.pledges li {
+  display: flex;
+  align-items: center;
+  min-height: 137px;
+}
+
+.pledges li + li {
+  border-top: var(--borderWidth-default) solid var(--tone-faint);
+}
+
+/* ---------- Below 1200px ---------- */
+
+@media (max-width: 1199px) {
+  .products .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Below 992px ---------- */
+
+/* The two phones side by side, between the computers. */
+@media (max-width: 991px) {
+  .story {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--spacing-64);
+  }
+
+  .story-computer:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Same height for both, however many lines their titles take. */
+  .story li {
+    grid-template-rows: auto;
+    align-content: start;
+  }
+
+  .story-phone .placeholder {
+    aspect-ratio: 9 / 19.5;
+  }
+
+  .scope {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 767px) {
+  .products {
+    --section-space: 120px;
+  }
+
+  .products .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .needs {
+    margin-top: var(--spacing-64);
+  }
+
+  .story {
+    margin-top: var(--spacing-64);
+  }
+
+  .scope {
+    grid-template-columns: 1fr;
+    margin-top: var(--spacing-64);
+  }
+
+  .scope li {
+    padding-block: var(--spacing-24) var(--spacing-32);
+  }
+
+  .pledges {
+    padding-left: var(--margin);
+  }
+
+  .pledges li {
+    min-height: 0;
+    padding-block: var(--spacing-24);
+  }
+}

@@ -1,7 +1,8 @@
 # iloveagency
 
 Le site d'iloveagency, l'agence web qui réunit votre site, vos clients et vos
-outils. Pour l'instant, l'accueil et la page `/contact` : un projet Next 16,
+outils. Pour l'instant, l'accueil, la page `/contact` et les pages de deux métiers,
+`/services/sites-web` et `/services/produits-et-applications` : un projet Next 16,
 pages statiques, sans Tailwind, dans le système de design d'Altum.
 
 En ligne : https://www.iloveagency.fr et https://iloveagency.vercel.app
@@ -11,7 +12,7 @@ En ligne : https://www.iloveagency.fr et https://iloveagency.vercel.app
 ```bash
 pnpm install
 pnpm dev     # http://localhost:8817
-pnpm build   # attendu : ○ / et ○ /contact (statiques)
+pnpm build   # attendu : ○ /, ○ /contact, ○ /services/sites-web et ○ /services/produits-et-applications (statiques)
 pnpm start   # sert le build, même port
 ```
 
@@ -25,8 +26,12 @@ met le site en ligne, un push sur une autre branche crée un aperçu.
 ## Où sont les choses
 
 - `app/content.ts` : tous les textes du site.
-- `app/site-header.tsx` et `app/site-footer.tsx` : l'en-tête et le pied de page, communs aux deux pages.
+- `app/site-header.tsx` et `app/site-footer.tsx` : l'en-tête et le pied de page, communs à toutes les pages.
 - `app/contact/` : la page `/contact` et ses styles, formulaire compris. Seules ses pastilles (`.qf-options`, `.qf-option`) restent dans `app/globals.css` : la FAQ les partage.
+- `app/services/sites-web/` : la page « Sites web » et les styles de ses propres sections ; ses textes sont dans `WEBSITES`, dans `app/content.ts`. On y arrive par « Voir le détail » du bloc de l'accueil et par le pied de page : c'est le `href` du métier, dans `SERVICES.items`. Son haut de page reprend le dégradé du bloc (`.service-hero`) ; `app/mode-shift.tsx` y garde l'en-tête blanc, puis noir sur ses parties claires.
+- `app/services/produits-et-applications/` : la page « Produits et applications », sur le même principe ; ses textes sont dans `APPS`. Ses boutons disent « Parlons de votre application » : c'est le `label` facultatif de `BookingButton`, qui donne aussi son titre au tiroir.
+- `app/services/*.tsx` et `services.css` : ce que les pages de métier partagent (haut de page, logos, déroulé, témoignages, réalisations, FAQ). Les textes d'attente communs sont dans `PROOF`.
+- `app/closing.tsx`, `app/booking-row.tsx`, `app/faq-item.tsx` et `app/placeholder.tsx` : la fin de page, la carte de Gaël et son bouton, une question de la FAQ, un carré gris ; partagés par l'accueil et les pages de métier.
 - `app/sheet-illustrations.tsx` et `.css` : les deux dessins de chaque bloc métier, chacun dans sa colonne du cadre, sous son texte ; « Voir le détail » est à droite du titre. Sous « Avec nous », sur deux tiers, le dessin du hero (A pour « Sites web ») ; sous « Avant », sur un tiers (deux cinquièmes sous 1200 px), un dessin du problème, aux mêmes places, éteint. Tous deux sont au trait, en blanc sur le dégradé, que leurs surfaces assombrissent de 20 % (`mix-blend-mode: hard-light`). Chacun ne bouge que lorsqu'il est lui-même à l'écran, et son bloc pas recouvert par le suivant : `app/play-on-screen.tsx` pose alors `data-playing` sur le dessin. À chaque apparition, « Avant » repart du début et « Avec nous » de son résultat. Sans JavaScript ou en mouvement réduit, ils montrent leur image finale.
 - `app/globals.css` et `app/tokens.css` : les styles et les jetons d'Altum. Une exception : l'encre (`--color-ink`) est un gris très foncé teinté du violet du cœur, `#111016`, au lieu du noir pur d'Altum ; la valeur est recopiée dans `@property --fg` et dans `cal-brand` (`app/booking-drawer.tsx`).
 - `design/DESIGN.md` : le système de design d'iloveagency, bâti sur celui d'Altum. `design/tokens.json` : les jetons extraits d'Altum, d'où `app/tokens.css` est généré.
@@ -64,4 +69,6 @@ du site en français.
 - Garder le bouton plat ou le bouton tissu, et retirer l'autre (et le script de `<head>` avec le choix).
 - Garder ou non le hero 03. Si oui, choisir l’illustration de « Sites web » (A, B ou C) et supprimer les deux autres.
 - Retirer le menu de réglages (`<LogoSwitcher />` dans `app/layout.tsx`) une fois tous les choix faits.
-- Remplacer les carrés gris restants (refonte et carnet) par les visuels.
+- Remplacer les carrés gris restants (refonte, carnet et pages de métier) par les visuels.
+- Pages de métier : fournir les logos des clients, les témoignages et les réalisations, ou retirer ces trois sections. Sur « Sites web », confirmer la liste des outils.
+- Page « Produits et applications » : fournir l'étude de cas (un projet, deux phrases et une image pour chacune des cinq étapes), ou la retirer.

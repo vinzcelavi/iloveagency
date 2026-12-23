@@ -95,7 +95,8 @@ export const ABOUT = {
 export type ServiceId = "web" | "seo" | "growth" | "ia" | "outils" | "equipe";
 
 /** `brand`: the word after the heart, "i ♥ Design".
- *  `subtitle`: the line under it, when the title would repeat the brand. */
+ *  `subtitle`: the line under it, when the title would repeat the brand.
+ *  `href`: the métier's own page, once it has one. */
 type Service = {
   id: ServiceId;
   title: string;
@@ -103,6 +104,7 @@ type Service = {
   subtitle?: string;
   before: string;
   after: string;
+  href?: string;
 };
 
 export const SERVICES: {
@@ -123,6 +125,7 @@ export const SERVICES: {
       brand: "Design",
       before: "Le site existe, mais il amène peu de demandes.",
       after: "Un design à votre image, une offre claire et un parcours qui mène à la prise de contact.",
+      href: "/services/sites-web",
     },
     {
       id: "seo",
@@ -152,6 +155,7 @@ export const SERVICES: {
       brand: "Apps",
       before: "Des fichiers partout, et aucun logiciel qui colle à votre métier.",
       after: "Votre outil interne, votre espace client, votre SaaS ou votre app iOS.",
+      href: "/services/produits-et-applications",
     },
     {
       id: "equipe",
@@ -499,6 +503,323 @@ export const CLOSING = {
   title: "Votre site peut faire mieux. On vous montre comment.",
 };
 
+/** The métiers' pages' waiting words, as long as the clients' are missing. */
+export const PROOF = {
+  voices: {
+    label: "Témoignages",
+    title: "Ce qu’en disent nos clients.",
+    quote: "Citation à venir.",
+    name: "Nom",
+    role: "Rôle, entreprise",
+  },
+  works: {
+    label: "Réalisations",
+    name: "Nom du projet",
+    text: "Ce qu’on a fait, en une ligne.",
+  },
+};
+
+/** The "Sites web" page (/services/sites-web), written for it after Gaël's copy:
+ *  every claim is already made above, in SERVICES, REDESIGN, TEAM, METHOD or
+ *  the FAQ. What is used word for word is referenced, not copied. */
+export const WEBSITES = {
+  meta: {
+    title: "Création et refonte de site internet à Montpellier",
+    description:
+      "On crée votre site ou on refait celui que vous avez : message, design, technique et référencement. Agence web à Montpellier, premier échange offert.",
+  },
+  hero: {
+    // The no-break space keeps "qui" off the end of the first line.
+    title: "Un site clair, à votre image, qui\u00a0mène à la prise de contact.",
+    text: "On refait votre site en une fois : le message, le design, la technique et le référencement. Et si vous n’en avez pas encore, on construit les premières pages.",
+  },
+  /** The three kinds of clients of the FAQ and of the form. */
+  kinds: {
+    label: "Types de sites",
+    title: "Pour les entreprises qui comptent sur leur site pour trouver des clients.",
+    items: [
+      {
+        title: "PME",
+        text: "Le site existe, mais il amène peu de demandes. On clarifie votre offre, et le parcours mène à la prise de contact.",
+      },
+      {
+        title: "Start-up ou éditeur SaaS",
+        text: "On comprend en quelques secondes ce que fait votre produit, et pour qui. On a monté des SaaS de A à Z, et on applique les mêmes méthodes.",
+      },
+      {
+        title: "Cabinet ou société de services",
+        text: "Vos services, expliqués dans des pages qui répondent aux vraies recherches de vos clients.",
+      },
+    ],
+  },
+  included: {
+    label: "Ce qui est compris",
+    title: "Le site en entier, SEO et GEO compris.",
+    lists: [
+      {
+        title: "Message et contenus",
+        items: [
+          "Ce que vous vendez, et à qui, compris en quelques secondes",
+          "Les textes, réécrits quand il le faut",
+          "Les contenus utiles de votre site actuel, conservés",
+        ],
+      },
+      {
+        title: "Design",
+        items: [
+          "Dessiné pour vous, à votre image",
+          "Sur téléphone comme sur ordinateur",
+          "Un parcours qui mène à la prise de contact",
+        ],
+      },
+      {
+        title: "Développement et mise en ligne",
+        items: [
+          "Des pages rapides, que Google et les IA peuvent lire",
+          "Chaque ancienne adresse redirigée vers la nouvelle",
+          "Votre site actuel en ligne jusqu’à la bascule",
+          "L’indexation et les positions, surveillées ensuite",
+        ],
+      },
+    ],
+  },
+  /** METHOD's three steps, told in five: what we do, then the client's part. */
+  process: {
+    label: "Déroulé du projet",
+    title: METHOD.title,
+    us: "De notre côté",
+    you: "De votre côté",
+    steps: [
+      {
+        title: "Premier échange",
+        us: "On regarde votre site et vos outils, et on vous dit par où commencer.",
+        you: "Vous nous parlez de vos clients et de vos objectifs. En visio, sans engagement.",
+      },
+      {
+        title: "Devis",
+        us: "On chiffre le projet, avec ce qui est compris et le calendrier.",
+        you: "Vous recevez un devis détaillé avant de vous engager.",
+      },
+      {
+        title: "Textes et design",
+        us: "On travaille votre message et on dessine vos pages, sur téléphone comme sur ordinateur.",
+        you: "Vous validez les textes et le design avant le développement.",
+      },
+      {
+        title: "Développement",
+        us: "La personne qui a dessiné votre site le construit.",
+        you: "Votre site actuel reste en ligne jusqu’à la bascule.",
+      },
+      {
+        title: "Mise en ligne et suivi",
+        us: "On met le site en ligne, puis on regarde ce qui fonctionne et on corrige.",
+        you: "Vos équipes sont formées pour modifier le site.",
+      },
+    ],
+  },
+  /** The only list that Gaël's copy does not have: to be confirmed. */
+  tools: {
+    label: "Outils",
+    title: "Ce qu’on utilise pour votre site.",
+    items: ["Figma", "Next.js", "React", "TypeScript", "Vercel", "Google Search Console"],
+  },
+  build: {
+    label: "Développement",
+    title: "Un site à vous, que vos équipes peuvent modifier.",
+    points: [
+      { lead: "La propriété.", text: "Le code et les données sont à votre nom." },
+      { lead: "L’autonomie.", text: "On forme vos équipes pour changer un texte ou une image sans passer par nous." },
+      // "La technique." and "Le référencement."
+      ...REDESIGN.points.slice(2),
+    ],
+  },
+  works: { title: "Quelques sites qu’on a faits." },
+  /** The home's first group, then two questions answered by TEAM. */
+  faq: {
+    title: [`${FAQ.groups[0].title} :`, FAQ.title[1]],
+    items: [
+      ...FAQ.groups[0].items,
+      {
+        question: "Qui va travailler sur notre site ?",
+        answer:
+          "Ceux que vous rencontrez au premier rendez-vous, sans commercial entre vous et nous. Une personne s’occupe du design et du développement, une autre de votre message, de vos pages et de votre visibilité. Notre réseau nous rejoint quand le projet demande d’autres compétences.",
+      },
+      {
+        question: "À qui appartiendra le site ?",
+        answer: "À vous. Le code et les données sont à votre nom.",
+      },
+    ],
+  },
+};
+
+/** The "Produits et applications" page (/services/produits-et-applications),
+ *  written for it after Gaël's copy. What the agency does, promises or uses is
+ *  already said above; only `products` and `needs` also say what is true of any
+ *  application. What is used word for word is referenced, not copied. */
+export const APPS = {
+  meta: {
+    title: "Création d’application sur mesure à Montpellier",
+    description:
+      "Outil interne, espace client, SaaS ou app iOS : on cadre le besoin, puis on construit par étapes. Agence à Montpellier, premier échange offert.",
+  },
+  /** The booking button's words, on this page only. */
+  cta: "Parlons de votre application",
+  hero: {
+    title: "On crée l’application qui\u00a0manque à votre entreprise.",
+    text: "Des fichiers partout, et aucun logiciel qui colle à votre métier ? On construit votre outil interne, votre espace client, votre SaaS ou votre app iOS, étape par étape.",
+  },
+  /** For each one: whom it serves, and what it takes the place of. */
+  products: {
+    label: "Quatre produits",
+    title: "Ce qu’on construit, et pour qui.",
+    items: [
+      {
+        title: "Outil interne",
+        text: "Pour votre équipe. Il remplace les fichiers éparpillés et les demandes recopiées à la main.",
+      },
+      {
+        title: "Espace client",
+        text: "Pour vos clients. Ils voient où en est leur dossier, au lieu de vous écrire pour le savoir.",
+      },
+      {
+        title: "SaaS",
+        text: "Pour les entreprises de votre secteur. Un logiciel en ligne, à la place des fichiers que chacune tient de son côté.",
+      },
+      {
+        title: "App iOS",
+        text: "Pour ceux qui travaillent avec leur iPhone. Une app qui s’ouvre d’un geste, au lieu d’un site à retrouver.",
+      },
+    ],
+  },
+  /** True of any application, but for the third point: SERVICES' `ia` and the
+   *  FAQ, "outils reliés" and "vos outils actuels". */
+  needs: {
+    label: "Ce qu’elle doit réussir",
+    title: "Une bonne application sert des gens pressés.",
+    points: [
+      {
+        lead: "Le besoin avant les écrans.",
+        text: "Qui s’en sert, pour faire quoi, et à quel moment de la journée. Les écrans viennent après.",
+      },
+      {
+        lead: "Les écrans qu’on oublie.",
+        text: "L’inscription, la liste encore vide, l’erreur, le réseau lent : ils se dessinent aussi.",
+      },
+      {
+        lead: "Le lien avec vos outils.",
+        text: "Une application isolée oblige à tout saisir deux fois. On part de vos outils actuels.",
+      },
+      {
+        lead: "La mise en ligne, dès le départ.",
+        text: "Apple examine chaque app avant de la publier. Ça se prépare dès les premiers écrans.",
+      },
+    ],
+  },
+  /** Waiting words, until a project can be told. `device`: the shape of the
+   *  picture to come. */
+  story: {
+    label: "Étude de cas",
+    title: PROOF.works.name,
+    text: "À raconter, en deux phrases.",
+    steps: [
+      { title: "L’idée", device: "computer" },
+      { title: "Les utilisateurs", device: "phone" },
+      { title: "Les écrans", device: "phone" },
+      { title: "Le développement", device: "computer" },
+      { title: "La mise en ligne", device: "computer" },
+    ],
+  },
+  scope: {
+    label: "Ce qu’on prend en charge",
+    title: "Du besoin à la mise en ligne, et après.",
+    items: [
+      // The FAQ's "On cadre d’abord le besoin, puis on construit par étapes."
+      { title: "Le cadrage", text: "On met le besoin au clair avec vous, avant de dessiner quoi que ce soit." },
+      { title: "Le design", text: REDESIGN.points[1].text },
+      { title: "Le développement", text: "On construit par étapes, une fois le design validé." },
+      // SERVICES' `ia`, then the FAQ's "Que peut-on automatiser…"
+      { title: "Les outils reliés", text: "Ce qui est saisi d’un côté arrive de l’autre, sans rien recopier." },
+      { title: "L’automatisation", text: "Créer la fiche client, prévenir la bonne personne, relancer : ça peut se faire tout seul." },
+      // METHOD's last step.
+      { title: "Le suivi", text: "Après la mise en ligne, on regarde ce qui fonctionne et on corrige." },
+    ],
+  },
+  process: {
+    ...WEBSITES.process,
+    steps: [
+      {
+        title: "Premier échange",
+        us: "On regarde les outils et les fichiers que vous utilisez, et on vous dit par où commencer.",
+        you: WEBSITES.process.steps[0].you,
+      },
+      WEBSITES.process.steps[1],
+      {
+        title: "Cadrage et design",
+        us: "On cadre le besoin, puis on dessine les écrans.",
+        you: "Vous validez le design avant le développement.",
+      },
+      {
+        title: "Développement",
+        us: "La personne qui a dessiné votre application la construit, étape par étape.",
+        you: "Le code et les données sont à votre nom.",
+      },
+      {
+        title: "Mise en ligne et suivi",
+        us: "On met l’application en ligne, puis on regarde ce qui fonctionne et on corrige.",
+        you: "Vous nous dites ce qui manque et ce qui gêne, à l’usage.",
+      },
+    ],
+  },
+  /** TEAM, for an application; Gaël's line is from ABOUT. The two new pledges
+   *  are METHOD's and the FAQ's. */
+  team: {
+    label: "Travailler ensemble",
+    title: "Vous parlez à ceux qui font votre application.",
+    points: [
+      { lead: TEAM.points[0].lead, text: "La même personne dessine votre application et la construit." },
+      { lead: "Produit.", text: "Gaël a monté des SaaS from scratch et mené la growth de scale-ups SaaS." },
+      TEAM.points[2],
+    ],
+    pledges: [
+      TEAM.pledges[0].text,
+      "Devis avant de vous engager",
+      "Design validé avant le code",
+      TEAM.pledges[3].text,
+    ],
+  },
+  works: { title: "Quelques applications qu’on a faites." },
+  faq: {
+    title: ["Créer son app :", FAQ.title[1]],
+    items: [
+      // "Vous développez aussi des applications ?"
+      FAQ.groups[2].items[2],
+      {
+        question: "Combien coûte une application ?",
+        answer:
+          "Le prix d’une application dépend du nombre d’écrans, du design et des fonctions à développer. On le chiffre après un premier échange, offert. Vous recevez un devis détaillé avant de vous engager.",
+      },
+      {
+        question: "Combien de temps faut-il pour créer une application ?",
+        answer:
+          "La durée dépend surtout du nombre d’écrans et de la vitesse de validation. Le calendrier est écrit dans le devis.",
+      },
+      {
+        question: "À qui appartiendra l’application ?",
+        answer: "À vous. Le code et les données sont à votre nom.",
+      },
+      {
+        question: "On a déjà une équipe tech. Peut-elle travailler avec vous ?",
+        answer:
+          "Oui. Et si elle est sous l’eau, des PM, des PO et des développeurs freelances de notre réseau peuvent la renforcer.",
+      },
+      // "Avec quelles entreprises travaillez-vous ?" and "Avec qui signe-t-on le contrat ?"
+      FAQ.groups[3].items[0],
+      FAQ.groups[3].items[2],
+    ],
+  },
+  closing: "Un outil vous manque ? On vous dit par où commencer.",
+};
+
 export const FOOTER: {
   tagline: string;
   columns: { title: string; links: Link[] }[];
@@ -508,7 +829,7 @@ export const FOOTER: {
   tagline: "L’agence web qui réunit votre site, vos clients et vos outils. À Montpellier et partout en France.",
   columns: [
     // Gaël's V2 (block 11): Services, Agence and Zones as he gives them.
-    { title: "Services", links: SERVICES.items.map(({ title }) => ({ label: title })) },
+    { title: "Services", links: SERVICES.items.map(({ title, href }) => ({ label: title, href })) },
     {
       title: "Agence",
       links: [

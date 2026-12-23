@@ -264,14 +264,14 @@ button.button:hover {
 
 /* The hero's button in graphite cloth, when the settings menu picks it: the
    hero's fabric, smaller and dark, drawn by button-fabric.tsx under the words.
-   The closing section's is its negative, in pearl. Until it runs, or without
+   The closing section's and a métier page's are its negative, in pearl. Until it runs, or without
    WebGL, plain graphite or pearl. Colours and shadows only: the button keeps
    the flat one's size and place. */
 .button-fabric {
   display: none;
 }
 
-:root[data-cta="fabric"] :is(.hero, .closing) .booking-button {
+:root[data-cta="fabric"] :is(.hero, .closing, .service-hero) .booking-button {
   position: relative;
   isolation: isolate;
   color: #ffffff;
@@ -281,12 +281,12 @@ button.button:hover {
     0 10px 24px -8px rgb(17 19 24 / 0.5);
 }
 
-:root[data-cta="fabric"] .closing .booking-button {
+:root[data-cta="fabric"] :is(.closing, .service-hero) .booking-button {
   color: var(--color-ink);
   background: #f0eff4;
 }
 
-:root[data-cta="fabric"] :is(.hero, .closing) .button-fabric {
+:root[data-cta="fabric"] :is(.hero, .closing, .service-hero) .button-fabric {
   display: block;
   position: absolute;
   inset: 0;
@@ -296,7 +296,7 @@ button.button:hover {
 }
 
 /* The rim, over the cloth: brighter at the top, a little shade inside. */
-:root[data-cta="fabric"] :is(.hero, .closing) .booking-button::after {
+:root[data-cta="fabric"] :is(.hero, .closing, .service-hero) .booking-button::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -308,7 +308,7 @@ button.button:hover {
   pointer-events: none;
 }
 
-:root[data-cta="fabric"] .closing .booking-button::after {
+:root[data-cta="fabric"] :is(.closing, .service-hero) .booking-button::after {
   box-shadow:
     inset 0 1px 0 #ffffff,
     inset 0 0 0 1px rgb(255 255 255 / 0.5),
@@ -480,7 +480,7 @@ button.button:hover {
   right: calc(var(--edge) - var(--pill-pad));
 }
 
-:is(.header-closing, .header-metiers) :is(.header-logo, .header > .menu-pill),
+:is(.header-closing, .header-metiers, .header-hero:has(.service-hero)) :is(.header-logo, .header > .menu-pill),
 .header-heart {
   mix-blend-mode: normal;
 }
@@ -492,19 +492,26 @@ button.button:hover {
 
 /* The violets sink into the métiers' gradients: white instead, in two tones,
    the fold solid over a see-through heart. */
-.header-metiers .header-heart path {
+:is(.header-metiers, .header-hero:has(.service-hero)) .header-heart path {
   fill: currentColor;
 }
 
-.header-metiers .header-heart path:nth-of-type(2) {
+:is(.header-metiers, .header-hero:has(.service-hero)) .header-heart path:nth-of-type(2) {
   fill-opacity: 0.6;
 }
 
 /* Without JavaScript the body would keep this class down the whole page. */
 @media (scripting: enabled) {
-  .header-hero :is(.header-logo, .header > .menu-pill) {
+  .header-hero:not(:has(.service-hero)) :is(.header-logo, .header > .menu-pill) {
     --fg: var(--color-ink);
     mix-blend-mode: normal;
+  }
+}
+
+/* And there, a métier page's header stays on its hero, in white. */
+@media (scripting: none) {
+  .header-hero:has(.service-hero) :is(.header-logo, .header > .menu-pill) {
+    position: absolute;
   }
 }
 
@@ -936,7 +943,8 @@ button.button:hover {
   --to: #b26bff;
 }
 
-.sheet {
+.sheet,
+.service-hero {
   background: var(--texture, none), linear-gradient(var(--from), var(--hint), var(--to));
   background-blend-mode: var(--texture-blend, normal), normal;
   color: var(--fg);
@@ -1278,7 +1286,7 @@ button.button:hover {
   line-height: var(--lineHeight-button);
 }
 
-:is(.hero, .closing) .booking-button {
+:is(.hero, .closing, .service-hero) .booking-button {
   min-width: 0;
   /* 20px: 24 would push the card under the button in the 453px column at 1440. */
   padding-inline: 20px;
@@ -1584,7 +1592,7 @@ button.button:hover {
   max-width: 20rem;
 }
 
-.rows li {
+.rows > li {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: baseline;
@@ -1593,7 +1601,7 @@ button.button:hover {
   border-top: var(--borderWidth-default) solid var(--tone-faint);
 }
 
-.rows li:last-child {
+.rows > li:last-child {
   border-bottom: var(--borderWidth-default) solid var(--tone-faint);
 }
 
@@ -1999,7 +2007,7 @@ button.button:hover {
   text-align: left;
 }
 
-.closing .hero-host .label {
+:is(.closing, .service-hero) .hero-host .label {
   color: var(--tone-medium);
 }
 
@@ -2406,7 +2414,7 @@ button.button:hover {
     color: color-mix(in srgb, var(--violet) 25%, var(--color-ink));
   }
 
-  .hero .h1 {
+  :is(.hero, .service-hero) .h1 {
     font-size: clamp(2rem, 1rem + 5vw, 3rem);
   }
 
@@ -2420,7 +2428,7 @@ button.button:hover {
   }
 
   /* Gaël's card over the button, as wide as each other. */
-  .hero .hero-booking-row {
+  :is(.hero, .service-hero) .hero-booking-row {
     flex-direction: column;
     align-items: stretch;
   }
@@ -2469,7 +2477,7 @@ button.button:hover {
     margin-top: var(--spacing-32);
   }
 
-  .rows li {
+  .rows > li {
     grid-template-columns: 1fr;
   }
 
@@ -2490,7 +2498,7 @@ button.button:hover {
     padding-right: 0;
   }
 
-  .rows li {
+  .rows > li {
     gap: var(--spacing-12);
   }
 

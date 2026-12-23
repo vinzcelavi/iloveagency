@@ -1,0 +1,84 @@
+/* The "Sites web" page's own sections; the others are in ../services.css. */
+
+/* ---------- 3. Types de sites ---------- */
+
+/* Close enough to the logos to follow from the hero. */
+.kinds {
+  --section-space: 200px;
+}
+
+.kinds .steps {
+  margin-inline: var(--margin);
+}
+
+.kinds .steps .placeholder {
+  margin-bottom: var(--spacing-24);
+}
+
+/* ---------- 4. Ce qui est compris ---------- */
+
+.included {
+  margin-top: var(--spacing-100);
+}
+
+.included .bullets {
+  display: grid;
+  gap: var(--spacing-12);
+  line-height: 1.4;
+}
+
+/* Level with the first line, however many there are. */
+.included .bullets li {
+  align-items: baseline;
+  text-wrap: pretty;
+}
+
+.included .bullets li::before {
+  translate: 0 -1px;
+}
+
+/* ---------- 6. Outils ---------- */
+
+.tools {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--spacing-100);
+  border-bottom: var(--borderWidth-default) solid var(--tone-faint);
+}
+
+.tools li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-24);
+  padding-block: var(--spacing-32);
+  border-top: var(--borderWidth-default) solid var(--tone-faint);
+}
+
+.tools .placeholder {
+  flex: none;
+  width: var(--spacing-44);
+  height: var(--spacing-44);
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 767px) {
+  .kinds {
+    --section-space: 120px;
+  }
+
+  .included {
+    margin-top: var(--spacing-64);
+  }
+
+  .tools {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    margin-top: var(--spacing-64);
+  }
+
+  .tools li {
+    padding-block: var(--spacing-16);
+  }
+}

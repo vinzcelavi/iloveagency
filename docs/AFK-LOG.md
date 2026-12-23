@@ -1126,3 +1126,213 @@ Outils dans `captures/outils-contact-fin-de-page/`, captures et planches dans `c
 Fin : 11:56 (heure de la machine). Cinq points faits, aucun bloqué. Rien commité, indexé, poussé ni déployé. Le `pnpm dev` de Vincent (8817) n'a pas été arrêté ; mon serveur (8951) et mes copies du scratchpad sont supprimés.
 
 Prochaines étapes suggérées : ouvrir le tiroir dans Safari, relire les textes de `CONTACT`, puis commiter avec les trois patchs.
+
+## Session du 23/12/2026, 08:12 : la page « Sites web »
+
+Branche `afk/2026-12-23-page-sites-web`, créée depuis le `main` local (`8a83ac5`). Début : 08:12 (heure de la machine). Brief : [AFK-PAGE-SITES-WEB.md](AFK-PAGE-SITES-WEB.md). Périmètre : la section « La page Sites web » de la TODO, cinq points. La page « Produits et applications » suit, dans sa propre session, à la demande de Vincent.
+
+État de départ : `docs/TODO.md` modifié et les deux briefs non suivis, à Vincent. Son `pnpm dev` tourne sur 8817 : utilisé, pas arrêté. Le témoin est une copie de `main` dans le scratchpad, servie sur 8951.
+
+### Point 1 : la route, les morceaux partagés, le hero (fait)
+
+- Sortis de `app/page.tsx` : `app/placeholder.tsx`, `app/booking-row.tsx`, `app/closing.tsx`, `app/faq-item.tsx`.
+- `app/content.ts` : `href` facultatif sur un métier, repris par le bloc de l'accueil et par le pied de page ; `WEBSITES`.
+- `app/services/sites-web/page.tsx` et `sites-web.css`. Le haut de page porte la classe `.service-hero`, pas `.hero`.
+- `app/globals.css` : le bouton, sa carte et le dégradé étendus à `.service-hero`. `app/mode-shift.tsx` : l'en-tête reste blanc sur le dégradé, dès le HTML (`header-hero` gardée, `:has(.service-hero)`), et passe au noir sur le pied clair, sur le carré gris et, au téléphone, sur le bouton nacré, aussi large que l'écran.
+- Sans JavaScript, l'en-tête de cette page reste en haut, sur le hero, au lieu de suivre le défilement : rien ne pourrait changer sa couleur.
+- La carte de Gaël est plus sombre que le dégradé (encre à 20 %), comme les dessins des blocs : en blanc à 10 %, comme en fin de page, son texte perdait en contraste.
+- Vérifié : accueil et `/contact` identiques à `main` (HTML, styles calculés, pixels), dans Chromium et WebKit, hors les deux liens.
+
+### Point 2 : logos clients, types de sites, ce qui est compris (fait)
+
+- Logos : six rectangles fixes, de largeurs différentes ; deux rangs de trois au téléphone.
+- Types de sites : les cartes de la méthode, un carré gris à la place du numéro. Ce qui est compris : trois lignes entre filets, une liste à puces dans chacune.
+- `app/globals.css` : `.rows li` devient `.rows > li`, pour qu'une liste puisse tenir dans une ligne. L'accueil ne change pas.
+
+### Point 3 : déroulé, outils, développement (fait)
+
+- Déroulé : une liste ordonnée, une ligne par étape, dans les tiers de la page : l'étape, « De notre côté », « De votre côté ». Le cœur et la puce vide des blocs métiers les distinguent, avec la place et le ton. Au téléphone, l'un sous l'autre.
+- Outils : six noms en deux colonnes. Développement : quatre points, dont deux par référence à `REDESIGN`, et un carré gris en hauteur.
+- Un cinquième point, « Le suivi », a été écrit puis retiré : il répétait le déroulé.
+
+### Point 4 : témoignages, réalisations, FAQ, fin de page (fait)
+
+- Témoignages : les cartes d'« À propos », un rond gris et des textes d'attente. Réalisations : une grande image et deux petites, sans cadre ni lien.
+- FAQ : les sept questions du groupe « Refaire son site », par référence, et deux nouvelles dont la réponse est dans `TEAM`. Ni onglets, ni `FaqSchema`.
+- Fin de page : `app/closing.tsx`, sans variante.
+
+### Point 5 : vérifications, documentation (fait)
+
+Outils dans `captures/outils-page-sites-web/`, captures et planches dans `captures/page-sites-web/` (hors git). À regarder d'abord : `sites-web-cr-1440.png`, `sites-web-cr-390.png` (et les mêmes en `wk`), `haut-de-page-sites-web-cr.png`. Sur les pages entières, l'étendue sombre est peinte telle qu'on la voit au défilement.
+
+- Accueil et `/contact` : HTML, styles calculés, boîtes et pixels identiques à `main`, à 1440 et 390 px, dans Chromium et WebKit, tissus masqués. Seuls changent les deux liens.
+- Huit tailles, deux moteurs : aucun débordement, aucun titre coupé, aucune erreur en console ni d'hydratation. Corrigés en route : un titre du déroulé coupé à 820 px (l'étape passe au-dessus de ses deux côtés sous 992 px), la bande de logos à 320 px.
+- Contraste du hero, sur les pixels, grain compris, huit tailles, deux moteurs, dégradés désaturés et vifs, DA Serif et Sans, bouton tissu et plat : 4,54:1 au plus bas (le paragraphe, à 820 px), carte de Gaël 4,79:1, bouton 12,42:1. Reste de la page : 5,70:1 sur le clair, 8,07:1 sur le sombre.
+- En-tête : lisible à chaque arrêt du défilement, tous les 40 à 80 px, de 390 à 1920 px ; blanc à chaque image du chargement ; sans JavaScript, blanc sur le hero.
+- Bascule : sombre quand le déroulé tient le milieu de l'écran, et seulement là.
+- Liens entrants et sortants, `/services` en 404, aucune ancre morte. Bouton du hero, de la fin de page, de la FAQ et du menu : le tiroir s'ouvre, le focus revient. Sans JavaScript : `/contact`.
+- Un seul `h1`, titres dans l'ordre, tout au clavier avec un anneau visible.
+- Zen : haut de page, carré gris, blanc, déroulé, fin de page, tiroir, sans erreur.
+- `tsc` vert ; `pnpm build` vert dans une copie du scratchpad : `/`, `/contact` et `/services/sites-web` statiques.
+
+### À valider : les textes, mot pour mot
+
+Entre parenthèses, d'où vient l'affirmation. Les textes repris par référence ne sont pas recopiés ici.
+
+- **Métadonnées** : « Création et refonte de site internet à Montpellier » ; « On crée votre site ou on refait celui que vous avez : message, design, technique et référencement. Agence web à Montpellier, premier échange offert. » (`REDESIGN`, FAQ, `ABOUT`)
+- **Hero** : « Un site clair, à votre image, qui mène à la prise de contact. » (métier `web`) ; « On refait votre site en une fois : le message, le design, la technique et le référencement. Et si vous n’en avez pas encore, on construit les premières pages. » (`REDESIGN`, FAQ « à partir de zéro »)
+- **Types de sites** : « Pour les entreprises qui comptent sur leur site pour trouver des clients. » (FAQ, « Avec quelles entreprises »)
+  - « PME » : « Le site existe, mais il amène peu de demandes. On clarifie votre offre, et le parcours mène à la prise de contact. » (métier `web`)
+  - « Start-up ou éditeur SaaS » : « On comprend en quelques secondes ce que fait votre produit, et pour qui. On a monté des SaaS de A à Z, et on applique les mêmes méthodes. » (`REDESIGN`, `TEAM`)
+  - « Cabinet ou société de services » : « Vos services, expliqués dans des pages qui répondent aux vraies recherches de vos clients. » (métier `seo`)
+- **Ce qui est compris** : « Le site en entier, SEO et GEO compris. » (`REDESIGN`)
+  - « Message et contenus » : « Ce que vous vendez, et à qui, compris en quelques secondes » (`REDESIGN`) ; « Les textes, réécrits quand il le faut » (FAQ, prix) ; « Les contenus utiles de votre site actuel, conservés » (FAQ, référencement)
+  - « Design » : « Dessiné pour vous, à votre image » ; « Sur téléphone comme sur ordinateur » ; « Un parcours qui mène à la prise de contact » (`REDESIGN`, métier `web`)
+  - « Développement et mise en ligne » : « Des pages rapides, que Google et les IA peuvent lire » (`REDESIGN`) ; « Chaque ancienne adresse redirigée vers la nouvelle » ; « Votre site actuel en ligne jusqu’à la bascule » ; « L’indexation et les positions, surveillées ensuite » (FAQ)
+- **Déroulé du projet**, sous le titre de « Méthode » ; « De notre côté », « De votre côté » :
+  - « Premier échange » : « On regarde votre site et vos outils, et on vous dit par où commencer. » / « Vous nous parlez de vos clients et de vos objectifs. En visio, sans engagement. » (`METHOD`, FAQ)
+  - « Devis » : « On chiffre le projet, avec ce qui est compris et le calendrier. » / « Vous recevez un devis détaillé avant de vous engager. » (`METHOD`, FAQ)
+  - « Textes et design » : « On travaille votre message et on dessine vos pages, sur téléphone comme sur ordinateur. » / « Vous validez les textes et le design avant le développement. » (`TEAM`, `REDESIGN`, `METHOD`)
+  - « Développement » : « La personne qui a dessiné votre site le construit. » / « Votre site actuel reste en ligne jusqu’à la bascule. » (`TEAM`, FAQ)
+  - « Mise en ligne et suivi » : « On met le site en ligne, puis on regarde ce qui fonctionne et on corrige. » / « Vos équipes sont formées pour modifier le site. » (`METHOD`, FAQ)
+- **Outils** : « Ce qu’on utilise pour votre site. » **La liste est la seule chose que `content.ts` n'affirme pas** : Figma, Next.js, React, TypeScript, Vercel, Google Search Console.
+- **Développement** : « Un site à vous, que vos équipes peuvent modifier. » ; « La propriété. » « Le code et les données sont à votre nom. » (`TEAM`) ; « L’autonomie. » « On forme vos équipes pour changer un texte ou une image sans passer par nous. » (FAQ)
+- **Témoignages** : « Ce qu’en disent nos clients. » ; « Citation à venir. » ; « Nom » ; « Rôle, entreprise ». **Réalisations** : « Quelques sites qu’on a faits. » ; « Nom du projet » ; « Ce qu’on a fait, en une ligne. » (textes d'attente)
+- **FAQ**, deux questions nouvelles (`TEAM`) :
+  - « Qui va travailler sur notre site ? » « Ceux que vous rencontrez au premier rendez-vous, sans commercial entre vous et nous. Une personne s’occupe du design et du développement, une autre de votre message, de vos pages et de votre visibilité. Notre réseau nous rejoint quand le projet demande d’autres compétences. »
+  - « À qui appartiendra le site ? » « À vous. Le code et les données sont à votre nom. »
+
+### À valider : les choix
+
+- **Ce qu'il manque pour les sections grises** : 6 logos (SVG, environ 32 px de haut) ; 3 témoignages (citation, nom, rôle, entreprise, portrait carré de 192 px au moins) ; 3 réalisations (nom, une ligne), une image presque carrée (1 820 × 1 860 px) et deux en 4:3 (900 × 675). Pour le reste : le hero en 16:9 (2 750 × 1 550, et un cadrage 3:4 pour le téléphone), les trois types de sites en 4:3, le développement en 4:5.
+- **Hero** : le texte dans les deux tiers de droite, le libellé dans le premier. Écarté : un titre centré, comme le hero de l'accueil.
+- **Types de sites** en cartes ; écarté : des lignes, déjà prises par la section suivante. **Ce qui est compris** en lignes à puces ; écarté : trois colonnes.
+- **Déroulé** en trois colonnes ; écarté : les cartes numérotées de « Méthode », trop étroites pour deux textes.
+- **Outils** en deux colonnes ; écarté : une bande de logos, comme celle du haut.
+- **Réalisations** : une grande, deux petites ; écarté : trois cartes de plus.
+- **Le menu** n'a pas de lien vers cette page. **Pas de `FaqSchema`** : ces réponses sont déjà balisées sur l'accueil.
+- **Sans JavaScript**, l'en-tête reste en haut de cette page au lieu de suivre le défilement.
+
+### Non testé
+
+- Un vrai Safari, un vrai téléphone, un lecteur d'écran (VoiceOver).
+- Le calendrier cal.com dans le tiroir : bloqué pendant les tests, seule l'ouverture est vérifiée.
+
+### Fin de session
+
+Fin : 08:29 (heure de la machine). Cinq points faits, aucun bloqué. Rien n'a été poussé, déployé ni fusionné. Le `pnpm dev` de Vincent (8817) n'a pas été arrêté.
+
+## Session du 23/12/2026, 08:30 : la page « Produits et applications »
+
+Branche `afk/2026-12-23-page-applications`, créée depuis `afk/2026-12-23-page-sites-web` (`e25f93e`), dont les cinq points sont cochés : la page « Sites web » n'est pas encore sur `main`. Fusionner celle-ci apporte donc les deux pages. Début : 08:30 (heure de la machine). Brief : [AFK-PAGE-APPLICATIONS.md](AFK-PAGE-APPLICATIONS.md). Périmètre : la section « La page Produits et applications » de la TODO, cinq points.
+
+Enchaînée sur la session précédente, à la demande de Vincent : il n'a donc pas retouché « Sites web » entre les deux. Le témoin (8951) est passé à l'état de la branche de départ.
+
+### Point 1 : la route, les morceaux communs, le hero (fait)
+
+- Mis en commun dans `app/services/`, avec leurs styles dans `services.css` : `service-hero.tsx`, `client-logos.tsx`, `project-steps.tsx` (déroulé), `testimonials.tsx`, `works.tsx`, `service-faq.tsx`, `section-head.tsx`. Restent dans `sites-web/` : les types de sites, ce qui est compris, les outils, le développement.
+- `app/content.ts` : `APPS`, le `href` du métier `outils`, et `PROOF`, les textes d'attente communs.
+- Le bouton : `label` facultatif sur `BookingButton`, `BookingRow` et `Closing`, passé au tiroir par `open(prefill, title)`.
+- L'en-tête, sur le pied violet : noir, comme sur « Sites web », alors qu'il reste blanc sur le bloc de l'accueil. Mesuré sur le dégradé : à partir de 57 % de la hauteur, l'encre l'emporte (5,9:1 en bas, contre 3,2:1 pour le blanc). Au point de croisement, aucun des deux ne dépasse 4,4:1, sur quelques pixels de défilement.
+- Vérifié : accueil et « Sites web » identiques à avant (HTML, styles, pixels), dans Chromium et WebKit, hors les deux nouveaux liens.
+
+### Point 2 : logos, quatre produits, ce qu'une bonne application doit réussir (fait)
+
+- Quatre cartes, deux par deux sous 1200 px, une par ligne au téléphone. Chacune dit à qui le produit sert et ce qu'il remplace.
+- Quatre points entre filets, sans image : la suite de la page en a beaucoup.
+
+### Point 3 : l'étude de cas (fait)
+
+- Une liste ordonnée, entière à l'écran, sans JavaScript : ordinateur et téléphone, téléphone et ordinateur, puis un ordinateur seul sur toute la largeur. Dans une même rangée, les deux images ont la même hauteur.
+- Sous 992 px, les deux téléphones se suivent côte à côte, entre les ordinateurs.
+- Les carrés sont à 14 % de blanc sur le noir de la page : ceux des sections claires s'y perdaient.
+
+### Point 4 : de « Ce qu'on prend en charge » à la fin de page (fait)
+
+- Six points en trois colonnes entre filets, puis le déroulé partagé avec « Sites web », en clair, avec ses propres étapes.
+- « Travailler ensemble » reprend le cadre de l'accueil, ses engagements arrêtés au lieu de défiler.
+- FAQ : sept questions, dont trois par référence. Leurs réponses ne sont pas balisées (`FaqSchema`).
+- Corrigé en route : à 320 px, un des deux téléphones de l'étude de cas s'étirait de 13 px hors de sa colonne ; à 820 px, « Créer une application : » touchait le filet de la FAQ, d'où « Créer son app : ».
+
+### Point 5 : vérifications, documentation (fait)
+
+Outils dans `captures/outils-page-applications/`, captures dans `captures/page-applications/` (hors git). À regarder d'abord : `cote-a-cote-1440.png` (les deux pages de métier), `produits-et-applications-cr-1440.png` et `-390.png` (et les mêmes en `wk`), `haut-de-page-produits-et-applications-cr.png`.
+
+- Accueil, `/contact` et « Sites web » : HTML, styles, boîtes et pixels identiques à la branche de départ, à 1440 et 390 px, dans Chromium et WebKit, tissus masqués. Seuls changent les nouveaux liens.
+- Huit tailles, deux moteurs : aucun débordement, aucun titre coupé, aucune erreur en console ni d'hydratation.
+- Contraste du hero, sur les pixels, métal brossé compris, huit tailles, deux moteurs, dégradés désaturés et vifs, DA Serif et Sans, bouton tissu et plat : 4,72:1 au plus bas (le paragraphe), carte de Gaël 5,17:1, bouton 12,29:1. Reste de la page : 5,70:1 sur le clair, 8,07:1 sur le sombre.
+- En-tête : au-dessus de 4,5:1 à chaque arrêt, tous les 40 à 60 px, à 1440, 820 et 390 px. Pendant le point 1, avec un pas de 20 px, un seul arrêt à la limite : « Menu », affiché 4,5:1 mais juste en dessous, à 820 px, là où l'en-tête passe du blanc au noir. Blanc à chaque image du chargement ; sans JavaScript, blanc sur le hero.
+- Bascule : sombre pendant l'étude de cas, et seulement là.
+- Bouton : « Parlons de votre application » dans le hero, la FAQ, la fin de page et le titre du tiroir ouvert depuis eux. « Parlons de votre site » depuis le menu, même juste après, l'accueil et « Sites web ». Le formulaire de `/contact` ouvre le tiroir sans libellé, donc avec celui du site : lu dans le code, pas rejoué.
+- Liens entrants et sortants, `/services` en 404, aucune ancre morte. Sans JavaScript, le bouton mène à `/contact`.
+- Un seul `h1`, titres dans l'ordre, 17 arrêts sur 17 au clavier avec un anneau visible (Chromium).
+- Zen : haut de page, carré gris, blanc, étude de cas, fin de page, tiroir, sans erreur.
+- « Android » n'apparaît nulle part dans `app/`.
+- `tsc` vert ; `next build` vert dans une copie du scratchpad : `/`, `/contact` et les deux pages de métier statiques.
+
+### À valider : les textes, mot pour mot
+
+Entre parenthèses, d'où vient l'affirmation ; « général » : vrai de toute application. Les textes repris par référence ne sont pas recopiés.
+
+- **Métadonnées** : « Création d’application sur mesure à Montpellier » ; « Outil interne, espace client, SaaS ou app iOS : on cadre le besoin, puis on construit par étapes. Agence à Montpellier, premier échange offert. » (métier `outils`, FAQ, `ABOUT`)
+- **Bouton** : « Parlons de votre application » (brief). `/contact`, où il mène sans JavaScript, dit encore « Parlons de votre site ».
+- **Hero** : « On crée l’application qui manque à votre entreprise. » (`HERO`) ; « Des fichiers partout, et aucun logiciel qui colle à votre métier ? On construit votre outil interne, votre espace client, votre SaaS ou votre app iOS, étape par étape. » (métier `outils`, FAQ)
+- **Quatre produits** : « Ce qu’on construit, et pour qui. »
+  - « Outil interne » : « Pour votre équipe. Il remplace les fichiers éparpillés et les demandes recopiées à la main. » (métiers `outils` et `ia`)
+  - « Espace client » : « Pour vos clients. Ils voient où en est leur dossier, au lieu de vous écrire pour le savoir. » (général)
+  - « SaaS » : « Pour les entreprises de votre secteur. Un logiciel en ligne, à la place des fichiers que chacune tient de son côté. » (général)
+  - « App iOS » : « Pour ceux qui travaillent avec leur iPhone. Une app qui s’ouvre d’un geste, au lieu d’un site à retrouver. » (général)
+- **Ce qu’elle doit réussir** : « Une bonne application sert des gens pressés. » (général)
+  - « Le besoin avant les écrans. » « Qui s’en sert, pour faire quoi, et à quel moment de la journée. Les écrans viennent après. » (général)
+  - « Les écrans qu’on oublie. » « L’inscription, la liste encore vide, l’erreur, le réseau lent : ils se dessinent aussi. » (général)
+  - « Le lien avec vos outils. » « Une application isolée oblige à tout saisir deux fois. On part de vos outils actuels. » (général, puis FAQ)
+  - « La mise en ligne, dès le départ. » « Apple examine chaque app avant de la publier. Ça se prépare dès les premiers écrans. » (général)
+- **Étude de cas**, textes d'attente : « À raconter, en deux phrases. » ; « L’idée », « Les utilisateurs », « Les écrans », « Le développement », « La mise en ligne ».
+- **Ce qu’on prend en charge** : « Du besoin à la mise en ligne, et après. »
+  - « Le cadrage » : « On met le besoin au clair avec vous, avant de dessiner quoi que ce soit. » (FAQ)
+  - « Le design » : le texte de `REDESIGN`.
+  - « Le développement » : « On construit par étapes, une fois le design validé. » (FAQ, `METHOD`)
+  - « Les outils reliés » : « Ce qui est saisi d’un côté arrive de l’autre, sans rien recopier. » (métier `ia`)
+  - « L’automatisation » : « Créer la fiche client, prévenir la bonne personne, relancer : ça peut se faire tout seul. » (FAQ, « Que peut-on automatiser »)
+  - « Le suivi » : « Après la mise en ligne, on regarde ce qui fonctionne et on corrige. » (`METHOD`)
+- **Déroulé du projet** ; « De notre côté » / « De votre côté » :
+  - « Premier échange » : « On regarde les outils et les fichiers que vous utilisez, et on vous dit par où commencer. » / comme « Sites web » (`METHOD`)
+  - « Devis » : comme « Sites web ».
+  - « Cadrage et design » : « On cadre le besoin, puis on dessine les écrans. » / « Vous validez le design avant le développement. » (FAQ, `METHOD`)
+  - « Développement » : « La personne qui a dessiné votre application la construit, étape par étape. » / « Le code et les données sont à votre nom. » (`TEAM`, FAQ)
+  - « Mise en ligne et suivi » : « On met l’application en ligne, puis on regarde ce qui fonctionne et on corrige. » (`METHOD`) / « Vous nous dites ce qui manque et ce qui gêne, à l’usage. » (**déduit** : `content.ts` ne dit pas ce que fait le client à cette étape)
+- **Travailler ensemble** : « Vous parlez à ceux qui font votre application. », puis le texte de `TEAM`
+  - « La même personne dessine votre application et la construit. » (`TEAM`)
+  - « Produit. » « Gaël a monté des SaaS from scratch et mené la growth de scale-ups SaaS. » (`ABOUT`)
+  - Engagements nouveaux : « Devis avant de vous engager » (FAQ) ; « Design validé avant le code » (`METHOD`). Ils remplacent « SEO prévu dès le départ » et « Zéro dépendance à la pub », qui parlent d'un site.
+- **Réalisations** : « Quelques applications qu’on a faites. »
+- **FAQ** : « Créer son app : vos questions. »
+  - « Combien coûte une application ? » « Le prix d’une application dépend du nombre d’écrans, du design et des fonctions à développer. On le chiffre après un premier échange, offert. Vous recevez un devis détaillé avant de vous engager. » (FAQ, prix d'une refonte, « pages » devenu « écrans »)
+  - « Combien de temps faut-il pour créer une application ? » « La durée dépend surtout du nombre d’écrans et de la vitesse de validation. Le calendrier est écrit dans le devis. » (FAQ, durée d'une refonte)
+  - « À qui appartiendra l’application ? » « À vous. Le code et les données sont à votre nom. » (`TEAM`)
+  - « On a déjà une équipe tech. Peut-elle travailler avec vous ? » « Oui. Et si elle est sous l’eau, des PM, des PO et des développeurs freelances de notre réseau peuvent la renforcer. » (métier `equipe`)
+- **Fin de page** : « Un outil vous manque ? On vous dit par où commencer. » (`METHOD`)
+
+### À valider : les choix
+
+- **Ce qu'il manque pour l'étude de cas** : un projet et le droit d'en parler, puis deux phrases par étape. Cinq images : trois d'ordinateur en 16:10 (environ 2 100 × 1 310 px pour deux d'entre elles, 2 750 × 1 720 pour la dernière), deux de téléphone en 9:19,5 (environ 900 × 1 950). Quatre images en 4:3 pour les produits. Pour les logos, témoignages et réalisations, voir la session « Sites web ».
+- **Quatre produits** en cartes ; écarté : des lignes, prises par la section suivante.
+- **Ce qu'elle doit réussir** en lignes entre filets ; écarté : quatre cartes de plus.
+- **Étude de cas** en mosaïque d'ordinateurs et de téléphones ; écarté : une image et un texte par ligne, en alternance.
+- **Ce qu'on prend en charge** en trois colonnes entre filets ; écarté : les listes à puces de « Sites web ».
+- **Travailler ensemble** dans le cadre de l'accueil, sans défilement ; écarté : une image à côté des lignes, comme « Développement » sur « Sites web ».
+- **Les liens d'une page de métier à l'autre** : aucun, hors pied de page. Le menu ne change pas.
+- **À 820 px**, le bouton de la FAQ passe sur trois lignes, note comprise : son libellé est plus long que celui du site.
+
+### Non testé
+
+- Un vrai Safari, un vrai téléphone, un lecteur d'écran (VoiceOver).
+- Le calendrier cal.com dans le tiroir : bloqué pendant les tests, seule l'ouverture est vérifiée.
+
+### Fin de session
+
+Fin : 08:43 (heure de la machine). Cinq points faits, aucun bloqué. Rien n'a été poussé, déployé ni fusionné. Le `pnpm dev` de Vincent (8817) n'a pas été arrêté.
+
+Fichiers touchés : `app/services/` (nouveaux morceaux communs, `services.css`, les deux pages), `app/content.ts`, `app/booking-button.tsx`, `app/booking-row.tsx`, `app/booking-drawer.tsx`, `app/closing.tsx`, `README.md`, `design/DESIGN.md`, `docs/TODO.md` et ce journal.
+
+Prochaines étapes : relire les textes des deux pages, puis fusionner cette branche dans `main` (elle contient aussi « Sites web »), et réunir les images et les preuves qui manquent.
