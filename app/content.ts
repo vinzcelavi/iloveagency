@@ -566,6 +566,56 @@ export const WEBSITES = {
       },
     ],
   },
+  /** METHOD's three steps, told in five: what we do, then the client's part. */
+  process: {
+    label: "Déroulé du projet",
+    title: METHOD.title,
+    us: "De notre côté",
+    you: "De votre côté",
+    steps: [
+      {
+        title: "Premier échange",
+        us: "On regarde votre site et vos outils, et on vous dit par où commencer.",
+        you: "Vous nous parlez de vos clients et de vos objectifs. En visio, sans engagement.",
+      },
+      {
+        title: "Devis",
+        us: "On chiffre le projet, avec ce qui est compris et le calendrier.",
+        you: "Vous recevez un devis détaillé avant de vous engager.",
+      },
+      {
+        title: "Textes et design",
+        us: "On travaille votre message et on dessine vos pages, sur téléphone comme sur ordinateur.",
+        you: "Vous validez les textes et le design avant le développement.",
+      },
+      {
+        title: "Développement",
+        us: "La personne qui a dessiné votre site le construit.",
+        you: "Votre site actuel reste en ligne jusqu’à la bascule.",
+      },
+      {
+        title: "Mise en ligne et suivi",
+        us: "On met le site en ligne, puis on regarde ce qui fonctionne et on corrige.",
+        you: "Vos équipes sont formées pour modifier le site.",
+      },
+    ],
+  },
+  /** The only list that Gaël's copy does not have: to be confirmed. */
+  tools: {
+    label: "Outils",
+    title: "Ce qu’on utilise pour votre site.",
+    items: ["Figma", "Next.js", "React", "TypeScript", "Vercel", "Google Search Console"],
+  },
+  build: {
+    label: "Développement",
+    title: "Un site à vous, que vos équipes peuvent modifier.",
+    points: [
+      { lead: "La propriété.", text: "Le code et les données sont à votre nom." },
+      { lead: "L’autonomie.", text: "On forme vos équipes pour changer un texte ou une image sans passer par nous." },
+      // "La technique." and "Le référencement."
+      ...REDESIGN.points.slice(2),
+    ],
+  },
 };
 
 export const FOOTER: {

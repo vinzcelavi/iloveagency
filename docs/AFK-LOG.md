@@ -1148,3 +1148,9 @@ Branche `afk/2026-12-23-page-sites-web`, créée depuis le `main` local (`8a83ac
 - Logos : six rectangles fixes, de largeurs différentes ; deux rangs de trois au téléphone.
 - Types de sites : les cartes de la méthode, un carré gris à la place du numéro. Ce qui est compris : trois lignes entre filets, une liste à puces dans chacune.
 - `app/globals.css` : `.rows li` devient `.rows > li`, pour qu'une liste puisse tenir dans une ligne. L'accueil ne change pas.
+
+### Point 3 : déroulé, outils, développement (fait)
+
+- Déroulé : une liste ordonnée, une ligne par étape, dans les tiers de la page : l'étape, « De notre côté », « De votre côté ». Le cœur et la puce vide des blocs métiers les distinguent, avec la place et le ton. Au téléphone, l'un sous l'autre.
+- Outils : six noms en deux colonnes. Développement : quatre points, dont deux par référence à `REDESIGN`, et un carré gris en hauteur.
+- Un cinquième point, « Le suivi », a été écrit puis retiré : il répétait le déroulé.

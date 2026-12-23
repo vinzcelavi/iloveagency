@@ -102,6 +102,86 @@
   translate: 0 -1px;
 }
 
+/* ---------- 5. Déroulé ---------- */
+
+.process {
+  margin: var(--spacing-132) var(--margin) 0;
+}
+
+.process > li {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  padding-block: var(--row);
+  border-top: var(--borderWidth-default) solid var(--tone-faint);
+}
+
+.process > li:last-child {
+  border-bottom: var(--borderWidth-default) solid var(--tone-faint);
+}
+
+.process h3 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-24);
+}
+
+.process dl {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-12);
+}
+
+.process dt {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.process dd {
+  max-width: 24rem;
+  font-size: var(--fontSize-h6);
+  line-height: 1.4;
+}
+
+/* The client's side steps back, an empty bullet for the heart: "Avant" and
+   "Avec nous" of the métier blocks. */
+.process-you {
+  color: var(--tone-subtle);
+}
+
+.process-you dt::before {
+  content: "";
+  width: var(--spacing-8);
+  height: var(--spacing-8);
+  border-radius: var(--radius-bullet);
+  box-shadow: inset 0 0 0 var(--borderWidth-default) currentColor;
+}
+
+/* ---------- 6. Outils ---------- */
+
+.tools {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--spacing-100);
+  border-bottom: var(--borderWidth-default) solid var(--tone-faint);
+}
+
+.tools li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-24);
+  padding-block: var(--spacing-32);
+  border-top: var(--borderWidth-default) solid var(--tone-faint);
+}
+
+.tools .placeholder {
+  flex: none;
+  width: var(--spacing-44);
+  height: var(--spacing-44);
+}
+
 /* ---------- Phone ---------- */
 
 @media (max-width: 767px) {
@@ -141,5 +221,32 @@
 
   .included {
     margin-top: var(--spacing-64);
+  }
+
+  .process {
+    margin-top: var(--spacing-64);
+  }
+
+  .process > li {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-24);
+  }
+
+  .process h3 {
+    gap: var(--spacing-16);
+  }
+
+  .process dd {
+    font-size: var(--fontSize-body);
+  }
+
+  .tools {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    margin-top: var(--spacing-64);
+  }
+
+  .tools li {
+    padding-block: var(--spacing-16);
   }
 }
