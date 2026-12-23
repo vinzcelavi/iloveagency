@@ -1160,3 +1160,64 @@ Branche `afk/2026-12-23-page-sites-web`, créée depuis le `main` local (`8a83ac
 - Témoignages : les cartes d'« À propos », un rond gris et des textes d'attente. Réalisations : une grande image et deux petites, sans cadre ni lien.
 - FAQ : les sept questions du groupe « Refaire son site », par référence, et deux nouvelles dont la réponse est dans `TEAM`. Ni onglets, ni `FaqSchema`.
 - Fin de page : `app/closing.tsx`, sans variante.
+
+### Point 5 : vérifications, documentation (fait)
+
+Outils dans `captures/outils-page-sites-web/`, captures et planches dans `captures/page-sites-web/` (hors git). À regarder d'abord : `sites-web-cr-1440.png`, `sites-web-cr-390.png` (et les mêmes en `wk`), `haut-de-page-sites-web-cr.png`. Sur les pages entières, l'étendue sombre est peinte telle qu'on la voit au défilement.
+
+- Accueil et `/contact` : HTML, styles calculés, boîtes et pixels identiques à `main`, à 1440 et 390 px, dans Chromium et WebKit, tissus masqués. Seuls changent les deux liens.
+- Huit tailles, deux moteurs : aucun débordement, aucun titre coupé, aucune erreur en console ni d'hydratation. Corrigés en route : un titre du déroulé coupé à 820 px (l'étape passe au-dessus de ses deux côtés sous 992 px), la bande de logos à 320 px.
+- Contraste du hero, sur les pixels, grain compris, huit tailles, deux moteurs, dégradés désaturés et vifs, DA Serif et Sans, bouton tissu et plat : 4,54:1 au plus bas (le paragraphe, à 820 px), carte de Gaël 4,79:1, bouton 12,42:1. Reste de la page : 5,70:1 sur le clair, 8,07:1 sur le sombre.
+- En-tête : lisible à chaque arrêt du défilement, tous les 40 à 80 px, de 390 à 1920 px ; blanc à chaque image du chargement ; sans JavaScript, blanc sur le hero.
+- Bascule : sombre quand le déroulé tient le milieu de l'écran, et seulement là.
+- Liens entrants et sortants, `/services` en 404, aucune ancre morte. Bouton du hero, de la fin de page, de la FAQ et du menu : le tiroir s'ouvre, le focus revient. Sans JavaScript : `/contact`.
+- Un seul `h1`, titres dans l'ordre, tout au clavier avec un anneau visible.
+- Zen : haut de page, carré gris, blanc, déroulé, fin de page, tiroir, sans erreur.
+- `tsc` vert ; `pnpm build` vert dans une copie du scratchpad : `/`, `/contact` et `/services/sites-web` statiques.
+
+### À valider : les textes, mot pour mot
+
+Entre parenthèses, d'où vient l'affirmation. Les textes repris par référence ne sont pas recopiés ici.
+
+- **Métadonnées** : « Création et refonte de site internet à Montpellier » ; « On crée votre site ou on refait celui que vous avez : message, design, technique et référencement. Agence web à Montpellier, premier échange offert. » (`REDESIGN`, FAQ, `ABOUT`)
+- **Hero** : « Un site clair, à votre image, qui mène à la prise de contact. » (métier `web`) ; « On refait votre site en une fois : le message, le design, la technique et le référencement. Et si vous n’en avez pas encore, on construit les premières pages. » (`REDESIGN`, FAQ « à partir de zéro »)
+- **Types de sites** : « Pour les entreprises qui comptent sur leur site pour trouver des clients. » (FAQ, « Avec quelles entreprises »)
+  - « PME » : « Le site existe, mais il amène peu de demandes. On clarifie votre offre, et le parcours mène à la prise de contact. » (métier `web`)
+  - « Start-up ou éditeur SaaS » : « On comprend en quelques secondes ce que fait votre produit, et pour qui. On a monté des SaaS de A à Z, et on applique les mêmes méthodes. » (`REDESIGN`, `TEAM`)
+  - « Cabinet ou société de services » : « Vos services, expliqués dans des pages qui répondent aux vraies recherches de vos clients. » (métier `seo`)
+- **Ce qui est compris** : « Le site en entier, SEO et GEO compris. » (`REDESIGN`)
+  - « Message et contenus » : « Ce que vous vendez, et à qui, compris en quelques secondes » (`REDESIGN`) ; « Les textes, réécrits quand il le faut » (FAQ, prix) ; « Les contenus utiles de votre site actuel, conservés » (FAQ, référencement)
+  - « Design » : « Dessiné pour vous, à votre image » ; « Sur téléphone comme sur ordinateur » ; « Un parcours qui mène à la prise de contact » (`REDESIGN`, métier `web`)
+  - « Développement et mise en ligne » : « Des pages rapides, que Google et les IA peuvent lire » (`REDESIGN`) ; « Chaque ancienne adresse redirigée vers la nouvelle » ; « Votre site actuel en ligne jusqu’à la bascule » ; « L’indexation et les positions, surveillées ensuite » (FAQ)
+- **Déroulé du projet**, sous le titre de « Méthode » ; « De notre côté », « De votre côté » :
+  - « Premier échange » : « On regarde votre site et vos outils, et on vous dit par où commencer. » / « Vous nous parlez de vos clients et de vos objectifs. En visio, sans engagement. » (`METHOD`, FAQ)
+  - « Devis » : « On chiffre le projet, avec ce qui est compris et le calendrier. » / « Vous recevez un devis détaillé avant de vous engager. » (`METHOD`, FAQ)
+  - « Textes et design » : « On travaille votre message et on dessine vos pages, sur téléphone comme sur ordinateur. » / « Vous validez les textes et le design avant le développement. » (`TEAM`, `REDESIGN`, `METHOD`)
+  - « Développement » : « La personne qui a dessiné votre site le construit. » / « Votre site actuel reste en ligne jusqu’à la bascule. » (`TEAM`, FAQ)
+  - « Mise en ligne et suivi » : « On met le site en ligne, puis on regarde ce qui fonctionne et on corrige. » / « Vos équipes sont formées pour modifier le site. » (`METHOD`, FAQ)
+- **Outils** : « Ce qu’on utilise pour votre site. » **La liste est la seule chose que `content.ts` n'affirme pas** : Figma, Next.js, React, TypeScript, Vercel, Google Search Console.
+- **Développement** : « Un site à vous, que vos équipes peuvent modifier. » ; « La propriété. » « Le code et les données sont à votre nom. » (`TEAM`) ; « L’autonomie. » « On forme vos équipes pour changer un texte ou une image sans passer par nous. » (FAQ)
+- **Témoignages** : « Ce qu’en disent nos clients. » ; « Citation à venir. » ; « Nom » ; « Rôle, entreprise ». **Réalisations** : « Quelques sites qu’on a faits. » ; « Nom du projet » ; « Ce qu’on a fait, en une ligne. » (textes d'attente)
+- **FAQ**, deux questions nouvelles (`TEAM`) :
+  - « Qui va travailler sur notre site ? » « Ceux que vous rencontrez au premier rendez-vous, sans commercial entre vous et nous. Une personne s’occupe du design et du développement, une autre de votre message, de vos pages et de votre visibilité. Notre réseau nous rejoint quand le projet demande d’autres compétences. »
+  - « À qui appartiendra le site ? » « À vous. Le code et les données sont à votre nom. »
+
+### À valider : les choix
+
+- **Ce qu'il manque pour les sections grises** : 6 logos (SVG, environ 32 px de haut) ; 3 témoignages (citation, nom, rôle, entreprise, portrait carré de 192 px au moins) ; 3 réalisations (nom, une ligne), une image presque carrée (1 820 × 1 860 px) et deux en 4:3 (900 × 675). Pour le reste : le hero en 16:9 (2 750 × 1 550, et un cadrage 3:4 pour le téléphone), les trois types de sites en 4:3, le développement en 4:5.
+- **Hero** : le texte dans les deux tiers de droite, le libellé dans le premier. Écarté : un titre centré, comme le hero de l'accueil.
+- **Types de sites** en cartes ; écarté : des lignes, déjà prises par la section suivante. **Ce qui est compris** en lignes à puces ; écarté : trois colonnes.
+- **Déroulé** en trois colonnes ; écarté : les cartes numérotées de « Méthode », trop étroites pour deux textes.
+- **Outils** en deux colonnes ; écarté : une bande de logos, comme celle du haut.
+- **Réalisations** : une grande, deux petites ; écarté : trois cartes de plus.
+- **Le menu** n'a pas de lien vers cette page. **Pas de `FaqSchema`** : ces réponses sont déjà balisées sur l'accueil.
+- **Sans JavaScript**, l'en-tête reste en haut de cette page au lieu de suivre le défilement.
+
+### Non testé
+
+- Un vrai Safari, un vrai téléphone, un lecteur d'écran (VoiceOver).
+- Le calendrier cal.com dans le tiroir : bloqué pendant les tests, seule l'ouverture est vérifiée.
+
+### Fin de session
+
+Fin : 08:29 (heure de la machine). Cinq points faits, aucun bloqué. Rien n'a été poussé, déployé ni fusionné. Le `pnpm dev` de Vincent (8817) n'a pas été arrêté.

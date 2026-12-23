@@ -126,6 +126,11 @@
   gap: var(--spacing-24);
 }
 
+/* The titles start at the same place. */
+.process h3 .label {
+  font-variant-numeric: tabular-nums;
+}
+
 .process dl {
   display: grid;
   align-content: start;
@@ -230,6 +235,27 @@
   border-top: 0;
 }
 
+/* ---------- Below 992px ---------- */
+
+@media (max-width: 991px) {
+  /* Two rows of three. */
+  .logos {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-items: center;
+  }
+
+  /* The step over its two sides: in a third, the longest one would be cut. */
+  .process > li {
+    grid-template-columns: 1fr 1fr;
+    row-gap: var(--spacing-24);
+  }
+
+  .process h3 {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ---------- Phone ---------- */
 
 @media (max-width: 767px) {
@@ -250,17 +276,13 @@
     aspect-ratio: 3 / 4;
   }
 
-  /* Two rows of three. */
   .logos {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-items: center;
     gap: var(--spacing-24);
     padding-top: var(--spacing-64);
   }
 
   .logos .placeholder {
-    height: 20px;
+    height: min(20px, 5vw);
   }
 
   .kinds {

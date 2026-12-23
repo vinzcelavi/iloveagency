@@ -88,7 +88,7 @@
 - [x] **Logos clients, types de sites, ce qui est compris**. (fait en AFK : une bande de six, trois cartes, trois listes entre filets)
 - [x] **Déroulé du projet, outils, développement**. (fait en AFK : cinq étapes en trois colonnes sur fond sombre, six outils entre filets, quatre points et un grand carré)
 - [x] **Témoignages, réalisations, FAQ, fin de page**. (fait en AFK : trois cartes, une grande image et deux petites, neuf questions, la fin de page de l’accueil)
-- [ ] **Vérifications**, `README.md`, `design/DESIGN.md` et journal.
+- [x] **Vérifications**, `README.md`, `design/DESIGN.md` et journal. (fait en AFK : contrôles verts dans Chromium, WebKit et Zen, textes à valider dans [AFK-LOG.md](AFK-LOG.md))
 
 ## La page Produits et applications (brief : [AFK-PAGE-APPLICATIONS.md](AFK-PAGE-APPLICATIONS.md))
 

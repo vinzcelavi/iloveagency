@@ -509,12 +509,12 @@ export const WEBSITES = {
   meta: {
     title: "Création et refonte de site internet à Montpellier",
     description:
-      "On crée votre site ou on refait celui que vous avez : message, design, technique et référencement. Agence web à Montpellier, premier échange offert.",
+      "On crée votre site ou on refait celui que vous avez : message, design, technique et référencement. Agence web à Montpellier, premier échange offert.",
   },
   hero: {
     // The no-break space keeps "qui" off the end of the first line.
     title: "Un site clair, à votre image, qui\u00a0mène à la prise de contact.",
-    text: "On refait votre site en une fois : le message, le design, la technique et le référencement. Et si vous n’en avez pas encore, on construit les premières pages.",
+    text: "On refait votre site en une fois : le message, le design, la technique et le référencement. Et si vous n’en avez pas encore, on construit les premières pages.",
   },
   /** The three kinds of clients of the FAQ and of the form. */
   kinds: {
@@ -632,16 +632,16 @@ export const WEBSITES = {
   },
   /** The home's first group, then two questions answered by TEAM. */
   faq: {
-    title: [`${FAQ.groups[0].title} :`, FAQ.title[1]],
+    title: [`${FAQ.groups[0].title} :`, FAQ.title[1]],
     items: [
       ...FAQ.groups[0].items,
       {
-        question: "Qui va travailler sur notre site ?",
+        question: "Qui va travailler sur notre site ?",
         answer:
           "Ceux que vous rencontrez au premier rendez-vous, sans commercial entre vous et nous. Une personne s’occupe du design et du développement, une autre de votre message, de vos pages et de votre visibilité. Notre réseau nous rejoint quand le projet demande d’autres compétences.",
       },
       {
-        question: "À qui appartiendra le site ?",
+        question: "À qui appartiendra le site ?",
         answer: "À vous. Le code et les données sont à votre nom.",
       },
     ],

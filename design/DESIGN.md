@@ -162,6 +162,14 @@ Sombre. Le slogan en `h4` (interligne `1.2`), quatre colonnes de liens, les ment
 
 `/contact` : qui lira le formulaire à gauche, le formulaire dans sa carte à droite, en étapes qui glissent l'une dans l'autre. Les choix sont des pilules (`.qf-option`), partagées avec les onglets de la FAQ.
 
+### Page Sites web
+
+`/services/sites-web` : la page d'un métier, bâtie avec les morceaux de l'accueil. Toutes ses images sont des carrés gris.
+
+- **Haut de page** (`.service-hero`) : le dégradé et le grain du bloc du métier, sur la hauteur du texte et d'un grand carré `fill-faint` plein, qui dépasse en bas du premier écran. Le texte en blanc plein, dans la moitié foncée (4,5:1 au moins, mesuré) ; la carte de Gaël en encre à 20 % ; le bouton en nacre. L'en-tête est blanc sur le dégradé, noir sur le carré et le pied clair.
+- **Sections claires** : une bande de logos ; trois cartes ; des listes à puces dans des lignes entre filets ; les outils en deux colonnes ; une grande réalisation et deux petites, sans cadre.
+- **Déroulé**, sur sombre : une ligne par étape, dans les tiers. « De notre côté » a le cœur pour puce et le ton plein ; « De votre côté », la puce vide et `--tone-subtle`.
+
 ### Menu de réglages
 
 En bas à droite, en production aussi, le temps de faire les choix : quatre onglets, **DA**, **Hero**, **Métiers**, **À propos**. Chaque choix est un attribut de `<html>` gardé dans un cookie ; la DA, le bouton et le hero sont lus avant la première peinture par le script de `<head>` de `app/layout.tsx`. À retirer une fois les choix faits.
