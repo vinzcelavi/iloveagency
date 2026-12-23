@@ -1722,7 +1722,7 @@ button.button:hover {
 }
 
 /* Lighter than the other stand-ins, which sink into the black. */
-.redesign .placeholder {
+.night .placeholder {
   background: color-mix(in srgb, var(--fg) 14%, transparent);
 }
 
