@@ -1359,3 +1359,9 @@ Prochaines étapes : relire les textes des deux pages, puis fusionner cette bran
 - Le centre des dégradés est 40 % sous le bord : centrée sur le bord, l'ellipse épaississait trop le violet sur les côtés, et n'y finissait pas en encre pure.
 - Au repos, identique au pixel à `main` aux huit tailles, dans Chromium et WebKit (tissus masqués).
 - Bouton du hero intact jusqu'à 0,26 écran de défilement à 1440 × 900 et 0,36 à 390 × 844 ; 0,22 au pire (820 × 1180). Il reste cliquable ensuite : l'horizon ne prend pas la souris.
+
+### Point 3, l'horizon de la sortie : fait
+
+- Le même élément, retourné par `scale: 1 -1` sous le bord bas, 65 % de l'écran de haut, joué à l'envers et régulièrement.
+- Il ne finit de s'aplatir que 30 % d'écran après être sorti par le haut : plat, son halo s'éteindrait avant d'atteindre l'en-tête.
+- L'espace au-dessus de « Qui fait le travail » passe à la moitié de l'écran au moins (`max(320px, 50svh)`, 148 px au téléphone sans horizon). Le halo reste à 19 px au moins du libellé (320 × 640), 26 à 1440 × 900.

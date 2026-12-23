@@ -1333,7 +1333,8 @@ button.button:hover {
 
 /* The dark stretch comes up as a planet's horizon: an arc from edge to edge over
    the end of the hero, a violet halo that whitens against it, a clear-cut edge.
-   It only grows (`scaleY`) from the stretch's edge, with the scroll: flat, it is out of sight.
+   At the other end, the same one upside down. It only grows and shrinks
+   (`scaleY`) from the stretch's edge, with the scroll: flat, it is out of sight.
    Without support, or with reduced motion, the edges are straight. */
 .horizon {
   display: none;
@@ -1381,6 +1382,21 @@ button.button:hover {
       animation-range: entry 0% entry 80svh;
     }
 
+    /* Upside down, under the other edge. Still an arc when it passes under the
+       header: flat, its halo would have gone out before. */
+    .horizon-set {
+      bottom: 1px;
+      height: 65svh;
+      scale: 1 -1;
+      animation-timing-function: linear;
+      animation-direction: reverse;
+      animation-range: exit-crossing calc(100% - 80svh) exit-crossing calc(100% + 30svh);
+    }
+
+    /* Room for the arc, which never touches the title. */
+    .night + .section {
+      padding-top: max(var(--section-space), 50svh);
+    }
   }
 }
 
