@@ -41,13 +41,19 @@
   background: rgb(17 16 22 / 0.2);
 }
 
-/* A plain grey: the stand-ins' own is see-through, and would turn orange. */
+/* A plain grey until the picture is there: the stand-ins' own is see-through,
+   and would turn orange. */
 .service-hero-picture {
   position: relative;
+  overflow: clip;
   margin: var(--spacing-100) var(--margin) 0;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-default);
   background: var(--color-fill-faint);
+}
+
+.service-hero-picture img {
+  object-fit: cover;
 }
 
 /* ---------- Logos ---------- */
@@ -213,7 +219,7 @@
 
   .service-hero-picture {
     margin-top: var(--spacing-64);
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 1;
   }
 
   .logos {

@@ -10,6 +10,7 @@ import { ServiceFaq } from "../service-faq";
 import { ServiceHero } from "../service-hero";
 import { Testimonials } from "../testimonials";
 import { Works } from "../works";
+import picture from "./hero-applications.jpg";
 import { ProductIcon } from "./product-icon";
 import { TileFabric } from "./tile-fabric";
 import "../services.css";
@@ -19,8 +20,8 @@ export const metadata: Metadata = APPS.meta;
 
 const service = SERVICES.items.find(({ id }) => id === "outils")!;
 
-/** /services/produits-et-applications: the fifth métier, on its own page. Every
- *  picture is still a grey stand-in, but for Gaël's photo. */
+/** /services/produits-et-applications: the fifth métier, on its own page. But for
+ *  the hero's and Gaël's photo, every picture is still a grey stand-in. */
 export default function Applications() {
   return (
     <>
@@ -28,7 +29,7 @@ export default function Applications() {
 
       <main>
         {/* 1. */}
-        <ServiceHero service={service} {...APPS.hero} cta={APPS.cta} />
+        <ServiceHero service={service} {...APPS.hero} cta={APPS.cta} picture={picture} focus="50% 57%" />
 
         {/* 2. */}
         <ClientLogos />

@@ -490,6 +490,33 @@ button.button:hover {
   --fg: var(--color-ink);
 }
 
+/* Over the picture of a métier page's hero, whose devices pass under them: a
+   blurred halo, the opposite of their own colour. */
+.header-logo:not(.header-heart)::before,
+.header > .menu-pill::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8px -16px;
+  background: var(--halo, var(--color-ink));
+  filter: blur(10px);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--easing-in);
+}
+
+.header > .menu-pill::before {
+  inset-inline: 0;
+}
+
+.header-picture :is(.header-logo, .header > .menu-pill)::before {
+  opacity: 0.68;
+}
+
+.logo-bright .header-logo,
+.menu-bright .header > .menu-pill {
+  --halo: var(--color-canvas);
+}
+
 /* The violets sink into the métiers' gradients: white instead, in two tones,
    the fold solid over a see-through heart. */
 :is(.header-metiers, .header-hero:has(.service-hero)) .header-heart path {

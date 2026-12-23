@@ -11,6 +11,7 @@ import { ServiceFaq } from "../service-faq";
 import { ServiceHero } from "../service-hero";
 import { Testimonials } from "../testimonials";
 import { Works } from "../works";
+import picture from "./hero-sites-web.jpg";
 import "../services.css";
 import "./sites-web.css";
 
@@ -18,8 +19,8 @@ export const metadata: Metadata = WEBSITES.meta;
 
 const service = SERVICES.items.find(({ id }) => id === "web")!;
 
-/** /services/sites-web: the first métier, on its own page. Every picture is still
- *  a grey stand-in. */
+/** /services/sites-web: the first métier, on its own page. But for the
+ *  hero's, every picture is still a grey stand-in. */
 export default function Websites() {
   return (
     <>
@@ -27,7 +28,7 @@ export default function Websites() {
 
       <main>
         {/* 1. */}
-        <ServiceHero service={service} {...WEBSITES.hero} />
+        <ServiceHero service={service} {...WEBSITES.hero} picture={picture} focus="38% 50%" />
 
         {/* 2. */}
         <ClientLogos />

@@ -41,11 +41,12 @@ function watchPoint([x, y]: Point, className: string, selector: string, among = 
    and the team's, black.
    Their drawings, in white on the gradient, darken it under their surfaces: the
    header stays white over them. On a métier page, the hero's foot too, its button,
-   as wide as a phone, and its grey picture. The parts, in the page's order, are
-   also the order in which they are painted. */
-const HERO_LIGHT = ".service-hero .booking-button, .service-hero-picture";
+   as wide as a phone, and the picture of "Sites web", a pale wall; the other
+   one is a brown sofa. The parts, in the page's order, are also the order in
+   which they are painted. */
+const HERO_LIGHT = ".service-hero .booking-button, .ground-web > .service-hero-picture";
 const LIGHT = `.sheet:not(.ground-outils, .ground-equipe) > .sheet-foot, .service-hero > .sheet-foot, ${HERO_LIGHT}`;
-const PARTS = `.sheet, .sheet-foot, .sheet-picture, ${HERO_LIGHT}`;
+const PARTS = ".sheet, .sheet-foot, .sheet-picture, .service-hero .booking-button, .service-hero-picture";
 
 /* The products' coloured cards, but not their grey looks (applications.css):
    the header is white over them, as over the métiers. */
@@ -62,7 +63,8 @@ const TILES = ':root:not([data-cards="flat"], [data-cards="steps"]) .tiles li';
  * (blend mode), but over the violet they would turn olive, and blue over the
  * métiers' oranges: there they stop blending, black on the light hero, white on
  * the closing section and on the métiers, heart included, then black on their
- * bright feet and white panels, each for itself. The body starts with the
+ * bright feet and white panels, each for itself. Over a métier page's picture,
+ * a halo sets them off (globals.css). The body starts with the
  * hero's class, which a métier page's hero keeps, in white (globals.css).
  */
 export function ModeShift() {
@@ -74,6 +76,7 @@ export function ModeShift() {
       watchPoint(logo, "header-metiers", `.sheets, ${TILES}`, ".sheets, .tiles li"),
       watchPoint(logo, "logo-bright", LIGHT, PARTS),
       watchPoint(middle(".menu-pill"), "menu-bright", LIGHT, PARTS),
+      watchPoint(logo, "header-picture", ".service-hero-picture"),
       watchPoint(logo, "header-closing", ".closing"),
     ];
     return () => stops.forEach((stop) => stop());

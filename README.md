@@ -71,5 +71,6 @@ du site en français.
 - Garder ou non le hero 03. Si oui, choisir l’illustration de « Sites web » (A, B ou C) et supprimer les deux autres.
 - Retirer le menu de réglages (`<LogoSwitcher />` dans `app/layout.tsx`) une fois tous les choix faits.
 - Remplacer les carrés gris restants (refonte, carnet et pages de métier) par les visuels.
+- Images de haut de page des deux métiers (`hero-sites-web.jpg` et `hero-applications.jpg`, chacune dans le dossier de sa page) : les remplacer par des versions plus grandes, 2 800 px de large au moins (1 248 et 895 aujourd'hui), sans texte approximatif à l'écran.
 - Pages de métier : fournir les logos des clients, les témoignages et les réalisations, ou retirer ces trois sections. Sur « Sites web », confirmer la liste des outils.
 - Page « Produits et applications » : fournir l'étude de cas (un projet, deux phrases et une image pour chacune des cinq étapes), ou la retirer.
