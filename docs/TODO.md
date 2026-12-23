@@ -98,4 +98,4 @@
 - [x] **Logos clients, quatre produits, ce qu'une bonne application doit réussir**. (fait en AFK : quatre cartes, deux par deux sous 1200 px, et quatre points entre filets)
 - [x] **Étude de cas** en cinq étapes, en gris, sur fond sombre. (fait en AFK : trois formats d’ordinateur et deux de téléphone, sans JavaScript)
 - [x] **De « Ce qu'on prend en charge » à la fin de page**, FAQ comprise. (fait en AFK : sept questions, titre de fin et bouton propres à la page)
-- [ ] **Vérifications**, `README.md`, `design/DESIGN.md` et journal.
+- [x] **Vérifications**, `README.md`, `design/DESIGN.md` et journal. (fait en AFK : contrôles verts dans Chromium, WebKit et Zen, textes à valider dans [AFK-LOG.md](AFK-LOG.md))

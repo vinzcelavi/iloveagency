@@ -162,13 +162,16 @@ Sombre. Le slogan en `h4` (interligne `1.2`), quatre colonnes de liens, les ment
 
 `/contact` : qui lira le formulaire à gauche, le formulaire dans sa carte à droite, en étapes qui glissent l'une dans l'autre. Les choix sont des pilules (`.qf-option`), partagées avec les onglets de la FAQ.
 
-### Page Sites web
+### Pages de métier
 
-`/services/sites-web` : la page d'un métier, bâtie avec les morceaux de l'accueil. Toutes ses images sont des carrés gris.
+`/services/sites-web` et `/services/produits-et-applications`, bâties avec les morceaux de l'accueil. Toutes leurs images sont des carrés gris. Elles partagent le haut de page, les logos, le déroulé, les témoignages, les réalisations, la FAQ et la fin ; chacune a son dégradé, ses propres sections et **une seule étendue sombre**, sur sa pièce principale.
 
 - **Haut de page** (`.service-hero`) : le dégradé et le grain du bloc du métier, sur la hauteur du texte et d'un grand carré `fill-faint` plein, qui dépasse en bas du premier écran. Le texte en blanc plein, dans la moitié foncée (4,5:1 au moins, mesuré) ; la carte de Gaël en encre à 20 % ; le bouton en nacre. L'en-tête est blanc sur le dégradé, noir sur le carré et le pied clair.
 - **Sections claires** : une bande de logos ; trois cartes ; des listes à puces dans des lignes entre filets ; les outils en deux colonnes ; une grande réalisation et deux petites, sans cadre.
 - **Déroulé**, sur sombre : une ligne par étape, dans les tiers. « De notre côté » a le cœur pour puce et le ton plein ; « De votre côté », la puce vide et `--tone-subtle`.
+- **« Sites web »** : le déroulé est sur sombre. Sur l'autre page, il est sur clair.
+- **« Produits et applications »** : l'étude de cas est sur sombre. Cinq étapes, des images d'ordinateur (16/10) et de téléphone (9/19,5) à la même hauteur ; les carrés y sont à 14 % de `--fg`, `fill-faint` se perdant dans le noir. Quatre cartes, six points en trois colonnes entre filets, et le cadre de « Qui fait le travail », ses engagements arrêtés.
+- **Bouton** : « Parlons de votre application » sur la seconde page, tiroir compris.
 
 ### Menu de réglages
 
