@@ -81,3 +81,21 @@
 - [x] **Pied de page** : sans effet de défilement ; le grand logo sombre sur sa mini-grille, ses tracés de construction qui s'allument au survol. (fait en AFK : grille d'un huitième de capitale, tracés mesurés dans les deux DA, halo de 280 px)
 - [x] **Fin de page violette** : le tissu en haut à gauche, la cartouche de Gaël et le bouton blanc en tissu, négatif de celui du hero. (fait en AFK : replis identiques à `main`, contraste au pire 5,13:1)
 - [x] **Vérifications**, `README.md` et journal. (fait en AFK : Chromium, WebKit et Zen, build vert ; un patch par feature et détail dans [AFK-LOG.md](AFK-LOG.md))
+
+## La page Sites web (brief : [AFK-PAGE-SITES-WEB.md](AFK-PAGE-SITES-WEB.md))
+
+- [x] **Route, morceaux partagés et hero** : `/services/sites-web`, ses deux liens d'entrée, le haut de page dans le dégradé du métier. (fait en AFK : quatre morceaux sortis de l’accueil, resté identique ; en-tête blanc dès le HTML)
+- [ ] **Logos clients, types de sites, ce qui est compris**.
+- [ ] **Déroulé du projet, outils, développement**.
+- [ ] **Témoignages, réalisations, FAQ, fin de page**.
+- [ ] **Vérifications**, `README.md`, `design/DESIGN.md` et journal.
+
+## La page Produits et applications (brief : [AFK-PAGE-APPLICATIONS.md](AFK-PAGE-APPLICATIONS.md))
+
+À lancer après la page Sites web, dont elle reprend les morceaux.
+
+- [ ] **Route, morceaux communs et hero** : `/services/produits-et-applications`, ses deux liens d'entrée, le bouton « Parlons de votre application ».
+- [ ] **Logos clients, quatre produits, ce qu'une bonne application doit réussir**.
+- [ ] **Étude de cas** en cinq étapes, en gris, sur fond sombre.
+- [ ] **De « Ce qu'on prend en charge » à la fin de page**, FAQ comprise.
+- [ ] **Vérifications**, `README.md`, `design/DESIGN.md` et journal.

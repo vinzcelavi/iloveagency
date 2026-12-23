@@ -95,7 +95,8 @@ export const ABOUT = {
 export type ServiceId = "web" | "seo" | "growth" | "ia" | "outils" | "equipe";
 
 /** `brand`: the word after the heart, "i ♥ Design".
- *  `subtitle`: the line under it, when the title would repeat the brand. */
+ *  `subtitle`: the line under it, when the title would repeat the brand.
+ *  `href`: the métier's own page, once it has one. */
 type Service = {
   id: ServiceId;
   title: string;
@@ -103,6 +104,7 @@ type Service = {
   subtitle?: string;
   before: string;
   after: string;
+  href?: string;
 };
 
 export const SERVICES: {
@@ -123,6 +125,7 @@ export const SERVICES: {
       brand: "Design",
       before: "Le site existe, mais il amène peu de demandes.",
       after: "Un design à votre image, une offre claire et un parcours qui mène à la prise de contact.",
+      href: "/services/sites-web",
     },
     {
       id: "seo",
@@ -499,6 +502,22 @@ export const CLOSING = {
   title: "Votre site peut faire mieux. On vous montre comment.",
 };
 
+/** The "Sites web" page (/services/sites-web), written for it after Gaël's copy:
+ *  every claim is already made above, in SERVICES, REDESIGN, TEAM, METHOD or
+ *  the FAQ. What is used word for word is referenced, not copied. */
+export const WEBSITES = {
+  meta: {
+    title: "Création et refonte de site internet à Montpellier",
+    description:
+      "On crée votre site ou on refait celui que vous avez : message, design, technique et référencement. Agence web à Montpellier, premier échange offert.",
+  },
+  hero: {
+    // The no-break space keeps "qui" off the end of the first line.
+    title: "Un site clair, à votre image, qui\u00a0mène à la prise de contact.",
+    text: "On refait votre site en une fois : le message, le design, la technique et le référencement. Et si vous n’en avez pas encore, on construit les premières pages.",
+  },
+};
+
 export const FOOTER: {
   tagline: string;
   columns: { title: string; links: Link[] }[];
@@ -508,7 +527,7 @@ export const FOOTER: {
   tagline: "L’agence web qui réunit votre site, vos clients et vos outils. À Montpellier et partout en France.",
   columns: [
     // Gaël's V2 (block 11): Services, Agence and Zones as he gives them.
-    { title: "Services", links: SERVICES.items.map(({ title }) => ({ label: title })) },
+    { title: "Services", links: SERVICES.items.map(({ title, href }) => ({ label: title, href })) },
     {
       title: "Agence",
       links: [

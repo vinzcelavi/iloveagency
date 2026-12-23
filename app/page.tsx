@@ -1,10 +1,9 @@
 import { BookingButton } from "./booking-button";
-import { ClosingFabric } from "./closing-fabric";
+import { BookingRow } from "./booking-row";
+import { Closing } from "./closing";
 import {
   ABOUT,
   ANCHORS,
-  CLOSING,
-  CTA_NOTE,
   FAQ,
   HERO,
   JOURNAL,
@@ -15,38 +14,18 @@ import {
   TEAM,
   UI,
 } from "./content";
+import { FaqItem } from "./faq-item";
 import { FaqSchema } from "./faq-schema";
 import { HeroFabric } from "./hero-fabric";
 import { HeroIllustrations } from "./hero-illustrations";
 import { HoldSheets } from "./hold-sheets";
 import { HEART, HEART_FOLD } from "./logos";
 import { MaybeLink } from "./maybe-link";
+import { Placeholder } from "./placeholder";
 import { PlayOnScreen } from "./play-on-screen";
 import { SheetPicture } from "./sheet-illustrations";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
-
-/** Grey stand-in for a missing picture: never a generated or found image. */
-function Placeholder({ ratio }: { ratio: string }) {
-  return <div className="placeholder" style={{ aspectRatio: ratio }} aria-hidden="true" />;
-}
-
-/** Gaël's card, then the booking button beside it: the hero's and, in negative,
- *  the closing section's. */
-function BookingRow({ cloth }: { cloth: "graphite" | "pearl" }) {
-  return (
-    <div className="hero-booking-row">
-      <div className="hero-host">
-        <img src="/gael.jpg" alt="" width={40} height={40} />
-        <p>
-          {HERO.host}
-          <span className="label">{CTA_NOTE}</span>
-        </p>
-      </div>
-      <BookingButton cloth={cloth} />
-    </div>
-  );
-}
 
 type Service = (typeof SERVICES.items)[number];
 
@@ -58,7 +37,7 @@ const [servicesLead, servicesEnd] = SERVICES.title.split(", ");
 function Lines({ service }: { service: Service }) {
   return (
     <>
-      <a className="sheet-link">
+      <a className="sheet-link" href={service.href}>
         {SERVICES.linkLabel}
         {/* The arrow alone, cut out of its 46 by 28 box, thinned to the
             letters' stems: shaft 1.7 thick instead of 3, head likewise. */}
@@ -362,14 +341,8 @@ export default function Home() {
               {FAQ.groups.map(({ title, items }) => (
                 <div className="faq-group" key={title}>
                   <h3 className="visually-hidden">{title}</h3>
-                  {items.map(({ question, answer }) => (
-                    <details className="faq-item" key={question}>
-                      <summary>
-                        <span className="h4">{question}</span>
-                        <span className="faq-icon" aria-hidden="true" />
-                      </summary>
-                      <p className="faq-answer">{answer}</p>
-                    </details>
+                  {items.map((item) => (
+                    <FaqItem {...item} key={item.question} />
                   ))}
                 </div>
               ))}
@@ -378,15 +351,8 @@ export default function Home() {
           <FaqSchema />
         </section>
 
-        {/* 9. Fin de page: the violet comes back, full screen, the hero's cloth
-            in its corner. */}
-        <section className="closing violet on-dark" aria-labelledby="closing-title">
-          <ClosingFabric />
-          <h2 className="h2" id="closing-title">
-            {CLOSING.title}
-          </h2>
-          <BookingRow cloth="pearl" />
-        </section>
+        {/* 9. */}
+        <Closing />
       </main>
 
       {/* 10. */}

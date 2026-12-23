@@ -1126,3 +1126,19 @@ Outils dans `captures/outils-contact-fin-de-page/`, captures et planches dans `c
 Fin : 11:56 (heure de la machine). Cinq points faits, aucun bloqué. Rien commité, indexé, poussé ni déployé. Le `pnpm dev` de Vincent (8817) n'a pas été arrêté ; mon serveur (8951) et mes copies du scratchpad sont supprimés.
 
 Prochaines étapes suggérées : ouvrir le tiroir dans Safari, relire les textes de `CONTACT`, puis commiter avec les trois patchs.
+
+## Session du 23/12/2026, 08:12 : la page « Sites web »
+
+Branche `afk/2026-12-23-page-sites-web`, créée depuis le `main` local (`8a83ac5`). Début : 08:12 (heure de la machine). Brief : [AFK-PAGE-SITES-WEB.md](AFK-PAGE-SITES-WEB.md). Périmètre : la section « La page Sites web » de la TODO, cinq points. La page « Produits et applications » suit, dans sa propre session, à la demande de Vincent.
+
+État de départ : `docs/TODO.md` modifié et les deux briefs non suivis, à Vincent. Son `pnpm dev` tourne sur 8817 : utilisé, pas arrêté. Le témoin est une copie de `main` dans le scratchpad, servie sur 8951.
+
+### Point 1 : la route, les morceaux partagés, le hero (fait)
+
+- Sortis de `app/page.tsx` : `app/placeholder.tsx`, `app/booking-row.tsx`, `app/closing.tsx`, `app/faq-item.tsx`.
+- `app/content.ts` : `href` facultatif sur un métier, repris par le bloc de l'accueil et par le pied de page ; `WEBSITES`.
+- `app/services/sites-web/page.tsx` et `sites-web.css`. Le haut de page porte la classe `.service-hero`, pas `.hero`.
+- `app/globals.css` : le bouton, sa carte et le dégradé étendus à `.service-hero`. `app/mode-shift.tsx` : l'en-tête reste blanc sur le dégradé, dès le HTML (`header-hero` gardée, `:has(.service-hero)`), et passe au noir sur le pied clair, sur le carré gris et, au téléphone, sur le bouton nacré, aussi large que l'écran.
+- Sans JavaScript, l'en-tête de cette page reste en haut, sur le hero, au lieu de suivre le défilement : rien ne pourrait changer sa couleur.
+- La carte de Gaël est plus sombre que le dégradé (encre à 20 %), comme les dessins des blocs : en blanc à 10 %, comme en fin de page, son texte perdait en contraste.
+- Vérifié : accueil et `/contact` identiques à `main` (HTML, styles calculés, pixels), dans Chromium et WebKit, hors les deux liens.

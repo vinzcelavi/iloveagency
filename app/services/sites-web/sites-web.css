@@ -1,0 +1,71 @@
+/* The "Sites web" page. Same tokens and rules as globals.css, which also has
+   what the hero shares with the header, the métier blocks and the button. */
+
+/* ---------- 1. Hero ---------- */
+
+/* Not `.hero`, which carries the home's four layouts. */
+.service-hero {
+  position: relative;
+  padding: 180px 0 var(--margin);
+  color: var(--fg);
+}
+
+/* White on the gradient: any grey would sink below 4.5:1. */
+.service-hero .split > .label {
+  color: var(--fg);
+}
+
+.service-hero-words {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-32);
+}
+
+.service-hero .h1 {
+  max-width: 14em;
+  text-wrap: balance;
+}
+
+.service-hero .h6 {
+  max-width: 36rem;
+  line-height: 1.4;
+}
+
+.service-hero .hero-booking-row {
+  margin-top: var(--spacing-12);
+}
+
+/* Darker than the gradient, as the drawings' surfaces in the métier blocks. */
+.service-hero .hero-host {
+  background: rgb(17 16 22 / 0.2);
+}
+
+/* A plain grey: the stand-ins' own is see-through, and would turn orange. */
+.service-hero-picture {
+  position: relative;
+  margin: var(--spacing-100) var(--margin) 0;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-default);
+  background: var(--color-fill-faint);
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 767px) {
+  .service-hero {
+    padding-top: 120px;
+  }
+
+  .service-hero-words {
+    gap: var(--spacing-24);
+  }
+
+  .service-hero .hero-booking-row {
+    width: 100%;
+  }
+
+  .service-hero-picture {
+    margin-top: var(--spacing-64);
+    aspect-ratio: 3 / 4;
+  }
+}
