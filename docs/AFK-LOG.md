@@ -1371,3 +1371,58 @@ Prochaines étapes : relire les textes des deux pages, puis fusionner cette bran
 - Fichiers : `app/mode-shift.tsx`, `app/globals.css`, `app/page.tsx`. Toujours `watchPoint`, avec deux repères invisibles dans l'horizon, qui grandissent avec lui : `.horizon-dark` (jusqu'au bord de la planète, à l'aplomb du logo) et `.horizon-violet` (du halo à l'encre pure).
 - Encre sur le halo, blanc sur la planète, sans `difference` tant qu'il reste du violet sous le logo ou « Menu ». Une première version la reprenait trop tôt : le « i » virait à l'olive au téléphone.
 - Le cœur, violet sur violet, prend la couleur des lettres, en deux tons, comme sur les blocs métiers.
+
+### Point 5, vérifications et documentation : fait
+
+- Fichiers : `design/DESIGN.md` (« Le basculement de mode », mouvement, sections, règle 2), commentaire de `app/mode-shift.tsx`. `README.md` ne décrit rien de ce qui change.
+- Deux corrections trouvées en vérifiant : le carré gris de « Sites web » avait changé de ton avec celui de « Refonte » (même classe) ; sans JavaScript, l'en-tête restait en `difference` sur le violet, donc l'horizon n'y apparaît plus et le bord est droit.
+
+| Contrôle | Résultat |
+| --- | --- |
+| Au repos, huit tailles, Chromium et WebKit | identique au pixel à `main`, tissus masqués ; heros 01 à 03 aussi, à 1440 et 390 px |
+| Les deux passages, tous les 40 px, descente puis remontée | identiques au pixel dans les deux sens, aucun saut de l'arc |
+| En-tête, tous les 20 px | au moins 4,5:1, sauf un à trois relevés de suite, au moment où il bascule. Minimum : 1,5 à l'entrée et 1,2 à la sortie à 1440 px ; 1,2 et 1,1 à 390 px |
+| « Refonte » / « À propos » / « Qui fait le travail » | 8,05:1 / 7,19:1 / 5,69:1 au plus bas |
+| Blocs métiers | maintien, bascule et pixels identiques à `main` à 1440 et 390 px |
+| Ancres du menu et liens directs | titre au même endroit, aucun horizon à l'écran |
+| Pages de métier et `/contact` | mêmes éléments, styles et boîtes ; écart de rendu de 3/255 au plus dans Chromium, nul dans WebKit |
+| Mouvement réduit, sans JavaScript, sans `animation-timeline` | bord droit, étendue sombre, textes lisibles |
+| Huit tailles | aucun débordement, aucune erreur en console ni d'hydratation |
+| `tsc --noEmit`, `pnpm build` (copie dans le scratchpad) | passent |
+
+**Cadence** à 1440 × 900, écran à 60 Hz, deux passages par version :
+
+| | Entrée, `main` | Entrée, horizon | Sortie, `main` | Sortie, horizon |
+| --- | --- | --- | --- | --- |
+| Zen | 60 et 59,6 | 60 et 60 | 60 et 60 | 60 et 60 |
+| Chromium | 48 et 58 | 60 et 60 | 59 et 60 | 60 et 60 |
+| WebKit (Playwright) | 38 et 24 | 34 et 37 | 58 et 59 | 60 et 60 |
+
+L'entrée est lente dans le WebKit de test avec ou sans horizon : le tissu du hero y est encore à l'écran.
+
+### À valider : les choix
+
+Tout se compare dans `captures/horizon/` (dossier non versionné) : `planche-*`, `video-*`, `reglages-*`, `zen-1440.png`.
+
+- **La forme de l'arc et du halo** : la planète de la vidéo 1, bord net et halo qui blanchit contre elle. Écartés, dans `reglages-*`, de haut en bas après le réglage retenu : « large » (arc plus plat, halo plus épais), « doux » (sans bord net, comme le corridor de la vidéo 2), « filet » (un fin liseré clair ; il se hache quand l'arc est plat).
+- **Le moment où le bouton du hero est recouvert** : après 0,26 écran de défilement à 1440 × 900, 0,36 à 390 × 844. Pour plus tard, durcir le début de la courbe.
+- **« Refonte » et « À propos » en sombre** : mêmes textes, mêmes cartes, couleurs inversées, rien d'autre n'a bougé.
+- **La sortie, plus basse et plus régulière que l'entrée** : 65 % de l'écran au lieu de 75.
+- **L'espace au-dessus de « Qui fait le travail »** : la moitié de l'écran au moins, pour que l'arc ne touche pas le titre. À 1440 px, 100 px de plus que sur `main` au-dessus du changement de fond ; au téléphone, 422 px au lieu de 148.
+- **Deux écarts resserrés au téléphone**, de 360 à 188 px : après les blocs métiers et avant « Méthode ».
+
+### Non testé
+
+- Un vrai Safari, un vrai téléphone (les barres qui se replient au défilement), un écran à 120 Hz.
+- L'horizon avec le nouveau bouton de l'autre session, pas encore commité.
+- Dans Zen : la fenêtre d'ordinateur seulement.
+
+### Fin de session
+
+Fin : 16:42 (heure de la machine). Cinq points faits, aucun bloqué. Rien n'a été poussé, déployé ni fusionné. Le `pnpm dev` de Vincent (8817) n'a pas été arrêté.
+
+Pour fusionner dans `main` :
+
+1. Commiter d'abord les changements du bouton (`app/booking-button.tsx`, `app/globals.css`, `design/DESIGN.md`), qui sont toujours dans le dossier du projet.
+2. Y retirer `docs/AFK-HORIZON.md` (non suivi) et la section « L'horizon » de `docs/TODO.md` (non commitée) : la branche les contient déjà, git refuserait de les écraser.
+3. Fusionner `afk/2026-12-23-horizon`. Un petit conflit est à prévoir dans `design/DESIGN.md`, règles 2 et 3, voisines : garder les deux nouvelles versions.

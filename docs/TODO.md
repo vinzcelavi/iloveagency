@@ -106,4 +106,4 @@
 - [x] **Horizon de l'entrée** : l'arc au halo violet qui monte sur le hero au défilement, invisible au repos. (fait en AFK : une planète d'encre et son halo violet, en deux dégradés, animés par un seul `scaleY` ; bouton du hero intact pendant au moins 0,22 écran)
 - [x] **Horizon de la sortie** : le même, inversé, entre « À propos » et « Qui fait le travail ». (fait en AFK : le même élément retourné, encore bombé quand il passe sous l'en-tête ; jamais à moins de 19 px du libellé « Qui fait le travail »)
 - [x] **En-tête** : le logo et « Menu » lisibles sur les deux passages. (fait en AFK : encre sur le halo, blanc sur la planète, bascule au bord sous le logo ; cœur en deux tons de la couleur des lettres sur le violet)
-- [ ] **Vérifications**, `design/DESIGN.md` et journal.
+- [x] **Vérifications**, `design/DESIGN.md` et journal. (fait en AFK : contrôles passés dans Chromium, WebKit et Zen, choix à valider dans [AFK-LOG.md](AFK-LOG.md))

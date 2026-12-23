@@ -63,7 +63,8 @@ const LIGHT_GROUND = ".hero, .service-hero, .horizon";
  *
  * The logo and the menu's button invert themselves against black and white
  * (blend mode), but over the violet they would turn olive, and blue over the
- * métiers' oranges: there they stop blending, black on the light hero, white on
+ * métiers' oranges: there they stop blending, black on the light hero and on the
+ * horizon's halo, heart included, white on its planet's violet rim, white on
  * the closing section and on the métiers, heart included, then black on their
  * bright feet and white panels, each for itself. Over a métier page's picture,
  * a halo sets them off (globals.css). The body starts with the
