@@ -7,7 +7,7 @@
 /* Not `.hero`, which carries the home's four layouts. */
 .service-hero {
   position: relative;
-  padding: 180px 0 var(--margin);
+  padding: 160px 0 var(--margin);
   color: var(--fg);
 }
 

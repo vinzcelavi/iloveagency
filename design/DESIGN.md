@@ -65,9 +65,9 @@ Deux familles, et deux directions artistiques (DA) au choix dans le menu de rég
 
 | Jeton | Taille | Graisse | Interligne | Interlettrage | Usage |
 |---|---|---|---|---|---|
-| `h1` | `4rem` | `400` | `1` | `-0.0313em` | Titre du hero, titres et numéros des blocs métiers |
-| `h2` | `3rem` | `400` | `1` | `-0.0208em` | Titres de section, titre du bloc de fin |
-| `h4` | `2rem` | `400` | `1` | `-0.0313em` | Questions de la FAQ, titres des cartes, slogan du pied de page (interligne `1.2`) |
+| `h1` | `4rem` | `400` | `1.1` | `-0.0313em` | Titre du hero, titres et numéros des blocs métiers |
+| `h2` | `3rem` | `400` | `1.1` | `-0.0208em` | Titres de section, titre du bloc de fin |
+| `h4` | `2rem` | `400` | `1.1` | `-0.0313em` | Questions de la FAQ, titres des cartes, slogan du pied de page (interligne `1.2`) |
 | `h6` | `1.25rem` | `400` | `1.2` | — | Sous-titres des blocs, métiers du hero, textes « Avant / Avec nous » |
 | `body` | `1rem` | `400` | `1.13` | — | Tout le texte courant |
 | `button` | `1rem` | `700` | `1` | — | Boutons, lien « Voir le détail » des blocs |
@@ -153,7 +153,7 @@ SVG et CSS, sans image ni JavaScript (`app/hero-illustrations.tsx`, `app/sheet-i
 
 ### Bloc de fin
 
-Plein écran (`100svh`), sur un **dégradé maillé violet** : des nappes douces de violet, les plus claires en haut à gauche, qui s'enfoncent dans le foncé en bas à droite, dimensionnées sur l'écran pour rester rondes sur téléphone. Un tissu violet foncé (`app/closing-fabric.tsx`) tient le coin haut gauche ; un voile assombrit le bord gauche et le bas. Au centre : le titre en `h2` blanc (7,1:1 au moins), à l'interligne `1.1` ; une phrase en `h6`, à 88 % de `--fg` (6,5:1 au moins) ; la carte de Gaël en clair sur sombre et le bouton tissu nacré.
+Plein écran (`100svh`), sur un **dégradé maillé violet** : des nappes douces de violet, les plus claires en haut à gauche, qui s'enfoncent dans le foncé en bas à droite, dimensionnées sur l'écran pour rester rondes sur téléphone. Un tissu violet foncé (`app/closing-fabric.tsx`) tient le coin haut gauche ; un voile assombrit le bord gauche et le bas. Au centre : le titre en `h2` blanc (7,1:1 au moins) ; une phrase en `h6`, à 88 % de `--fg` (6,5:1 au moins) ; la carte de Gaël en clair sur sombre et le bouton tissu nacré.
 
 ### Pied de page
 

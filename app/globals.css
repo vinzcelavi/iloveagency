@@ -2060,8 +2060,6 @@ ol.fading .subtle {
 
 .closing .h2 {
   max-width: 14em;
-  /* The h2's line height of 1 sets these two lines tight. */
-  line-height: 1.1;
 }
 
 /* Lighter than elsewhere: on the violet, the grey sinks. */
@@ -2124,7 +2122,7 @@ ol.fading .subtle {
 
 .footer-body > .h4 {
   max-width: 20em;
-  /* Two lines or more: the h4's line height of 1 sets them tight. */
+  /* Two lines or more: looser than the h4's own. */
   line-height: 1.2;
 }
 
