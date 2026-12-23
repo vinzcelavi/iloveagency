@@ -47,6 +47,10 @@ const HERO_LIGHT = ".service-hero .booking-button, .service-hero-picture";
 const LIGHT = `.sheet:not(.ground-outils, .ground-equipe) > .sheet-foot, .service-hero > .sheet-foot, ${HERO_LIGHT}`;
 const PARTS = `.sheet, .sheet-foot, .sheet-picture, ${HERO_LIGHT}`;
 
+/* The products' coloured cards, but not their grey looks (applications.css):
+   the header is white over them, as over the métiers. */
+const TILES = ':root:not([data-cards="flat"], [data-cards="steps"]) .tiles li';
+
 /**
  * Altum's signature: the whole page goes black while a dark stretch fills the
  * middle of the screen, then white again. The métiers' title counts as the
@@ -67,7 +71,7 @@ export function ModeShift() {
     const stops = [
       watchPoint([50, 50], "mode-dark", ".services, .dark-stretch"),
       watchPoint(logo, "header-hero", ".hero, .service-hero"),
-      watchPoint(logo, "header-metiers", ".sheets"),
+      watchPoint(logo, "header-metiers", `.sheets, ${TILES}`, ".sheets, .tiles li"),
       watchPoint(logo, "logo-bright", LIGHT, PARTS),
       watchPoint(middle(".menu-pill"), "menu-bright", LIGHT, PARTS),
       watchPoint(logo, "header-closing", ".closing"),

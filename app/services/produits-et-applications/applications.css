@@ -8,13 +8,201 @@
   --section-space: 200px;
 }
 
-.products .steps {
-  grid-template-columns: repeat(4, 1fr);
-  margin-inline: var(--margin);
+.tiles {
+  position: relative;
+  isolation: isolate;
+  margin: var(--spacing-100) var(--margin) 0;
 }
 
-.products .placeholder {
-  margin-bottom: var(--spacing-24);
+.tiles ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 1fr;
+  gap: var(--gutter);
+}
+
+.tiles li {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 440px;
+  padding: var(--spacing-24);
+  border-radius: var(--radius-default);
+  background: var(--fill-faint);
+}
+
+.tile-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--spacing-64);
+  height: var(--spacing-64);
+  margin-bottom: auto;
+  border-radius: var(--radius-panel);
+  background: var(--bg);
+}
+
+.tiles h3 {
+  margin-top: var(--spacing-44);
+}
+
+.tiles p {
+  margin-top: var(--spacing-12);
+  line-height: 1.4;
+}
+
+/* Four looks to compare, picked in the settings menu (logo-switcher.tsx): two
+   sets of colours on the hero's cloth, the site's grey above, and steps. */
+
+/* The hero's cloth (tile-fabric.tsx) reads its colours and its light here; until
+   it is woven, and without WebGL, the same light on a gradient. The light stays
+   clear of the header, white over the cards (mode-shift.tsx): on the right under
+   the logo, on the left under the menu. --mid keeps the header at 4.5:1. */
+:root:not([data-cards="flat"], [data-cards="steps"]) .tiles li {
+  --w: 48%;
+  --tone-subtle: rgb(255 255 255 / 0.84);
+  background:
+    radial-gradient(var(--w) 42% at var(--x) var(--y), color-mix(in srgb, var(--light) 60%, transparent), transparent),
+    linear-gradient(var(--mid) 40%, var(--dark));
+  color: #ffffff;
+}
+
+.tile-fabric {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+}
+
+/* One cloth behind the four cards, which become windows: around each, a ring of
+   the page's colour hides it, up to the round corners. */
+.tile-fabric[data-woven] + ul li {
+  background: none !important;
+  box-shadow: 0 0 0 var(--gutter) var(--bg);
+}
+
+/* The dark that the words need, over the cloth. */
+:root:not([data-cards="flat"], [data-cards="steps"]) .tiles li::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(transparent 38%, color-mix(in srgb, var(--dark) 88%, transparent) 78%);
+}
+
+:root:not([data-cards="flat"], [data-cards="steps"]) .tile-icon {
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 var(--borderWidth-default) rgb(255 255 255 / 0.28);
+}
+
+/* From the blue of the page's hero to its violet. */
+.tiles li:nth-child(1) {
+  --x: 92%;
+  --y: 26%;
+  --dark: #11265a;
+  --mid: #2861c9;
+  --light: #9cc3ff;
+}
+
+.tiles li:nth-child(2) {
+  --x: 14%;
+  --y: 42%;
+  --dark: #1c1c5e;
+  --mid: #4a50cf;
+  --light: #b6bbff;
+}
+
+.tiles li:nth-child(3) {
+  --x: 90%;
+  --y: 34%;
+  --dark: #2b1762;
+  --mid: #7350d6;
+  --light: #d5bcff;
+}
+
+.tiles li:nth-child(4) {
+  --x: 16%;
+  --y: 44%;
+  --dark: #37184f;
+  --mid: #8147c2;
+  --light: #f3c6f4;
+}
+
+/* Rust, fir, olive, moss. */
+[data-cards="natural"] .tiles li:nth-child(1) {
+  --dark: #35130f;
+  --mid: #8a4a28;
+  --light: #d9c3a7;
+}
+
+[data-cards="natural"] .tiles li:nth-child(2) {
+  --dark: #1a2c24;
+  --mid: #4b6d56;
+  --light: #93b5a8;
+}
+
+[data-cards="natural"] .tiles li:nth-child(3) {
+  --dark: #2e3218;
+  --mid: #5f6b34;
+  --light: #c8d19f;
+}
+
+[data-cards="natural"] .tiles li:nth-child(4) {
+  --dark: #28301a;
+  --mid: #586a28;
+  --light: #b9bd9c;
+}
+
+/* The site's grey: lower, as nothing fills them. */
+[data-cards="flat"] .tiles li {
+  min-height: 320px;
+}
+
+/* Steps: each one higher than the last, the title and the picto at the top, the
+   grey gone before the words. */
+[data-cards="steps"] .tiles ul {
+  align-items: end;
+}
+
+[data-cards="steps"] .tiles li {
+  --step: 0;
+  display: grid;
+  grid-template: auto 1fr / 1fr auto;
+  align-items: start;
+  min-height: calc(300px + var(--step) * 88px);
+  background: linear-gradient(var(--fill-faint), transparent calc(100% - 96px));
+}
+
+[data-cards="steps"] .tiles li:nth-child(2) {
+  --step: 1;
+}
+
+[data-cards="steps"] .tiles li:nth-child(3) {
+  --step: 2;
+}
+
+[data-cards="steps"] .tiles li:nth-child(4) {
+  --step: 3;
+}
+
+[data-cards="steps"] .tile-icon {
+  grid-area: 1 / 2;
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+[data-cards="steps"] .tiles h3 {
+  grid-area: 1 / 1;
+  margin-top: 0;
+}
+
+[data-cards="steps"] .tiles p {
+  grid-area: 2 / 1 / auto / span 2;
+  align-self: end;
 }
 
 /* ---------- 4. Ce qu'elle doit réussir ---------- */
@@ -113,8 +301,17 @@
 /* ---------- Below 1200px ---------- */
 
 @media (max-width: 1199px) {
-  .products .steps {
+  .tiles ul {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* Two by two, a step in each row. */
+  [data-cards="steps"] .tiles li:nth-child(odd) {
+    --step: 0;
+  }
+
+  [data-cards="steps"] .tiles li:nth-child(even) {
+    --step: 1;
   }
 }
 
@@ -153,8 +350,31 @@
     --section-space: 120px;
   }
 
-  .products .steps {
+  .tiles {
+    margin-top: var(--spacing-64);
+  }
+
+  .tiles ul {
     grid-template-columns: 1fr;
+  }
+
+  .tiles li {
+    min-height: 360px;
+  }
+
+  /* The logo and the menu are over the same card, with no room for the light
+     between them: the folds alone. */
+  :root:not([data-cards="flat"], [data-cards="steps"]) .tiles li {
+    --x: -100%;
+  }
+
+  [data-cards="flat"] .tiles li:nth-child(n) {
+    min-height: 240px;
+  }
+
+  [data-cards="steps"] .tiles li:nth-child(n) {
+    --step: 0;
+    min-height: 240px;
   }
 
   .needs {

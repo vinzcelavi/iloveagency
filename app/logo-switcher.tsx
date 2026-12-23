@@ -6,15 +6,15 @@ import "./logo-switcher.css";
 
 /**
  * Settings menu, in production too, to compare the art directions (logo and
- * titles together), the hero's layouts and button, the métier blocks' gradients
- * and drawings, the avatars' shape and hero 03's drawings: the mirror of Next's
+ * titles together), the hero's layouts and button, the métier blocks' gradients,
+ * the products' cards, the avatars' shape and hero 03's drawings: the mirror of Next's
  * own indicator, bottom right, with its sizes, colours and behaviour (measured
  * on Next 16.3.1). Four tabs, their bar at the
  * foot, against the button, so that it stays put when the height changes.
  * Native radios, so up and down walk through a group; left and right go from
  * tab to tab. Its first choices are the site's own. Delete this file, its CSS,
  * the logo of logos.ts not kept, and the other layouts, the vivid gradients,
- * and the rounded avatars once the choices are
+ * the products' other cards and the rounded avatars once the choices are
  * made; hero-illustrations.tsx and its CSS too, if hero 03 is not kept, but
  * for the drawings the blocks reuse.
  */
@@ -66,6 +66,18 @@ const CHOICES: { key: string; tab: TabId; label: string; options: { id: string; 
     options: [
       { id: "soft", name: "Dégradés désaturés", note: "Par défaut" },
       { id: "vivid", name: "Dégradés vifs", note: "D’origine" },
+    ],
+  },
+  {
+    // The four products of /services/produits-et-applications (applications.css).
+    key: "cards",
+    tab: "metiers",
+    label: "Cartes des produits",
+    options: [
+      { id: "violet", name: "Cartes bleues et violettes", note: "Tissu du hero" },
+      { id: "natural", name: "Cartes aux tons sourds", note: "Tissu du hero" },
+      { id: "flat", name: "Cartes en aplat", note: "Gris du site" },
+      { id: "steps", name: "Cartes en marches", note: "Gris qui s’estompe" },
     ],
   },
   {

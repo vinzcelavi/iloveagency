@@ -1737,12 +1737,12 @@ button.button:hover {
   grid-template-rows: subgrid;
   padding: var(--spacing-32);
   border-radius: var(--radius-default);
+  background: var(--fill-faint);
+}
+
+/* On the card's grey, the missing pictures are white. */
+.steps .placeholder {
   background: var(--bg);
-  box-shadow:
-    rgba(0, 0, 0, 0.03) 0 8px 18px,
-    var(--shadow-media-2),
-    var(--shadow-media-3),
-    var(--shadow-media-4);
 }
 
 /* "À propos": the two of us, in the same cards, a round photo above the name.

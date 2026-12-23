@@ -674,18 +674,22 @@ export const APPS = {
     title: "Ce qu’on construit, et pour qui.",
     items: [
       {
+        id: "tool" as const,
         title: "Outil interne",
         text: "Pour votre équipe. Il remplace les fichiers éparpillés et les demandes recopiées à la main.",
       },
       {
+        id: "client" as const,
         title: "Espace client",
         text: "Pour vos clients. Ils voient où en est leur dossier, au lieu de vous écrire pour le savoir.",
       },
       {
+        id: "saas" as const,
         title: "SaaS",
         text: "Pour les entreprises de votre secteur. Un logiciel en ligne, à la place des fichiers que chacune tient de son côté.",
       },
       {
+        id: "ios" as const,
         title: "App iOS",
         text: "Pour ceux qui travaillent avec leur iPhone. Une app qui s’ouvre d’un geste, au lieu d’un site à retrouver.",
       },

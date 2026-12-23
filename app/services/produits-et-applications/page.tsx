@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Closing } from "../../closing";
 import { APPS, SERVICES, TEAM } from "../../content";
-import { Placeholder } from "../../placeholder";
 import { SiteFooter } from "../../site-footer";
 import { SiteHeader } from "../../site-header";
 import { ClientLogos } from "../client-logos";
@@ -11,6 +10,8 @@ import { ServiceFaq } from "../service-faq";
 import { ServiceHero } from "../service-hero";
 import { Testimonials } from "../testimonials";
 import { Works } from "../works";
+import { ProductIcon } from "./product-icon";
+import { TileFabric } from "./tile-fabric";
 import "../services.css";
 import "./applications.css";
 
@@ -32,18 +33,23 @@ export default function Applications() {
         {/* 2. */}
         <ClientLogos />
 
-        {/* 3. Quatre produits: the method's cards, a picture in the number's place. */}
+        {/* 3. Quatre produits: cards of colour, a picto each. */}
         <section className="section products" aria-labelledby="products-title">
           <SectionHead id="products-title" label={APPS.products.label} title={APPS.products.title} />
-          <ul className="steps">
-            {APPS.products.items.map(({ title, text }) => (
-              <li key={title}>
-                <Placeholder ratio="4 / 3" />
-                <h3 className="h4">{title}</h3>
-                <p className="subtle">{text}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="tiles">
+            <TileFabric />
+            <ul>
+              {APPS.products.items.map(({ id, title, text }) => (
+                <li key={id}>
+                  <span className="tile-icon">
+                    <ProductIcon id={id} />
+                  </span>
+                  <h3 className="h4">{title}</h3>
+                  <p className="subtle">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* 4. Ce qu'une bonne application doit réussir: rows between rules. */}

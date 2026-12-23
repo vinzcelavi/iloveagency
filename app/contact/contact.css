@@ -69,12 +69,12 @@
   min-width: 0;
   padding: var(--spacing-32) var(--spacing-44) var(--spacing-44);
   border-radius: var(--radius-default);
-  background: var(--bg);
-  box-shadow:
-    0 0 0 1px var(--fill-faint),
-    var(--shadow-media-2),
-    var(--shadow-media-3),
-    var(--shadow-media-4);
+  background: var(--fill-faint);
+}
+
+/* On the card's grey, what is filled turns white: the pills, the bar. */
+.qf > * {
+  --fill-faint: var(--bg);
 }
 
 .qf-head {

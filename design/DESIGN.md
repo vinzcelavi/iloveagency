@@ -97,7 +97,8 @@ Entre les sections, une autre échelle : `320px` (`--section-space`) le plus sou
 - `radius.default` (`12px`) : cartes, images, carte de Gaël. `radius.pill` : boutons, avatars ronds. `radius.panel` (`8px`) : le panneau du menu. `radius.bullet` (`2px`) : les puces carrées.
 - Les bandes pleine largeur, les blocs métiers et les lignes de la FAQ ont des angles droits.
 - Filets en `borderWidth.default` (`1px`) et en `--tone-faint`, jamais en gris plein.
-- Ombres larges et presque invisibles, toujours empilées : les quatre `shadow.media-*` ensemble, les deux `shadow.sheet-*` ensemble.
+- **Pas d'ombre sous une carte** : c'est le ton qui la détache, `fill-faint` sur le blanc. Ce qui est posé dessus (image manquante, pastille, pilules du formulaire) passe au blanc.
+- Les ombres restent pour ce qui flotte : les quatre `shadow.media-*` ensemble sous le menu, les deux `shadow.sheet-*` ensemble entre les feuilles du carnet.
 
 ### Mouvement
 
@@ -170,7 +171,7 @@ Sombre. Le slogan en `h4` (interligne `1.2`), quatre colonnes de liens, les ment
 - **Sections claires** : une bande de logos ; trois cartes ; des listes à puces dans des lignes entre filets ; les outils en deux colonnes ; une grande réalisation et deux petites, sans cadre.
 - **Déroulé**, sur sombre : une ligne par étape, dans les tiers. « De notre côté » a le cœur pour puce et le ton plein ; « De votre côté », la puce vide et `--tone-subtle`.
 - **« Sites web »** : le déroulé est sur sombre. Sur l'autre page, il est sur clair.
-- **« Produits et applications »** : l'étude de cas est sur sombre. Cinq étapes, des images d'ordinateur (16/10) et de téléphone (9/19,5) à la même hauteur ; les carrés y sont à 14 % de `--fg`, `fill-faint` se perdant dans le noir. Quatre cartes, six points en trois colonnes entre filets, et le cadre de « Qui fait le travail », ses engagements arrêtés.
+- **« Produits et applications »** : l'étude de cas est sur sombre. Cinq étapes, des images d'ordinateur (16/10) et de téléphone (9/19,5) à la même hauteur ; les carrés y sont à 14 % de `--fg`, `fill-faint` se perdant dans le noir. Quatre cartes, à choisir dans le menu de réglages : le **tissu** du hero, tendu derrière les quatre, chacune dans ses couleurs, en bleu et violet ou en tons sourds, avec ses plis, ses côtes et le creux sous la souris (sans WebGL, un dégradé) ; des aplats `fill-faint` ; des marches grises qui s'estompent. Sur le tissu, l'en-tête est blanc, et la lumière de chaque carte reste à l'écart du logo et du menu (4,5:1 au moins, mesuré) ; au téléphone, où elle n'a pas la place, il n'y a que les plis. Leurs pictos sont faits de petits carrés, comme les puces. Puis six points en trois colonnes entre filets, et le cadre de « Qui fait le travail », ses engagements arrêtés.
 - **Bouton** : « Parlons de votre application » sur la seconde page, tiroir compris.
 
 ### Menu de réglages
