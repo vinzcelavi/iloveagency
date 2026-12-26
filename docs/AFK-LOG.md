@@ -1336,3 +1336,100 @@ Fin : 08:43 (heure de la machine). Cinq points faits, aucun bloqué. Rien n'a é
 Fichiers touchés : `app/services/` (nouveaux morceaux communs, `services.css`, les deux pages), `app/content.ts`, `app/booking-button.tsx`, `app/booking-row.tsx`, `app/booking-drawer.tsx`, `app/closing.tsx`, `README.md`, `design/DESIGN.md`, `docs/TODO.md` et ce journal.
 
 Prochaines étapes : relire les textes des deux pages, puis fusionner cette branche dans `main` (elle contient aussi « Sites web »), et réunir les images et les preuves qui manquent.
+
+## Session du 23/12/2026, 16:08 : l'horizon de l'accueil
+
+- Branche : `afk/2026-12-23-horizon`, partie de `main` (`59c85ac`)
+- Début : 16:08
+- Périmètre : la section « L'horizon » de `docs/TODO.md`, d'après `docs/AFK-HORIZON.md`
+- **Worktree à part** : au démarrage, la session « Bouton stylé avec tissu » écrivait dans `app/globals.css`, dans le dossier du projet. Je lui ai rendu `main` aussitôt et j'ai travaillé dans un worktree, dans le scratchpad. Aucun de ses changements n'est dans mes commits. Les mesures comparent donc à `main` commité, pas à son bouton en cours.
+
+### Point 1, l'étendue sombre : fait
+
+- Fichiers : `app/page.tsx`, `app/globals.css`, `app/mode-shift.tsx`.
+- Une enveloppe `.night.on-dark`, du titre des métiers à « À propos ». Son fond est dans le HTML servi : sans JavaScript, l'étendue est sombre aussi.
+- Écarts identiques à `main` à 1440 px, titre par titre. Au téléphone, l'écart après les blocs métiers et celui avant « Méthode » passent de 360 à 188 px : ils étaient doublés pour le changement de fond, qui n'existe plus. C'est l'écart de toutes les autres sections.
+- « Refonte » : image d'attente à 14 % du blanc, comme l'étude de cas de la page « Produits et applications ».
+
+### Point 2, l'horizon de l'entrée : fait
+
+- Fichiers : `app/page.tsx` (`Horizon`), `app/globals.css` (`.horizon`).
+- Un élément décoratif sur le bord haut de `.night`, 75 % de l'écran de haut, deux `radial-gradient` : la planète (encre, violet profond, bord net), puis son halo (blanc au ras du bord, violet pâle, violet du logo, transparent). Comme dans la vidéo 1, le halo blanchit contre la planète.
+- Tout le mouvement tient dans `scaleY`, de 0 à 1, pendant que l'enveloppe monte de 80 % de l'écran, en `cubic-bezier(0.6, 0, 0.6, 1)` : départ lent, pour laisser le bouton, puis plus vite que la page.
+- Le centre des dégradés est 40 % sous le bord : centrée sur le bord, l'ellipse épaississait trop le violet sur les côtés, et n'y finissait pas en encre pure.
+- Au repos, identique au pixel à `main` aux huit tailles, dans Chromium et WebKit (tissus masqués).
+- Bouton du hero intact jusqu'à 0,26 écran de défilement à 1440 × 900 et 0,36 à 390 × 844 ; 0,22 au pire (820 × 1180). Il reste cliquable ensuite : l'horizon ne prend pas la souris.
+
+### Point 3, l'horizon de la sortie : fait
+
+- Le même élément, retourné par `scale: 1 -1` sous le bord bas, 65 % de l'écran de haut, joué à l'envers et régulièrement.
+- Il ne finit de s'aplatir que 30 % d'écran après être sorti par le haut : plat, son halo s'éteindrait avant d'atteindre l'en-tête.
+- L'espace au-dessus de « Qui fait le travail » passe à la moitié de l'écran au moins (`max(320px, 50svh)`, 148 px au téléphone sans horizon). Le halo reste à 19 px au moins du libellé (320 × 640), 26 à 1440 × 900.
+
+### Point 4, l'en-tête sur les deux horizons : fait
+
+- Fichiers : `app/mode-shift.tsx`, `app/globals.css`, `app/page.tsx`. Toujours `watchPoint`, avec deux repères invisibles dans l'horizon, qui grandissent avec lui : `.horizon-dark` (jusqu'au bord de la planète, à l'aplomb du logo) et `.horizon-violet` (du halo à l'encre pure).
+- Encre sur le halo, blanc sur la planète, sans `difference` tant qu'il reste du violet sous le logo ou « Menu ». Une première version la reprenait trop tôt : le « i » virait à l'olive au téléphone.
+- Le cœur, violet sur violet, prend la couleur des lettres, en deux tons, comme sur les blocs métiers.
+
+### Point 5, vérifications et documentation : fait
+
+- Fichiers : `design/DESIGN.md` (« Le basculement de mode », mouvement, sections, règle 2), commentaire de `app/mode-shift.tsx`. `README.md` ne décrit rien de ce qui change.
+- Deux corrections trouvées en vérifiant : le carré gris de « Sites web » avait changé de ton avec celui de « Refonte » (même classe) ; sans JavaScript, l'en-tête restait en `difference` sur le violet, donc l'horizon n'y apparaît plus et le bord est droit.
+
+| Contrôle | Résultat |
+| --- | --- |
+| Au repos, huit tailles, Chromium et WebKit | identique au pixel à `main`, tissus masqués ; heros 01 à 03 aussi, à 1440 et 390 px |
+| Les deux passages, tous les 40 px, descente puis remontée | identiques au pixel dans les deux sens, aucun saut de l'arc |
+| En-tête, tous les 20 px | au moins 4,5:1, sauf un à trois relevés de suite, au moment où il bascule. Minimum : 1,5 à l'entrée et 1,2 à la sortie à 1440 px ; 1,2 et 1,1 à 390 px |
+| « Refonte » / « À propos » / « Qui fait le travail » | 8,05:1 / 7,19:1 / 5,69:1 au plus bas |
+| Blocs métiers | maintien, bascule et pixels identiques à `main` à 1440 et 390 px |
+| Ancres du menu et liens directs | titre au même endroit, aucun horizon à l'écran |
+| Pages de métier et `/contact` | mêmes éléments, styles et boîtes ; écart de rendu de 3/255 au plus dans Chromium, nul dans WebKit |
+| Mouvement réduit, sans JavaScript, sans `animation-timeline` | bord droit, étendue sombre, textes lisibles |
+| Huit tailles | aucun débordement, aucune erreur en console ni d'hydratation |
+| `tsc --noEmit`, `pnpm build` (copie dans le scratchpad) | passent |
+
+**Cadence** à 1440 × 900, écran à 60 Hz, deux passages par version :
+
+| | Entrée, `main` | Entrée, horizon | Sortie, `main` | Sortie, horizon |
+| --- | --- | --- | --- | --- |
+| Zen | 60 et 59,6 | 60 et 60 | 60 et 60 | 60 et 60 |
+| Chromium | 48 et 58 | 60 et 60 | 59 et 60 | 60 et 60 |
+| WebKit (Playwright) | 38 et 24 | 34 et 37 | 58 et 59 | 60 et 60 |
+
+L'entrée est lente dans le WebKit de test avec ou sans horizon : le tissu du hero y est encore à l'écran.
+
+### À valider : les choix
+
+Tout se compare dans `captures/horizon/` (dossier non versionné) : `planche-*`, `video-*`, `reglages-*`, `zen-1440.png`.
+
+- **La forme de l'arc et du halo** : la planète de la vidéo 1, bord net et halo qui blanchit contre elle. Écartés, dans `reglages-*`, de haut en bas après le réglage retenu : « large » (arc plus plat, halo plus épais), « doux » (sans bord net, comme le corridor de la vidéo 2), « filet » (un fin liseré clair ; il se hache quand l'arc est plat).
+- **Le moment où le bouton du hero est recouvert** : après 0,26 écran de défilement à 1440 × 900, 0,36 à 390 × 844. Pour plus tard, durcir le début de la courbe.
+- **« Refonte » et « À propos » en sombre** : mêmes textes, mêmes cartes, couleurs inversées, rien d'autre n'a bougé.
+- **La sortie, plus basse et plus régulière que l'entrée** : 65 % de l'écran au lieu de 75.
+- **L'espace au-dessus de « Qui fait le travail »** : la moitié de l'écran au moins, pour que l'arc ne touche pas le titre. À 1440 px, 100 px de plus que sur `main` au-dessus du changement de fond ; au téléphone, 422 px au lieu de 148.
+- **Deux écarts resserrés au téléphone**, de 360 à 188 px : après les blocs métiers et avant « Méthode ».
+
+### Non testé
+
+- Un vrai Safari, un vrai téléphone (les barres qui se replient au défilement), un écran à 120 Hz.
+- L'horizon avec le nouveau bouton de l'autre session, pas encore commité.
+- Dans Zen : la fenêtre d'ordinateur seulement.
+
+### Fin de session
+
+Fin : 16:42 (heure de la machine). Cinq points faits, aucun bloqué. Rien n'a été poussé, déployé ni fusionné. Le `pnpm dev` de Vincent (8817) n'a pas été arrêté.
+
+Pour fusionner dans `main` :
+
+1. Commiter d'abord les changements du bouton (`app/booking-button.tsx`, `app/globals.css`, `design/DESIGN.md`), qui sont toujours dans le dossier du projet.
+2. Y retirer `docs/AFK-HORIZON.md` (non suivi) et la section « L'horizon » de `docs/TODO.md` (non commitée) : la branche les contient déjà, git refuserait de les écraser.
+3. Fusionner `afk/2026-12-23-horizon`. Un petit conflit est à prévoir dans `design/DESIGN.md`, règles 2 et 3, voisines : garder les deux nouvelles versions.
+
+### Suite, avec Vincent : le hero en négatif
+
+- L'horizon est validé. À sa demande, les éléments du hero ne sont plus recouverts : ils restent visibles et passent en négatif sur la planète.
+- Écartés : `backdrop-filter` (sans effet dans WebKit et Zen), un calque de désaturation et un autre pour les couleurs de la planète (45 images par seconde dans Zen, contre 55 à 60).
+- Le tissu du hero ne se dessine plus sous le titre, où il était blanc : même image au pixel, et Zen tient 60 images par seconde pendant l'entrée, jusqu'à 2200 × 1200.
+- Connu : au téléphone, le bouton perle passe sous l'en-tête, blanc à ce moment-là, pendant quelques dizaines de pixels.

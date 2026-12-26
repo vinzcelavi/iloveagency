@@ -52,16 +52,19 @@ const PARTS = ".sheet, .sheet-foot, .sheet-picture, .service-hero .booking-butto
    the header is white over them, as over the métiers. */
 const TILES = ':root:not([data-cards="flat"], [data-cards="steps"]) .tiles li';
 
+const LIGHT_GROUND = ".hero, .service-hero, .horizon-rise, .horizon-set";
+
 /**
- * Altum's signature: the whole page goes black while a dark stretch fills the
- * middle of the screen, then white again. The métiers' title counts as the
- * first stretch's start, so the page turns black before their first block. Only the body class changes
- * here; the colours move in globals.css. Without JavaScript the page stays
- * white.
+ * Altum's signature, on the métier pages: the whole page goes black while a dark
+ * stretch fills the middle of the screen, then white again. Only the body class
+ * changes here; the colours move in globals.css. Without JavaScript the page
+ * stays white. The home page never turns: its dark stretch has its own ground
+ * (`.night`).
  *
  * The logo and the menu's button invert themselves against black and white
  * (blend mode), but over the violet they would turn olive, and blue over the
- * métiers' oranges: there they stop blending, black on the light hero, white on
+ * métiers' oranges: there they stop blending, black on the light hero and on the
+ * horizon's halo, heart included, white on its planet's violet rim, white on
  * the closing section and on the métiers, heart included, then black on their
  * bright feet and white panels, each for itself. Over a métier page's picture,
  * a halo sets them off (globals.css). The body starts with the
@@ -71,8 +74,10 @@ export function ModeShift() {
   useEffect(() => {
     const logo = middle(".header-logo");
     const stops = [
-      watchPoint([50, 50], "mode-dark", ".services, .dark-stretch"),
-      watchPoint(logo, "header-hero", ".hero, .service-hero"),
+      watchPoint([50, 50], "mode-dark", ".dark-stretch"),
+      // The horizon's halo is as light as the hero it covers, its planet is not.
+      watchPoint(logo, "header-hero", LIGHT_GROUND, `${LIGHT_GROUND}, .horizon-dark`),
+      watchPoint(logo, "header-violet", ".horizon-violet"),
       watchPoint(logo, "header-metiers", `.sheets, ${TILES}`, ".sheets, .tiles li"),
       watchPoint(logo, "logo-bright", LIGHT, PARTS),
       watchPoint(middle(".menu-pill"), "menu-bright", LIGHT, PARTS),

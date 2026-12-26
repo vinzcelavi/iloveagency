@@ -45,11 +45,19 @@ Les textures sont du bruit `feTurbulence` en gris, en tuile raccordée, fondu da
 
 ### Le basculement de mode
 
-C'est la signature d'Altum, gardée telle quelle. Toute la page passe du blanc au sombre et revient, au défilement, en animant deux couleurs enregistrées (`@property --bg`, `--fg`) sur `body`, en `duration.fast` et `easing.base`. Tout est écrit à partir de ces deux couleurs : fond, texte, filets, boutons bougent ensemble.
+Deux couleurs enregistrées (`@property --bg`, `--fg`) portent tout : fond, texte, filets et boutons changent ensemble. L'accueil et les pages de métier ne passent pas au sombre de la même façon.
 
-Du haut vers le bas : hero clair ; titre des métiers, puis sombre dès que la section atteint le milieu de l'écran ; les six blocs métiers ; retour au clair pour « Refonte » et « À propos » ; sombre pour « Qui fait le travail » ; clair de « Méthode » à la FAQ ; bloc de fin violet ; pied de page sombre. `app/mode-shift.tsx` pose les classes sur `body` ; sans JavaScript, la page reste claire.
+**L'accueil : l'horizon.** Une seule étendue sombre (`.night`), du titre des métiers à « À propos » ; elle a son propre fond, dans le HTML, et rien ne fond. Au défilement, elle monte sur le hero comme l'horizon d'une planète : un arc d'encre d'un bord à l'autre, au bord net, sous un halo violet qui blanchit contre lui. À l'autre bout, le même arc, retourné, rend la page au blanc. Du haut vers le bas : hero clair, horizon, métiers, « Refonte » et « À propos » sombres, horizon retourné, clair de « Qui fait le travail » à la FAQ, bloc de fin violet, pied de page sombre.
 
-L'en-tête (logo et bouton du menu) s'inverse tout seul en `mix-blend-mode: difference`, sauf là où l'inversion tournerait au vert ou au bleu : sur le hero il est noir, sur les blocs métiers et le bloc de fin il est blanc (cœur en deux tons de blanc, le pli plein sur un cœur à 60 %), puis noir sur les pieds clairs des dégradés.
+- **Forme** : deux `radial-gradient` larges (80 et 88 % de la largeur de l'écran en rayon), centrés 40 % au-delà du bord. De l'intérieur vers l'extérieur : encre, `#1a1236`, `#34218f`, `#5a3fe0`, puis blanc, `#e6e0ff`, `#bcadff`, `#9882ff`, le violet du logo, et rien.
+- **Mouvement** : un seul `scaleY`, lié au défilement (`animation-timeline`). À l'entrée, 75 % de l'écran de haut, en `cubic-bezier(0.6, 0, 0.6, 1)` : invisible au repos, lent au départ, pour laisser le bouton du hero. À la sortie, 65 %, en linéaire.
+- **Le hero en négatif** : ses textes restent visibles, noirs sur le halo, blancs sur la planète, et basculent sur le bord de l'arc. Le halo passe sous eux, avec la planète peinte en négatif ; une ellipse blanche en `mix-blend-mode: exclusion` par-dessus remet la planète dans ses couleurs et passe l'encre au blanc. Un filet `#5a3fe0` couvre la jonction. Le bouton perd son bleu juste avant l'arc, pour un négatif perle et non beige ; la photo de Gaël passe au-dessus, jamais en négatif. Chaque grand calque coûte des images dans Firefox : ne pas en ajouter sans mesurer.
+- **Sous un horizon, aucun titre de section** : 200 px au-dessus de « Six métiers », la moitié de l'écran au moins au-dessus de « Qui fait le travail ».
+- **Repli** : sans `animation-timeline`, sans JavaScript ou en mouvement réduit, l'étendue sombre a deux bords droits.
+
+**Les pages de métier : la signature d'Altum**, gardée telle quelle. Toute la page passe du blanc au sombre et revient quand une étendue `.dark-stretch` atteint le milieu de l'écran : `app/mode-shift.tsx` pose la classe sur `body`, les deux couleurs s'animent en `duration.fast` et `easing.base`. Sans JavaScript, la page reste claire.
+
+L'en-tête (logo et bouton du menu) s'inverse tout seul en `mix-blend-mode: difference`, sauf là où l'inversion tournerait au vert ou au bleu : sur le hero et sur le halo d'un horizon il est noir (cœur compris, en deux tons), sur la planète, les blocs métiers et le bloc de fin il est blanc (cœur en deux tons de blanc, le pli plein sur un cœur à 60 %), puis noir sur les pieds clairs des dégradés.
 
 ### Typographie
 
@@ -104,9 +112,9 @@ Entre les sections, une autre échelle : `320px` (`--section-space`) le plus sou
 
 - `duration.fast` (`500ms`) + `easing.base` (`cubic-bezier(0.22, 1, 0.36, 1)`) : le basculement de mode et la plupart des transitions ; `duration.base` (`300ms`) + `ease` ailleurs.
 - Le menu suit les jetons de transitions.dev : ouverture en 250 ms, fermeture en 150 ms, lignes décalées de 40 ms.
-- Au défilement : chaque bloc métier reste en place (`position: sticky`) et bascule en arrière (`rotateX(-12deg)`, `scale(0.84)`, assombri) pendant que le suivant le recouvre ; le dernier sort de la même façon.
+- Au défilement : l'horizon monte et redescend (« Le basculement de mode ») ; chaque bloc métier reste en place (`position: sticky`) et bascule en arrière (`rotateX(-12deg)`, `scale(0.84)`, assombri) pendant que le suivant le recouvre ; le dernier sort de la même façon.
 - Les dessins tournent en boucle de 10 à 13 s, seulement quand leur bloc est à l'écran.
-- **Mouvement réduit** : pas de basculement des blocs, tissus figés ou absents, dessins arrêtés, menu en simple fondu.
+- **Mouvement réduit** : pas d'horizon, un bord droit ; pas de basculement des blocs, tissus figés ou absents, dessins arrêtés, menu en simple fondu.
 
 ## Composants
 
@@ -148,7 +156,8 @@ SVG et CSS, sans image ni JavaScript (`app/hero-illustrations.tsx`, `app/sheet-i
 
 - **Refonte** : des lignes entre filets, deux colonnes, l'encart et son bouton à gauche.
 - **À propos** : Gaël et Vincent dans deux cartes dont le gris s'estompe avant le texte, photo ronde au-dessus du nom.
-- **Qui fait le travail** : sur sombre, les engagements défilent verticalement entre des filets (le défilant d'Altum), avec un bouton pause.
+- **Refonte** et **À propos** sont sur sombre, à la suite des métiers ; tout est clair ensuite.
+- **Qui fait le travail** : les engagements défilent verticalement entre des filets (le défilant d'Altum), avec un bouton pause.
 - **Méthode** : trois marches numérotées, chacune plus haute que la précédente, dont le gris s'estompe avant le texte ; à la même hauteur quand elles s'empilent (sous 992 px).
 - **Le carnet** : les histoires clients, une feuille par article.
 - **FAQ** : le titre et le bouton à gauche, qui suivent les questions ; les questions en `h4` entre filets, par groupe. Le groupe se choisit par des onglets en pilules (les mêmes que le formulaire), en CSS seul, toutes les réponses dans le HTML. Une question ouverte s'inverse en `color.ink`.
@@ -190,7 +199,7 @@ En bas à droite, en production aussi, le temps de faire les choix : quatre ongl
 ## Règles
 
 1. Une seule couleur : le violet du cœur, dans le logo, les tissus, les dégradés et les fonds. Jamais pour du texte courant ni pour des filets.
-2. Basculer le mode pour toute la page à la fois, jamais bloc par bloc.
+2. Sur l'accueil, une seule étendue sombre, entre ses deux horizons ; sur une page de métier, basculer toute la page à la fois. Jamais bloc par bloc.
 3. Des titres en `400`, jamais gras ; seuls les boutons et le lien des blocs sont en `700`, les boutons tissu en `500`.
 4. Tout le texte courant en `body` : la hiérarchie se fait par les tons atténués, pas par des tailles intermédiaires.
 5. Des gris en alpha de `--fg`, pour suivre le mode et les fonds colorés.
