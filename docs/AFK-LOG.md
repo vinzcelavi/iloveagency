@@ -1426,3 +1426,10 @@ Pour fusionner dans `main` :
 1. Commiter d'abord les changements du bouton (`app/booking-button.tsx`, `app/globals.css`, `design/DESIGN.md`), qui sont toujours dans le dossier du projet.
 2. Y retirer `docs/AFK-HORIZON.md` (non suivi) et la section « L'horizon » de `docs/TODO.md` (non commitée) : la branche les contient déjà, git refuserait de les écraser.
 3. Fusionner `afk/2026-12-23-horizon`. Un petit conflit est à prévoir dans `design/DESIGN.md`, règles 2 et 3, voisines : garder les deux nouvelles versions.
+
+### Suite, avec Vincent : le hero en négatif
+
+- L'horizon est validé. À sa demande, les éléments du hero ne sont plus recouverts : ils restent visibles et passent en négatif sur la planète.
+- Écartés : `backdrop-filter` (sans effet dans WebKit et Zen), un calque de désaturation et un autre pour les couleurs de la planète (45 images par seconde dans Zen, contre 55 à 60).
+- Le tissu du hero ne se dessine plus sous le titre, où il était blanc : même image au pixel, et Zen tient 60 images par seconde pendant l'entrée, jusqu'à 2200 × 1200.
+- Connu : au téléphone, le bouton perle passe sous l'en-tête, blanc à ce moment-là, pendant quelques dizaines de pixels.

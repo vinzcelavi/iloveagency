@@ -51,7 +51,8 @@ Deux couleurs enregistrées (`@property --bg`, `--fg`) portent tout : fond, text
 
 - **Forme** : deux `radial-gradient` larges (80 et 88 % de la largeur de l'écran en rayon), centrés 40 % au-delà du bord. De l'intérieur vers l'extérieur : encre, `#1a1236`, `#34218f`, `#5a3fe0`, puis blanc, `#e6e0ff`, `#bcadff`, `#9882ff`, le violet du logo, et rien.
 - **Mouvement** : un seul `scaleY`, lié au défilement (`animation-timeline`). À l'entrée, 75 % de l'écran de haut, en `cubic-bezier(0.6, 0, 0.6, 1)` : invisible au repos, lent au départ, pour laisser le bouton du hero. À la sortie, 65 %, en linéaire.
-- **Sous un horizon, aucun titre** : 200 px au-dessus de « Six métiers », la moitié de l'écran au moins au-dessus de « Qui fait le travail ».
+- **Le hero en négatif** : ses textes restent visibles, noirs sur le halo, blancs sur la planète, et basculent sur le bord de l'arc. Le halo passe sous eux, avec la planète peinte en négatif ; une ellipse blanche en `mix-blend-mode: exclusion` par-dessus remet la planète dans ses couleurs et passe l'encre au blanc. Un filet `#5a3fe0` couvre la jonction. Le bouton perd son bleu juste avant l'arc, pour un négatif perle et non beige ; la photo de Gaël passe au-dessus, jamais en négatif. Chaque grand calque coûte des images dans Firefox : ne pas en ajouter sans mesurer.
+- **Sous un horizon, aucun titre de section** : 200 px au-dessus de « Six métiers », la moitié de l'écran au moins au-dessus de « Qui fait le travail ».
 - **Repli** : sans `animation-timeline`, sans JavaScript ou en mouvement réduit, l'étendue sombre a deux bords droits.
 
 **Les pages de métier : la signature d'Altum**, gardée telle quelle. Toute la page passe du blanc au sombre et revient quand une étendue `.dark-stretch` atteint le milieu de l'écran : `app/mode-shift.tsx` pose la classe sur `body`, les deux couleurs s'animent en `duration.fast` et `easing.base`. Sans JavaScript, la page reste claire.

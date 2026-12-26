@@ -129,6 +129,9 @@ export default function Home() {
 
         {/* The dark stretch: from the métiers' title to "À propos". */}
         <div className="night on-dark">
+          {/* Over the hero, whose words turn negative on the planet. */}
+          <div className="horizon horizon-negative" aria-hidden="true" />
+          <div className="horizon horizon-rim" aria-hidden="true" />
           <Horizon side="rise" />
 
           {/* 3. Métiers. */}

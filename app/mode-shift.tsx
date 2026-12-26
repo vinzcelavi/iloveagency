@@ -52,7 +52,7 @@ const PARTS = ".sheet, .sheet-foot, .sheet-picture, .service-hero .booking-butto
    the header is white over them, as over the métiers. */
 const TILES = ':root:not([data-cards="flat"], [data-cards="steps"]) .tiles li';
 
-const LIGHT_GROUND = ".hero, .service-hero, .horizon";
+const LIGHT_GROUND = ".hero, .service-hero, .horizon-rise, .horizon-set";
 
 /**
  * Altum's signature, on the métier pages: the whole page goes black while a dark

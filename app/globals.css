@@ -1357,6 +1357,17 @@ button.button:hover {
       height: 75svh;
       /* The planet, then its halo. Their centre is 40% past the stretch's edge,
          for a rim nearly as thick at the sides as in the middle. */
+      --halo: radial-gradient(
+        88vw 140% at 50% 140%,
+        #ffffff 70%,
+        #e6e0ff 75%,
+        #bcadff 81%,
+        #9882ff 87%,
+        var(--violet) 90%,
+        rgb(137 110 255 / 0.8) 92.5%,
+        rgb(137 110 255 / 0.25) 97%,
+        rgb(137 110 255 / 0)
+      );
       background:
         radial-gradient(
           80vw 98% at 50% 140%,
@@ -1366,22 +1377,75 @@ button.button:hover {
           #5a3fe0 99.6%,
           transparent
         ),
-        radial-gradient(
-          88vw 140% at 50% 140%,
-          #ffffff 70%,
-          #e6e0ff 75%,
-          #bcadff 81%,
-          #9882ff 87%,
-          var(--violet) 90%,
-          rgb(137 110 255 / 0.8) 92.5%,
-          rgb(137 110 255 / 0.25) 97%,
-          rgb(137 110 255 / 0)
-        );
+        var(--halo);
       transform-origin: bottom;
       pointer-events: none;
       animation: horizon cubic-bezier(0.6, 0, 0.6, 1) both;
       animation-timeline: --night;
       animation-range: entry 0% entry 80svh;
+    }
+
+    /* Over the hero, whose words stay in sight: the arc passes under them, its
+       planet painted in negative, and a last ellipse over them all turns the
+       planet to its colours and the ink to white. `exclusion` with white is
+       `difference`, but Firefox draws it faster. */
+    .hero {
+      isolation: auto;
+      background: none;
+    }
+
+    .horizon-rise {
+      z-index: -1;
+      background:
+        radial-gradient(
+          80vw 98% at 50% 140%,
+          #eeefe9 84%,
+          #e5edc9 90%,
+          #cbde70 96%,
+          #a5c01f 99.8%,
+          transparent 99.8%
+        ),
+        var(--halo);
+    }
+
+    .horizon-negative {
+      z-index: 1;
+      background: radial-gradient(80vw 98% at 50% 140%, #ffffff 99.8%, transparent 99.8%);
+      mix-blend-mode: exclusion;
+    }
+
+    /* The planet's edge, over the negative's: half inverted, its pixels are grey. */
+    .horizon-rim {
+      z-index: 1;
+      background: radial-gradient(80vw 98% at 50% 140%, transparent 99%, #5a3fe0 99.6%, #5a3fe0 100%, transparent 100.4%);
+    }
+
+    /* The seam, which the negative would light up. */
+    .night::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 2;
+      height: 1px;
+      background: var(--bg);
+    }
+
+    /* Its night blue would turn beige: it goes grey just before the arc is there,
+       for a pearl negative, like the closing section's. */
+    .hero .booking-button {
+      animation: horizon-grey linear both;
+      animation-timeline: view();
+      animation-range: cover 30% cover 40%;
+    }
+
+    /* See-through, for its negative to stand out from the ink. */
+    .hero .hero-host {
+      background: var(--fill-faint);
+    }
+
+    /* A face is never a negative. */
+    .hero .hero-host img {
+      z-index: 2;
     }
 
     /* Upside down, under the other edge. Still an arc when it passes under the
@@ -1422,6 +1486,12 @@ button.button:hover {
 @keyframes horizon {
   from {
     transform: scaleY(0);
+  }
+}
+
+@keyframes horizon-grey {
+  to {
+    filter: grayscale(1);
   }
 }
 
